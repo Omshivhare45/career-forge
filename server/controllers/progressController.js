@@ -1,3 +1,4 @@
+const SheetAttempt = require('../models/SheetAttempt');
 const User = require('../models/User');
 const Domain = require('../models/Domain');
 const Phase = require('../models/Phase');
@@ -398,6 +399,25 @@ exports.submitAssessment = async (req, res) => {
 
 // @desc    Get student dashboard data
 // @route   GET /api/progress/dashboard
+exports.recordWatch = async (req, res, next) => {
+  try {
+    await User.updateOne({ _id: req.user._id }, { $addToSet: { watchedDays: new Date().toISOString().slice(0, 10) } });
+    res.sendStatus(204);
+  } catch (err) { next(err); }
+};
+
+exports.submitSheetAttempt = async (req, res, next) => {
+  const { problem, code, language } = req.body;
+  if (![problem, code, language].every(value => typeof value === 'string' && value.trim()) ||
+      problem.length > 200 || language.length > 40 || code.length > 100000) {
+    return res.status(400).json({ message: 'Provide a question, language, and solution of at most 100,000 characters.' });
+  }
+  try {
+    await SheetAttempt.create({ user: req.user._id, problem, language, code, day: new Date().toISOString().slice(0, 10) });
+    res.sendStatus(201);
+  } catch (err) { next(err); }
+};
+
 exports.getDashboard = async (req, res) => {
   try {
     const summary = req.query.view === 'summary';
@@ -443,6 +463,8 @@ exports.getDashboard = async (req, res) => {
       data: {
         user: {
           fullName: user.fullName,
+          phone: summary ? undefined : user.phone,
+          avatar: summary ? undefined : user.avatar,
           email: user.email,
           profile: summary ? undefined : user.profile,
           selectedDomain: activeDomain,
@@ -467,6 +489,12 @@ exports.getDashboard = async (req, res) => {
         testsPassed,
         totalBadges,
         completedTopicsCount: completed.length,
+        learningDays: req.query.view === 'profile' ? [...new Set([
+          ...(user.watchedDays || []),
+          ...await SheetAttempt.distinct('day', { user: user._id }),
+          ...(user.domainsProgress.dsa?.codeSubmissions || []).filter(s => s.submittedAt)
+            .map(s => s.submittedAt.toISOString().slice(0, 10))
+        ])] : undefined,
         activityLog: summary ? undefined : user.activityLog.slice(-365),
         recentActivity: completedWithDetails.slice(-5)
       }

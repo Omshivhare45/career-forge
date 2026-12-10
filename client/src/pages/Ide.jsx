@@ -4,10 +4,14 @@ import {
   FiPlay, FiTrash2, FiRotateCcw, FiCode, FiTerminal,
   FiAlertTriangle, FiSun, FiMoon, FiChevronDown
 } from 'react-icons/fi';
+import profileApi from '../api/axios';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import CodeEditor from '../components/CodeEditor';
 import codeApi from '../api/codeApi';
+
+import SheetTestPanel from '../features/dsa/components/SheetTestPanel';
+import { runSheetCases } from '../features/dsa/utils/runSheetCases';
 
 const LANGUAGE_KEY = 'cf_ide_lang';
 const CODE_KEY = 'cf_ide_code';
@@ -49,9 +53,9 @@ const buildDefaultCodeMap = () =>
     return acc;
   }, {});
 
-const readStoredCode = () => {
+const readStoredCode = (key) => {
   try {
-    const raw = localStorage.getItem(CODE_KEY);
+    const raw = localStorage.getItem(key);
     if (!raw) return buildDefaultCodeMap();
     const parsed = JSON.parse(raw);
     const defaults = buildDefaultCodeMap();
@@ -64,21 +68,24 @@ const readStoredCode = () => {
   }
 };
 
-const IdeWorkspace = ({ canSave }) => {
+export const IdeWorkspace = ({ canSave, problem, cases }) => {
+  const codeKey = problem ? CODE_KEY + '_' + problem.id : CODE_KEY;
+  const stdinKey = problem ? STDIN_KEY + '_' + problem.id : STDIN_KEY;
   const promptRunSignIn = useRunSignIn();
   const rootRef = useRef(null);
 
   const [languageKey, setLanguageKey] = useState(() => (canSave && localStorage.getItem(LANGUAGE_KEY)) || 'cpp');
-  const [codeByLang, setCodeByLang] = useState(() => canSave ? readStoredCode() : buildDefaultCodeMap());
+  const [codeByLang, setCodeByLang] = useState(() => canSave ? readStoredCode(codeKey) : buildDefaultCodeMap());
   const [stdin, setStdin] = useState(() => {
     if (!canSave) return DEFAULT_STDIN;
-    const stored = localStorage.getItem(STDIN_KEY);
+    const stored = localStorage.getItem(stdinKey);
     return stored === null ? DEFAULT_STDIN : stored;
   });
   const [editorTheme, setEditorTheme] = useState('vs-dark');
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
 
   const [activeTab, setActiveTab] = useState('output');
+  const [sampleResults, setSampleResults] = useState(null);
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState(null);
   const [requestError, setRequestError] = useState('');
@@ -95,12 +102,12 @@ const IdeWorkspace = ({ canSave }) => {
   }, [languageKey, canSave]);
 
   useEffect(() => {
-    if (canSave) localStorage.setItem(CODE_KEY, JSON.stringify(codeByLang));
-  }, [codeByLang, canSave]);
+    if (canSave) localStorage.setItem(codeKey, JSON.stringify(codeByLang));
+  }, [codeByLang, canSave, codeKey]);
 
   useEffect(() => {
-    if (canSave) localStorage.setItem(STDIN_KEY, stdin);
-  }, [stdin, canSave]);
+    if (canSave) localStorage.setItem(stdinKey, stdin);
+  }, [stdin, canSave, stdinKey]);
 
   // Drag-to-resize the bottom output panel.
   useEffect(() => {
@@ -127,11 +134,13 @@ const IdeWorkspace = ({ canSave }) => {
   }, [isResizing]);
 
   const handleCodeChange = (value) => {
+    setSampleResults(null);
     setCodeByLang((prev) => ({ ...prev, [languageKey]: value || '' }));
   };
 
   const handleResetCode = () => {
     setCodeByLang((prev) => ({ ...prev, [languageKey]: activeLang.boilerplate }));
+    setSampleResults(null);
     toast.success(`${activeLang.label} code reset to the default template.`);
   };
 
@@ -139,6 +148,21 @@ const IdeWorkspace = ({ canSave }) => {
     setResult(null);
     setRequestError('');
     setActiveTab('output');
+  };
+
+  const [submitting, setSubmitting] = useState(false);
+  const submitSolution = async () => {
+    if (!canSave) return promptRunSignIn();
+    if (!code.trim()) return toast.error('Write a solution first.');
+    setSubmitting(true);
+    try {
+      await profileApi.post('/progress/sheet-attempt', { problem: problem.id, language: activeLang.label, code });
+      toast.success('Solution submitted.');
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Could not submit your solution.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleRun = async () => {
@@ -154,6 +178,11 @@ const IdeWorkspace = ({ canSave }) => {
     setResult(null);
 
     try {
+      if (cases) {
+        setSampleResults(null);
+        setSampleResults(await runSheetCases(codeApi.execute, { language: activeLang.label, code }, cases));
+        return;
+      }
       const response = await codeApi.execute({
         language: activeLang.label,
         code,
@@ -215,11 +244,11 @@ const IdeWorkspace = ({ canSave }) => {
       {/* Toolbar */}
       <header className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-2.5 bg-[var(--bg-card)]/95 backdrop-blur border-b border-[var(--border)]">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[var(--primary)] to-emerald-600 flex items-center justify-center text-white shadow-md shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[var(--brand-green-light)] flex items-center justify-center text-[var(--primary)] shrink-0">
             <FiCode size={16} />
           </div>
           <div className="min-w-0">
-            <h1 className="text-sm font-black leading-none truncate">CareerForge IDE</h1>
+            <h1 className="text-sm font-black leading-none truncate">{problem ? 'Code editor' : 'CareerForge IDE'}</h1>
             <p className="text-[9px] font-bold text-[var(--text-muted)] uppercase tracking-widest mt-0.5">
               Write &amp; run your own programs
             </p>
@@ -247,6 +276,7 @@ const IdeWorkspace = ({ canSave }) => {
                       key={lang.key}
                       type="button"
                       onClick={() => {
+                        setSampleResults(null);
                         setLanguageKey(lang.key);
                         setIsLangMenuOpen(false);
                       }}
@@ -264,6 +294,10 @@ const IdeWorkspace = ({ canSave }) => {
             )}
           </div>
 
+          {problem && <button type="button" disabled={submitting} onClick={submitSolution}
+            className="rounded-lg bg-green-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">
+            {submitting ? 'Submitting...' : 'Submit'}
+          </button>}
           <button
             type="button"
             onClick={() => setEditorTheme((prev) => (prev === 'vs-dark' ? 'light' : 'vs-dark'))}
@@ -288,7 +322,7 @@ const IdeWorkspace = ({ canSave }) => {
             type="button"
             onClick={handleRun}
             disabled={running}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-gradient-to-r from-[var(--primary)] to-emerald-600 hover:brightness-110 text-white text-[11px] font-black uppercase tracking-wide shadow-md shadow-[var(--primary)]/25 transition-all disabled:opacity-60"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-[var(--dashboard-on-accent)] text-[11px] font-black uppercase tracking-wide shadow-md shadow-[var(--primary)]/25 transition-all disabled:opacity-60"
           >
             {running ? (
               <>
@@ -298,7 +332,7 @@ const IdeWorkspace = ({ canSave }) => {
             ) : (
               <>
                 <FiPlay size={12} />
-                Run
+                {cases ? 'Run tests' : 'Run'}
               </>
             )}
           </button>
@@ -309,6 +343,8 @@ const IdeWorkspace = ({ canSave }) => {
       <div className="flex-1 min-h-0 flex flex-col">
         <div className="flex-1 min-w-0 w-full min-h-0 relative overflow-hidden bg-[#1e1e1e]">
           <CodeEditor
+            mobileInput={Boolean(problem)}
+            modelPath={problem ? problem.id + '/' + activeLang.key : undefined}
             language={activeLang.monaco}
             value={code}
             onChange={handleCodeChange}
@@ -329,8 +365,9 @@ const IdeWorkspace = ({ canSave }) => {
         {/* Bottom panel */}
         <div
           className="shrink-0 border-t border-[var(--border)] bg-[#0b0b0d] flex flex-col overflow-hidden"
-          style={{ height: `${panelHeight}px` }}
+          style={{ height: `${panelHeight}px`, maxHeight: problem ? '45%' : undefined }}
         >
+          {cases ? <SheetTestPanel cases={cases} results={sampleResults} running={running} error={requestError} /> : <>
           {/* Panel header */}
           <div className="bg-[#111113] px-3 sm:px-4 py-2 border-b border-[var(--border)] flex items-center justify-between shrink-0 gap-2">
             <div className="flex items-center gap-1.5">
@@ -449,6 +486,7 @@ const IdeWorkspace = ({ canSave }) => {
               )
             )}
           </div>
+          </>}
         </div>
       </div>
     </div>
@@ -457,5 +495,5 @@ const IdeWorkspace = ({ canSave }) => {
 
 export default function Ide() {
   const { user } = useAuth();
-  return <IdeWorkspace key={user?._id || "guest"} canSave={Boolean(user)} />;
+  return <IdeWorkspace key={user?._id || 'guest'} canSave={Boolean(user)} />;
 }

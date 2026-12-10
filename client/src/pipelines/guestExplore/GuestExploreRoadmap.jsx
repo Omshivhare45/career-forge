@@ -36,7 +36,7 @@ const GuestExploreRoadmap = () => {
       <Link to="/" className="inline-flex items-center gap-2 text-sm font-extrabold text-slate-600 transition hover:text-[var(--brand-green)]">
         <FiArrowLeft /> Back to home
       </Link>
-      <header className="mb-10 mt-7 rounded-3xl bg-gradient-to-br from-emerald-50 to-sky-50 p-7 sm:p-10">
+      <header className="mb-10 mt-7 guest-roadmap-cover rounded-2xl p-7 sm:p-10">
         <div className="flex items-center gap-4">
           <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-3xl shadow-sm">{domain.icon}</span>
           <div>

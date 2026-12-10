@@ -1,0 +1,138 @@
+{
+  "a2z-877": {
+    "description": "<p>Implement the power function pow(x, n) , which calculates the x raised to n i.e. <strong>x</strong><sup><strong>n</strong></sup>.</p><p><br></p><p><strong>Note </strong>: In output print <strong>6 digits </strong>places after decimal point.</p>",
+    "constraints": "<ul><li>-100.0 &lt;= x &lt;= 100.0</li><li>-2<sup>31</sup> &lt;= n &lt;= 2<sup>31</sup> - 1</li><li>-10<sup>4</sup> &lt;= x<sup>n </sup>&lt;= 10<sup>4</sup></li><li>Either x is not zero or n&gt;0.</li><li>n is an integer.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> x = 2.0000 , n = 10</p><p><strong>Output :</strong> 1024.0000</p><p><strong>Explanation :</strong> Answer = 2^10 =&gt; 1024.</p>",
+      "<p><strong>Input :</strong> x = 2.0000 , n = -2</p><p><strong>Output :</strong> 0.2500</p><p><strong>Explanation :</strong> Answer = 2^(-2) = 1/4 =&gt; 0.25.</p>"
+    ]
+  },
+  "a2z-876": {
+    "description": "<p>Given an integer n.Generate all possible combinations of well-formed <strong>parentheses</strong> of length <strong>2 x N</strong>.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 8</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> n = 3</p><p><strong>Output :</strong> [ \"((()))\" , \"(()())\" , \"(())()\" , \"()(())\" , \"()()()\" ]</p>",
+      "<p><strong>Input :</strong> 2</p><p><strong>Output :</strong> [ \"(())\" , \"()()\" ]</p>"
+    ]
+  },
+  "a2z-878": {
+    "description": "<p>Given an array of integers nums of unique elements. Return all possible <strong>subsets (power set)</strong> of the array.</p><p><br></p><p>Do not include the duplicates in the answer.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10</li><li>-10 &lt;= nums[i] &lt;= 10</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [1, 2, 3]</p><p><strong>Output :</strong> [ [ ] , [1] , [2] , [1, 2] , [3] , [1, 3] , [2, 3] , [1, 2 ,3] ]</p>",
+      "<p><strong>Input :</strong> nums = [1, 2]</p><p><strong>Output :</strong> [ [ ] , [1] , [2] , [1,2] ]</p>"
+    ]
+  },
+  "a2z-879": {
+    "description": "<p>Given an array nums<em> </em>and<em> </em>an<em> </em>integer<em> </em>k<em>. </em>R﻿eturn <strong>true</strong> if there exist <strong>subsequences</strong> such that the sum of all elements in subsequences is equal to k else false.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 20</li><li>1 &lt;= nums[i] &lt;= 100</li><li>1 &lt;= k &lt;= 2000</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [1, 2, 3, 4, 5] , k = 8</p><p><strong>Output :</strong> Yes</p><p><strong>Explanation :</strong> The subsequences like [1, 2, 5] , [1, 3, 4] , [3, 5] sum up to 8.</p>",
+      "<p><strong>Input : </strong>nums = [4, 3, 9, 2] , k = 10</p><p><strong>Output : </strong>No</p><p><strong>Explanation : </strong>No subsequence can sum up to 10.</p>"
+    ]
+  },
+  "a2z-880": {
+    "description": "<p>Given an array nums and an integer k.Return the <strong>number</strong> of <strong>non-empty subsequences</strong> of nums such that the sum of all elements in the subsequence is equal to k.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 20</li><li>1 &lt;= nums[i] &lt;= 100</li><li>1 &lt;= k &lt;= 2000</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [4, 9, 2, 5, 1] , k = 10</p><p><strong>Output :</strong> 2</p><p><strong>Explanation :</strong> The possible subsets with sum k are [9, 1] , [4, 5, 1].</p>",
+      "<p><strong>Input :</strong> nums = [4, 2, 10, 5, 1, 3] , k = 5</p><p><strong>Output :</strong> 3</p><p><strong>Explanation :</strong> The possible subsets with sum k are [4, 1] , [2, 3] , [5].</p>"
+    ]
+  },
+  "a2z-864": {
+    "description": "<p>Provided with a goal integer <strong>target </strong>and an array of unique integers <strong>nums</strong>, provide a list of all possible combinations of nums in which the selected numbers add up to the target. The combinations can be returned in any order.</p><p><br></p><p>A number may be selected from nums an infinite number of times. There are two distinct combinations if the frequency of at least one of the selected numbers differs.</p><p><br></p><p>The test cases are created so that, for the given input, there are fewer than 150 possible combinations that add up to the target.</p><p><br></p><p>If there is no possible combination, then return an empty vector.</p>",
+    "constraints": "<ul><li>1 &lt;= candidates.length &lt;= 30</li><li>2 &lt;= candidates[i] &lt;= 40</li><li>All elements of candidates are distinct.</li><li>1 &lt;= target &lt;= 40</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [2, 3, 5, 4] , target = 7</p><p><strong>Output :</strong> [ [2, 2, 3], [2, 5] , [3, 4] ]</p><p><strong>Explanation :</strong></p><p>2 and 3 are candidates, and 2 + 2 + 3 = 7. Note that 2 can be used multiple times.</p><p>2 and 5 are candidates, and 2 + 5 = 7.</p><p>3 and 4 are candidates, and 3 + 4 = 7.</p><p>There are total three combinations.</p>",
+      "<p><strong>Input :</strong> nums = [2], target = 1</p><p><strong>Output :</strong> []</p><p><strong>Explanation :</strong> There is no way we can choose the candidates to sum up to target.</p>"
+    ]
+  },
+  "a2z-865": {
+    "description": "<p>Given collection of candidate numbers (candidates) and a integer target<em>.</em>Find all <strong>unique combinations</strong> in candidates where the sum is equal to the target.There can only be <strong>one</strong> <strong>usage</strong> of each number in the candidates combination and return the answer in <strong>sorted</strong> order.</p><p><br></p><p>e.g : The combination [1, 1, 2] and [1, 2, 1] are not unique.</p>",
+    "constraints": "<ul><li>1 &lt;= candidates.length &lt;= 100</li><li>1 &lt;= candidates[i] &lt;= 50</li><li>1 &lt;= target &lt;= 30</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> candidates = [2, 1, 2, 7, 6, 1, 5] , target = 8</p><p><strong>Output :</strong>&nbsp;[ [1, 1, 6] , [1, 2, 5] , [1, 7] , [2, 6] ]</p><p><strong>Explanation :</strong> The combinations sum up to target are</p><p>1 + 1 + 6 =&gt; 8.</p><p>1 + 2 + 5 =&gt; 8.</p><p>1 + 7 =&gt; 8.</p><p>2 + 6 =&gt; 8.</p>",
+      "<p><strong>Input :</strong> candidates = [2, 5, 2, 1, 2] , target = 5</p><p><strong>Output :</strong>&nbsp;[ [1, 2, 2] , [5] ]</p><p><strong>Explanation :</strong> The combinations sum up to target are</p><p>1 + 2 + 2 =&gt; 5.</p><p>5 =&gt; 5.</p>"
+    ]
+  },
+  "a2z-867": {
+    "description": "<p>Given an array nums of n integers. Return array of <strong>sum</strong> of all subsets of the array nums.</p><p><br></p><p>Output can be returned in any order.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 15</li><li>0 &lt;= nums[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input : </strong>nums = [2, 3]</p><p><strong>Output : </strong>[0, 2, 3, 5]</p><p><strong>Explanation : </strong></p><p>When no elements is taken then Sum = 0.</p><p>When only 2 is taken then Sum = 2.</p><p>When only 3 is taken then Sum = 3.</p><p>When element 2 and 3 are taken then&nbsp;sum = 2+3 = 5.</p>",
+      "<p><strong>Input :</strong> nums = [5, 2, 1]</p><p><strong>Output :</strong> [0, 1, 2, 3, 5, 6, 7, 8]</p><p><strong>Explanation :</strong></p><p>When no elements is taken then Sum = 0.</p><p>When only 5 is taken then Sum = 5.</p><p>When only 2 is taken then Sum = 2.</p><p>When only 1 is taken then Sum = 1.</p><p>When element 2 and 1 are taken then&nbsp;sum = 2+1 = 3.</p>"
+    ]
+  },
+  "a2z-868": {
+    "description": "<p>Given an integer array nums, which can have duplicate entries, provide the <strong>power set</strong>. </p><p><br></p><p>Duplicate subsets cannot exist in the solution set. Return the answer in any sequence.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10</li><li>-10 &lt;= nums[i] &lt;= 10</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [1, 2, 2]</p><p><strong>Output :</strong> [ [ ] , [1] , [1, 2] , [1, 2, 2] , [2] , [2, 2] ]</p>",
+      "<p><strong>Input :</strong> nums = [1, 2]</p><p><strong>Output :</strong> [ [ ], [1] , [2] , [1, 2] ]</p>"
+    ]
+  },
+  "a2z-866": {
+    "description": "<p>Determine all possible set of k numbers that can be added together to equal n while meeting the following requirements:</p><p><br></p><ul><li class=\"ql-indent-1\">There is only use of numerals 1 through 9.</li><li class=\"ql-indent-1\">A single use is made of each number.</li></ul><p><br></p><p>Return list of every <strong>feasible combination</strong> that is allowed. The combinations can be returned in any order, but the list cannot have the same combination twice.</p>",
+    "constraints": "<ul><li>2 &lt;= k &lt;= 9</li><li>1 &lt;= n &lt;= 60</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> k = 3 , n = 7</p><p><strong>Output :</strong> [ [1, 2, 4] ]</p><p><strong>Explanation :</strong></p><p>1 + 2 + 4 = 7</p><p>There are no other valid combinations.</p>",
+      "<p><strong>Input :</strong> k = 3, n = 9</p><p><strong>Output :</strong> [[1, 2, 6],[1, 3, 5],[2, 3, 4]]</p><p><strong>Explanation :</strong></p><p>1 + 2 + 6 = 9</p><p>1 + 3 + 5 = 9</p><p>2 + 3 + 4 = 9</p><p>There are no other valid combinations.</p>"
+    ]
+  },
+  "a2z-875": {
+    "description": "<p>Given a string consisting of digits from <strong>2 to 9 (inclusive)</strong>. Return all possible letter combinations that the number can represent.</p><p><br></p><p>Mapping of digits to letters is given in first example.</p>",
+    "constraints": "<ul><li>1 &lt;= digits.length &lt;= 4</li><li>digts[i] contains digitd from [2,9].</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> digits = \"34\"</p><p><strong>Output :</strong> [ \"dg\", \"dh\", \"di\", \"eg\", \"eh\", \"ei\", \"fg\", \"fh\", \"fi\" ]</p><p><strong>Explanation :</strong> The 3 is mapped with \"def\" and 4 is mapped with \"ghi\".</p><p>So all possible combination by replacing the digits with characters are shown in output.</p><p><img src=\"https://static.takeuforward.org/content/1789481728_LvsqPDyg.webp\"></p>",
+      "<p><strong>Input :</strong> digits = \"3\"</p><p><strong>Output :</strong> [ \"d\", \"e\", \"f\" ]</p><p><strong>Explanation :</strong> The 3 is mapped with \"def\".</p>"
+    ]
+  },
+  "a2z-871": {
+    "description": "<p>Given a string <strong>s </strong>partition string s such that every substring of partition is palindrome. Return all possible <strong>palindrome partition</strong> of string <em>s</em>.</p>",
+    "constraints": "<ul><li>1&lt;= s.length &lt;= 16</li><li><strong>s</strong> contains only lowercase English letters.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = \"aabaa\"</p><p><strong>Output :</strong> [ [ \"a\", \"a\", \"b\", \"a\", \"a\"] , [ \"a\", \"a\", \"b\", \"aa\"] , [ \"a\", \"aba\", \"a\"] , [ \"aa\", \"b\", \"a\", \"a\"] , [ \"aa\", \"b\", \"aa\" ] , [ \"aabaa\" ] ]</p><p><strong>Explanation :</strong> Above all are the possible ways in which the string can be partitioned so that each substring is a palindrome.</p>",
+      "<p><strong>Input :</strong> s = \"baa\"</p><p><strong>Output :</strong> [ [ \"b\", \"a\", \"a\"] , [ \"b\", \"aa\" ] ]</p><p><strong>Explanation :</strong> Above all are the possible ways in which the string can be partitioned so that each substring is a palindrome.</p>"
+    ]
+  },
+  "a2z-874": {
+    "description": "<p>Given a grid of n x m dimension grid of characters board and a string word.The word can be created by assembling the letters of successively surrounding cells, whether they are next to each other <strong>vertically</strong> or <strong>horizontally</strong>. It is forbidden to use the same letter cell more than once.</p><p>Return true if the word exists in the grid otherwise false.</p>",
+    "constraints": "<ul><li>n = board.length</li><li>m = board[i].length</li><li>1 &lt;= n, m &lt;=6</li><li>1 &lt;= word.length &lt;= 15</li><li>board and word consist of only lowercase and uppercase English letters.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> board = [ [\"A\", \"B\", \"C\", \"E\"] , [\"S\" ,\"F\" ,\"C\" ,\"S\"] , [\"A\", \"D\", \"E\", \"E\"] ] , word = \"ABCCED\"</p><p><strong>Output :</strong> true</p><p><strong>Explanation : </strong>The word is coloured in yellow.</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/ProblemSetter-P9Dc3q6C\"></p>",
+      "<p><strong>Input :</strong> board = [[\"A\", \"B\", \"C\", \"E\"] , [\"S\", \"F\", \"C\", \"S\"] , [\"A\", \"D\", \"E\", \"E\"]] , word = \"SEE\"</p><p><strong>Output :</strong> true</p><p><strong>Explanation : </strong>The word is coloured in yellow.</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/ProblemSetter-Q0bcgifi\"></p>"
+    ]
+  },
+  "a2z-870": {
+    "description": "<p>The challenge of arranging <strong>n</strong> <strong>queens</strong> on a n × n chessboard so that no two queens attack one another is known as the \"n-queens puzzle.\"</p><p><br></p><p>Return every unique solution to the <strong>n-queens puzzle</strong> given an integer n. The answer can be returned in any sequence.</p><p><br></p><p>Every solution has a <strong>unique</strong> board arrangement for the placement of the n-queens, where 'Q' and '.' stand for a queen and an empty space, respectively.</p><p><br></p><p>Here are the attack rules for N-Queens:</p><ol><li>Same Row - No two queens can be in the same row.</li><li>Same Column - No two queens can be in the same column.</li><li>Same Diagonal (top-left to bottom-right) - No two queens can share the same diagonal where (row - col) is equal.</li><li>Same Anti-Diagonal (top-right to bottom-left) - No two queens can share the same anti-diagonal where (row + col) is equal.</li></ol>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 9</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> n = 4</p><p><strong>Output :</strong> [[\".Q..\" , \"...Q\" , \"Q...\" , \"..Q.\"] , [\"..Q.\" , \"Q...\" , \"...Q\" , \".Q..\"]]</p><p><strong>Explanation : </strong>There are two possible combinations as shown below.</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789481625_5Yugvbee.webp\"></p>",
+      "<p><strong>Input :</strong> n = 2</p><p><strong>Output :</strong> [ [] ]</p><p><strong>Explanation : </strong>There is no possible combination for placing two queens on a board of size 2*2.</p>"
+    ]
+  },
+  "a2z-872": {
+    "description": "<p>Given a grid of dimensions n x n. A rat is placed at coordinates (0, 0) and wants to reach at coordinates (n-1, n-1).</p><p><br></p><p>Find all possible paths that rat can take to travel from (0, 0) to (n-1, n-1). The directions in which rat can move are <strong>'U' (up) , 'D' (down) , 'L' (left) , 'R' (right)</strong>.</p><p><br></p><p>The value 0 in grid denotes that the cell is blocked and rat cannot use that cell for travelling, whereas value 1 represents that rat can travel through the cell. If the cell (0, 0) has 0 value, then mouse cannot move to any other cell.</p><p><br></p><p><strong>Note :</strong></p><ul><li>In a path no cell can be visited more than once.</li><li>If there is no possible path then return empty vector.</li></ul>",
+    "constraints": "<ul><li>2 &lt;= n &lt;= 5</li><li>0 &lt;= grid[i][j] &lt;= 1</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> n = 4 , grid = [ [1, 0, 0, 0] , [1, 1, 0, 1], [1, 1, 0, 0], [0, 1, 1, 1] ]</p><p><strong>Output :</strong> [ \"DDRDRR\" , \"DRDDRR\" ]</p><p><strong>Explanation :</strong> The rat has two different path to reach (3, 3).</p><p>The first path is (0, 0) =&gt; (1, 0) =&gt; (2, 0) =&gt; (2, 1) =&gt; (3, 1) =&gt; (3, 2) =&gt; (3, 3).</p><p>The second path is (0,0) =&gt; (1,0) =&gt; (1,1) =&gt; (2,1) =&gt; (3,1) =&gt; (3,2) =&gt; (3,3).</p>",
+      "<p><strong>Input :</strong> n = 2 , grid = [ [1, 0] , [1, 0] ]</p><p><strong>Output :</strong> [ ]</p><p><strong>Explanation :</strong> There is no path that rat can choose to travel from (0,0) to (1,1).</p>"
+    ]
+  },
+  "a2z-869": {
+    "description": "<p>Given an integer M and an <strong>undirected graph</strong> with N vertices (zero indexed) and Edges. The goal is to determine whether the graph can be colored with a maximum of<strong> M colors</strong> so that no two of its adjacent vertices have the same color applied to them.</p><p><br></p><p>In this context, coloring a graph refers to giving each vertex a different color. If the coloring of vertices is possible then return true, otherwise return false.</p>",
+    "constraints": "<ul><li>1 &lt;= N &lt;= 20</li><li>1 &lt;= E &lt;= (N*(N-1)/2)</li><li>1 &lt;= M &lt;= N</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> N = 4 , M = 3 , Edges = [ (0, 1) , (1, 2) , (2, 3) , (3, 0) , (0, 2) ]</p><p><strong>Output :</strong> true</p><p><strong>Explanation :</strong> Consider the three colors to be red, green, blue.</p><p>We can color the vertex 0 with red, vertex 1 with blue, vertex 2 with green, vertex 3 with blue.</p><p>In this way we can color graph using 3 colors at most.</p><p><img src=\"https://static.takeuforward.org/content/1789481581_fkrKQmjk.webp\"></p>",
+      "<p><strong>Input :</strong> N = 3 , M = 2 , Edges = [ (0, 1) , (1, 2) , (0, 2) ]</p><p><strong>Output :</strong> false</p><p><strong>Explanation :</strong> Consider the two colors to be red, green.</p><p>We can color the vertex 0 with red, vertex 1 with green.</p><p>As the vertex 2 is adjacent to both vertex 1 and 0 , so we cannot color with red and green.</p><p>Hence as we could not color all vertex of graph we return false.</p><p><img src=\"https://static.takeuforward.org/content/1789481588_K43wfJth.webp\"></p>"
+    ]
+  },
+  "a2z-873": {
+    "description": "<p>Create a program that fills in the blank cells in a Sudoku puzzle to solve it.</p><p><br></p><p>Every sudoku solution needs to follow to these guidelines:</p><p><br></p><p>1) In every <strong>row</strong>, the numbers 1 through 9 must appear exactly <strong>once</strong>.</p><p>2) In every <strong>column</strong>, the numbers 1 through 9 must appear exactly <strong>once</strong>.</p><p>3) In each of the grid's nine <strong>3x3</strong> sub-boxes, the numbers 1 through 9 must appear exactly once.</p><p><br></p><p>Empty cells are indicated by the '.' character.</p>",
+    "constraints": "<ul><li>board.length = 9</li><li>board[i].length = 9</li><li>board[i][j] is a digit or '.'</li><li>It is <strong>guaranteed</strong> that input board has only one solution.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> board = [ [\"5\", \"3\", \".\", \".\", \"7\", \".\", \".\", \".\", \".\"] , [\"6\", \".\", \".\", \"1\", \"9\", \"5\", \".\", \".\", \".\"] , [\".\", \"9\", \"8\", \".\", \".\", \".\", \".\", \"6\", \".\"] , [\"8\", \".\", \".\", \".\", \"6\", \".\", \".\", \".\", \"3\"] , [\"4\", \".\", \".\", \"8\", \".\", \"3\", \".\", \".\", \"1\"] , [\"7\", \".\", \".\", \".\", \"2\", \".\", \".\", \".\", \"6\"] , [\".\", \"6\", \".\", \".\", \".\", \".\", \"2\", \"8\", \".\"] , [\".\", \".\", \".\", \"4\", \"1\", \"9\", \".\", \".\", \"5\"] , [\".\", \".\", \".\", \".\", \"8\", \".\", \".\", \"7\", \"9\"] ]</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789481664_GI3l2deY.webp\"></p><p><br></p><p><strong>Output :</strong> [[\"5\",\"3\",\"4\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"2\",\"1\",\"9\",\"5\",\"3\",\"4\",\"8\"],[\"1\",\"9\",\"8\",\"3\",\"4\",\"2\",\"5\",\"6\",\"7\"],[\"8\",\"5\",\"9\",\"7\",\"6\",\"1\",\"4\",\"2\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\"5\",\"3\",\"7\",\"9\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\"4\",\"8\",\"5\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\"2\",\"8\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\"3\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\"7\",\"9\"]]</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789481672_RAKKUczv.webp\"></p><p><br></p><p><strong>Explanation :</strong> The Input and Output boards are shown above.</p>",
+      "<p><strong>Input :</strong> board = [ [ \".\", \".\", \".\", \".\", \".\", \".\", \"7\", \".\", \".\", ], [ \"7\", \".\", \"5\", \".\", \".\", \".\", \"9\", \".\", \".\", ], [ \".\", \".\", \".\", \"9\", \"7\", \"5\", \"4\", \"3\", \"1\", ], [ \"9\", \".\", \".\", \".\", \"4\", \"1\", \".\", \".\", \"7\", ], [ \".\", \"5\", \".\", \"8\", \".\", \"7\", \"6\", \"4\", \".\", ], [ \".\", \"7\", \".\", \".\", \"2\", \".\", \".\", \".\", \".\", ], [ \".\", \"4\", \".\", \".\", \".\", \".\", \".\", \"6\", \"9\", ], [ \"1\", \"6\", \".\", \"4\", \"3\", \".\", \".\", \".\", \".\", ], [ \".\", \".\", \".\", \".\", \"6\", \"2\", \"3\", \".\", \"4\", ] ]</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789481683_x6usH2Qu.webp\"></p><p><br></p><p><strong>Output :</strong> [ [ \"4\", \"1\", \"9\", \"3\", \"8\", \"6\", \"7\", \"5\", \"2\", ], [ \"7\", \"3\", \"5\", \"2\", \"1\", \"4\", \"9\", \"8\", \"6\", ], [ \"8\", \"2\", \"6\", \"9\", \"7\", \"5\", \"4\", \"3\", \"1\", ], [ \"9\", \"8\", \"3\", \"6\", \"4\", \"1\", \"5\", \"2\", \"7\", ], [ \"2\", \"5\", \"1\", \"8\", \"9\", \"7\", \"6\", \"4\", \"3\", ], [ \"6\", \"7\", \"4\", \"5\", \"2\", \"3\", \"1\", \"9\", \"8\", ], [ \"3\", \"4\", \"7\", \"1\", \"5\", \"8\", \"2\", \"6\", \"9\", ], [ \"1\", \"6\", \"2\", \"4\", \"3\", \"9\", \"8\", \"7\", \"5\", ], [ \"5\", \"9\", \"8\", \"7\", \"6\", \"2\", \"3\", \"1\", \"4\", ] ]</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789481691_D58QP3Xg.webp\"></p><p><br></p><p><strong>Explanation :</strong> The Input and output board are shown above.</p>"
+    ]
+  }
+}

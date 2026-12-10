@@ -3,7 +3,7 @@
   scroll-margin-top: 5rem;
   background: #000000;
   color: #f0ece5;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-display);
 }
 
 .cf-paths__wrap,
@@ -27,7 +27,7 @@
   content: '';
   width: 1.75rem;
   height: 2px;
-  background: #ff812f;
+  background: var(--ember-bright);
 }
 
 .cf-paths__intro {
@@ -40,7 +40,7 @@
 
 .cf-paths__intro h2 {
   margin: 0;
-  font: 700 clamp(2.5rem, 4.6vw, 4.6rem)/1.02 Arial, Helvetica, sans-serif;
+  font: 700 clamp(2.5rem, 4.6vw, 4.6rem)/1.02 var(--font-display);
   color: #f1eee8;
   letter-spacing: -.065em;
 }
@@ -167,7 +167,7 @@
 .cf-path__body h3 {
   margin: 0;
   color: #f1eee7;
-  font: 700 clamp(1.25rem, 1.6vw, 1.6rem)/1.16 Arial, Helvetica, sans-serif;
+  font: 700 clamp(1.25rem, 1.6vw, 1.6rem)/1.16 var(--font-display);
   letter-spacing: -.04em;
 }
 .cf-path__body p { margin: 0 0 .75rem; }
@@ -187,7 +187,7 @@
   background: #101010;
   color: #e7e4dc;
   padding: 2.5rem 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-display);
 }
 .cf-landing-footer__inner,
 .cf-landing-footer__links,
@@ -223,7 +223,7 @@ html:has(.cf-footer-dialog[open]) { overflow: hidden; }
 .cf-footer-dialog { margin: auto; width: min(26rem,90vw); padding: 0; border: 1px solid #48413c; border-radius: 1rem; background: #141414; color: #eeeae5; }
 .cf-footer-dialog::backdrop { background: #000b; }
 .cf-footer-dialog article { padding: clamp(1.4rem,4vw,2rem); }
-.cf-footer-dialog h2 { font: 650 1.7rem/1.15 Arial,sans-serif; color: #fff; }
+.cf-footer-dialog h2 { font: 650 1.7rem/1.15 var(--font-display); color: #fff; }
 .cf-footer-dialog p { margin: 1rem 0 1.5rem; line-height: 1.6; overflow-wrap: anywhere; }
 .cf-footer-dialog button { background: var(--forge-orange); color: #1b1009; border-radius: .5rem; padding: .55rem 1rem; font-weight: 700; }
 .cf-footer-dialog__link { display: inline-block; margin-right: 1rem; color: #ff9b5a; font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
@@ -234,3 +234,10 @@ html:has(.cf-footer-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html:has(.forge-landing), html:has(.forge-landing) body, .forge-landing { scroll-behavior: auto; }
 }
+
+.cf-paths {background:#111112;border-block:1px solid #302d2b}
+.cf-paths__intro h2 {letter-spacing:-.06em;font-weight:600}
+.cf-path {border:1px solid #383534;border-radius:14px;background:#19191a;overflow:hidden}
+.cf-path__body {padding:clamp(1rem,2vw,1.6rem)}
+.cf-path__art {border-radius:0}
+.cf-path:hover {border-color:#87624f}

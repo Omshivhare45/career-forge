@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FiArrowLeft, FiMapPin, FiClock, FiDollarSign, FiBriefcase, FiCopy, FiCheck } from 'react-icons/fi';
 import logoImg from '../assets/logo.png';
@@ -56,7 +56,7 @@ const Careers = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F0FBFE] flex flex-col font-sans text-gray-800" style={{ fontFamily: "'Nunito', sans-serif" }}>
+    <div className="studio-public min-h-screen flex flex-col font-sans text-gray-800">
       {/* Navbar */}
       <nav className="px-6 py-4 bg-white border-b border-gray-100 shadow-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto flex items-center justify-between w-full">

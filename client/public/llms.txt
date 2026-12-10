@@ -1,0 +1,15 @@
+# CareerForge
+
+> CareerForge helps students build programming skills and prepare for technical interviews through learning roadmaps, coding practice, and academic study materials.
+
+## Learning resources
+
+- [Dashboard](/dashboard): Browse learning pathways.
+- [Striver A2Z sheet](/striver-a2z): Explore data structures and algorithms practice problems.
+-[DSA](/dsa): Access data structures and algorithms study materials.
+
+
+## About CareerForge
+
+- [About](/about): Read about the platform and its purpose.
+- [Contact](/contact): Find ways to reach the CareerForge team.

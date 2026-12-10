@@ -249,6 +249,11 @@ exports.updateProgress = async (req, res) => {
     }
 
     await progress.save();
+    if (completed) {
+      await require('../models/User').updateOne({ _id: req.user._id }, {
+        $addToSet: { watchedDays: new Date().toISOString().slice(0, 10) }
+      });
+    }
 
     res.json({
       success: true,

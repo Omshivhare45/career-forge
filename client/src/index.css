@@ -1,23 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --ember: #e8602e;
+  --ember-bright: #ff925f;
+  --ink: #101011;
+  --paper: #f5f3ef;
   /* Color Palette - GFG Summer Skill Up Theme (Default) */
-  --bg-main: #F3F4F6; /* Gray 100 for better contrast */
+  --bg-main: var(--paper); /* Gray 100 for better contrast */
   --bg-card: #FFFFFF;
-  --bg-sub: #EAF4EC;
+  --bg-sub: #f9e9df;
   
-  --primary: #308D46; /* GFG Green */
+  --primary: #a53e19; /* GFG Green */
   --secondary: #F48225; /* GFG Orange */
   --accent: #2F80ED; /* Bright Blue */
-  --success: #308D46; /* Emerald */
+  --success: #228151; /* Emerald */
   --warning: #F5A623; /* Amber */
   --error: #E53E3E; /* Red */
   
-  --primary-light: #EAF4EC;
-  --primary-hover: #267A3B;
+  --primary-light: #f9e9df;
+  --primary-hover: #822f11;
   
   --border: #E2E8F0;
   --border-light: #F1F5F9;
@@ -35,14 +40,14 @@
 
   /* Landing Page Template Custom Colors (GFG Summer Skill Up Theme) */
   --land-bg: #FFFFFF;
-  --land-bg-alt: #F8FAFC;
+  --land-bg-alt: var(--paper);
   --land-text: #1E293B;
   --land-text-muted: #64748B;
   --land-nav: #475569;
   
-  --brand-green: #308D46;
-  --brand-green-hover: #267A3B;
-  --brand-green-light: #EAF4EC;
+  --brand-green: #a53e19;
+  --brand-green-hover: #822f11;
+  --brand-green-light: #f9e9df;
   
   --brand-yellow: #F5A623;
   --brand-orange: #F48225;
@@ -60,7 +65,7 @@
   --bg-card: #18181B; /* Zinc 900 - Dark Gray Card */
   --bg-sub: #27272A; /* Zinc 800 */
   
-  --primary: #308D46; /* Keep Brand Green */
+  --primary: #a53e19; /* Keep Brand Green */
   --secondary: #F5A623; /* Brand Orange */
   --accent: #6366F1; /* Indigo */
   --success: #10B981; /* Emerald */
@@ -68,7 +73,7 @@
   --error: #EF4444; /* Red */
   
   --primary-light: #27272A; /* Zinc 800 */
-  --primary-hover: #267A3B;
+  --primary-hover: #822f11;
   
   --border: #27272A; /* Zinc 800 */
   --border-light: #3F3F46; /* Zinc 700 */
@@ -117,20 +122,20 @@ html, body, #root {
 }
 
 html:not(.dark) body {
-  background: linear-gradient(135deg, #F4F7FB 0%, #E2E8F0 100%);
+  background: var(--paper);
   background-attachment: fixed;
 }
 
 /* Preserve Tailwind's shadow-sm / shadow-md utilities across all pages. */
 
 body {
-  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   line-height: 1.6;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Nunito', sans-serif;
+  font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--text-main);
@@ -156,8 +161,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 /* Hover animation is opt-in: static .card containers no longer shift on hover. */
 .card-hover:hover {
-  transform: translateY(-8px) scale(1.02) perspective(1000px) rotateX(2deg);
-  box-shadow: 0 25px 50px rgba(48, 141, 70, 0.15), 0 10px 15px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgb(25 22 20 / 9%);
   border-color: var(--primary-light);
   z-index: 10;
 }
@@ -600,3 +605,81 @@ h1, h2, h3, h4, h5, h6 {
 .workspace-dragging .split-pane-transition {
   transition: none;
 }
+
+/* Public reading pages share a dark masthead and a paper reading surface. */
+.studio-public {
+  background:var(--paper);
+  --brand-green:#a53e19;
+  --brand-green-light:#fae6da;
+}
+.studio-public > nav {
+  background:var(--ink);
+  border-color:#343435;
+  box-shadow:none;
+}
+.studio-public > nav :is(a,h1,span) {
+  color:#faf8f4;
+}
+.studio-public > nav .text-logo-gradient {
+  background:none;
+  -webkit-text-fill-color:currentColor;
+}
+.studio-public main > :first-child {
+  text-align:start;
+  border-bottom:1px solid #d4d0c9;
+  padding-bottom:clamp(1.75rem,4vw,3rem);
+  margin-bottom:clamp(1.75rem,4vw,3rem);
+}
+.studio-public main > :first-child > p { margin-inline:0; }
+.studio-public main h1 {
+  font-size:clamp(2.45rem,6vw,5.5rem);
+  font-weight:650;
+  line-height:1.02;
+  letter-spacing:-.065em;
+  text-wrap:balance;
+}
+.studio-public main .bg-white {
+  border-radius:14px;
+  border-color:#dedad3;
+  border-width:1px;
+  box-shadow:0 3px 12px #18120d05;
+}
+.studio-public main p {font-weight:450}
+.studio-auth {
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 15% 15%,#47271f,transparent 45%),
+    linear-gradient(160deg,#181616,#0d0d0e 70%);
+}
+.studio-auth > .absolute {display:none}
+.studio-auth h2 {
+  color:#fff9f3;
+  font-size:clamp(2.2rem,5vw,3.5rem);
+  line-height:1.05;
+  letter-spacing:-.065em;
+}
+.studio-auth .text-center.mb-10 {--land-nav:#c9c3bd}
+.studio-auth .bg-white {
+  border-radius:16px;
+  background:#fcfaf7;
+  border-color:#e7dfd5;
+  padding-inline:clamp(1rem,3vw,2.25rem);
+}
+:where(a,button,summary,input,textarea,select):focus-visible {
+  outline:2px solid var(--ember);
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce) {
+  html,body,#root {scroll-behavior:auto}
+  .card-hover:hover,.btn-primary:hover {transform:none}
+}
+
+.guest-roadmap-cover {
+  background:radial-gradient(ellipse at 95% 0%,#523225,transparent 60%),var(--ink);
+  border:1px solid #38312e;
+}
+.guest-roadmap-cover h1 {color:#fff8f3;letter-spacing:-.055em}
+.guest-roadmap-cover p {color:#d5cec8}
+.guest-roadmap-cover .uppercase {color:var(--ember-bright)}
+.guest-lesson {border-block-start:3px solid var(--ember)}
+.guest-lesson h1 {letter-spacing:-.055em;font-weight:650}

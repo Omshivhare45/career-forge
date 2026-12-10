@@ -41,7 +41,7 @@ const GuestLearningMaterial = () => {
       <button type="button" onClick={() => navigate(-1)} className="inline-flex items-center gap-2 text-sm font-extrabold text-slate-600 transition hover:text-[var(--brand-green)]">
         <FiArrowLeft /> Back to roadmap
       </button>
-      <article className="mt-7 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+      <article className="guest-lesson mt-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
         <div className="mb-7 flex items-center gap-3 text-[var(--brand-green)]">
           <FiBookOpen size={22} />
           <span className="text-xs font-black uppercase tracking-[0.2em]">Guest learning material</span>

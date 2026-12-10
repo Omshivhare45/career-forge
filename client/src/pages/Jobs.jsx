@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import api from '../api/axios';
-import { FiExternalLink, FiBriefcase, FiMapPin, FiClock, FiDollarSign, FiSearch, FiSliders, FiAward, FiInfo } from 'react-icons/fi';
+import { FiExternalLink, FiBriefcase, FiMapPin, FiClock, FiDollarSign, FiSearch } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 const Jobs = () => {
@@ -14,35 +14,37 @@ const Jobs = () => {
   const [selectedSource, setSelectedSource] = useState('all'); // 'all', 'linkedin', 'naukri'
 
   useEffect(() => {
-    fetchJobs();
-  }, [selectedType, selectedCategory, selectedSource]);
-
-  const fetchJobs = async () => {
-    setLoading(true);
-    try {
-      const response = await api.get('/jobs', {
-        params: {
-          type: selectedType,
-          category: selectedCategory,
-          source: selectedSource
+    let active = true;
+    const fetchJobs = async () => {
+      setLoading(true);
+      try {
+        const response = await api.get('/jobs', {
+          params: {
+            type: selectedType,
+            category: selectedCategory,
+            source: selectedSource
+          }
+        });
+        if (active) setJobs(response.data.data);
+      } catch (err) {
+        if (!active) return;
+        console.error('❌ Error fetching jobs:', err);
+        if (err.response?.status === 401) {
+          // Let Axios interceptor handle token clear/redirect
+          return;
         }
-      });
-      setJobs(response.data.data);
-    } catch (err) {
-      console.error('❌ Error fetching jobs:', err);
-      if (err.response?.status === 401) {
-        // Let Axios interceptor handle token clear/redirect
-        return;
+        if (err.code === 'ERR_NETWORK') {
+          toast.error('Local backend aggregator server is offline. Please run "npm run dev" in the server workspace.');
+        } else {
+          toast.error('Failed to aggregate jobs from LinkedIn & Naukri');
+        }
+      } finally {
+        if (active) setLoading(false);
       }
-      if (err.code === 'ERR_NETWORK') {
-        toast.error('Local backend aggregator server is offline. Please run "npm run dev" in the server workspace.');
-      } else {
-        toast.error('Failed to aggregate jobs from LinkedIn & Naukri');
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
+    };
+    fetchJobs();
+    return () => { active = false; };
+  }, [selectedType, selectedCategory, selectedSource]);
 
   // Local filtering in addition to backend filters for live keystroke updates
   const filteredJobs = jobs.filter(job => {
@@ -77,7 +79,7 @@ const Jobs = () => {
   ];
 
   return (
-    <div className="fade-in max-w-7xl mx-auto py-10 px-6 lg:px-8" style={{ fontFamily: "'Nunito', sans-serif" }}>
+    <div className="fade-in max-w-7xl mx-auto py-10 px-6 lg:px-8">
       {/* Header */}
       <div className="mb-12">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-50 text-green-700 font-extrabold text-xs mb-4 uppercase tracking-wider border border-green-100">

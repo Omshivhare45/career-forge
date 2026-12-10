@@ -1,0 +1,250 @@
+{
+  "a2z-133": {
+    "description": "<p>Given root of binary tree, return the <strong>Inorder</strong> traversal of the binary tree.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 100</li><li>-100 Node.val &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 4, null, 4, 2]</p><p><strong>Output :</strong> [4, 4, 2, 1]</p><p><strong>Explanation :</strong></p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789470369_dzkFnHAo.webp\"></p>",
+      "<p><strong>Input :</strong> root = [1, null, 2, 3]</p><p><strong>Output :</strong> [1, 3, 2]</p><p><strong>Explanation :</strong></p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789470379_phoGNMCo.webp\"></p>"
+    ]
+  },
+  "a2z-137": {
+    "description": "<p>Given root of binary tree, return the <strong>preorder</strong> traversal of the binary tree.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 100</li><li>-100 &lt;= Node.val &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 4, null, 4 2]</p><p><strong>Output :</strong> [1, 4, 4, 2]</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789470641_mWl8-AIY.webp\"></p>",
+      "<p><strong>Input :</strong> root = [1]</p><p><strong>Output :</strong> [1]</p><p><strong>Explanation : </strong>Only root node is present.</p>"
+    ]
+  },
+  "a2z-135": {
+    "description": "<p>Given root of binary tree, return the <strong>Postorder</strong> traversal of the binary tree.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 100</li><li>-100 &lt;= Node.val &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 4, null, 4, 2]</p><p><strong>Output :</strong> [4, 2, 4, 1]</p><p><strong>Explanation :</strong></p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789470546_tJUFiPDa.webp\"></p>",
+      "<p><strong>Input :</strong> root = [1, null, 2, 3]</p><p><strong>Output :</strong> [3, 2, 1]</p><p><strong>Explanation :</strong></p><p><br></p><p>\\<img src=\"https://static.takeuforward.org/content/1789470552_ndx2yHJC.webp\"></p>"
+    ]
+  },
+  "a2z-134": {
+    "description": "<p>Given the root of a binary tree, return the <strong>level order</strong> traversal of its nodes' values. (i.e., from left to right, level by level).</p>",
+    "constraints": "<ul><li>0 &lt;= Number of Nodes &lt;= 2000</li><li>-1000 &lt;= Node.val &lt;= 2000</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [3, 9, 20, null, null, 15, 7]</p><p><strong>Output :</strong> [ [3] , [9, 20] , [15, 7] ]</p><p><strong>Explanation :</strong></p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789470419_DBY_bnOp.webp\"></p>",
+      "<p><strong>Input :</strong>&nbsp;root = [1, 4, null, 4 2]</p><p><strong>Output :</strong>&nbsp;[ [1] , [4] , [4, 2] ]</p><p><strong>Explanation :</strong></p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789470433_P6iNZp9z.webp\"></p>"
+    ]
+  },
+  "a2z-136": {
+    "description": "<p>Given a binary tree with root node. Return the <strong>In-order</strong>,<strong>Pre-order</strong> and <strong>Post-order</strong> traversal of the binary tree.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 10<sup>5</sup></li><li>0 &lt;= Node.val &lt;= 10<sup>5</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 3, 4, 5, 2, 7, 6 ]</p><p><strong>Output :</strong> [ [5, 3, 2, 1, 7, 4, 6] , [1, 3, 5, 2, 4, 7, 6] , [5, 2, 3, 7, 6, 4, 1] ]</p><p><strong>Explanation :</strong> The In-order traversal is [5, 3, 2, 1, 7, 4, 6].</p><p>The Pre-order traversal is [1, 3, 5, 2, 4, 7, 6].</p><p>The Post-order traversal is [5, 2, 3, 7, 6, 4, 1].</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789470588_Y4HtXCgY.webp\"></p>",
+      "<p><strong>Input :</strong> root = [1, 2, 3, null, null, null, 6 ]</p><p><strong>Output :</strong> [ [2, 1, 3, 6] , [1, 2, 3, 6] , [2, 6, 3, 1] ]</p><p><strong>Explanation :</strong> The In-order traversal is [2, 1, 3, 6].</p><p>The Pre-order traversal is [1, 2, 3, 6].</p><p>The Post-order traversal is [2, 6, 3, 1].</p><p><img src=\"https://static.takeuforward.org/content/1789470599_e7iYvsXK.webp\"></p>"
+    ]
+  },
+  "a2z-131": {
+    "description": "<p>Given root of the binary tree, return its <strong>maximum depth</strong>.</p><p>A binary tree's maximum depth is number of nodes along the longest path from root node down to the farthest node.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 10<sup>4</sup></li><li>0 &lt;= Node.val &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 2, 3, null, null, null , 6]</p><p><strong>Output :</strong> 3</p><p><strong>Explanation :</strong> The path from root node 1 to node with value 6 has maximum depth with 3 nodes along path.</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789470317_UHqThEg9.webp\"></p>",
+      "<p><strong>Input :</strong> root = [3, 9, 20, null, null, 15 , 7]</p><p><strong>Output :</strong> 3</p><p><strong>Explanation :</strong> The path from root node 3 to node with value 15 has maximum depth with 3 nodes along path.</p><p>There exists other paths to reach the solution.</p><p><img src=\"https://static.takeuforward.org/content/1789470325_TYeGIuup.webp\"></p>"
+    ]
+  },
+  "a2z-129": {
+    "description": "<p>Given the roots of two binary trees p and q, write a function to check if they are the <strong>same </strong>or not.</p><p><br></p><p>Two binary trees are considered the same if they are structurally identical, and the nodes have the same value.</p>",
+    "constraints": "<ul><li>0 &lt;= Number of Nodes &lt;= 100</li><li>-10<sup>4</sup> &lt;= Node.val &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> p = [1, 2, 3] , q = [1, 2, 3]</p><p><strong>Output :</strong> true</p><p><strong>Explanation :</strong> Both trees images are shown below</p><p><img src=\"https://static.takeuforward.org/content/1789470110_a2uWWjGV.webp\"></p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789470135_nI3xXotZ.webp\"></p>",
+      "<p><strong>Input :</strong> p = [1, 2, 1] , q = [1, 1, 2]</p><p><strong>Output :</strong> false</p><p><strong>Explanation :</strong> Both trees images are shown below</p><p><img src=\"https://static.takeuforward.org/content/1789470152_RG6d_GgZ.webp\"></p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789470161_MgxKtvMz.webp\"></p>"
+    ]
+  },
+  "a2z-127": {
+    "description": "<p>Given a binary tree root, find if it is <strong>height-balanced</strong> or not.</p><p><br></p><p>A tree is height-balanced if the difference between the heights of left and right subtrees is not more than one for all nodes of the tree.&nbsp;</p>",
+    "constraints": "<ul><li>0 &lt;= Number of Nodes &lt;= 10<sup>5</sup></li><li>1 &lt;= Node.val &lt;= 10<sup>5</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> [3, 9, 20, null, null, 15, 7]</p><p><strong>Output :</strong> Yes</p><p><strong>Explanation :</strong></p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789469973_SFY9VHH6.webp\"></p>",
+      "<p><strong>Input :</strong> [1, 2, null, null, 3]</p><p><strong>Output :</strong> No</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789469991_EQK-qySS.webp\"></p>"
+    ]
+  },
+  "a2z-130": {
+    "description": "<p>Given the root of a binary tree, return the length of the <strong>diameter </strong>of the tree.</p><p><br></p><p>The diameter of a binary tree is the length of the longest path between any two nodes in the tree. It may or may not pass through the root.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 10<sup>4</sup></li><li>-100 &lt;= Node.val &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 2, 3, 4, 5]</p><p><strong>Output :</strong> 3</p><p><strong>Explanation :</strong> The path length between node 4 and 3 is of length 3.</p><p>There are other ways to reach the solution.</p><p><img src=\"https://static.takeuforward.org/content/1789470258__OpVWdT_.webp\"></p>",
+      "<p><strong>Input :</strong> root = [1, 2, 3, null, 4, null, 5]</p><p><strong>Output :</strong> 4</p><p><strong>Explanation :</strong> The path length between node 4 and 5 is of length 4.</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789470270_DPyCmooY.webp\"></p>"
+    ]
+  },
+  "a2z-132": {
+    "description": "<p>In a binary tree, a path is a list of nodes where there is an edge between every pair of neighbouring nodes. A node may only make a single appearance in the sequence. </p><p><br></p><p>The total of each node's values along a path is its <strong>path sum</strong>. Return the <strong>largest</strong> path sum of all non-empty paths given the root of a binary tree.</p><p><br></p><p><strong>Note:</strong> The path does not have to go via the root.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 3*10<sup>4</sup></li><li>-10<sup>3</sup> &lt;= Node.val &lt;= 10<sup>3</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [20, 9, -10, null, null, 15, 7]</p><p><strong>Output :</strong> 34</p><p><strong>Explanation :</strong>\tThe path from node 15 to node 9 has maximum path sum.</p><p>The path is 15 -&gt; -10 -&gt; 20 -&gt; 9.</p><p><img src=\"https://static.takeuforward.org/content/ProblemSetter-gLEBhSXO\"></p>",
+      "<p><strong>Input : </strong>root = [-10, 9, 20, null, null, 15, 7]</p><p><strong>Output :</strong> 42</p><p><strong>Explanation :</strong>\tThe path from node 15 to node 7 has maximum path sum.</p><p>The path is 15 -&gt; 20 -&gt; 7.</p><p><img src=\"https://static.takeuforward.org/content/ProblemSetter-BBBySXwH\"></p>"
+    ]
+  },
+  "a2z-128": {
+    "description": "<p>Given the root of a binary tree, check whether it is a <strong>mirror</strong> of itself (i.e., symmetric around its center).</p>",
+    "constraints": "<ul><li>1&lt;= Number of Nodes &lt;= 10<sup>4</sup></li><li>-100 &lt;= Node.val &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 2, 2, 3, 4, 4, 3]</p><p><strong>Output :</strong> true</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789470034_SNSvXNRD.webp\"></p>",
+      "<p><strong>Input :</strong> root = [1, 2, 2, null, 3, null, 3]</p><p><strong>Output :</strong> false</p><p><strong>Explanation :</strong> When a straight line is drawn through the root node and the tree is folded around it, the rightmost node 3 is overlapped with null node and the node 3 present at left of root node is overlapped with null nodes.</p><p>So both node 3 in tree does not show symmetric behaviour.</p><p><img src=\"https://static.takeuforward.org/content/1789470049_sPE87eqn.webp\"></p>"
+    ]
+  },
+  "a2z-185": {
+    "description": "<p>Given the root of a binary tree, return true if and only if every node’s value is equal to the sum of the values stored in its left and right children.</p><ul><li>For any missing ( null ) child, its value is treated as 0.</li><li>A leaf node automatically satisfies the rule because both children are null.</li></ul>",
+    "constraints": "<p>1 ≤ n ≤ 10<sup>4</sup> (n = number of nodes `)</p><p>-10<sup>5</sup> ≤ Node.val ≤ 10<sup>5</sup></p><p><br></p>",
+    "examples": [
+      "<p><strong>Input: </strong>root = [1,4,3,5]</p><p><strong>Output:</strong> false</p><p><strong>Explanation:</strong></p><ul><li>The root is 1, but its children sum to 4 + 3 = 7. Since 1 ≠ 7, the tree violates the property.</li></ul>",
+      "<p><strong>Input:</strong> root = [10,4,6,1,3,2,4]</p><p><strong>Output:</strong> true</p><p><strong>Explanation:</strong></p><ul><li>4 = 1 + 3</li><li>6 = 2 + 4</li><li>10 = 4 + 6</li><li>All internal nodes satisfy the condition.</li></ul>"
+    ]
+  },
+  "a2z-126": {
+    "description": "<p>Given the root of a binary tree, return the <strong>zigzag level order</strong> traversal of its nodes' values. (i.e., from left to right, then right to left for the next level and alternate between).</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 10<sup>4</sup></li><li>-10<sup>3</sup> &lt;= Node.val &lt;= 10<sup>3</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 2, 3, null, 4, 8, 5]</p><p><strong>Output :</strong> [ [1] , [3, 2], [4, 8, 5] ]</p><p><strong>Explanation :</strong> So at root we move from left to right.</p><p>At next level we move in opposite direction i.e. from right to left.</p><p>At next level again reverse the traversal i.e. from left to right.</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1787324811_UUH2HYz4.webp\"></p>",
+      "<p><strong>Input :</strong> root = [3, 9, 20, null, null, 15, 7]</p><p><strong>Output :</strong> [ [3] , [20, 9], [15, 7] ]</p><p><strong>Explanation :</strong> So at root we move from left to right.</p><p>At next level we move in opposite direction i.e. from right to left , from 20 to 9.</p><p>At next level again reverse the traversal i.e. from left to right, from 15 to 7.</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1787324855_rbxfJfGb.webp\"></p>"
+    ]
+  },
+  "a2z-116": {
+    "description": "<p>Given a root of Binary Tree, perform the <strong>boundary traversal</strong> of the tree.&nbsp;</p><p><br></p><p>The boundary traversal is the process of visiting the boundary nodes of the binary tree in the anticlockwise direction, starting from the root.</p><p><br></p><p>The&nbsp;<strong>boundary</strong>&nbsp;of a binary tree is the concatenation of the&nbsp;<strong>root</strong>, the&nbsp;<strong>left boundary</strong>, the&nbsp;<strong>leaves</strong>&nbsp;ordered from left-to-right, and the&nbsp;<strong>reverse order</strong>&nbsp;of the&nbsp;<strong>right boundary</strong>.</p><p>The&nbsp;<strong>left boundary</strong>&nbsp;is the set of nodes defined by the following:</p><p><br></p><ul><li>The root node's left child is in the left boundary. If the root does not have a left child, then the left boundary is&nbsp;<strong>empty</strong>.</li></ul><p><br></p><ul><li>If a node in the left boundary and has a left child, then the left child is in the left boundary.</li></ul><p><br></p><ul><li>If a node is in the left boundary, has&nbsp;<strong>no</strong>&nbsp;left child, but has a right child, then the right child is in the left boundary.</li></ul><p><br></p><ul><li>The leftmost leaf is&nbsp;<strong>not</strong>&nbsp;in the left boundary.</li></ul><p><br></p><p>The&nbsp;<strong>right boundary</strong>&nbsp;is similar to the&nbsp;<strong>left boundary</strong>, except it is the right side of the root's right subtree. Again, the leaf is&nbsp;<strong>not</strong>&nbsp;part of the&nbsp;<strong>right boundary</strong>, and the&nbsp;<strong>right boundary</strong>&nbsp;is empty if the root does not have a right child.</p>",
+    "constraints": "<ul><li>0 &lt;= Number of Nodes &lt;= 10<sup>4</sup></li><li>-10<sup>3</sup> &lt;= Node.val &lt;= 10<sup>3</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 2, 3, 4, 5, 6, 7, null, null, 8, 9]</p><p><strong>Output :</strong> [1, 2, 4, 8, 9, 6, 7, 3]</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789463038_H8eyAcjC.webp\"></p>",
+      "<p><strong>Input :</strong> root = [1, 2, null, 4, 9, 6, 5, 3, null, null, null, null, null, 7, 8]</p><p><strong>Output :</strong> [1, 2, 4, 6, 5, 7, 8]</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789463045_O_dNlyfi.webp\"></p>"
+    ]
+  },
+  "a2z-125": {
+    "description": "<p>Compute the binary tree's vertical order traversal given its root.</p><p>The left and right children of a node at location (row, col) will be at (row + 1, col - 1) and (row + 1, col + 1), respectively. The tree's root is located at (0, 0).</p><p><br></p><p>The vertical order traversal of a binary tree is a list of top-to-bottom orderings for each column index starting from the leftmost column and ending on the rightmost column. There may be multiple nodes in the same row and same column. In such a case, sort these nodes by their values. Return the binary tree's <strong>vertical order traversal</strong>.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 10<sup>4</sup></li><li>-10<sup>3</sup> &lt;= Node.val &lt;= 10<sup>3</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [3, 9, 20, null, null, 15, 7]</p><p><strong>Output :</strong> [ [9] , [3, 15] , [20] , [7] ]</p><p><strong>Explanation :</strong></p><p>Column -1: Only node 9 is in this column.</p><p>Column 0: Nodes 3 and 15 are in this column in that order from top to bottom.</p><p>Column 1: Only node 20 is in this column.</p><p>Column 2: Only node 7 is in this column.</p><p><img src=\"https://static.takeuforward.org/content/1789463650_TilXRKh_.webp\"></p>",
+      "<p><strong>Input :</strong> root = [1, 2, 3, 4, 5, 6, 7]</p><p><strong>Output :</strong> [ [4] , [2] , [1, 5, 6] , [3] , [7] ]</p><p><strong>Explanation :</strong></p><p>Column -2: Only node 4 is in this column.</p><p>Column -1: Only node 2 is in this column.</p><p>Column 0: Nodes 1, 5, and 6 are in this column.1 is at the top, so it comes first. 5 and 6 are at the same position (2, 0), so we sort them by their value, 5 before 6.</p><p>Column 1: Only node 3 is in this column.</p><p>Column 2: Only node 7 is in this column.</p><p><img src=\"https://static.takeuforward.org/content/1789463659_HnIl7xzx.webp\"></p>"
+    ]
+  },
+  "a2z-124": {
+    "description": "<p>Given the root of a binary tree, return the <strong>top view</strong> of the binary tree.</p><p><br></p><p>The top view of a binary tree consists of the set of nodes visible when the tree is observed from above.</p><p><br></p><p>Return the values of these nodes ordered from the leftmost to the rightmost position.</p><p><br></p><p>If multiple nodes share the same horizontal distance from the root, only the node that appears first when traversing from left to right (i.e., the leftmost node) should be included in the result.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 10<sup>4</sup></li><li>-10<sup>3 </sup>&lt;= Node.val &lt;= 10<sup>3</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 2, 3, 4, 5, 6, 7]</p><p><strong>Output :</strong> [4, 2, 1, 3, 7]</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789463590_A6e0Xbzb.webp\"></p>",
+      "<p><strong>Input :</strong> root = [10, 20, 30, 40, 60, 90, 100]</p><p><strong>Output :</strong> [40, 20, 10, 30, 100]</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789463596_ABuaKnZ1.webp\"></p>"
+    ]
+  },
+  "a2z-115": {
+    "description": "<p>Given root of binary tree, return the<strong> bottom view</strong> of the binary tree.</p><p><br></p><p>The bottom view of a binary tree is the set of nodes visible when the tree is viewed from the bottom. Return nodes from the leftmost node to the rightmost node. Also if 2 nodes are outside the shadow of the tree and are at the same position then consider the node that appears later in level traversal.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 10<sup>4</sup></li><li>-10<sup>3</sup> &lt;= Node.val &lt;= 10<sup>3</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [20, 8, 22, 5, 3, null, 25, null, null, 10 ,14]</p><p><strong>Output :</strong> [5, 10, 3, 14, 25]</p><p><strong>Explanation :</strong> From left to right the path is as follows :</p><p>First we encounter node with value 5.</p><p>Then we have nodes 8 , 10 but from bottom only 10 will be visible.</p><p>Next we have 20 , 3 but from bottom only 3 will be visible.</p><p>Next we have 14 , 22 but from bottom only 14 will be visible.</p><p>Then we encounter node with value 25.</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789462964_SB2cDWwd.webp\"></p>",
+      "<p><strong>Input :</strong> root = [20, 8, 22, 5, 3, 4, 25, null, null, 10 ,14]</p><p><strong>Output :</strong> [5, 10, 4, 14, 25]</p><p><strong>Explanation : </strong>From left to right the path is as follows :</p><p>First we encounter node with value 5.</p><p>Then we have nodes 8 , 10 but from bottom only 10 will be visible.</p><p>Next we have 20 , 3 and 4. The 3 and 4 will be nodes visible from bottom but as the node 4 appears later from left to right , so only node 4 will be considered visible.</p><p>Next we have 14 , 22 but from bottom only 14 will be visible.</p><p>Then we encounter node with value 25.</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789462976_Ne4Lo8Ae.webp\"></p>"
+    ]
+  },
+  "a2z-123": {
+    "description": "<p>Assuming standing on the <strong>right</strong> side of a binary tree and given its root, return the values of the nodes visible, arranged from <strong>top to bottom</strong>.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 10<sup>4</sup></li><li>-10<sup>3</sup> &lt;= Node.val &lt;= 10<sup>3</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 2, 3, null, 5, null, 4]</p><p><strong>Output :</strong> [1, 3, 4]</p><p><strong>Explanation :</strong></p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789463544_VFVT0ykS.webp\"></p>",
+      "<p><strong>Input :</strong> root = [1, 2, 3, 6, 5, 8, 4]</p><p><strong>Output :</strong> [1, 3, 4]</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789463549_3fZesJnE.webp\"></p>"
+    ]
+  },
+  "a2z-122": {
+    "description": "<p>Given the root of a binary tree. Return all the <strong>root-to-leaf paths</strong> in the binary tree.</p><p><br></p><p>A leaf node of a binary tree is the node which does not have a left and right child.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 3*10<sup>3</sup></li><li>-10<sup>3</sup> &lt;= Node.val &lt;= 10<sup>3</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 2, 3, null, 5, null, 4]</p><p><strong>Output :</strong> [ [1, 2, 5] , [1, 3, 4] ]</p><p><strong>Explanation :</strong> There are only two paths from root to leaf.</p><p>From root 1 to 5 , 1 -&gt; 2 -&gt; 5.</p><p>From root 1 to 4 , 1 -&gt; 3 -&gt; 4.</p><p><img src=\"https://static.takeuforward.org/content/1789463410_b7JrBMOo.webp\"></p>",
+      "<p><strong>Input :</strong> root = [1, 2, 3, 4, 5]</p><p><strong>Output :</strong> [ [1, 2, 4] , [1, 2, 5] , [1, 3] ]</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789463418_cNvpTMB7.webp\"></p>"
+    ]
+  },
+  "a2z-118": {
+    "description": "<p>Given a root of binary tree, find the <strong>lowest common ancestor (LCA)</strong> of two given nodes (p, q) in the tree.</p><p><br></p><p>The lowest common ancestor is defined between two nodes p and q as the lowest node in T that has both p and q as descendants (where we allow a node to be a descendant of itself).</p><p><br></p><p><strong>Note</strong>: Return the TreeNode itself, not its value.</p>",
+    "constraints": "<ul><li>2 &lt;= Number of Nodes &lt;= 10<sup>5</sup></li><li>-10<sup>6</sup> &lt;= node.val &lt;= 10<sup>6</sup></li><li>All values in tree are <strong>unique.</strong></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4] , p = 5, q = 1</p><p><strong>Output :</strong> 3</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789463127_MDAJ7HN7.webp\"></p>",
+      "<p><strong>Input :</strong> root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4] , p = 5, q = 4</p><p><strong>Output :</strong> 5</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789463132_DAdzqPqV.webp\"></p>"
+    ]
+  },
+  "a2z-119": {
+    "description": "<p>Given the root of a binary tree, return the <strong>maximum width</strong> of the given tree.</p><p><br></p><p>The width of a level is the number of positions between its leftmost and rightmost non-null nodes, inclusive.</p><p>When calculating this width, include any null positions between these two nodes as though the tree were laid out like a complete binary tree. Null positions outside the leftmost and rightmost non-null nodes are not counted.</p><p>The maximum width is the largest width among all levels.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 3000</li><li>-1000 &lt;= Node.val &lt;= 1000</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 3, 2, 5, 3, null, 9]</p><p><strong>Output :</strong> 4</p><p><strong>Explanation :</strong></p><p>So if the below tree would be a complete binary tree then there would be total 4 nodes in the last level.</p><p>So the maximum width of the binary tree is between the nodes with value 5 and 9 is equal to 4.</p><p><img src=\"https://static.takeuforward.org/content/1789463181_ExaBO7z-.webp\"></p>",
+      "<p><strong>Input :</strong> root = [1, 3, 2, 5, null, null, 9, 6, null, 7]</p><p><strong>Output :</strong> 7</p><p><strong>Explanation :</strong></p><p>If the below tree would be a <span style=\"color: rgb(229, 231, 235);\">complete</span> binary tree then at last levels there would b 7 nodes including the node with value 6 and 7.</p><p>So the maximum width of binary tree is 7.</p><p><img src=\"https://static.takeuforward.org/content/1789463187_cyUsSqQ6.webp\"></p>"
+    ]
+  },
+  "a2z-121": {
+    "description": "<p>Given the <strong>root</strong> of a binary tree, the value of a target node <strong>target</strong>, and an integer <strong>k</strong>. Return an array of the values of all nodes that have a distance <strong>k</strong> from the <strong>target node</strong>.</p><p><br></p><p>The answer can be returned in any order (N represents null).</p><p><br></p><p><strong><em>Note: </em></strong><em>Although input shows target as a value, internally it refers to the TreeNode with that value.</em></p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 10<sup>3</sup></li><li>-10<sup>4</sup> &lt;= Node.val &lt;= 10<sup>4</sup></li><li>All the values <strong>Node.val</strong> are <strong>unique</strong>.</li><li>target is the value of one of the nodes in the tree</li><li>0 &lt;= k &lt;= 10<sup>3</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [3, 5, 1, 6, 2, 0, 8, N, N, 7, 4] , target = 5, k = 2</p><p><strong>Output :</strong> [1, 4, 7]</p><p><strong>Explanation :</strong> The nodes that are a distance 2 from the target node (with value 5) have values 7, 4, and 1.</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789463346_S98oNUGH.webp\"></p>",
+      "<p><strong>Input :</strong> root = [3, 5, 1, 6, 2, 0, 8, N, N, 7, 4] , target = 5, k = 3</p><p><strong>Output :</strong> [0, 8]</p><p><strong>Explanation :</strong> The nodes that are a distance 3 from the target node (with value 5) have values 0, 8.</p><p><img src=\"https://static.takeuforward.org/content/1789463351_JMx7iDJ-.webp\"></p>"
+    ]
+  },
+  "a2z-120": {
+    "description": "<p>Given a target node data and a root of binary tree. If the target is set on fire, determine the shortest amount of <strong>time</strong> needed to <strong>burn</strong> the entire binary tree.</p><p><br></p><p>It is known that in 1 second all nodes connected to a given node get burned. That is its left child, right child, and parent.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 10<sup>4</sup></li><li>-10<sup>5</sup> &lt;= Node.val &lt;= 10<sup>5</sup></li><li>All Node.val values are <strong>unique</strong>.</li><li>target will always be present in tree</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 2, 3, 4, null, 5, 6, null, 7]. target = 1</p><p><strong>Output :</strong> 3</p><p><strong>Explanation :</strong> The node with value 1 is set on fire.</p><p>In 1st second it burns node 2 and node 3.</p><p>In 2nd second it burns nodes 4, 5, 6.</p><p>In 3rd second it burns node 7.</p><p><img src=\"https://static.takeuforward.org/content/1789463238_3iwx_0oc.webp\"></p>",
+      "<p><strong>Input :</strong> root = [1, 2, 3, null, 5, null, 4], target = 4</p><p><strong>Output :</strong> 4</p><p><strong>Explanation :</strong> The node with value 4 is set on fire.</p><p>In 1st second it burns node 3.</p><p>In 2nd second it burns node 1.</p><p>In 3rd second it burns node 2.</p><p>In 4th second it burns node 5.</p><p><img src=\"https://static.takeuforward.org/content/1789463245_YIQgueZg.webp\"></p>"
+    ]
+  },
+  "a2z-117": {
+    "description": "<p>Return the <strong>number of nodes</strong> in a binary tree given its root.</p><p><br></p><p>Every level in a complete binary tree possibly with the exception of the final one is fully filled, and every node in the final level is as far to the left as it can be. At the last level h, it can have <strong>1</strong> to <strong>2</strong><sup><strong>h</strong></sup> nodes inclusive.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Node &lt;= 5*10<sup>4</sup></li><li>-10<sup>5</sup> &lt;= Node.val &lt;= 10<sup>5</sup></li><li>The tree is guaranteed to be <strong>complete</strong>.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 2, 3, 4, 5, 6]</p><p><strong>Output :</strong> 6</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789463078_jApRpy2X.webp\"></p>",
+      "<p><strong>Input :</strong> root = [1, 2, 3, 4, 5, 6, 7, 8, 9]</p><p><strong>Output :</strong> 9</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789463090_OyIHbVeI.webp\"></p>"
+    ]
+  },
+  "a2z-486": {
+    "description": "<p>You are given the root of a binary tree.</p><p><br></p><p>Re-arrange the tree in place so that it becomes a singly linked list in-order of a preorder traversal:</p><p><br></p><ul><li>Each node’s right pointer must point to the next node in preorder.</li></ul><p><br></p><ul><li>Each node’s left pointer must be set to null.</li></ul><p><br></p><ul><li>The relative order of nodes must be exactly the preorder sequence of the original tree.</li></ul><p><br></p><p>The transformation must be done on the original tree structure; do not create any new nodes.</p>",
+    "constraints": "<ul><li>0 ≤ number of nodes ≤ 2000</li><li>-100 ≤ Node.val ≤ 100</li></ul>",
+    "examples": [
+      "<p><strong>Input:&nbsp;</strong>root = [1,2,5,3,4,null,6]</p><p><strong>Output: </strong>[1,null,2,null,3,null,4,null,5,null,6]</p><p><strong>Explanation:</strong></p><p>Preorder of original tree: 1-2-3-4-5-6 → the same order appears in the list.</p>",
+      "<p><strong>Input:</strong>&nbsp;root = []</p><p><strong>Output: </strong>[]</p><p><strong>Explanation:</strong> An empty tree stays empty.</p>"
+    ]
+  },
+  "a2z-111": {
+    "description": "<p>Given a pair of tree traversal, return <strong>true</strong> if a unique binary tree can be constructed otherwise <strong>false</strong>. Each traversal is represented with integer: 1 -&gt; Preorder , 2 -&gt; Inorder , 3 -&gt; Postorder.</p>",
+    "constraints": "<ul><li>1 &lt;= a, b &lt;= 3</li></ul>",
+    "examples": [
+      "<p><strong>Input : </strong>1 2</p><p><strong>Output : </strong>true&nbsp;</p><p><strong>Explanation : </strong>Answer is True.</p><p>It is possible to construct a unique binary tree. This is because the preorder traversal provides the root of the tree, and the inorder traversal helps determine the left and right subtrees.</p>",
+      "<p><strong>Input : </strong>2 2</p><p><strong>Output : </strong>false</p><p><strong>Explanation :</strong> Two inorder traversals are insufficient to uniquely determine a binary tree.</p>"
+    ]
+  },
+  "a2z-110": {
+    "description": "<p>Given two integer arrays preorder and inorder. Where preorder is the preorder traversal of a binary tree and inorder is the inorder traversal of the same tree.</p><p><br></p><p>Construct and return the binary tree using <strong>in-order</strong> and <strong>preorder arrays</strong>.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 10<sup>4</sup></li><li>-10<sup>4</sup> &lt;= Node.val &lt;= 10<sup>4</sup></li><li>All values in the given tree are unique.</li><li>Each value of inorder also appears in preorder.</li><li>Preorder is guaranteed to be the preorder traversal of the tree.</li><li>Inorder is guaranteed to be the inorder traversal of the tree.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> preorder = [3, 9, 20, 15, 7] , inorder = [9, 3, 15, 20, 7]</p><p><strong>Output :</strong> [3, 9, 20, null, null, 15, 7]</p><p><strong>Explanation : </strong>The output tree is shown below.</p><p><img src=\"https://static.takeuforward.org/content/ProblemSetter-J7OHMB3h\"></p>",
+      "<p><strong>Input :</strong> preorder = [3, 4, 5, 6, 2, 9] , inorder =&nbsp;[5, 4, 6, 3, 2, 9]</p><p><strong>Output :</strong> [3, 4, 2, 5, 6, null, 9]</p><p><strong>Explanation : </strong>The output tree is shown below.</p><p><img src=\"https://static.takeuforward.org/content/ProblemSetter-2FRZ0uID\"></p>"
+    ]
+  },
+  "a2z-109": {
+    "description": "<p>Given two integer arrays Postorder and Inorder. Where Postorder is the postorder traversal of a binary tree and Inorder is the inorder traversal of the same tree.</p><p><br></p><p>Construct and return the binary tree using the <strong>postorder</strong> and <strong>inorder</strong> arrays.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 3000</li><li>-10<sup>4</sup> &lt;= Node.val &lt;= 10<sup>4</sup></li><li>All values in the given tree are unique.</li><li>Each value of inorder also appears in postorder.</li><li>Postorder is guaranteed to be the postorder traversal of the tree.</li><li>Inorder is guaranteed to be the inorder traversal of the tree.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> postorder = [9, 15, 7, 20, 3] , inorder = [9, 3, 15, 20, 7]</p><p><strong>Output :</strong> [3, 9, 20, null, null, 15, 7]</p><p><strong>Explanation : </strong>The output tree is shown below.</p><p><img src=\"https://static.takeuforward.org/content/1789462880_b7FCy_Qr.webp\"></p>",
+      "<p><strong>Input :</strong> postorder = [5, 6, 4, 9, 2, 3]&nbsp;, inorder =&nbsp;[5, 4, 6, 3, 2, 9]</p><p><strong>Output :</strong> [3, 4, 2, 5, 6, null, 9]</p><p><strong>Explanation : </strong>The output tree is shown below.</p><p><img src=\"https://static.takeuforward.org/content/1789462890_xAGzDkto.webp\"></p>"
+    ]
+  },
+  "a2z-112": {
+    "description": "<p>Serialization is converting a data structure or object into a sequence of bits so that it can be stored in a file or memory buffer, or transmitted across a network connection link to be reconstructed later in the same or another computer environment.</p><p><br></p><p>Design an algorithm to <strong>serialize</strong> and <strong>deserialize</strong> a binary tree. There is no restriction on how your serialization/deserialization algorithm should work. Ensure that a binary tree can be serialized to a string, and this string can be deserialized to the <strong>original</strong> tree structure.</p><p><br></p><p>The encoded string should be as <strong>compact</strong> as possible.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 10<sup>4</sup></li><li>0 &lt;= Node.val &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [2, 1, 3]</p><p><strong>Output :</strong> [2, 1, 3]</p>",
+      "<p><strong>Input :</strong> root = [7, 3, 15, null, null, 9, 20]</p><p><strong>Output :</strong> [7, 3, 15, null, null, 9, 20]</p>"
+    ]
+  },
+  "a2z-139": {
+    "description": "<p>Given <strong>root</strong> of binary tree, return the <strong>Inorder</strong> traversal of the binary tree.</p><p><br></p><p><strong>Morris</strong> <strong>Inorder</strong> Traversal is a tree traversal algorithm aiming to achieve a <strong>space</strong> <strong>complexity</strong> of <strong>O(1)</strong> without recursion or an external data structure.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 100</li><li>-100 &lt;= Node.val &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 4, null, 4, 2]</p><p><strong>Output :</strong> [4, 4, 2, 1]</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789470747_QZJLWRRM.webp\"></p>",
+      "<p><strong>Input :</strong> root = [1, null, 2, 3]</p><p><strong>Output :</strong> [1, 3, 2]</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789470752_ZeRH8AmG.webp\"></p>"
+    ]
+  },
+  "a2z-138": {
+    "description": "<p>Given <strong>root</strong> of binary tree, return the <strong>preorder</strong> traversal of the binary tree.</p><p><br></p><p><strong>Morris</strong> <strong>preorder</strong> Traversal is a tree traversal algorithm aiming to achieve a <strong>space</strong> <strong>complexity</strong> of <strong>O(1)</strong> without recursion or an external data structure.</p>",
+    "constraints": "<ul><li>1 &lt;= Number of Nodes &lt;= 100</li><li>-100 Node.val &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> root = [1, 4, null, 4 2]</p><p><strong>Output :</strong> [1, 4, 4, 2]</p><p><strong>Explanation :</strong></p><p><img src=\"https://static.takeuforward.org/content/1789470704_mH05i8Mz.webp\"></p>",
+      "<p><strong>Input :</strong> root = [1]</p><p><strong>Output :</strong> [1]</p><p><strong>Explanation : </strong>Only root node is present.</p>"
+    ]
+  }
+}

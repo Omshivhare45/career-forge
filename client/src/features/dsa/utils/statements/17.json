@@ -1,0 +1,50 @@
+{
+  "a2z-1028": {
+    "description": "<p>Implement the Trie class:</p><p><br></p><ul><li><strong>Trie():</strong> Initializes the trie object.</li></ul><p><br></p><ul><li><strong>void insert (String word):</strong> Inserts the string word into the trie.</li></ul><p><br></p><ul><li><strong>boolean search (String word):</strong> Returns true if the string word is in the trie (i.e., was inserted before), and false otherwise.</li></ul><p><br></p><ul><li><strong>boolean startsWith (String prefix):</strong> Returns true if there is a previously inserted string word that has the prefix prefix, and false otherwise.</li></ul>",
+    "constraints": "<ul><li>1 &lt;= word.length , prefix.length &lt;= 2000</li><li>word and prefix consist only of lowercase English letters.</li><li>At most 3*10<sup>4</sup> calls <strong>in total</strong> will be made to insert, search and startsWith.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> [\"Trie\", \"insert\", \"search\", \"search\", \"startsWith\", \"insert\", \"search\"]</p><p>[ [] , \"apple\", \"apple\", \"app\", \"app\", \"app\", \"app\" ]</p><p><br></p><p><strong>Output :</strong> [null, null, true, false, true, null, true]</p><p><br></p><p><strong>Explanation :</strong></p><p>Trie trie = new Trie()</p><p>trie.insert(\"apple\")</p><p>trie.search(\"apple\")&nbsp;&nbsp;// return True</p><p>trie.search(\"app\")&nbsp;&nbsp;&nbsp;// return False</p><p>trie.startsWith(\"app\") // return True</p><p>trie.insert(\"app\")</p><p>trie.search(\"app\")&nbsp;&nbsp;&nbsp;// return True</p>",
+      "<p><strong>Input :</strong> [\"Trie\" , \"insert\" , \"insert\" , \"startsWith\" , \"search\" ]</p><p>[ [] , \"takeu\" , \"banana\" , \"bana\" , \"takeu\" ]</p><p><br></p><p><strong>Output :</strong> [null, null, null, true, true]</p><p><br></p><p><strong>Explanation : </strong></p><p>Trie trie = new Trie()</p><p>trie.insert(\"takeu\")</p><p>trie.insert(\"banana\")</p><p>trie.startsWith(\"bana\") // return True</p><p>trie.search(\"takeu\")&nbsp;&nbsp;&nbsp;// return True</p>"
+    ]
+  },
+  "a2z-1027": {
+    "description": "<p>Implement \"TRIE” data structure from scratch with the following functions.</p><p><br></p><ul><li><strong>Trie():</strong> Initialize the object of this “TRIE” data structure.</li></ul><p><br></p><ul><li><strong>insert(“</strong>WORD<strong>”):</strong> Insert the string “WORD”&nbsp;into this “TRIE” data structure.</li></ul><p><br></p><ul><li><strong>countWordsEqualTo(“</strong>WORD<strong>”):</strong> Return how many times this “WORD” is present in this “TRIE”.</li></ul><p><br></p><ul><li><strong>countWordsStartingWith(“</strong>PREFIX<strong>”):</strong> Return how many words are there in this “TRIE” that have the string “PREFIX” as a prefix.</li></ul><p><br></p><ul><li><strong>erase(“</strong>WORD<strong>”):</strong> Delete one occurrence of the string “WORD” from the “TRIE”.</li></ul>",
+    "constraints": "<ul><li>1 &lt;= word.length , prefix.length &lt;= 2000</li><li>word and prefix consist only of lowercase English letters.</li><li>At most 3*10<sup>4</sup> calls <strong>in total</strong> will be made to insert, countWordsEqualTo , countWordsStartingWith and erase.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> [\"Trie\", \"insert\", \"countWordsEqualTo\", \"insert\", \"countWordsStartingWith\", \"erase\", \"countWordsStartingWith\"]</p><p>[ \"apple\", \"apple\", \"app\", \"app\", \"apple\", \"app\" ]</p><p><br></p><p><strong>Output :</strong> [null, null, 1, null, 2, null, 1]</p><p><br></p><p><strong>Explanation :</strong></p><p>Trie trie = new Trie()</p><p>trie.insert(\"apple\")</p><p>trie.countWordsEqualTo(\"apple\")&nbsp;&nbsp;// return 1</p><p>trie.insert(\"app\")&nbsp;</p><p>trie.countWordsStartingWith(\"app\") // return 2</p><p>trie.erase(\"apple\")</p><p>trie.countWordsStartingWith(\"app\")&nbsp;&nbsp;&nbsp;// return 1</p>",
+      "<p><strong>Input :</strong> [\"Trie\", \"insert\", \"countWordsEqualTo\", \"insert\", \"erase\", \"countWordsStartingWith\"]</p><p>[ \"mango\", \"apple\", \"app\", \"app\", \"mango\" ]</p><p><br></p><p><strong>Output :</strong> [null, null, 0, null, null, 1]</p><p><br></p><p><strong>Explanation :</strong></p><p>Trie trie = new Trie()</p><p>trie.insert(\"mango\")</p><p>trie.countWordsEqualTo(\"apple\")&nbsp;&nbsp;// return 0</p><p>trie.insert(\"app\")&nbsp;</p><p>trie.erase(\"app\")</p><p>trie.countWordsStartingWith(\"mango\") // return 1</p>"
+    ]
+  },
+  "a2z-1023": {
+    "description": "<p>Given a string array nums of length n. A string is called a <strong>complete string</strong> if every prefix of this string is also present in the array nums.</p><p><br></p><p>Find the longest complete string in the array nums.</p><p><br></p><p>If there are multiple strings with the same length, return the<strong> lexicographically smallest</strong> one and if no string exists, return \"None\" (without quotes).</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 10<sup>5</sup></li><li>1 &lt;= nums[i].length &lt;= 10<sup>5</sup></li><li>1 &lt;= sum(nums[i].length) &lt;= 10<sup>5</sup></li><li>nums[i] consist only of lowercase English characters</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [ \"n\", \"ni\", \"nin\", \"ninj\" , \"ninja\" , \"nil\" ]</p><p><strong>Output :</strong> ninja</p><p><strong>Explanation :</strong></p><p>The word \"ninja\" is the longest word which has all its prefixes present in the array.</p>",
+      "<p><strong>Input :</strong> nums = [ \"ninja\" , \"night\" , \"nil\" ]</p><p><strong>Output :</strong> None</p><p><strong>Explanation :</strong></p><p>There is no string that has all its prefix present in array. So we return None.</p>"
+    ]
+  },
+  "a2z-1026": {
+    "description": "<p>Given a string s, determine the number of <strong>distinct substrings</strong> (including the empty substring) of the given string.</p><p><br></p><p>A string B is a substring of a string A if B can be obtained by deleting several characters (possibly none) from the start of A and several characters (possibly none) from the end of A. </p><p><br></p><p>Two strings X and Y are considered different if there is at least one index i such that the character of X at index i is different from the character of Y at index i (X[i] != Y[i]).</p>",
+    "constraints": "<ul><li>1 &lt;= s.length &lt;= 10<sup>3</sup></li><li>s consist of only lowercase English letters.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = \"aba\"</p><p><strong>Output :</strong> 6</p><p><strong>Explanation :</strong> </p><p>The distinct substrings are \"a\", \"ab\", \"ba\", \"b\", \"aba\", \"\".</p>",
+      "<p><strong>Input :</strong> s = \"abc\"</p><p><strong>Output :</strong> 7</p><p><strong>Explanation :</strong> </p><p>The distinct substrings are \"a\", \"ab\", \"abc\", \"b\", \"bc\", \"c\", \"\".</p>"
+    ]
+  },
+  "a2z-1024": {
+    "description": "<p>Given an integer array nums, return the <strong>maximum</strong> result of nums[i] XOR nums[j], where 0 &lt;= i &lt;= j &lt; n.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>0 &lt;= nums[i] &lt;= 2<sup>31</sup> - 1</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [3, 9, 10, 5, 1]</p><p><strong>Output :</strong> 15</p><p><strong>Explanation :</strong> </p><p>The maximum XOR value is 10 XOR 5 =&gt; 15.</p>",
+      "<p><strong>Input :</strong> nums = [26, 49, 30, 15, 69]</p><p><strong>Output :</strong> 116</p><p><strong>Explanation :</strong> </p><p>The maximum XOR value is 69 XOR 49 =&gt; 116.</p>"
+    ]
+  },
+  "a2z-1025": {
+    "description": "<p>Given an array nums consisting of non-negative integers and a queries array, where queries[i] = [x<sub>i</sub>, m<sub>i</sub>].</p><p><br></p><p>The answer to the i<sup>th</sup> query is the <strong>maximum bitwise XOR</strong> value of x<sub>i</sub> and any element of nums that does not exceed m<sub>i</sub>. In other words, the answer is max(nums[j] XOR x<sub>i</sub>) for all j such that nums[j] &lt;= m<sub>i</sub>. If all elements in nums are larger than m<sub>i</sub>, then the answer is -1.</p><p><br></p><p>Return an integer array answer where answer.length == queries.length and answer[i] is the answer to the i<sup>th</sup> query.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length , queries.length &lt;= 10<sup>5</sup></li><li>queries[i].length == 2</li><li>0 &lt;= nums[i] , x<sub>i</sub> , m<sub>i</sub> &lt;= 10<sup>9</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [4, 9, 2, 5, 0, 1] , queries = [ [3, 0], [3, 10], [7, 5], [7,9] ]</p><p><br></p><p><strong>Output :</strong> [3, 10, 7, 14]</p><p><br></p><p><strong>Explanation :</strong> </p><p>1<sup>st</sup> query : x = 3, m = 0. There are only one numbers less than equal to m i.e 0. 0 XOR 3 = 3. The answer is 3.</p><p>2<sup>nd</sup> query : x = 3, m = 10. The maximum XOR is 3 XOR 9 = 10.</p><p>3<sup>rd</sup> query : x = 7, m = 5. The maximum XOR is 7 XOR 0 = 7.</p><p>4<sup>th</sup> query : x = 7, m = 9. The maximum XOR is 7 XOR 9 = 14.</p>",
+      "<p><strong>Input :</strong> nums = [0, 1, 2, 3, 4] , queries = [ [3, 1], [1, 3], [5, 6] ]</p><p><br></p><p><strong>Output :</strong> [3, 3, 7]</p><p><br></p><p><strong>Explanation :</strong> </p><p>1<sup>st</sup> query : x = 3, m = 1. There are only two numbers less than equal to m i.e 0 , 1. 0 XOR 3 = 3, 1 XOR 3 = 2. The larger value is 3.</p><p>2<sup>nd</sup> query : x = 1, m = 3. The maximum XOR is 1 XOR 2 = 3</p><p>3<sup>rd</sup> query : x = 5, m = 6. The maximum XOR is 5 XOR 2 = 7.</p>"
+    ]
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "a2z-624": {
+    "description": "<p>Given the head of a singly Linked List. Traverse the entire Linked List and return its elements in an array in the order of their appearance.</p>",
+    "constraints": "<ul><li>0 &lt;= number of nodes in the Linked List &lt;= 10<sup>5</sup></li><li>0 &lt;= ListNode.val &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: linkedList = [5, 4, 3, 1, 0]</p><p><strong>Output</strong>: [5, 4, 3, 1, 0]</p><p><strong>Explanation</strong>: </p><p>The nodes in the Linked List are 5 -&gt; 4 -&gt; 3 -&gt; 1 -&gt; 0, with the head pointing to node with value 5.</p>",
+      "<p><strong>Input</strong>: linkedList = [1]</p><p><strong>Output</strong>: [1]</p><p><strong>Explanation</strong>: </p><p>Only one node (head) present in the list.</p>"
+    ]
+  },
+  "a2z-352": {
+    "description": "<p>Given the head of a singly linked list, delete the head of the linked list and return the head of the modified list. The head is the first node of the linked list.</p><p><br></p><p><strong>Note </strong>: Please note that this section might seem a bit difficult without prior knowledge on what linkedList is, we will soon try to add basics concepts for your ease! If you know the concepts already please go ahead to give a shot to the problem. Cheers!</p>",
+    "constraints": "<ul><li>1 &lt;= number of nodes in the Linked List &lt;= 1000</li><li>0 &lt;= ListNode.data&lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: linkedList = [1, 2, 3]</p><p><strong>Output</strong>: [2, 3]</p><p><strong>Explanation</strong>:</p><p>The first node was removed.</p>",
+      "<p><strong>Input</strong>: linkedList = [1]</p><p><strong>Output</strong>: []</p><p><strong>Explanation</strong>:</p><p>Note that the head of the linked list gets changed.</p>"
+    ]
+  },
+  "a2z-354": {
+    "description": "<p>Given the head of a singly linked list, delete the tail of the linked list and return the head of the modified list.</p><p><br></p><p>The tail is the last node of the linked list.</p>",
+    "constraints": "<ul><li>1 &lt;= number of nodes in the Linked List &lt;= 1000</li><li>0 &lt;= ListNode.val &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: linkedList = [1, 2, 3]</p><p><strong>Output</strong>: [1, 2]</p><p><strong>Explanation</strong>:</p><p>The last node was removed.</p>",
+      "<p><strong>Input</strong>: linkedList = [1]</p><p><strong>Output</strong>: []</p><p><strong>Explanation</strong>:</p><p>Note that the value of head is null here.</p>"
+    ]
+  },
+  "a2z-353": {
+    "description": "<p>Given the head of a singly linked list and an integer k, delete the k<sup>th</sup> node of the linked list and return the head of the modified list.</p>",
+    "constraints": "<ul><li>n == number of nodes in the Linked list</li><li>1 &lt;= n &lt;= 1000</li><li>0 &lt;= ListNode.val &lt;= 100</li><li>1 &lt;= k &lt;= n</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: linkedList = [3, 4, 5], k = 2</p><p><strong>Output</strong>: linkedList = [3, 5]</p><p><strong>Explanation</strong>:</p><p>The 2<sup>nd</sup> node with value 4 was removed.</p>",
+      "<p><strong>Input</strong>: linkedList = [1, 2, 3], k = 1</p><p><strong>Output</strong>: [2, 3]</p><p><strong>Explanation</strong>:</p><p>The 1<sup>st</sup> Node was removed, note that the value of the head has changed.</p>"
+    ]
+  },
+  "a2z-351": {
+    "description": "<p>Given the head of a singly linked list and an integer X, delete the node with value X and return the head of the modified list.</p>",
+    "constraints": "<ul><li>n == number of nodes in the Linked list</li><li>1 &lt;= n &lt;= 1000</li><li>0 &lt;= ListNode.val &lt;= 100</li><li>0 &lt;= X &lt;= 100</li><li>Number of nodes with value X is either 0 or 1</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: linkedList = [3, 4, 5], X = 5</p><p><strong>Output</strong>: [3, 4]</p><p><strong>Explanation</strong>:</p><p>The node with value 5 was removed.</p>",
+      "<p><strong>Input</strong>: linkedList  = [3, 4, 5], X = 7</p><p><strong>Output</strong>: [3, 4, 5]</p><p><strong>Explanation</strong>:</p><p>No nodes were removed.</p>"
+    ]
+  },
+  "a2z-356": {
+    "description": "<p>Given the head of a singly linked list and an integer X, insert a node with value X at the head of the linked list and return the head of the modified list.</p>",
+    "constraints": "<ul><li>0 &lt;= number of nodes in the Linked List &lt;= 1000</li><li>0 &lt;= ListNode.val &lt;= 100</li><li>0 &lt;= X &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: linkedList = [1, 2, 3], X = 7</p><p><strong>Output</strong>: [7, 1, 2, 3]</p><p><strong>Explanation</strong>:</p><p>7 was added as the 1st node.</p>",
+      "<p><strong>Input</strong>: linkedList = [], X = 7</p><p><strong>Output</strong>: [7]</p><p><strong>Explanation</strong>:</p><p>7 was added as the 1st node.</p>"
+    ]
+  },
+  "a2z-358": {
+    "description": "<p>Given the head of a singly linked list and an integer X, insert a node with value X at the tail of the linked list and return the head of the modified list.</p>",
+    "constraints": "<ul><li>0 &lt;= number of nodes in the Linked List &lt;= 1000</li><li>0 &lt;= ListNode.val &lt;= 100</li><li>0 &lt;= X &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: linkedList = [1, 2, 3], X = 7</p><p><strong>Output</strong>: [1, 2, 3, 7]</p><p><strong>Explanation</strong>:</p><p>7 was added as the last node.</p>",
+      "<p><strong>Input</strong>: linkedList = [], X = 0</p><p><strong>Output</strong>: [0]</p><p><strong>Explanation</strong>:</p><p>0 was added as the last/only node.</p>"
+    ]
+  },
+  "a2z-357": {
+    "description": "<p>Given the head of a singly linked list and two integers X and K, insert a node with value X as the k<sup>th</sup> node of the linked list and return the head of the modified list.</p>",
+    "constraints": "<ul><li>n == number of nodes in the Linked List</li><li>0 &lt;= n &lt;= 1000</li><li>0 &lt;= ListNode.val &lt;= 100</li><li>0 &lt;= X &lt;= 100</li><li>1 &lt;= K &lt;= n+1</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: linkedList = [1, 2, 3], X = 5, K = 2</p><p><strong>Output</strong>: [1, 5, 2, 3]</p>",
+      "<p><strong>Input</strong>: linkedList = [], X = 7, K = 1</p><p><strong>Output</strong>: [7]</p><p><strong>Explanation</strong>:</p><p>Note that the value of the head was changed.</p>"
+    ]
+  },
+  "a2z-359": {
+    "description": "<p>Given the head of a singly linked list and two integers X and val. </p><p><br></p><p>Insert a node with value val before the node with value X in the linked list and return the head of the modified list.</p>",
+    "constraints": "<ul><li>n == number of nodes in the Linked List</li><li>1 &lt;= n &lt;= 1000</li><li>0 &lt;= ListNode.val &lt;= 100</li><li>0 &lt;= X &lt;= 100</li><li>0 &lt;= val &lt;= 100</li><li>Number of nodes with value X is 0 or 1</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: linkedList = [1, 2, 3], X = 2, val = 5</p><p><strong>Output</strong>: [1, 5, 2, 3]</p><p><strong>Explanation</strong>:</p><p>The node with value 5 was added before the node with value 2</p>",
+      "<p><strong>Input</strong>: linkedList = [1, 2, 3], X = 7, val = 5</p><p><strong>Output</strong>: [1, 2, 3]</p><p><strong>Explanation</strong>:</p><p>No node was added as X was not found in the list.</p>"
+    ]
+  },
+  "a2z-347": {
+    "description": "<p>Given an array arr, convert it into a doubly linked list and return the head of the list.</p>",
+    "constraints": "<ul><li>n == nums.length</li><li>0 &lt;= n &lt;= 100</li><li>0 &lt;= nums[i] &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: arr = [1, 2, 3, 4]</p><p><strong>Output</strong>: <span style=\"color: rgb(229, 231, 235);\">[1, 2, 3, 4]</span></p>",
+      "<p><strong>Input</strong>: arr = [7, 7]</p><p><strong>Output</strong>: <span style=\"color: rgb(229, 231, 235);\">[7, 7]</span></p>"
+    ]
+  },
+  "a2z-350": {
+    "description": "<p>Given the head of a doubly linked list, remove the node at the tail of the linked list and return the head of the modified list.</p><p><br></p><p>The tail is the last node of the linked list.</p>",
+    "constraints": "<ul><li>n == Number of nodes in the linked list</li><li>1 &lt;= n &lt;= 100</li><li>0 &lt;= ListNode.val &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: head = [1, 2, 3]</p><p><strong>Output</strong>: head = [1, 2]</p><p><strong>Explanation</strong>:</p><ul><li>The node with value 3 was removed.</li></ul>",
+      "<p><strong>Input</strong>: head = [7]</p><p><strong>Output</strong>: head = [ ]</p><p><strong>Explanation</strong>:</p><ul><li>Note that the head has null value after the removal.</li></ul>"
+    ]
+  },
+  "a2z-349": {
+    "description": "<p>Given the head of a doubly linked list and an integer k, remove the node at the k<sup>th </sup>position of the linked list and return the head of the modified list.</p>",
+    "constraints": "<ul><li>n == Number of nodes in the linked list</li><li>1 &lt;= n &lt;= 100</li><li>0 &lt;= ListNode.val &lt;= 100</li><li>1 &lt;= k &lt;= n</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: head = [2, 5, 7, 9], k = 2</p><p><strong>Output</strong>: head = [2, 7, 9]</p><p><strong>Explanation</strong>:</p><ul><li>The node with value 5 was removed.</li></ul>",
+      "<p><strong>Input</strong>: head = [2, 5, 7], k = 1</p><p><strong>Output</strong>: head = [5, 7]</p><p><strong>Explanation</strong>:</p><p>The node with value 2 was removed, note that the head was modified.</p>"
+    ]
+  },
+  "a2z-363": {
+    "description": "<p>Given a node's reference within a doubly linked list, remove that node from the linked list while preserving the list's integrity.</p><p><br></p><p>You will only be given the node's reference, not the head of the list. It is guaranteed that the given node will not be the head of the list.</p>",
+    "constraints": "<ul><li>2 &lt;= Number of nodes in the list &lt;= 100</li><li>0 &lt;= ListNode.val &lt;= 100</li><li>Node is guaranteed to be a part of the linked list and will not be the head</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: head = [1, 3, 5], node = 3</p><p><strong>Output</strong>: [1, 5]</p><p><strong>Explanation</strong>:</p><ul><li>The referenced node with value 3 was removed.</li></ul>",
+      "<p><strong>Input</strong>: head = [1, 3, 7], node = 7</p><p><strong>Output</strong>: head = [1, 3]</p><p><strong>Explanation</strong>:</p><ul><li>The referenced node with value 7 was removed.</li></ul>"
+    ]
+  },
+  "a2z-361": {
+    "description": "<p>Given the head of a doubly linked list and an integer X, insert a node with value X before the head of the linked list and return the head of the modified list.</p>",
+    "constraints": "<ul><li>n == Number of nodes in the Linked List</li><li>1 &lt;= n &lt;= 100</li><li>0 &lt;= ListNode.val &lt;= 100</li><li>0 &lt;= X &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: head = [1, 2, 3], X = 3</p><p><strong>Output</strong>: head = [3, 1, 2, 3]</p><p><strong>Explanation</strong>: 3 was added before the 1st node. Note that the head's value is changed.</p>",
+      "<p><strong>Input</strong>: head = [5], X = 7</p><p><strong>Output</strong>: head = [7, 5]</p>"
+    ]
+  },
+  "a2z-362": {
+    "description": "<p>Given the head of a doubly linked list and an integer X, insert a node with value X before the tail of the linked list and return the head of the modified list.</p>",
+    "constraints": "<ul><li>n == Number of nodes in the Linked List</li><li>1 &lt;= n &lt;= 100</li><li>0 &lt;= ListNode.val &lt;= 100</li><li>0 &lt;= X &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: head = [1, 2, 4], X = 3</p><p><strong>Output</strong>: head = [1, 2, 3, 4]</p><p><strong>Explanation</strong>: 3 was added before the last node.</p>",
+      "<p><strong>Input</strong>: head = [4], X = 6</p><p><strong>Output</strong>: head = [6, 4]</p><p><strong>Explanation</strong>: 6 was added before 4, note that the head was changed as a result.</p>"
+    ]
+  },
+  "a2z-360": {
+    "description": "<p>Given the head of a doubly linked list and two integers X and K, insert a new node with value X, before the K<sup>th</sup> node of the linked list and return the head of the modified linked list.</p>",
+    "constraints": "<ul><li>n == Number of nodes in the linked list</li><li>1 &lt;= n &lt;= 100</li><li>0 &lt;= ListNode.val &lt;= 100</li><li>0 &lt;= X &lt;= 100</li><li>1 &lt;= K &lt;= n</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: head = [1, 3, 5], X = 7, K = 2</p><p><strong>Output</strong>: head = [1, 7, 3, 5]</p><p><strong>Explanation</strong>: A node with value 7 was added before the 2nd node.</p>",
+      "<p><strong>Input</strong>: head = [5], X = 7, K = 1</p><p><strong>Output</strong>: head = [7, 5]</p><p><strong>Explanation</strong>: A node with value 7 was added, note that the head was changed.</p>"
+    ]
+  },
+  "a2z-355": {
+    "description": "<p>Given a node's reference within a doubly linked list and an integer X, insert a node with value X before the given node in the linked list while preserving the list's integrity.</p><p><br></p><p>You will only be given the node's reference, not the head of the list. It is guaranteed that the given node will not be the head of the list.</p>",
+    "constraints": "<ul><li>n == Number of nodes in the Linked List</li><li>2 &lt;= n &lt;= 100</li><li>0 &lt;= ListNode.val &lt;= 100</li><li>0 &lt;= X &lt;= 100</li><li>It is guaranteed the given node will be a part of a doubly linked list and will not be its head.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: head = [1, 2, 6], node = 6, X = 7</p><p><strong>Output</strong>: head = [1, 2, 7, 6]</p><p><strong>Explanation</strong>: Note that the head was not given to the function.</p>",
+      "<p><strong>Input</strong>: head = [7, 5, 15], node = 5, X = 10</p><p><strong>Output</strong>: head = [7, 10, 5, 15]</p><p>Explanation: The node with value 5 was referenced, thus the new node was added before the given node.</p>"
+    ]
+  },
+  "a2z-625": {
+    "description": "<p>Given two&nbsp;non-empty&nbsp;linked lists <strong>linkedList1 </strong>and <strong>linkedList2 </strong>which represent two non-negative integers.</p><p><br></p><p>The digits are stored in&nbsp;<strong>reverse </strong>order with each node storing one digit.</p><p>Add two numbers and return the sum&nbsp;as a linked list.</p><p><br></p><ul><li>The sum Linked List will be in reverse order as well.</li></ul><p><br></p><ul><li>The Two given Linked Lists represent numbers without any leading zeros, except when the number is zero itself.</li></ul>",
+    "constraints": "<ul><li>1 &lt;= Number of nodes in each Linked List &lt;= 100</li><li>0 &lt;= value of each node in both Linked List &lt;= 9</li><li>It is guaranteed that the list represents a number that does not have leading zeros.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: linkedList1 = [5, 4], linkedList2 = [4]</p><p><strong>Output</strong>: [9, 4]</p><p><strong>Explanation</strong>: linkedList1 = 45, linkedList2 = 4.</p><p>linkedList1 + linkedList2 = 45 + 4 = 49.</p><p>The sum is 49 and when prepare the linked list we reverse the number [9, 4]</p>",
+      "<p><strong>Input</strong>: linkedList1 = [4, 5, 6], linkedList2 = [1, 2, 3]</p><p><strong>Output</strong>: [5, 7, 9]</p><p><strong>Explanation</strong>: linkedList1 = 654, linkedList2 = 321.</p><p>linkedList1 + linkedList2 = 654 + 321 = 975.</p><p>The sum is 975 and when prepare the linked list we reverse the number [5, 7, 9]The sum </p>"
+    ]
+  },
+  "a2z-628": {
+    "description": "<p>Given the head of a singly linked list. Group all the nodes with <strong>odd indices</strong> followed by all the nodes with <strong>even indices</strong> and return the reordered list.</p><p><br></p><p>Consider the 1<sup>st</sup> node to have index 1 and so on. The relative order of the elements inside the odd and even group must remain the same as the given input.</p>",
+    "constraints": "<ul><li>0 &lt;= number of nodes in the Linked List &lt;= 10<sup>5</sup></li><li>0 &lt;= ListNode.val &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: linkedList = [1, 2, 3, 4, 5]</p><p><strong>Output</strong>: [1, 3, 5, 2, 4]</p><p><strong>Explanation</strong>: </p><p>The nodes with odd indices are 1, 3, 5 and the ones with even indices are 2, 4.</p>",
+      "<p><strong>Input</strong>: linkedList = [4, 3, 2, 1]</p><p><strong>Output</strong>: [4, 2, 3, 1]</p><p><strong>Explanation</strong>: </p><p>The nodes with odd indices are 4, 2 and the ones with even indices are 3, 1.</p>"
+    ]
+  },
+  "a2z-629": {
+    "description": "<p>Given the head<strong> </strong>of a singly<strong> </strong>linked list consisting of only <strong>0, 1 or 2</strong>. </p><p><br></p><p>Sort<strong> </strong>the given linked list and return the head<strong> </strong>of the modified<strong> </strong>list. </p><p><br></p><p>Do it <strong>in-place</strong> by changing<strong> </strong>the links between the nodes without<strong> </strong>creating new nodes.</p>",
+    "constraints": "<ul><li>0 &lt;= number of nodes in the Linked List &lt;= 10<sup>5</sup></li><li>0 &lt;= ListNode.val &lt;= 2</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: linkedList = [1, 0, 2, 0 , 1]</p><p><strong>Output</strong>: [0, 0, 1, 1, 2]</p><p><strong>Explanation</strong>: The values after sorting are [0, 0, 1, 1, 2].</p>",
+      "<p><strong>Input</strong>: linkedList = [1, 1, 1, 0]</p><p><strong>Output</strong>: [0, 1, 1, 1]</p><p><strong>Explanation</strong>: The values after sorting are [0, 1, 1, 1].</p>"
+    ]
+  },
+  "a2z-626": {
+    "description": "<p>Given the head of a singly linked list and an integer n. Remove the n<sup>th</sup> node from the back of the linked List and return the head of the modified list. The value of n will always be less than or equal to the number of nodes in the linked list.</p>",
+    "constraints": "<ul><li>1 &lt;= number of nodes in the Linked List &lt;= 10<sup>5</sup></li><li>0 &lt;= ListNode.val &lt;= 10<sup>4</sup></li><li>1 &lt;= n &lt;= number of nodes in the Linked List.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: linkedList = 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5, n = 2</p><p><strong>Output</strong>: 1 -&gt; 2 -&gt; 3 -&gt; 5</p><p><strong>Explanation</strong>: The 2nd node from the back was the node with value 4.</p>",
+      "<p><strong>Input</strong>: linkedList = 5 -&gt; 4 -&gt; 3 -&gt; 2 -&gt; 1, n = 5</p><p><strong>Output</strong>: 4 -&gt; 3 -&gt; 2 -&gt; 1</p><p><strong>Explanation</strong>: The 5th node from the back is the first node.</p>"
+    ]
+  },
+  "a2z-627": {
+    "description": "<p>Given the head of a singly linked list. Reverse the given linked list and return the head of the modified list.</p>",
+    "constraints": "<ul><li>0 &lt;= number of nodes in the Linked List &lt;= 10<sup>5</sup></li><li>0 &lt;= ListNode.val &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: head = [1, 2, 3, 4, 5]</p><p><strong>Output</strong>: [5, 4, 3, 2, 1]</p><p><strong>Explanation</strong>: The linked list is reversed by changing the direction of each link between consecutive nodes, resulting in the list [5, 4, 3, 2, 1].</p><p><br></p><p><br></p>",
+      "<p><strong>Input</strong>: head =  [6, 8]</p><p><strong>Output</strong>: [8, 6]</p><p><strong>Explanation</strong>: The link between the two nodes is reversed, changing the list from 6-&gt;8 to 8-&gt;6.</p>"
+    ]
+  },
+  "a2z-617": {
+    "description": "<p>Given the <strong>head </strong>of a singly linked list representing a positive <strong>integer </strong>number. <strong>Each </strong>node of the linked list represents a <strong>digit </strong>of the number, with the 1st node containing the leftmost digit of the number and so on. The task is to <strong>add one</strong> to the value represented by the linked list and <strong>return </strong>the head of a linked list containing the final value.</p><p><br></p><p>The number will contain <strong>no </strong>leading zeroes except when the value represented is <strong>zero </strong>itself.</p>",
+    "constraints": "<ul><li>0 &lt;= number of nodes in the Linked List &lt;= 10<sup>5</sup></li><li>0 &lt;= ListNode.val &lt;= 9</li><li>No leading zeroes in the value represented.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: head -&gt; 1 -&gt; 2 -&gt; 3</p><p><strong>Output</strong>: head -&gt; 1 -&gt; 2 -&gt; 4</p><p><strong>Explanation</strong>: The number represented by the linked list = 123.</p><p>123 + 1 = 124.</p>",
+      "<p><strong>Input</strong>: head -&gt; 9 -&gt; 9</p><p><strong>Output</strong>: head -&gt; 1 -&gt; 0 -&gt; 0</p><p><strong>Explanation</strong>: The number represented by the linked list = 99.</p><p>99 + 1 = 100.</p>"
+    ]
+  },
+  "a2z-448": {
+    "description": "<p>Given the <strong>head </strong>of a singly Linked List, return the <strong>middle </strong>node of the Linked List.</p><p><br></p><p>If the Linked List has an <strong>even </strong>number of nodes, return the <strong>second </strong>middle one.</p>",
+    "constraints": "<p>1 &lt;= number of Nodes in the Linked List &lt;= 10<sup>5</sup></p><p>-10<sup>4</sup> &lt;= ListNode.val &lt;= 10<sup>4</sup></p>",
+    "examples": [
+      "<p><strong>Input</strong>: head -&gt; 3 -&gt; 8 -&gt; 7 -&gt; 1 -&gt; 3</p><p><strong>Output</strong>(value at returned node): 7</p><p><strong>Explanation</strong>: There are 5 nodes, so the middle node is the 3<sup>rd</sup> Node, with value 7.</p>",
+      "<p><strong>Input</strong>: head -&gt; 2 -&gt; 9 -&gt; 1 -&gt; 4 -&gt; 0 -&gt; 4</p><p><strong>Output</strong>(value at returned node): 4</p><p><strong>Explanation</strong>: There are 6 nodes, thus both the 3<sup>rd</sup> and 4<sup>th</sup> nodes are middle. So the 2<sup>nd</sup> middle node (4<sup>th</sup> Node) is returned with value 4.</p>"
+    ]
+  },
+  "a2z-619": {
+    "description": "<p>Given the head of a non-empty singly linked list containing integers, <strong>delete</strong> the middle node of the linked list. Return the head of the modified linked list.</p><p><br></p><p>The middle node of a linked list of size n is the <strong>(⌊n / 2⌋ + 1)</strong><sup><strong>th</strong></sup><strong> </strong>node from the start using 1-based indexing, where ⌊x⌋ denotes the largest integer less than or equal to x.</p>",
+    "constraints": "<ul><li>1 &lt;= number of nodes in the Linked List &lt;= 10<sup>5</sup></li><li>0 &lt;= ListNode.val &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: head -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5</p><p><strong>Output</strong>: head -&gt; 1 -&gt; 2 -&gt; 4 -&gt; 5</p><p><strong>Explanation</strong>: n = 5.</p><p>⌊n / 2⌋ + 1 = 3, therefore middle node has index 3 and so the node with value 3 was deleted.</p>",
+      "<p><strong>Input</strong>: head -&gt; 7 -&gt; 6 -&gt; 5 -&gt; 4</p><p><strong>Output</strong>: head -&gt; 7 -&gt; 6 -&gt; 4</p><p><strong>Expl﻿anation</strong>: n = 4.</p><p>⌊n / 2⌋ + 1 = 3, therefore middle node has index 3 and so the node with value 5 was deleted.</p>"
+    ]
+  },
+  "a2z-618": {
+    "description": "<p>Given the head of a singly linked list representing a positive integer number. Each node of the linked list represents a digit of the number, with the 1st node containing the leftmost digit of the number and so on. Check whether the linked list values form a palindrome or not. Return true if it forms a palindrome, otherwise, return false.</p><p><br></p><p>A palindrome is a sequence that reads the same forward and backwards.</p>",
+    "constraints": "<ul><li>1 &lt;= number of nodes in the Linked List &lt;= 10<sup>5</sup></li><li>0 &lt;= ListNode.val &lt;= 9</li><li>The number represented does not contain any leading zeroes.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: head -&gt; 3 -&gt; 7 -&gt; 5 -&gt; 7 -&gt; 3</p><p><strong>Output</strong>: true</p><p><strong>Explanation</strong>: 37573 is a palindrome.</p>",
+      "<p><strong>Input</strong>: head -&gt; 1 -&gt; 1 -&gt; 2 -&gt; 1</p><p><strong>Output</strong>: false</p><p><strong>Explanation</strong>: 1121 is not a palindrome.</p>"
+    ]
+  },
+  "a2z-621": {
+    "description": "<p>Given the heads<strong> </strong>of two linked lists A and B, containing positive integers. Find the node at which the two linked lists <strong>intersect</strong>. If they do intersect, return the node<strong> </strong>at which the intersection begins, otherwise return null.</p><p><br></p><p>The Linked List will not<strong> </strong>contain any cycles. The linked lists must retain<strong> </strong>their original<strong> </strong>structure, given as per the input, after<strong> </strong>the function returns.</p><p><br></p><p><strong>Note</strong>: for custom input, the following parameters are required(your program is not<strong> </strong>provided with these parameters):</p><ul><li><strong>intersectVal </strong>- The value of the node where the intersection occurs. This is -1 if there is no intersected node.</li><li><strong>skipA </strong>- The number of nodes to skip ahead in listA (starting from the head) to get to the intersected node(<strong>-1</strong> if no intersection).</li><li><strong>skipB </strong>- The number of nodes to skip ahead in listB (starting from the head) to get to the intersected node(<strong>-1</strong> if no intersection).</li><li><strong>listA </strong>- The first linked list.</li><li><strong>listB </strong>- The second linked list.</li></ul>",
+    "constraints": "<ul><li>m == number of nodes in listA.</li><li>n == number of nodes in listB.</li><li>1 &lt;= m, n &lt;= 5 * 10<sup>4</sup></li><li>0 &lt;= ListNode.val &lt;= 10<sup>4</sup></li><li>0 &lt;= skipA &lt; m</li><li>0 &lt;= skipB &lt; n</li><li>intersectVal, skipA, skipB is -1 if listA and listB do not intersect.</li><li>intersectVal == listA[skipA] == listB[skipB] if listA and listB intersect.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: listA: intersectVal = 4, skipA = 3, skipB = 2, head -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5, listB: head -&gt; 7 -&gt; 8 -&gt; 4 -&gt; 5</p><p><img src=\"https://static.takeuforward.org/content/ProblemSetter-9Sg1d-Lo\"></p><p><strong>Output</strong>(value at returned node is displayed): 4</p><p><strong>Explanation</strong>: The two lists have nodes with values 4 and 5 as their tails.</p>",
+      "<p><strong>Input</strong>: listA: intersectVal = -1, skipA = -1, skipB = -1, head -&gt; 1 -&gt; 2 -&gt; 3, listB: head -&gt; 8 -&gt; 9</p><p><img src=\"https://static.takeuforward.org/content/ProblemSetter-p32uBGcT\"></p><p><strong>Output</strong>(value at returned node is displayed): null</p><p><strong>Explanation</strong>: The two lists do not intersect.</p>"
+    ]
+  },
+  "a2z-620": {
+    "description": "<p>Given the head of a singly linked list. Return true if a <strong>loop</strong> exists in the linked list or return false.</p><p><br></p><p>A loop exists in a linked list if some node in the list can be reached again by continuously following the next pointer.</p><p><br></p><p>Internally, pos is used to denote the index(0-based) of the node from where the loop starts. Note&nbsp;that pos is not passed as a parameter.</p>",
+    "constraints": "<ul><li>0 &lt;= number of nodes in the cycle &lt;= 10<sup>5</sup></li><li>0 &lt;= ListNode.val &lt;= 10<sup>4</sup></li><li>pos is -1 or a valid index in the linked list</li></ul>",
+    "examples": [
+      "<p><img src=\"https://static.takeuforward.org/content/ProblemSetter--y2YLT69\"></p><p><br></p><p><strong>Input</strong>: head -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5, pos = 1</p><p><strong>Output</strong>: true</p><p><strong>Explanation</strong>: The tail of the linked list connects to the node at 1st index.</p>",
+      "<p><img src=\"https://static.takeuforward.org/content/ProblemSetter-vodxuwjV\"></p><p><br></p><p><strong>Input</strong>: head -&gt; 1 -&gt; 3 -&gt; 7 -&gt; 4, pos = -1</p><p><strong>Output</strong>: false</p><p><strong>Explanation</strong>: No loop is present in the linked list.</p>"
+    ]
+  },
+  "a2z-622": {
+    "description": "<p>Given the head of a singly linked list, the task is to find the starting point of a loop in the linked list if it exists. Return the starting node if a loop exists; otherwise, return null.</p><p><br></p><p>A loop exists in a linked list if some node in the list can be reached again by continuously following the next pointer. Internally, pos denotes the index (0-based) of the node from where the loop starts.</p><p><br></p><p>Note that pos is not passed as a parameter.</p>",
+    "constraints": "<ul><li>0 &lt;= number of nodes in the cycle &lt;= 10<sup>5</sup></li><li>0 &lt;= ListNode.val &lt;= 10<sup>4</sup></li><li>pos is -1 or a valid index in the linked list</li></ul>",
+    "examples": [
+      "<p><img src=\"https://static.takeuforward.org/content/ProblemSetter-9CeYMulT\"></p><p><strong>Input</strong>: head -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5, pos = 1</p><p><strong>Output</strong>(value of the returned node is displayed): 2</p><p><strong>Expla﻿nation</strong>: The tail of the linked list connects to the node at 1st index.</p>",
+      "<p><img src=\"https://static.takeuforward.org/content/ProblemSetter-VIieMjlM\"></p><p><strong>Input</strong>: head -&gt; 1 -&gt; 3 -&gt; 7 -&gt; 4, pos = -1</p><p><strong>Output</strong>(value of the returned node is displayed): null</p><p><strong>Explanation</strong>: No loop is present in the linked list.</p>"
+    ]
+  },
+  "a2z-623": {
+    "description": "<p>Given the head of a singly linked list, find the length of the loop in the linked list if it exists. Return the length of the loop if it exists; otherwise, return 0.</p><p><br></p><p>A loop exists in a linked list if some node in the list can be reached again by continuously following the next pointer. Internally, pos is used to denote the index (0-based) of the node from where the loop starts.</p><p><br></p><p>Note that pos is not passed as a parameter.</p>",
+    "constraints": "<ul><li>0 &lt;= number of nodes in the cycle &lt;= 10<sup>5</sup></li><li>0 &lt;= ListNode.val &lt;= 10<sup>4</sup></li><li>pos is -1 or a valid index in the linked list</li></ul>",
+    "examples": [
+      "<p><img src=\"https://static.takeuforward.org/content/ProblemSetter-50ZbpwmN\"></p><p><strong>Input</strong>: head -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5, pos = 1</p><p><strong>Output</strong>: 4</p><p><strong>Explanation</strong>: 2 -&gt; 3 -&gt; 4 -&gt; 5 - &gt;2, length of loop = 4.</p>",
+      "<p><img src=\"https://static.takeuforward.org/content/ProblemSetter-XbyBOQuP\"></p><p><strong>Input</strong>: head -&gt; 1 -&gt; 3 -&gt; 7 -&gt; 4, pos = -1</p><p><strong>Output</strong>: 0</p><p><strong>Explanation</strong>: No loop is present in the linked list.</p>"
+    ]
+  },
+  "a2z-614": {
+    "description": "<p>Given the head of a singly linked list containing integers, <strong>reverse</strong> the nodes of the list in <strong>groups of k</strong> and return the head of the modified list. If the number of nodes is not a multiple of k, then the remaining nodes at the end should be kept as is and not reversed.</p><p><br></p><p>Do not change the values of the nodes, only change the links between nodes.</p>",
+    "constraints": "<ul><li>1 &lt;= k &lt;= number of nodes in the linked list &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= ListNode.val &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: head -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5, k = 2</p><p><strong>Output</strong>: head -&gt; 2 -&gt; 1 -&gt; 4 -&gt; 3 -&gt; 5</p><p><strong>Explanation</strong>: The groups 1 -&gt; 2 and 3 -&gt; 4 were reversed as 2 -&gt; 1 and 4 -&gt; 3.</p>",
+      "<p><strong>Input</strong>: head -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5, k = 3</p><p><strong>Output</strong>: head -&gt; 3 -&gt; 2 -&gt; 1 -&gt; 4 -&gt; 5</p><p><strong>Explanation</strong>: The groups 1 -&gt; 2 -&gt; 3 were reversed as 3 -&gt; 2 -&gt; 1.</p><p>Note that 4 -&gt; 5 was not reversed.</p>"
+    ]
+  },
+  "a2z-615": {
+    "description": "<p>Given the head of a singly linked list containing integers, shift the elements of the linked list to the <strong>right</strong> by <strong>k</strong> places and return the head of the modified list. Do not change the values of the nodes, only change the links between nodes.</p>",
+    "constraints": "<ul><li>0 &lt;= number of nodes in the linked list &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= ListNode.val &lt;= 10<sup>4</sup></li><li>0 &lt;= k &lt;= 5 * 10<sup>5</sup></li><li>k may have values greater than number of nodes in the linked list.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: head -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5, k = 2</p><p><strong>Output</strong>: head -&gt; 4 -&gt; 5 -&gt; 1 -&gt; 2 -&gt; 3</p><p><strong>Explanation</strong>:</p><p>List after 1 shift to right: head -&gt; 5 -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4.</p><p>List after 2 shift to right: head -&gt; 4 -&gt; 5 -&gt; 1 -&gt; 2 -&gt; 3.</p>",
+      "<p><strong>Input</strong>: head -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5, k = 4</p><p><strong>Output</strong>: head -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 1</p><p><strong>Explanation</strong>:</p><p>List after 1 shift to right: head -&gt; 5 -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4.</p><p>List after 2 shift to right: head -&gt; 4 -&gt; 5 -&gt; 1 -&gt; 2 -&gt; 3.</p><p>List after 3 shift to right: head -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 1 -&gt; 2.</p><p>List after 4 shift to right: head -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 1.</p>"
+    ]
+  },
+  "a2z-613": {
+    "description": "<p>Given the heads of two linked lists, list1 and list2, where each linked list has its elements sorted in non-decreasing order, <strong>merge</strong> them into a single sorted linked list and return the head of the merged linked list.</p>",
+    "constraints": "<ul><li>0 &lt;= number of nodes in list1, list2 &lt;= 5 * 10<sup>4</sup></li><li>-10<sup>4</sup> &lt;= ListNode.val &lt;= 10<sup>4</sup></li><li>list1 and list2 are sorted in non-decreasing order.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: list1 = head -&gt; 2 -&gt; 4 -&gt; 7 -&gt; 9, list2 = head -&gt; 1 -&gt; 2 -&gt; 5 -&gt; 6</p><p><strong>Output</strong>: head -&gt; 1 -&gt; 2 -&gt; 2 -&gt; 4 -&gt; 5 -&gt; 6 -&gt;7 -&gt; 9</p><p><strong>Explanation</strong>: head -&gt; <u>1</u> -&gt; <u>2</u> -&gt; 2 -&gt; 4 -&gt; <u>5</u> -&gt; <u>6</u> -&gt;7 -&gt; 9, the underlined nodes come from list2, the others come from list1.</p>",
+      "<p><strong>Input</strong>: list1 = head -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4, list2 = head -&gt; 5 -&gt; 6 -&gt; 10</p><p><strong>Output</strong>: head -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 6 -&gt; 10</p><p><strong>Explanation</strong>: head -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; <u>5</u> -&gt; <u>6</u> -&gt; <u>10</u>, the underlined nodes come from list2, the others come from list1.</p>"
+    ]
+  },
+  "a2z-612": {
+    "description": "<p>Given a special linked list containing <strong>n head</strong> nodes where every node in the linked list contains <strong>two </strong>pointers:</p><ul><li>‘<strong>Next</strong>’ points to the next node in the list</li><li>‘<strong>Child</strong>’ pointer to a linked list where the current node is the head</li></ul><p>Each of these <strong>child </strong>linked lists is in <strong>sorted </strong>order and connected by a '<strong>child</strong>' pointer.</p><p><br></p><p><strong>Flatten </strong>this linked list such that all nodes appear in a single sorted layer connected by the '<strong>child</strong>' pointer and return the head of the modified list.</p>",
+    "constraints": "<ul><li>n == Number of head nodes</li><li>1 &lt;= n &lt;= 100</li><li>1 &lt;= Number of nodes in each child linked list &lt;= 100</li><li>0 &lt;= ListNode.val &lt;= 1000</li><li>All child linked lists are sorted in non-decreasing order</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>:</p><p><img src=\"https://static.takeuforward.org/content/ProblemSetter-hVtR9OSV\"></p><p><strong>Output</strong>: head -&gt; 1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5 -&gt; 6 -&gt; 7 -&gt; 8 -&gt; 9 -&gt; 10 -&gt; 11 -&gt; 12</p><p><strong>Explanation</strong>: All the linked lists are joined together and sorted in a single level through the child pointer.</p>",
+      "<p><strong>Input</strong>:</p><p><img src=\"https://static.takeuforward.org/content/ProblemSetter-gsamAJrJ\"></p><p><strong>Output</strong>: head -&gt; 2 -&gt; 4 -&gt; 5 -&gt; 10 -&gt; 12 -&gt; 13 -&gt; 16 -&gt; 17 -&gt; 20</p><p><strong>Explanation</strong>: All the linked lists are joined together and sorted in a single level through the child pointer.</p>"
+    ]
+  },
+  "a2z-616": {
+    "description": "<p>Given the head of a singly linked list. <strong>Sort</strong> the values of the linked list in <strong>non-decreasing order</strong> and return the head of the modified linked list.</p>",
+    "constraints": "<ul><li>0 &lt;= number of nodes in the linked list &lt;= 1000</li><li>-10<sup>4</sup> &lt;= ListNode.val &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: head -&gt; 5 -&gt; 6 -&gt; 1 -&gt; 2 -&gt; 1</p><p><strong>Output</strong>: head -&gt; 1 -&gt; 1 -&gt; 2 -&gt; 5 -&gt; 6</p><p><strong>Explanation</strong>: 1 &lt;= 1 &lt;= 2 &lt;= 5 &lt;= 6</p>",
+      "<p><strong>Input</strong>: head -&gt; 6 -&gt; 5 -&gt; -1 -&gt; -2 -&gt; -3</p><p><strong>Output</strong>: head -&gt; -3 -&gt; -2 -&gt; -1 -&gt; 5 -&gt; 6</p><p><strong>Explanation</strong>: -3 &lt;= -2 &lt;= -1 &lt;= 5 &lt;= 6</p>"
+    ]
+  },
+  "a2z-611": {
+    "description": "<p>Given the head of a special linked list of n nodes where each node contains an additional pointer called 'random' which can point to any node in the list or null.</p><p><br></p><p>Construct a <strong>deep copy</strong> of the linked list where,</p><ul><li>n new nodes are created with corresponding values as original linked list.</li><li>The random pointers point to the corresponding new nodes as per their arrangement in the original list.</li><li>Return the head of the newly constructed linked list.</li></ul><p><br></p><p><strong>Note</strong>: For custom input, a n x 2 matrix is taken with each row having 2 values:<strong>[ val, random_index] </strong>where,</p><ul><li><strong>val</strong>: an integer representing ListNode.val</li><li><strong>random_index</strong>: index of the node (0 - n-1) that the random pointer points to, otherwise -1.</li></ul>",
+    "constraints": "<ul><li>n == number of nodes in the linked list.</li><li>1 &lt;= n &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= ListNode.val &lt;= 10<sup>4</sup></li><li>0 &lt;= random_index &lt; n or random_index == -1.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: [[1, -1], [2, 0], [3, 4], [4, 1], [5, 2]]</p><p><strong>Output</strong>: 1 2 3 4 5, true</p><p><strong>Explanation</strong>: All the nodes in the new list have same corresponding values as original nodes.</p><p>All the random pointers point to their corresponding nodes in the new list.</p><p>'true' represents that the nodes and references were created new.</p>",
+      "<p><strong>Input</strong>: [[5, -1], [3, -1], [2, 1], [1, 1]]</p><p><strong>Output</strong>: 5 3 2 1, true</p><p><strong>Explanation</strong>: All the nodes in the new list have same corresponding values as original nodes.</p><p>All the random pointers point to their corresponding nodes in the new list.</p><p>'true' represents that the nodes and references were created new.</p><p>[[5, -1], [3, -1], [2, -1], [1, -1]] will be incorrect, although it has the same values.</p>"
+    ]
+  },
+  "a2z-609": {
+    "description": "<p>Given the head of a doubly linked list and an integer target. <strong>Delete</strong> all nodes in the linked list with the value <strong>target </strong>and return the head of the modified linked list.</p>",
+    "constraints": "<ul><li>0 &lt;= number of nodes in the linked list &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= ListNode.val &lt;= 10<sup>4</sup></li><li>-10<sup>4</sup> &lt;= target &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p>Input: head -&gt; 1 &lt;-&gt; 2 &lt;-&gt; 3 &lt;-&gt; 1 &lt;-&gt; 4, target = 1</p><p>Output: head -&gt; 2 &lt;-&gt; 3 &lt;-&gt; 4</p><p>Explanation: All nodes with the value 1 were removed.</p>",
+      "<p>Input: head -&gt; 2 &lt;-&gt; 3 &lt;-&gt; -1 &lt;-&gt; 4 &lt;-&gt; 2, target = 2</p><p>Output: head -&gt; 3 &lt;-&gt; -1 &lt;-&gt; 4</p><p>Explanation: All nodes with the value 2 were removed.</p><p>Note that the value of head is changed.</p>"
+    ]
+  },
+  "a2z-610": {
+    "description": "<p>Given the <strong>head </strong>of a doubly linked list with its values <strong>sorted </strong>in <strong>non-decreasing</strong> order. Remove all <strong>duplicate</strong> occurrences of any value in the list so that <strong>only distinct </strong>values are present in the list.</p><p><br></p><p>Return the head of the modified linked list.</p>",
+    "constraints": "<ul><li>1 &lt;= number of nodes in the linked list &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= ListNode.val &lt;= 10<sup>4</sup></li><li>Values of nodes are sorted in non-decreasing order.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: head -&gt; 1 &lt;-&gt; 1 &lt;-&gt; 3 &lt;-&gt; 3 &lt;-&gt; 4 &lt;-&gt; 5</p><p><strong>Output</strong>: head -&gt; 1 &lt;-&gt; 3 &lt;-&gt; 4 &lt;-&gt; 5</p><p><strong>Explanation</strong>: head -&gt; 1 &lt;-&gt; <u>1</u> &lt;-&gt; 3 &lt;-&gt; <u>3</u> &lt;-&gt; 4 &lt;-&gt; 5</p><p>The underlined nodes were deleted to get the desired result.</p>",
+      "<p><strong>Input</strong>: head -&gt; 1 &lt;-&gt; 1 &lt;-&gt; 1 &lt;-&gt; 1 &lt;-&gt; 1 &lt;-&gt; 2</p><p><strong>Output</strong>: head -&gt; 1 &lt;-&gt; 2</p><p><strong>Explanation</strong>: head -&gt; 1 &lt;-&gt; <u>1</u> &lt;-&gt; <u>1</u> &lt;-&gt; <u>1</u> &lt;-&gt; <u>1</u> &lt;-&gt; 2</p><p>The underlined nodes were deleted to get the desired result.</p>"
+    ]
+  },
+  "a2z-452": {
+    "description": "<p>Given the head of a <strong>sorted doubly linked list</strong> of positive distinct integers, and a target integer, return a 2D array containing all unique pairs of nodes (a, b) such that <strong>a + b == target.</strong></p><p><br></p><p>Each pair should be returned as a 2-element array [a, b] with a &lt; b. The list is sorted in ascending order. If there are no such pairs, return an empty list.</p>",
+    "constraints": "<ul><li>0 &lt;= number of nodes &lt;= 10<sup>5</sup></li><li>1 &lt;= Node.val &lt;= 10<sup>5</sup></li><li>1 &lt;= target &lt;= 10<sup>5</sup></li><li>The linked list is sorted in strictly increasing order</li><li>The linked list contains distinct values</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> head = [1, 2, 4, 5, 6, 8, 9], target = 7</p><p><strong>Output:</strong> [[1, 6], [2, 5]]</p><p><strong>Explanation:</strong></p><p>1 + 6 = 7 and 2 + 5 = 7 are the valid pairs.</p>",
+      "<p><strong>Input:</strong> head = [1, 5, 6], target = 6</p><p><strong>Output:</strong> [[1, 5]]</p><p><strong>Explanation:</strong></p><p>1 + 5 = 6 is the only valid pair.</p>"
+    ]
+  }
+}

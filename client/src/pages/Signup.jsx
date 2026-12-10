@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { loginDestination } from '../utils/guestNavigation';
@@ -19,7 +19,7 @@ const Signup = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[var(--land-bg-alt)] flex items-center justify-center p-6 selection:bg-[var(--brand-green-light)] selection:text-[var(--brand-green)] relative overflow-hidden" style={{ fontFamily: "'Nunito', sans-serif" }}>
+    <div className="studio-auth min-h-screen bg-[var(--land-bg-alt)] flex items-center justify-center p-6 selection:bg-[var(--brand-green-light)] selection:text-[var(--brand-green)] relative overflow-hidden">
       {/* Decorative Background Elements */}
       <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-[var(--brand-green-light)] rounded-full blur-[100px] -z-10 opacity-70"></div>
       <div className="absolute bottom-0 left-0 w-1/4 h-1/4 bg-yellow-100 rounded-full blur-[80px] -z-10 opacity-70"></div>
@@ -38,7 +38,8 @@ const Signup = () => {
 
         <div className="bg-white p-10 rounded-3xl shadow-xl border border-gray-100">
           {/* Google Signup at the top */}
-          <div className="w-full flex flex-col items-center">
+          <div aria-busy={isLoading} className="w-full flex flex-col items-center">
+            {isLoading && <p role="status" className="mb-3 text-sm">Opening your account&hellip;</p>}
             <GoogleLogin
               onSuccess={async (credentialResponse) => {
                 setIsLoading(true);
@@ -59,7 +60,6 @@ const Signup = () => {
               shape="pill"
               width="360"
             />
-            <p className="text-[10px] text-gray-400 mt-2.5 font-bold text-center">Fastest & most secure way to sign up</p>
           </div>
 
           <div className="mt-8 pt-8 border-t border-gray-100 text-center">

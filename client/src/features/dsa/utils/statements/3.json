@@ -1,0 +1,258 @@
+{
+  "a2z-41": {
+    "description": "<p>Given an array of integers <strong>nums</strong> and an integer <strong>target</strong>, find the smallest index (0 based indexing) where the target appears in the array. If the target is not found in the array, return -1</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li><li>-10<sup>4</sup> &lt;= target &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [2, 3, 4, 5, 3], target = 3</p><p><strong>Output</strong>: 1</p><p><strong>Explanation</strong>:</p><p>The first occurence of 3 in nums is at index 1</p>",
+      "<p><strong>Input</strong>: nums = [2, -4, 4, 0, 10], target = 6</p><p><strong>Output</strong>: -1</p><p><strong>Explanation</strong>:</p><p>The value 6 does not occur in the array, hence output is -1</p>"
+    ]
+  },
+  "a2z-38": {
+    "description": "<p>Given an array of integers <strong>nums</strong>, return the value of the largest element in the array</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li><li>nums may contain duplicate elements.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [3, 3, 6, 1]</p><p><strong>Output</strong>: 6</p><p><strong>Explanation</strong>: The largest element in array is 6</p>",
+      "<p><strong>Input</strong>: nums = [3, 3, 0, 99, -40]</p><p><strong>Output</strong>: 99</p><p><strong>Explanation</strong>: The largest element in array is 99</p>"
+    ]
+  },
+  "a2z-43": {
+    "description": "<p>Given an array of integers <strong>nums</strong>, return the second-largest element in the array. If the second-largest element does not exist, return -1.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li><li>nums may contain duplicate elements.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [8, 8, 7, 6, 5]</p><p><strong>Output</strong>: 7</p><p><strong>Explanation</strong>: </p><p>The largest value in nums is 8, the second largest is 7</p>",
+      "<p><strong>Input</strong>: nums = [10, 10, 10, 10, 10]</p><p><strong>Output</strong>: -1</p><p><strong>Explanation</strong>: </p><p>The only value in nums is 10, so there is no second largest value, thus -1 is returned</p>"
+    ]
+  },
+  "a2z-42": {
+    "description": "<p>Given a binary array <strong>nums</strong>, return the maximum number of consecutive 1s in the array.</p><p><br></p><p>A binary array is an array that contains only 0s and 1s.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>nums[i] is either 0 or 1.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [1, 1, 0, 0, 1, 1, 1, 0]</p><p><strong>Output</strong>: 3</p><p><strong>Explanation</strong>: </p><p>The maximum consecutive 1s are present from index 4 to index 6, amounting to 3 1s</p>",
+      "<p><strong>Input</strong>: nums = [0, 0, 0, 0, 0, 0, 0, 0]</p><p><strong>Output</strong>: 0</p><p><strong>Explanation</strong>: </p><p>No 1s are present in nums, thus we return 0</p>"
+    ]
+  },
+  "a2z-40": {
+    "description": "<p>Given an integer array <strong>nums</strong>, rotate the array to the <strong>left </strong>by <strong>one</strong>.</p><p><br></p><p><strong>Note</strong>: There is no need to return anything, just modify the given array.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [1, 2, 3, 4, 5]</p><p><strong>Output</strong>: [2, 3, 4, 5, 1]</p><p><strong>Explanation</strong>: </p><p>Initially, nums = [1, 2, 3, 4, 5]</p><p>Rotating once to left -&gt; nums = [2, 3, 4, 5, 1]</p>",
+      "<p><strong>Input</strong>: nums = [-1, 0, 3, 6]</p><p><strong>Output</strong>: [0, 3, 6, -1]</p><p><strong>Explanation</strong>: </p><p>Initially, nums = [-1, 0, 3, 6]</p><p>Rotating once to left -&gt; nums = [0, 3, 6, -1]</p>"
+    ]
+  },
+  "a2z-39": {
+    "description": "<p>Given an integer array <strong>nums</strong> and a non-negative integer k, rotate the array to the left by k steps.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li><li>0 &lt;= k &lt;= 10<sup>5</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [1, 2, 3, 4, 5, 6], k = 2</p><p><strong>Output</strong>: nums = [3, 4, 5, 6, 1, 2]</p><p><strong>Explanation</strong>: </p><p>rotate 1 step to the left: [2, 3, 4, 5, 6, 1]</p><p>rotate 2 steps to the left: [3, 4, 5, 6, 1, 2]</p>",
+      "<p><strong>Input</strong>: nums = [3, 4, 1, 5, 3, -5], k = 8</p><p><strong>Output</strong>: nums = [1, 5, 3, -5, 3, 4]</p><p><strong>Explanation</strong>: </p><p>rotate 1 step to the left: [4, 1, 5, 3, -5, 3]</p><p>rotate 2 steps to the left: [1, 5, 3, -5, 3, 4]</p><p>rotate 3 steps to the left: [5, 3, -5, 3, 4, 1]</p><p>rotate 4 steps to the left: [3, -5, 3, 4, 1, 5]</p><p>rotate 5 steps to the left: [-5, 3, 4, 1, 5, 3]</p><p>rotate 6 steps to the left: [3, 4, 1, 5, 3, -5]</p><p>rotate 7 steps to the left: [4, 1, 5, 3, -5, 3]</p><p>rotate 8 steps to the left: [1, 5, 3, -5, 3, 4]</p>"
+    ]
+  },
+  "a2z-46": {
+    "description": "<p>Given an integer array <strong>nums</strong>, move all the 0's to the end of the array. The relative order of the other elements must remain the same. </p><p><br></p><p>This must be done in place, without making a copy of the array.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;=nums[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [0, 1, 4, 0, 5, 2]</p><p><strong>Output</strong>: [1, 4, 5, 2, 0, 0]</p><p><strong>Explanation</strong>: </p><p>Both the zeroes are moved to the end and the order of the other elements stay the same</p>",
+      "<p><strong>Input</strong>: nums = [0, 0, 0, 1, 3, -2]</p><p><strong>Output</strong>: [1, 3, -2, 0, 0, 0]</p><p><strong>Explanation</strong>: </p><p>All 3 zeroes are moved to the end and the order of the other elements stay the same</p>"
+    ]
+  },
+  "a2z-47": {
+    "description": "<p>Given an integer array <strong>nums</strong> sorted in non-decreasing order, remove all duplicates in-place so that each unique element appears only once.</p><p><br></p><p>Return the number of unique elements in the array.</p><p><br></p><p>If the number of unique elements be<strong><em> </em>k,</strong> then,</p><ul><li>Change the array nums<strong> </strong>such that the first<strong><em> </em>k </strong>elements of nums contain the <strong>unique</strong> values in the order that they were present originally.</li><li>The remaining elements, as well as the size of the array does not matter in terms of correctness.</li><li><strong>The driver code will assess correctness by printing and checking only the first k elements of the modified array.</strong></li></ul><p><br></p><p>An array sorted in <strong>non-decreasing </strong>order is an array where every element to the right of an element is either equal to or greater<strong> </strong>in value than that element.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li><li>nums is sorted in non-decreasing order.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [0, 0, 3, 3, 5, 6]</p><p><strong>Output</strong>: 4</p><p><strong>Explanation</strong>:</p><p>Resulting array = [0, 3, 5, 6, _, _]</p><p>There are 4 distinct elements in nums and the elements marked as _ can have any value.</p>",
+      "<p><strong>Input</strong>: nums = [-2, 2, 4, 4, 4, 4, 5, 5]</p><p><strong>Output</strong>: 4</p><p><strong>Explanation</strong>:</p><p>Resulting array = [-2, 2, 4, 5, _, _, _, _]</p><p>There are 4 distinct elements in nums and the elements marked as _ can have any value.</p>"
+    ]
+  },
+  "a2z-44": {
+    "description": "<p>Given an integer array of size n containing distinct values in the range from <strong>0 to n (inclusive)</strong>, return the only number missing from the array within this range.</p>",
+    "constraints": "<ul><li>n == nums.length</li><li>1 &lt;= n &lt;= 10<sup>4</sup></li><li>0 &lt;= nums[i] &lt;= n</li><li>All the numbers of nums are unique.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [0, 2, 3, 1, 4]</p><p><strong>Output</strong>: 5</p><p><strong>Explanation</strong>: </p><p>nums contains 0, 1, 2, 3, 4 thus leaving 5 as the only missing number in the range [0, 5]</p>",
+      "<p><strong>Input</strong>: nums = [0, 1, 2, 4, 5, 6]</p><p><strong>Output</strong>: 3</p><p><strong>Explanation</strong>: </p><p>nums contains 0, 1, 2, 4, 5, 6 thus leaving 3 as the only missing number in the range [0, 6]</p>"
+    ]
+  },
+  "a2z-48": {
+    "description": "<p>Given two sorted arrays <strong>nums1</strong> and <strong>nums2</strong>, return an array that contains the <strong>union</strong> of these two arrays. The elements in the union must be in ascending order.</p><p><br></p><p>The union of two arrays is an array where all values are distinct and are present in either the first array, the second array, or both.</p>",
+    "constraints": "<ul><li>1 &lt;= nums1.length, nums2.length &lt;= 1000</li><li>-10<sup>4</sup> &lt;= nums1[i] , nums2[i] &lt;= 10<sup>4</sup></li><li>Both nums1 and nums2 are sorted in non-decreasing order</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums1 = [1, 2, 3, 4, 5], nums2 = [1, 2, 7]</p><p><strong>Output</strong>: [1, 2, 3, 4, 5, 7]</p><p><strong>Explanation</strong>:</p><p>The elements 1, 2 are common to both, 3, 4, 5 are from nums1 and 7 is from nums2</p>",
+      "<p><strong>Input</strong>: nums1 = [3, 4, 6, 7, 9, 9], nums2 = [1, 5, 7, 8, 8]</p><p><strong>Output</strong>: [1, 3, 4, 5, 6, 7, 8, 9]</p><p><strong>Explanation</strong>:</p><p>The element 7 is common to both, 3, 4, 6, 9 are from nums1 and 1, 5, 8 is from nums2</p>"
+    ]
+  },
+  "a2z-45": {
+    "description": "<p>Given two sorted arrays, <strong>nums1</strong> and <strong>nums2</strong>, return an array containing the intersection of these two arrays. Each element in the result must appear as many times as it appears in both arrays; that is, if an element appears x times in nums1 and y times in nums2, it should appear min(x, y) times in the result.</p><p><br></p><p>The intersection of two arrays is an array where all values are present in both arrays. Since both input arrays are sorted, the resulting intersection array should also be in sorted order.</p>",
+    "constraints": "<ul><li>1 &lt;= nums1.length, nums2.length &lt;= 1000</li><li>-10<sup>4</sup> &lt;= nums1[i], nums2[i] &lt;= 10<sup>4</sup></li><li>Both nums1 and nums2 are sorted in non-decreasing order.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums1 = [1, 2, 2, 3, 5], nums2 = [1, 2, 7]</p><p><strong>Output</strong>: [1, 2]</p><p><strong>Explanation</strong>:</p><p>The elements 1, 2 are the only elements present in both nums1 and nums2</p>",
+      "<p><strong>Input</strong>: nums1 = [1, 2, 2, 3, 3, 3], nums2 = [2, 3, 3, 4, 5, 7]</p><p><strong>Output</strong>: [2, 3, 3]</p><p><strong>Explanation</strong>:</p><p>The element 2 appears in both arrays only one time.</p><p>The element 3 appears in both arrays two times so we add element 3 equal to its number of occurrences.</p>"
+    ]
+  },
+  "a2z-22": {
+    "description": "<p>Given an integer array <strong>nums</strong> of size <strong>n</strong>, return the majority element of the array.</p><p><br></p><p>The majority element of an array is an element that appears more than n/2 times in the array. The array is guaranteed to have a majority element.</p>",
+    "constraints": "<ul><li>n == nums.length.</li><li>1 &lt;= n &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li><li>One value appears more than n/2 times.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [7, 0, 0, 1, 7, 7, 2, 7, 7]</p><p><strong>Output</strong>: 7</p><p><strong>Explanation</strong>: </p><p>The number 7 appears 5 times in the 9 sized array</p>",
+      "<p><strong>Input</strong>: nums = [1, 1, 1, 2, 1, 2]</p><p><strong>Output</strong>: 1</p><p><strong>Explanation</strong>: </p><p>The number 1 appears 4 times in the 6 sized array</p>"
+    ]
+  },
+  "a2z-30": {
+    "description": "<p>Given an integer array <strong>nums</strong>, return a list of all the leaders in the array.</p><p><br></p><p>A leader in an array is an element whose value is <strong>strictly</strong> greater than all elements to its right in the given array. The rightmost element is always a leader. The elements in the leader array must appear in the <strong>order they appear</strong> in the nums array.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [1, 2, 5, 3, 1, 2]</p><p><strong>Output</strong>: [5, 3, 2]</p><p><strong>Explanation</strong>: </p><p>2 is the rightmost element, 3 is the largest element in the index range [3, 5], 5 is the largest element in the index range [2, 5]</p>",
+      "<p><strong>Input</strong>: nums = [-3, 4, 5, 1, -4, -5]</p><p><strong>Output</strong>: [5, 1, -4, -5]</p><p><strong>Explanation</strong>: </p><p>-5 is the rightmost element, -4 is the largest element in the index range [4, 5], 1 is the largest element in the index range [3, 5] and 5 is the largest element in the range [2, 5]</p>"
+    ]
+  },
+  "a2z-34": {
+    "description": "<p>Given an&nbsp;integer array&nbsp;<strong>nums&nbsp;</strong>of&nbsp;even&nbsp;length consisting of an&nbsp;equal&nbsp;number of positive and negative<strong> </strong>integers.Return the answer array in such a way that the given conditions are met:</p><p><br></p><ul><li>Every&nbsp;consecutive<strong> </strong>pair&nbsp;of integers have&nbsp;<strong>opposite signs</strong>.</li></ul><p><br></p><ul><li>For all integers with the same sign, the&nbsp;order&nbsp;in which they were present in&nbsp;nums<strong> </strong>is&nbsp;preserved.</li></ul><p><br></p><ul><li>The rearranged<strong> </strong>array begins with a positive<strong> </strong>integer.</li></ul>",
+    "constraints": "<ul><li>2 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>1 &lt;= | nums[i] | &lt;= 10<sup>4</sup></li><li>nums.length is an even number.</li><li>Number of positive and negative numbers are equal.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong> : nums = [2, 4, 5, -1, -3, -4]</p><p><strong>Output </strong>: [2, -1, 4, -3, 5, -4]</p><p><strong>Explanation</strong>: </p><p>The positive number 2, 4, 5 maintain their relative positions and -1, -3, -4 maintain their relative positions</p>",
+      "<p><strong>Input </strong>: nums = [1, -1, -3, -4, 2, 3]</p><p><strong>Output </strong>: [1, -1, 2, -3, 3, -4]</p><p><strong>Explanation</strong>: </p><p>The positive number 1, 2, 3 maintain their relative positions and -1, -3, -4 maintain their relative positions</p>"
+    ]
+  },
+  "a2z-33": {
+    "description": "<p>Given an M * N matrix, print the elements in a <strong>clockwise </strong>spiral<strong> </strong>manner. </p><p><br></p><p>Return an array with the elements in the order of their appearance<strong> </strong>when printed in a spiral manner.</p>",
+    "constraints": "<ul><li>m == matrix.length</li><li>n == matrix[i].length</li><li>1 &lt;= m, n &lt;= 100</li><li>-100 &lt;= matrix[i][j] &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: matrix = [[1, 2, 3], [4 ,5 ,6], [7, 8, 9]]</p><p><strong>Output</strong>: [1, 2, 3, 6, 9, 8, 7, 4, 5]</p><p><strong>Explanation</strong>: </p><p>The elements in the spiral order are 1, 2, 3 -&gt; 6, 9 -&gt; 8, 7 -&gt; 4, 5</p>",
+      "<p><strong>Input</strong>: matrix = [[1, 2, 3, 4], [5, 6, 7, 8]]</p><p><strong>Output</strong>: [1, 2, 3, 4, 8, 7, 6, 5]</p><p><strong>Explanation</strong>: </p><p>The elements in the spiral order are 1, 2, 3, 4 -&gt; 8, 7, 6, 5</p>"
+    ]
+  },
+  "a2z-813": {
+    "description": "<p>Given two integers<strong> r</strong> and <strong>c</strong>, return the value at the <strong>r</strong><sup><strong>th </strong></sup>row and <strong>c</strong><sup><strong>th</strong></sup><strong> </strong>column (1-indexed) in a Pascal's Triangle.</p><p><br></p><p>In <strong>Pascal's triangle</strong>:</p><p><br></p><ul><li>The first row contains a single element 1.</li></ul><p><br></p><ul><li>Each row has one more element than the previous row.</li></ul><p><br></p><ul><li>Every row starts and ends with 1.</li></ul><p><br></p><p><strong>For all interior elements (i.e., not at the ends), the value at position (r, c) is computed as the sum of the two elements directly above it from the previous row:</strong></p><pre class=\"ql-syntax\" spellcheck=\"false\">Pascal[r][c]=Pascal[r−1][c−1]+Pascal[r−1][c]\n</pre><ul><li>where indexing is 1-based</li></ul>",
+    "constraints": "<ul><li>1 &lt;= r, c &lt;= 30</li><li>c &lt;= r</li><li>All values will fit inside a 32-bit integer.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: r = 4, c = 2</p><p><strong>Output</strong>: 3</p><p><strong>Explanation</strong>: </p><p>The Pascal's Triangle is as follows:</p><p>1</p><p>1 1</p><p>1 2 1</p><p>1 3 3 1</p><p>....</p><p>Thus, value at row 4 and column 2 = 3</p>",
+      "<p><strong>Input</strong>: r = 5, c = 3</p><p><strong>Output</strong>: 6</p><p><strong>Explanation</strong>: </p><p>The Pascal's Triangle is as follows:</p><p>1</p><p>1 1</p><p>1 2 1</p><p>1 3 3 1</p><p>1 4 6 4 1</p><p>....</p><p>Thus, value at row 5 and column 3 = 6</p>"
+    ]
+  },
+  "a2z-812": {
+    "description": "<p>Given an integer<strong> r</strong>, return all the values in the <strong>r</strong><sup><strong>th</strong></sup><strong> row </strong>(1-indexed)<strong> </strong>in Pascal's Triangle in correct order.</p><p><br></p><p>In <strong>Pascal's triangle</strong>:</p><p><br></p><ul><li>The <strong>first </strong>row has one element with a value of <strong>1</strong>.</li></ul><p><br></p><ul><li>Each row has one more<strong> </strong>element in it than its <strong>previous </strong>row.</li></ul><p><br></p><ul><li>The value of each element is equal<strong> </strong>to the sum<strong> </strong>of the elements directly<strong> </strong>above it when arranged in a triangle format.</li></ul>",
+    "constraints": "<ul><li>1 &lt;= r &lt;= 30</li><li>All values will fit inside a 32-bit integer.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: r = 4</p><p><strong>Output</strong>: [1, 3, 3, 1]</p><p><strong>Explanation</strong>: </p><p>The Pascal's Triangle is as follows:</p><p>1</p><p>1 1</p><p>1 2 1</p><p>1 3 3 1</p><p>....</p><p>Thus the 4th row is [1, 3, 3, 1]</p>",
+      "<p><strong>Input</strong>: r = 5</p><p><strong>Output</strong>: [1, 4, 6, 4, 1]</p><p><strong>Explanation</strong>: </p><p>The Pascal's Triangle is as follows:</p><p>1</p><p>1 1</p><p>1 2 1</p><p>1 3 3 1</p><p>1 4 6 4 1</p><p>....</p><p>Thus the 5th row is [1, 4, 6, 4, 1]</p>"
+    ]
+  },
+  "a2z-32": {
+    "description": "<p>Given an integer&nbsp;<strong>n, </strong>return the first<strong>&nbsp;n </strong>(1-Indexed) rows of Pascal's<strong>&nbsp;</strong>triangle.</p><p><br></p><p>In&nbsp;<strong>Pascal's triangle</strong>:</p><ul><li>The&nbsp;<strong>first&nbsp;</strong>row has one element with a value of&nbsp;<strong>1</strong>.</li><li>Each row has one more<strong>&nbsp;</strong>element in it than its&nbsp;<strong>previous&nbsp;</strong>row.</li><li>The value of each element is equal<strong>&nbsp;</strong>to the sum<strong>&nbsp;</strong>of the elements directly<strong>&nbsp;</strong>above it when arranged in a triangle format.</li></ul>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 30</li><li>All values will fit inside a 32-bit integer.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>: [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]]</p><p><strong>Explanation</strong>: The Pascal's Triangle is as follows:</p><p>1</p><p>1 1</p><p>1 2 1</p><p>1 3 3 1</p><p>1st Row has its value set to 1.</p><p>All other cells take their value as the sum of the values directly above them</p>",
+      "<p><strong>Input</strong>: n = 5</p><p><strong>Output</strong>: [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1]]</p><p><strong>Explanation</strong>: The Pascal's Triangle is as follows:</p><p>1</p><p>1 1</p><p>1 2 1</p><p>1 3 3 1</p><p>1 4 6 4 1</p><p>1st Row has its value set to 1.</p><p>All other cells take their value as the sum of the values directly above them</p>"
+    ]
+  },
+  "a2z-35": {
+    "description": "<p>Given an N * N 2D integer matrix, rotate the matrix by 90 degrees clockwise.</p><p><br></p><p>The rotation must be done in place, meaning the input 2D matrix must be modified directly.</p>",
+    "constraints": "<ul><li>n == matrix.length.</li><li>n == matrix[i].length.</li><li>1 &lt;= n &lt;= 100.</li><li>-10<sup>4</sup> &lt;= matrix[i][j] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789410972_Ys-H_F6b.webp\"></p><p><br></p><p><br></p><p><strong>Output</strong>: matrix = [[7, 4, 1], [8, 5, 2], [9, 6, 3]]</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789456262_JTPopmQZ.webp\"></p>",
+      "<p><strong>Input</strong>: matrix = [[0, 1, 1, 2], [2, 0, 3, 1], [4, 5, 0, 5], [5, 6, 7, 0]]</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789456273_nwEzmDt8.webp\"></p><p><br></p><p><strong>Output</strong>: matrix = [[5, 4, 2, 0],&nbsp;[6, 5, 0, 1], [7, 0, 3, 1], [0, 5, 1, 2]]</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789456282_20u3h9-R.webp\"></p>"
+    ]
+  },
+  "a2z-911": {
+    "description": "<p>Given an <strong>m x n</strong> integer matrix matrix, if an element is<strong> 0</strong>, set its entire row and column to 0. <strong>You must do it in place.</strong></p>",
+    "constraints": "<ul><li>m == matrix.length</li><li>n == matrix[0].length</li><li>1 &lt;= m, n &lt;= 200</li><li>-2<sup>31</sup> &lt;= matrix[i][j] &lt;= 2<sup>31</sup> - 1</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> matrix = [[1,1,1],[1,0,1],[1,1,1]]</p><p><strong>Output:</strong> [[1,0,1],[0,0,0],[1,0,1]]</p><p><strong>Explanation: </strong></p><p>Element at position (1,1) is 0, so set entire row 1 and column 1 to 0.</p>",
+      "<p><strong>Input:</strong> matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]</p><p><strong>Output:</strong> [[0,0,0,0],[0,4,5,0],[0,3,1,0]]</p><p><strong>Explanation: </strong></p><p>There are two zeroes: (0,0) and (0,3).</p><ul><li>Row 0 → all elements become 0</li><li>Column 0 and column 3 → all elements become 0</li></ul>"
+    ]
+  },
+  "a2z-37": {
+    "description": "<p>Given an array of integers <strong>nums </strong>and an integer <strong>target</strong>. Return the indices(0 - indexed) of two elements in nums<strong> </strong>such that they add up to target.</p><p><br></p><p>Each input will have exactly one<strong> </strong>solution, and the same element <strong>cannot </strong>be used twice. Return<strong> </strong>the answer in any order.</p>",
+    "constraints": "<ul><li>2 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li><li>-10<sup>5</sup> &lt;= target &lt;= 10<sup>5</sup></li><li>Only one valid answer exists.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [1, 6, 2, 10, 3], target = 7</p><p><strong>Output</strong>: [0, 1]</p><p><strong>Explanation</strong>: </p><p>nums[0] + nums[1] = 1 + 6 = 7</p>",
+      "<p><strong>Input</strong>: nums = [1, 3, 5, -7, 6, -3], target = 0</p><p><strong>Output</strong>: [1, 5]</p><p><strong>Explanation</strong>:</p><p>nums[1] + nums[5] = 3 + (-3) = 0</p>"
+    ]
+  },
+  "a2z-27": {
+    "description": "<p>Given an integer array <strong>nums</strong>. Return all triplets such that:</p><p><br></p><ul><li>i != j, i != k, and j != k</li></ul><p><br></p><ul><li>nums[i] + nums[j] + nums[k] == 0.</li></ul><p><br></p><p>Notice that the solution set must not contain duplicate triplets. One element can be a part of multiple triplets. The output and the triplets can be returned in any order.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 3000</li><li>-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [2, -2, 0, 3, -3, 5]</p><p><strong>Output</strong>: [[-2, 0, 2], [-3, -2, 5], [-3, 0, 3]]</p><p><strong>Explanation</strong>: </p><p>nums[1] + nums[2] + nums[0] = 0</p><p>nums[4] + nums[1] + nums[5] = 0</p><p>nums[4] + nums[2] + nums[3] = 0</p>",
+      "<p><strong>Input</strong>: nums = [2, -1,&nbsp;-1, 3, -1]</p><p><strong>Output</strong>: [[-1, -1, 2]]</p><p><strong>Explanation</strong>: </p><p>nums[1] + nums[2] + nums[0] = 0</p><p>Note that we have used two -1s as they are separate elements with different indexes</p><p>But we have not used the -1 at index 4 as that would create a duplicate triplet</p>"
+    ]
+  },
+  "a2z-28": {
+    "description": "<p>Given an integer array <strong>nums</strong> and an integer <strong>target</strong>. Return all quadruplets [nums[a], nums[b], nums[c], nums[d]] such that:</p><p><br></p><ul><li>a, b, c, d are all distinct valid indices of nums.</li></ul><p><br></p><ul><li>nums[a] + nums[b] + nums[c] + nums[d] == target.</li></ul><p><br></p><p>Notice that the solution set must not contain duplicate quadruplets. One element can be a part of multiple quadruplets. The output and the quadruplets can be returned in any order.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 200</li><li>-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li><li>-10<sup>4</sup> &lt;= target &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [1, -2, 3, 5, 7, 9], target = 7</p><p><strong>Output</strong>: [[-2, 1, 3, 5]]</p><p><strong>Explanation</strong>:</p><p>nums[1] + nums[0] + nums[2] + nums[3] = 7</p>",
+      "<p><strong>Input</strong>: nums = [7, -7, 1, 2, 14, 3], target = 9</p><p><strong>Output</strong>: []</p><p><strong>Explanation</strong>:</p><p>No quadruplets are present which add upto 9</p>"
+    ]
+  },
+  "a2z-36": {
+    "description": "<p>Given an array <strong>nums</strong> consisting of only 0, 1, or 2. Sort the array in non-decreasing order. </p><p><br></p><p>The sorting must be done in-place, without making a copy of the original array.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>nums consists of 0, 1 and 2 only.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [1, 0, 2, 1, 0]</p><p><strong>Output</strong>: [0, 0, 1, 1, 2]</p><p><strong>Explanation</strong>: </p><p>The nums array in sorted order has 2 zeroes, 2 ones and 1 two</p>",
+      "<p><strong>Input</strong>: nums = [0, 0, 1, 1, 1]</p><p><strong>Output</strong>: [0, 0, 1, 1, 1]</p><p><strong>Explanation</strong>: </p><p>The nums array in sorted order has 2 zeroes, 3 ones and zero twos</p>"
+    ]
+  },
+  "a2z-29": {
+    "description": "<p>Given an integer array <strong>nums</strong>, find the subarray with the largest sum and return the sum of the elements present in that subarray.</p><p><br></p><p>A subarray is a contiguous non-empty sequence of elements within an array.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [2, 3, 5, -2, 7, -4]</p><p><strong>Output</strong>: 15</p><p><strong>Explanation</strong>: </p><p>The subarray from index 0 to index 4 has the largest sum = 15</p>",
+      "<p><strong>Input</strong>: nums = [-2, -3, -7, -2, -10, -4]</p><p><strong>Output</strong>: -2</p><p><strong>Explanation</strong>: </p><p>The element on index 0 or index 3 make up the largest sum when taken as a subarray</p>"
+    ]
+  },
+  "a2z-31": {
+    "description": "<p>A permutation of an array of integers is an arrangement of its members into a sequence or linear order.</p><p><br></p><p>For example, for arr = [1,2,3], the following are all the permutations of arr:</p><p>[1,2,3], [1,3,2], [2,1,3], [2,3,1], [3,1,2], [3,2,1].</p><p><br></p><p>The next permutation of an array of integers is the next lexicographically greater permutation of its integers.</p><p>More formally, if all the permutations of the array are sorted in lexicographical order, then the next permutation of that array is the permutation that follows it in the sorted order.</p><p><br></p><p>If such arrangement is not possible (i.e., the array is the last permutation), then rearrange it to the lowest possible order (i.e., sorted in ascending order).</p><p><br></p><p>You must rearrange the numbers in-place and use only constant extra memory.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 100</li><li>0 &lt;= nums[i] &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> nums = [1,2,3]</p><p><strong>Output:</strong> [1,3,2]</p><p><strong>Explanation:</strong> </p><p>The next permutation of [1,2,3] is [1,3,2].</p>",
+      "<p><strong>Input:</strong> nums = [3,2,1]</p><p><strong>Output:</strong> [1,2,3]</p><p><strong>Explanation: </strong></p><p>[3,2,1] is the last permutation. So we return the first: [1,2,3].</p>"
+    ]
+  },
+  "a2z-23": {
+    "description": "<p>Given an <strong>integer </strong>array <strong>nums </strong>of size <strong><em>n</em></strong>. Return <strong>all </strong>elements which <strong>appear more than</strong> <strong>n/3</strong> times in the array. The output can be returned in <strong>any </strong>order.</p>",
+    "constraints": "<ul><li>n == nums.length.</li><li>2 &lt;= n &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [1, 2, 1, 1, 3, 2]</p><p><strong>Output</strong>: [1]</p><p><strong>Explanation</strong>: </p><p>Here, n / 3 = 6 / 3 = 2.</p><p>Therefore the elements appearing 3 or more times is : [1]</p>",
+      "<p><strong>Input</strong>: nums = [1, 2, 1, 1, 3, 2, 2]</p><p><strong>Output</strong>: [1, 2]</p><p><strong>Explanation</strong>: </p><p>Here, n / 3 = 7 / 3 = 2.</p><p>Therefore the elements appearing 3 or more times is : [1, 2]</p>"
+    ]
+  },
+  "a2z-21": {
+    "description": "<p>Given an integer array <strong>nums </strong>of size <strong>n</strong> containing values from <strong>[1, n]</strong> and <strong>each </strong>value appears <strong>exactly </strong>once in the array, except for <strong>A</strong>, which appears <strong>twice </strong>and <strong>B</strong> which is <strong>missing</strong>.</p><p><br></p><p>Return the values <strong>A </strong>and <strong>B</strong>, as an array of size 2, where<strong> A</strong> appears in the <strong>0-th</strong> index and <strong>B </strong>in the <strong>1st</strong> index.</p><p><br></p><p><strong>Note: </strong>You are not allowed to modify the original array.</p>",
+    "constraints": "<ul><li>n == nums.length</li><li>1 &lt;= n &lt;= 10<sup>5</sup></li><li>n - 2 elements in nums appear exactly once and are valued between [1, n].</li><li>1 element in nums appears twice, and is valued between [1, n].</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [3, 5, 4, 1, 1]</p><p><strong>Output</strong>: [1, 2]</p><p><strong>Explanation</strong>: </p><p>1 appears two times in the array and 2 is missing from nums</p>",
+      "<p><strong>Input</strong>: nums = [1, 2, 3, 6, 7, 5, 7]</p><p><strong>Output</strong>: [7, 4]</p><p><strong>Explanation</strong>: </p><p>7 appears two times in the array and 4 is missing from nums.</p>"
+    ]
+  },
+  "a2z-20": {
+    "description": "<p>Given an integer array <strong>nums</strong>. Return the <strong>number </strong>of <strong>inversions </strong>in the array.</p><p><br></p><p>Two elements <strong>a[i]</strong> and <strong>a[j] </strong>form an <strong>inversion </strong>if <strong>a[i] &gt; a[j]</strong> and <strong>i &lt; j</strong>.</p><p><br></p><ul><li>It indicates how <strong>close </strong>an array is to being <strong>sorted</strong>.</li></ul><p><br></p><ul><li>A <strong>sorted </strong>array has an inversion count of <strong>0</strong>.</li></ul><p><br></p><ul><li>An array <strong>sorted </strong>in <strong>descending </strong>order has <strong>maximum </strong>inversion.</li></ul>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>-10<sup>5</sup> &lt;= nums[i] &lt;= 10<sup>5</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [2, 3, 7, 1, 3, 5]</p><p><strong>Output</strong>: 5</p><p><strong>Explanation</strong>: </p><p>The responsible indexes are:</p><p>nums[0], nums[3], values: 2 &gt; 1 &amp; indexes: 0 &lt; 3</p><p>nums[1], nums[3], values: 3 &gt; 1 &amp; indexes: 1 &lt; 3</p><p>nums[2], nums[3], values: 7 &gt; 1 &amp; indexes: 2 &lt; 3</p><p>nums[2], nums[4], values: 7 &gt; 3 &amp; indexes: 2 &lt; 4</p><p>nums[2], nums[5], values: 7 &gt; 5 &amp; indexes: 2 &lt; 5</p>",
+      "<p><strong>Input</strong>: nums = [-10, -5, 6, 11, 15, 17]</p><p><strong>Output</strong>: 0</p><p><strong>Explanation</strong>:</p><p>nums is sorted, hence no inversions present.</p>"
+    ]
+  },
+  "a2z-26": {
+    "description": "<p>Given an integer array <strong>nums</strong>. Return the <strong>number </strong>of<strong> reverse pairs</strong> in the array.</p><p><br></p><p>An index pair<strong> (i, j) </strong>is called a <strong>reverse </strong>pair if:</p><p><br></p><ul><li>0 &lt;= i &lt; j &lt; nums.length</li></ul><p><br></p><ul><li>nums[i] &gt; 2 * nums[j]</li></ul>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 5 * 10<sup>4</sup></li><li>-2<sup>31</sup> &lt;= nums[i] &lt;= 2<sup>31</sup> - 1</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [6, 4, 1, 2, 7]</p><p><strong>Output</strong>: 3</p><p><strong>Explanation</strong>: </p><p>The reverse pairs are:</p><p>(0, 2) : nums[0] = 6, nums[2] = 1, 6 &gt; 2 * 1</p><p>(0, 3) : nums[0] = 6, nums[3] = 2, 6 &gt; 2 * 2</p><p>(1, 2) : nums[1] = 4, nums[2] = 1, 4 &gt; 2 * 1</p>",
+      "<p><strong>Input</strong>: nums = [5, 4, 4, 3, 3]</p><p><strong>Output</strong>: 0</p><p><strong>Explanation</strong>: </p><p>No pairs satisfy both the conditons.</p>"
+    ]
+  },
+  "a2z-24": {
+    "description": "<p>Given an integer array <strong>nums</strong>. Find the <strong>subarray </strong>with the <strong>largest product</strong>, and return the <strong>product </strong>of the elements present in that <strong>subarray</strong>.</p><p><br></p><p>A <strong>subarray </strong>is a <strong>contiguous </strong>non-empty <strong>sequence </strong>of elements within an array.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>4</sup></li><li>-10 &lt;= nums[i] &lt;= 10</li><li>-10<sup>9</sup> &lt;= product of any prefix or suffix of nums &lt;= 10<sup>9</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [4, 5, 3, 7, 1, 2]</p><p><strong>Output</strong>: 840</p><p><strong>Explanation</strong>: </p><p>The largest product is given by the whole array itself</p>",
+      "<p><strong>Input</strong>: nums = [-5, 0, -2]</p><p><strong>Output</strong>: 0</p><p><strong>Explanation</strong>: </p><p>The largest product is achieved with the following subarrays [0], [-5, 0], [0, -2], [-5, 0, -2].</p>"
+    ]
+  },
+  "a2z-25": {
+    "description": "<p>Given two integer arrays <strong>nums1 </strong>and <strong>nums2</strong>. Both arrays are sorted in <strong>non-decreasing</strong> order.</p><p><br></p><p><strong>Merge</strong> <strong>both </strong>the arrays into a <strong>single </strong>array <strong>sorted </strong>in <strong>non-decreasing</strong> order.</p><p><br></p><ul><li>The <strong>final </strong>sorted array should be stored inside the array <strong>nums1 </strong>and it should be done in-place.</li></ul><p><br></p><ul><li><strong>nums1 </strong>has a length of<strong> m + n</strong>, where the first <strong>m</strong> elements denote the elements of <strong>nums1</strong> and rest are <strong>0s</strong>.</li></ul><p><br></p><ul><li><strong>nums2 </strong>has a length of <strong>n.</strong></li></ul>",
+    "constraints": "<ul><li>n == nums2.length.</li><li>m + n == nums1.length.</li><li>0 &lt;= n, m &lt;= 1000</li><li>-10<sup>4</sup> &lt;= nums1[i], nums2[i] &lt;= 10<sup>4</sup></li><li>Both nums1 and nums2 are sorted in non-decreasing order.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums1 = [-5, -2, 4, 5, 0, 0, 0], nums2 = [-3, 1, 8]</p><p><strong>Output</strong>: [-5, -3, -2, 1, 4, 5, 8]</p><p><strong>Explanation</strong>:</p><p>The merged array is: [-5, -3, -2, 1, 4, 5, 8], where [-5, -2, 4, 5] are from nums1 and [-3, 1, 8] are from nums2</p>",
+      "<p><strong>Input</strong>: nums1 = [0, 2, 7, 8, 0, 0, 0], nums2 = [-7, -3, -1]</p><p><strong>Output</strong>: [-7, -3, -1, 0, 2, 7, 8]</p><p><strong>Explanation</strong>:</p><p>The merged array is: [-7, -3, -1, 0, 2, 7, 8], where [0, 2, 7, 8] are from nums1 and [-7, -3, -1] are from nums2</p>"
+    ]
+  }
+}

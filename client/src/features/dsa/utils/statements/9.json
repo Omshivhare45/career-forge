@@ -1,0 +1,114 @@
+{
+  "a2z-541": {
+    "description": "<p>Consider a scenario where a teacher wants to distribute cookies to students, with each student receiving at most one cookie.</p><p><br></p><p>Given two arrays, <strong>student </strong>and <strong>cookie</strong>, the i<sup>th</sup> value in the Student array describes the minimum size of cookie that the ith student can be assigned. The j<sup>th</sup> value in the Cookie array represents the size of the j<sup>th</sup> cookie. If <strong>Cookie[j] &gt;= Student[i]</strong>, the j<sup>th</sup> cookie can be assigned to the i<sup>th</sup> student. </p><p><strong>Maximize</strong> the number of students assigned with cookies and output the maximum number.</p>",
+    "constraints": "<ul><li>1 &lt;= student.length &lt;= 3*10<sup>4</sup></li><li>0 &lt;= cookie.length &lt;= 3*10<sup>4</sup></li><li>1 &lt;= student[i] , cookie[j] &lt;= 2<sup>31</sup> - 1</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> student = [1, 2, 3] , cookie = [1, 1]</p><p><strong>Output :</strong>1</p><p><strong>Explanation :</strong> You have 3 students and 2 cookies.</p><p>The minimum size of cookies required for students are 1 , 2 ,3.</p><p>You have 2 cookies both of size 1, So you can assign the cookie only to student having minimum cookie size 1.</p><p>So your answer is 1.</p>",
+      "<p><strong>Input :</strong> student = [1, 2] , cookie = [1, 2, 3]</p><p><strong>Output :</strong> 2</p><p><strong>Explanation :</strong> You have 2 students and 3 cookies.</p><p>The minimum size of cookies required for students are 1 , 2.</p><p>You have 3 cookies and their sizes are big enough to assign cookies to all students.</p><p>So your answer is 2.</p>"
+    ]
+  },
+  "a2z-543": {
+    "description": "<p>Each lemonade at a booth sells for $5. Consumers are lining up to place individual orders, following the billing order. Every consumer will purchase a single lemonade and may pay with a $5, $10, or $20 bill. Each customer must receive the appropriate change so that the net transaction is $5. Initially, there is no change available.</p><p><br></p><p>Determine if it is possible to provide the correct change to every customer. Return <strong>true</strong> if the correct change can be given to every customer, and <strong>false</strong> otherwise.</p><p><br></p><p>Given an integer array bills, where bills[i] is the bill the ith customer pays, return true if the correct change can be given to every customer, and false otherwise.</p>",
+    "constraints": "<ul><li>1 &lt;= bills.length &lt;= 10<sup>5</sup></li><li>bills[i] = {5 , 10 , 20}</li></ul>",
+    "examples": [
+      "<p><strong>Input : </strong>bills =<strong> </strong>[5, 5, 10, 5, 20]</p><p><br></p><p><strong>Output :</strong> true</p><p><br></p><p><strong>Explanation :</strong> Initially we have $0 available for change.</p><p>From first two customers, we will collect two $5 bills in order. After the first two customers we have two $5 bills available with us for change.</p><p>From the third customer , we collect bill of $10 and give back $5. After third customer we have one $5 and one $10 bill available with us for change.</p><p>From fourth customer , we collect $5 bill. After fourth customer we have two $5 and one $10 bills available with us for change if required.</p><p>From fifth customer , we collect bill of $20 and give back $15 (one $10 + one $5 bill).</p><p>Since all the customers did receive the change correctly , so we return true.</p>",
+      "<p><strong>Input :</strong> bills = [5, 5, 10, 10, 20]</p><p><br></p><p><strong>Output :</strong> false</p><p><br></p><p><strong>Explanation :</strong> From first two customers, we will collect two $5 bills in order. After the first two customers we have two $5 bills available with us for change.</p><p>From third customer , we collect $10 and give back $5. After the third customer we have one $5 and one $10 bill available with us for change.</p><p>From fourth customer , we collect $10 and give back $5. After the fourth customer we have two $10 bill available with us for change.</p><p>From fifth customer , we collect $20 , we cannot give the $15 change as we have two $10 bills.</p><p>Since all the customers did not receive the change correctly , the we return false.</p>"
+    ]
+  },
+  "a2z-489": {
+    "description": "<p>You have n items; the i-th item has value val[i] and weight wt[i].</p><p>A knapsack can carry at most capacity units of weight.</p><p><br></p><p>You may take any fraction of an item (i.e. split items).</p><p>Return the maximum total value that can be placed in the knapsack, rounded to exactly 6 decimal places.</p>",
+    "constraints": "<ul><li>1 ≤ n = val.length = wt.length ≤ 10<sup>5</sup></li><li>1 ≤ capacity ≤ 10<sup>9</sup></li><li>1 ≤ val[i], wt[i] ≤ 10 000</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong>&nbsp;val = [60,100,120],&nbsp;wt = [10,20,30],&nbsp;capacity = 50</p><p><strong>Output: </strong>240.000000</p><p><strong>Explanation:</strong></p><p>&nbsp;• Take item 0&nbsp;(w=10, v=60)</p><p>&nbsp;• Take item 1&nbsp;(w=20, v=100)</p><p>&nbsp;• Take 2⁄3 of item 2 (w=20, v=80)</p><p>Total value = 60 + 100 + 80 = 240</p>",
+      "<p><strong>Input:</strong>&nbsp;val = [60,100],&nbsp;wt = [10,20],&nbsp;capacity = 50</p><p><strong>Output:</strong> 160.000000</p><p><strong>Explanation:</strong> Both items fit entirely (total weight 30 ≤ 50).</p>"
+    ]
+  },
+  "a2z-542": {
+    "description": "<p>Given an array of integers nums, each element in the array represents the maximum jump length at that position. Initially starting at the first index of the array, determine if it is possible to <strong>reach</strong> the last index. Return <strong>true</strong> if the last index can be reached, otherwise return <strong>false</strong>.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>4</sup></li><li>0 &lt;= nums[i] &lt;= 10<sup>5</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> [2, 3, 1, 1, 4]</p><p><br></p><p><strong>Output :</strong> true</p><p><br></p><p><strong>Explanation :</strong> We can simply take Jump of 1 step at each index to reach the last index.</p>",
+      "<p><strong>Input :</strong> [3, 2, 1, 0, 4]</p><p><br></p><p><strong>Output :</strong> false</p><p><br></p><p><strong>Explanation :</strong> No matter how you make jumps you will always reach the third index (0 base) of the array.</p><p>The maximum jump of index three is 0, So you can never reach the last index of array.</p>"
+    ]
+  },
+  "a2z-551": {
+    "description": "<p>A software engineer is tasked with using the shortest job first <strong>(SJF)</strong> policy to calculate the average waiting time for each process. The shortest job first also known as shortest job next <strong>(SJN)</strong> scheduling policy selects the waiting process with the least execution time to run next.</p><p><br></p><p>You are given an array of integers <strong>bt </strong>of size <strong>n</strong> representing the <strong>burst times (execution times) </strong>of n processes.</p><p><br></p><p>Your task is to calculate the average waiting time for all processes when scheduled using the SJF policy. The waiting time of a process is the total time a process has to wait before its execution starts, which is the sum of burst times of all previously executed processes.</p><p><br></p><p>Return the <strong>floor </strong>of the average waiting time,<strong> i.e., the largest whole number less than or equal to the actual average.</strong></p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 10<sup>5</sup></li><li>1 &lt;= bt[i] &lt;= 10<sup>5</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> bt = [4, 1, 3, 7, 2]</p><p><strong>Output :</strong> 4</p><p><strong>Explanation :</strong> The total waiting time is 20.</p><p>So the average waiting time will be 20/5 =&gt; 4.</p>",
+      "<p><strong>Input :</strong> bt = [1, 2, 3, 4]</p><p><strong>Output :</strong> 2</p><p><strong>Explanation :</strong> The total waiting time is 10.</p><p>So the average waiting time will be 10/4 =&gt; 2.</p>"
+    ]
+  },
+  "a2z-547": {
+    "description": "<p>Given an 2D array Jobs of size Nx3, where Jobs[i][0] represents JobID , Jobs[i][1] represents Deadline , Jobs[i][2] represents Profit associated with that job. Each Job takes 1 unit of time to complete and only one job can be scheduled at a time.</p><p><br></p><p>The profit associated with a job is earned only if it is completed by its deadline. Find the number of <strong>jobs</strong> and <strong>maximum profit</strong>.</p>",
+    "constraints": "<ul><li>1 &lt;= N &lt;= 10<sup>4</sup></li><li>1 &lt;= Deadline &lt;= N</li><li>1 &lt;= Profit &lt;= 500</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong> : Jobs = [ [1, 4, 20] , [2, 1, 10] , [3, 1, 40] , [4, 1, 30] ]</p><p><strong>Output</strong> : 2 60</p><p><strong>Explanation</strong> : Job with JobID 3 can be performed at time t=1 giving a profit of 40.</p><p>Job with JobID 1 can be performed at time t=2 giving a profit of 20.</p><p>No more jobs can be scheduled, So total Profit = 40 + 20 =&gt; 60.</p><p>Total number of jobs completed are two, JobID 1, JobID 3.</p><p>So answer is 2 60.</p>",
+      "<p><strong>Input</strong> : Jobs = [ [1, 2, 100] , [2, 1, 19] , [3, 2, 27] , [4, 1, 25] , [5, 1, 15] ]</p><p><strong>Output</strong> : 2 127</p><p><strong>Explanation</strong> : Job with JobID 1 can be performed at time time t=1 giving a profit of 100.</p><p>Job with JobID 3 can be performed at time t=2 giving a profit of 27.</p><p>No more jobs can be scheduled, So total Profit = 100 + 27 =&gt; 127.</p><p>Total number of jobs completed are two, JobID 1, JobID 3.</p><p>So answer is 2 127.</p>"
+    ]
+  },
+  "a2z-549": {
+    "description": "<p>Given one meeting room and N meetings represented by two arrays, start and end, where start[i] represents the start time of the ith meeting and end[i] represents the end time of the ith meeting, determine the <strong>maximum </strong>number of meetings that can be accommodated in the meeting room if only one meeting can be held at a time. A meeting starting at the same time another meeting ends is considered overlapping.</p>",
+    "constraints": "<ul><li>1 &lt;= N &lt;= 10<sup>5</sup></li><li>0 &lt;= start[i] &lt; end[i] &lt;= 10<sup>5</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> Start = [1, 3, 0, 5, 8, 5]&nbsp;,&nbsp;End = [2, 4, 6, 7, 9, 9]</p><p><strong>Output :</strong> 4</p><p><strong>Explanation :</strong> The meetings that can be accommodated in meeting room are (1,2) , (3,4) , (5,7) , (8,9).</p>",
+      "<p><strong>Input :</strong> Start = [10, 12, 20]&nbsp;,&nbsp;End = [20, 25, 30]</p><p><strong>Output :</strong> 1</p><p><strong>Explanation :</strong> Given the start and end time, only one meeting can be held in meeting room.</p>"
+    ]
+  },
+  "a2z-550": {
+    "description": "<p>Given an array of N intervals in the form of (start[i], end[i]), where start[i] is the starting point of the interval and end[i] is the ending point of the interval, return the <strong>minimum</strong> number of intervals that need to be removed to make the remaining intervals <strong>non-overlapping</strong>.</p><p><br></p><p><strong style=\"color: rgb(209, 213, 219); background-color: rgb(24, 24, 24);\">Note: </strong></p><p><span style=\"color: rgb(209, 213, 219); background-color: rgb(24, 24, 24);\">Intervals which only touch at a point are also considered as non-overlapping. For example, [1, 3] and [3, 4] are non-overlapping.</span></p>",
+    "constraints": "<ul><li>1 &lt;= Intervals.length &lt;= 10<sup>5</sup></li><li>0 &lt;= start[i] &lt; end[i] &lt;= 10<sup>5</sup></li><li>Intervals[i].length = 2</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> Intervals = [ [1, 2] , [2, 3] , [3, 4] ,[1, 3] ]</p><p><br></p><p><strong>Output :</strong> 1</p><p><br></p><p><strong>Explanation :</strong> You can remove the interval [1, 3] to make the remaining interval non overlapping.</p>",
+      "<p><strong>Input :</strong> Intervals = [ [1, 3] , [1, 4] , [3, 5] , [3, 4] , [4, 5] ]</p><p><br></p><p><strong>Output :</strong> 2</p><p><br></p><p><strong>Explanation :</strong> You can remove the intervals [1, 4] and [3, 5] and the remaining intervals becomes non overlapping.</p>"
+    ]
+  },
+  "a2z-546": {
+    "description": "<p>Given a 2D array Intervals, where Intervals[i] = [start[i], end[i]] represents the start and end of the ith interval, the array represents non-overlapping intervals sorted in ascending order by start[i].&nbsp;</p><p><br></p><p>Given another array newInterval, where newInterval = [start, end] represents the start and end of another interval, merge newInterval into Intervals such that Intervals remain non-overlapping and sorted in ascending order by start[i].</p><p><br></p><p>Return <strong>Intervals</strong> after the insertion of <strong>newInterval</strong>.</p>",
+    "constraints": "<ul><li>0 &lt;= Intervals.length &lt;= 10<sup>5</sup></li><li>0 &lt;= start[i] &lt; end[i] &lt;= 10<sup>7</sup></li><li>0 &lt;= start &lt; end &lt;= 10<sup>7</sup></li><li>Intervals[i].length = 2</li><li>newInterval.length = 2</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> Intervals = [ [1, 3] , [6, 9] ] , newInterval = [2, 5]</p><p><br></p><p><strong>Output :</strong> [ [1, 5] , [6, 9] ]</p><p><br></p><p><strong>Explanation :</strong> After inserting the newInterval the Intervals array becomes [ [1, 3] , [2, 5] , [6, 9] ].</p><p>So to make them non overlapping we can merge the intervals [1, 3] and [2, 5].</p><p>So the Intervals array is [ [1, 5] , [6, 9] ].</p>",
+      "<p><strong>Input :</strong> Intervals = [ [1, 2] , [3, 5] , [6, 7] , [8,10] ] , newInterval = [4, 8]</p><p><br></p><p><strong>Output :</strong> [ [1, 2] , [3, 10] ]</p><p><br></p><p><strong>Explanation :</strong> The Intervals array after inserting newInterval is [ [1, 2] , [3, 5] , [4, 8] , [6, 7] , [8, 10] ].</p><p>We merge the required intervals to make it non overlapping.</p><p>So final array is [ [1, 2] , [3, 10] ].</p>"
+    ]
+  },
+  "a2z-712": {
+    "description": "<p>You are given an array intervals where intervals[i] = [startᵢ, endᵢ] represents the inclusive interval startᵢ ≤ x ≤ endᵢ.</p><p><br></p><p>Your task is to merge every pair of intervals that overlap and return all the non-overlapping intervals that completely cover the same ranges as the original array.</p><p>Two intervals overlap if they share at least one common point (i.e. start₂ ≤ end₁ and start₁ ≤ end₂).</p><p><br></p><p>Return the merged intervals in any order.</p>",
+    "constraints": "<ul><li>1 ≤ intervals.length ≤ 10⁴</li><li>intervals[i].length == 2</li><li>0 ≤ startᵢ ≤ endᵢ ≤ 10⁴</li></ul>",
+    "examples": [
+      "<p><strong>Input:&nbsp;</strong>intervals = [[1,3],[2,6],[8,10],[15,18]]</p><p><strong>Output:</strong> [[1,6],[8,10],[15,18]]</p><p><strong>Explanation: </strong>[1,3] and [2,6] overlap --&gt; merge to [1,6].</p>",
+      "<p><strong>Input:</strong>&nbsp;intervals = [[1,4],[4,5]]</p><p><strong>Output:</strong> [[1,5]]</p><p><strong>Explanation:</strong> Because the end of [1,4] equals the start of [4,5], they are considered overlapping.</p>"
+    ]
+  },
+  "a2z-548": {
+    "description": "<p>Given the arrival and departure times of all trains reaching a particular railway station, determine the <strong>minimum</strong> number of platforms required so that no train is kept waiting. Consider all trains arrive and depart on the same day.</p><p><br></p><p>In any particular instance, the same platform cannot be used for both the departure of one train and the arrival of another train, necessitating the use of different platforms in such cases.</p><p><br></p><p><strong>Note:</strong> Time intervals are in the minutes , <strong>Leading zeros for minutes less than 1000 are optional (e.g., 0900 is the same as 900).</strong></p>",
+    "constraints": "<ul><li>1 &lt;= N &lt;= 10<sup>5</sup></li><li>0000 &lt;= Arrival[i] &lt;= Departure[i] &lt;= 2359</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> Arrival = [900, 940, 950, 1100, 1500, 1800] , Departure = [910, 1200, 1120, 1130, 1900, 2000]</p><p><strong>Output :</strong> 3</p><p><strong>Explanation :</strong> The first , second , fifth number train can use the platform 1.</p><ul><li>The third and sixth train can use the platform 2.</li><li>The fourth train will use platform 3.</li><li>So total we need 3 different platforms for the railway station so that no train is kept waiting.</li></ul>",
+      "<p><strong>Input :</strong> Arrival = [900, 1100, 1235] , Departure = [1000, 1200, 1240]</p><p><strong>Output :</strong> 1</p><p><strong>Explanation :</strong> All the three trains can use the platform 1.</p><ul><li>So we required only 1 platform.</li></ul>"
+    ]
+  },
+  "a2z-545": {
+    "description": "<p>Find the validity of an input string <strong>s</strong> that only contains the letters '(', ')' and '*'.</p><p><br></p><p>A string entered is legitimate if</p><ul><li>Any left parenthesis '(' must have a corresponding right parenthesis ')'.</li><li>Any right parenthesis ')' must have a corresponding left parenthesis '('.</li><li>Left parenthesis '(' must go before the corresponding right parenthesis ')'.</li><li>'*' could be treated as a single right parenthesis ')' or a single left parenthesis '(' or an empty string \"\".</li></ul>",
+    "constraints": "<ul><li>1 &lt;= s.length &lt;= 10<sup>4</sup></li><li>s consist of only '(', ')', '*'.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = (*))</p><p><strong>Output :</strong> true</p><p><strong>Explanation :</strong> The * can be replaced by an opening '(' bracket. The string after replacing the * mark is \"(())\" and is a valid string.</p>",
+      "<p><strong>Input :</strong> s = *(()</p><p><strong>Output :</strong> false</p><p><strong>Explanation :</strong> The * replaced with any bracket does not form a valid string.</p>"
+    ]
+  },
+  "a2z-544": {
+    "description": "<p>A line of <strong>N</strong> kids is standing there. The rating values listed in the integer array <strong>ratings</strong> are assigned to each kid.</p><p><br></p><p>These kids are receiving candy, according to the following criteria:</p><p><br></p><ul><li>There must be at least one candy for every child.</li></ul><p><br></p><ul><li>Kids whose scores are higher than their neighbours receive more candies than their neighbours.</li></ul><p><br></p><p>Return the <strong>minimum</strong> number of candies needed to distribute among children.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 5 × 10<sup>4</sup></li><li>0 &lt;= ratings[i] &lt;= 10<sup>5</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> ratings = [1, 0, 5]</p><p><br></p><p><strong>Output :</strong> 5</p><p><br></p><p><strong>Explanation :</strong> The distribution of candies will be 2 , 1 , 2 to first , second , third child respectively.</p>",
+      "<p><strong>Input :</strong> ratings = [1, 2, 2]</p><p><br></p><p><strong>Output :</strong> 4</p><p><br></p><p><strong>Explanation :</strong> The distribution of candies will be 1 , 2 , 1 to first , second , third child respectively.</p><p>The third gets only 1 candy because it satisfy above two criteria.</p>"
+    ]
+  },
+  "a2z-595": {
+    "description": "<p>You are given a 0-indexed array nums of length n representing your maximum jump capability from each index.</p><p><br></p><p>You start at index 0. Each element nums[i] represents the maximum number of steps you can jump forward from index i.</p><p><br></p><p>Your goal is to reach the last index of the array <strong>(nums[n - 1]) </strong>using the minimum number of jumps.</p><p><br></p><p>Return the minimum number of jumps required to reach the last index.</p><p><br></p><p>You can assume that it is always possible to reach the last index.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10⁴</li><li>0 &lt;= nums[i] &lt;= 1000</li><li>It is guaranteed that you can reach the last index.</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> nums = [2,3,1,1,4]</p><p><strong>Output:</strong> 2</p><p><strong>Explanation: </strong></p><p>Jump from index 0 → 1 → 4 (2 jumps).</p>",
+      "<p><strong>Input:</strong> nums = [2,3,0,1,4]</p><p><strong>Output: </strong>2</p><p><strong>Explanation:</strong> </p><p>Jump from index 0 → 1 → 4.</p>"
+    ]
+  }
+}

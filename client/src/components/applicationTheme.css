@@ -1,7 +1,7 @@
 /* Landing-derived refinements, scoped to the internal application shell. */
-.careerforge-app { --bg-main: var(--land-bg-alt); font-family: Arial, Helvetica, sans-serif; }
+.careerforge-app { --bg-main: var(--land-bg-alt); font-family: var(--font-display); }
 .careerforge-app[data-app-theme] {
-  --land-bg-alt: #f2f0ed;
+  --land-bg-alt: var(--paper);
   --land-bg: #fcfbf9;
   --bg-card: #ffffff;
   --bg-sub: #eae7e3;
@@ -10,7 +10,7 @@
   --land-text: #24221f;
   --land-nav: #554f49;
   --text-muted: #635c54;
-  --brand-green: #9c410e;
+  --brand-green: #a43b18;
   --brand-green-hover: #79320d;
   --brand-green-light: #ece2d7;
   --dashboard-on-accent: #fffaf3;
@@ -24,18 +24,18 @@
   color-scheme: light;
 }
 .careerforge-app[data-app-theme="dark"] {
-  --land-bg-alt: #000000;
-  --land-bg: #0c0c0d;
-  --bg-card: #141414;
+  --land-bg-alt: #101011;
+  --land-bg: #151516;
+  --bg-card: #1b1b1c;
   --bg-sub: #201f1d;
   --border: #353330;
   --border-light: #302f2c;
   --land-text: #faf7f1;
   --land-nav: #d0cbc3;
   --text-muted: #b5afa6;
-  --brand-green: #ff883e;
+  --brand-green: var(--ember-bright);
   --brand-green-hover: #ffab75;
-  --brand-green-light: #321e13;
+  --brand-green-light: #36231d;
   --dashboard-on-accent: #251c15;
   --shadow-soft: 0 4px 14px rgb(0 0 0 / 15%);
   --shadow-bubbly: 0 6px 18px rgb(0 0 0 / 22%);
@@ -76,7 +76,7 @@
 }
 
 .careerforge-app[data-app-theme] .app-browse { position: relative; }
-.dashboard-content { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+.dashboard-content { font-family: var(--font-sans); }
 .dashboard-content :is(h1, h2, h3) { font-family: inherit; }
 .dashboard-content .dashboard-title {
   font-size: clamp(2.15rem, 4.2vw, 3.6rem);
@@ -98,7 +98,7 @@
   color: var(--brand-green);
 }
 
-.careerforge-app :is(h1,h2,h3,h4) { font-family: Arial, Helvetica, sans-serif; }
+.careerforge-app :is(h1,h2,h3,h4) { font-family: var(--font-display); }
 .careerforge-app .app-browse h1 { letter-spacing: -.05em; line-height: 1.12; }
 .careerforge-app .app-wordmark { letter-spacing: -.055em; }
 .careerforge-app .app-navigation { border-top: 1px solid var(--border); }
@@ -114,3 +114,41 @@
 .admin-role { margin-top: 1rem; }
 .admin-role div { display: flex; justify-content: space-between; text-transform: capitalize; font-size: .9rem; }
 .admin-role progress { width: 100%; height: .45rem; accent-color: var(--primary); }
+
+/* Consistent surfaces and hierarchy for browse, administration, and workspaces. */
+.careerforge-app {font-family:var(--font-sans)}
+.careerforge-app .app-wordmark {font-family:var(--font-display);letter-spacing:-.065em}
+.careerforge-app .app-navigation {padding-block:1rem}
+.careerforge-app .app-navigation a {
+  min-height:42px;
+  border-radius:7px;
+  font-weight:550;
+}
+.careerforge-app .app-navigation a[aria-current=page] {
+  background:var(--brand-green-light);
+  box-shadow:inset 3px 0 var(--primary);
+}
+.careerforge-app .app-browse {
+  background:
+    radial-gradient(ellipse 60vw 19rem at 92% 0%,color-mix(in srgb,var(--brand-green) 7%,transparent),transparent),
+    var(--bg-main);
+}
+.careerforge-app .app-browse :is(h1,h2) {text-wrap:balance}
+.careerforge-app .app-browse h1 {font-weight:650}
+.careerforge-app .app-browse .card,
+.careerforge-app .admin-metric {
+  border-radius:12px;
+  box-shadow:none;
+  border:1px solid var(--border);
+}
+.careerforge-app .admin-metric {
+  border-top:2px solid var(--primary);
+}
+.careerforge-app .app-browse table {font-variant-numeric:tabular-nums}
+.careerforge-app .app-browse th {font-family:var(--font-sans);font-weight:650}
+.careerforge-app .app-browse tbody tr:hover {background-color:color-mix(in srgb,var(--primary) 5%,transparent)}
+.careerforge-app .dashboard-title {font-family:var(--font-display);letter-spacing:-.065em}
+.careerforge-app .dashboard-content .dashboard-section-title {font-family:var(--font-display)}
+.careerforge-app .pathway-card {border-radius:14px}
+.careerforge-app [aria-label="Code workspace"] {border-inline-start:1px solid var(--border)}
+.careerforge-app [aria-label="Sheet test cases"] button[aria-pressed=true] {background:var(--brand-green-light);color:var(--primary);border-color:var(--primary)}

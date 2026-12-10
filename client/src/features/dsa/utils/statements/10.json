@@ -1,0 +1,90 @@
+{
+  "a2z-922": {
+    "description": "<p>Given N cards arranged in a row, each card has an associated score denoted by the cardScore array. </p><p>Choose exactly k cards. In each step, a card can be chosen either from the beginning or the end of the row. </p><p>The score is the sum of the scores of the chosen cards.</p><p><br></p><p>Return the <strong>maximum score</strong> that can be obtained.</p>",
+    "constraints": "<ul><li>1 &lt;= cardScore.length &lt;= 10<sup>5</sup></li><li>1 &lt;= cardScore[i] &lt;=10<sup>4</sup></li><li>1 &lt;= k &lt;= cardScore.length</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> cardScore = [1, 2, 3, 4, 5, 6] , k = 3</p><p><strong>Output :</strong> 15</p><p><strong>Explanation :</strong> Choosing the rightmost cards will maximize your total score. So optimal cards chosen are the rightmost three cards 4 , 5 , 6.</p><p>Th score is 4 + 5 + 6 =&gt; 15.</p>",
+      "<p><strong>Input :</strong> cardScore = [5, 4, 1, 8, 7, 1, 3 ] , k = 3</p><p><strong>Output :</strong> 12</p><p><strong>Explanation :</strong> In first step we will choose card from beginning with score of 5.</p><p>In second step we will choose the card from beginning again with score of 4.</p><p>In third step we will choose the card from end with score of 3.</p><p>The total score is 5 + 4 + 3 =&gt; 12</p>"
+    ]
+  },
+  "a2z-929": {
+    "description": "<p>Given a string, S. Find the <strong>length</strong> of the longest substring without repeating characters.</p>",
+    "constraints": "<ul><li>1 &lt;= S.length &lt;= 5*10<sup>4</sup></li><li>S contains only English lowercase letters.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> S = \"abcddabac\"</p><p><strong>Output :</strong> 4</p><p><strong>Explanation :</strong> The answer is \"abcd\" , with a length of 4.</p>",
+      "<p><strong>Input :</strong> S = \"aaabbbccc\"</p><p><strong>Output :</strong> 2</p><p><strong>Explanation :</strong> The answers are \"ab\" , \"bc\". Both have maximum length 2.</p>"
+    ]
+  },
+  "a2z-930": {
+    "description": "<p>Given a binary array <strong>nums</strong> and an integer <strong>k</strong>, flip at most k 0's.</p><p>Return the <strong>maximum</strong> number of <strong>consecutive 1's </strong>after performing the flipping operation.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>0 &lt;= nums[i] &lt;= 1</li><li>0 &lt;= k &lt;= nums.length</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0] , k = 3</p><p><strong>Output :</strong> 10</p><p><strong>Explanation :</strong> The maximum number of consecutive 1's are obtained only if we flip the 0's present at position 3, 4, 5 (0 base indexing).</p><p>The array after flipping becomes [1, 1, 1, <u>1</u>, <u>1</u>, <u>1</u>, 1, 1, 1, 1, 0].</p><p>The number of consecutive 1's is 10.</p>",
+      "<p><strong>Input :</strong> nums = [0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1] , k = 3</p><p><strong>Output :</strong> 9</p><p><strong>Explanation :</strong> The underlines 1's are obtained by flipping 0's in the new array.</p><p>[<u>1</u>, <u>1</u>, 1, 1, 1, <u>1</u>, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1].</p><p>The number of consecutive 1's is 9.</p>"
+    ]
+  },
+  "a2z-926": {
+    "description": "<p>There is only one row of fruit trees on the farm, oriented left to right. An integer array called fruits represents the trees, where fruits[i] denotes the kind of fruit produced by the ith tree.</p><p><br></p><p>The goal is to gather as much fruit as possible, adhering to the owner's stringent rules:</p><p><br></p><p>1) There are two baskets available, and each basket can only contain <strong>one</strong> kind of fruit. The quantity of fruit each basket can contain is unlimited.</p><p>2) Start at any tree, but as you proceed to the right, select exactly one fruit from each tree, including the starting tree. One of the baskets must hold the harvested fruits.</p><p>3) Once reaching a tree with fruit that cannot fit into any basket, stop.</p><p><br></p><p>Return the<strong> maximum</strong> number of fruits that can be picked.</p>",
+    "constraints": "<ul><li>1 &lt;= fruits.length &lt;= 10<sup>5</sup></li><li>0 &lt;= fruits[i] &lt; fruits.length</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> fruits = [1, 2, 1]</p><p><strong>Output :</strong> 3</p><p><strong>Explanation :</strong> We will start from first tree.</p><p>The first tree produces the fruit of kind '1' and we will put that in the first basket.</p><p>The second tree produces the fruit of kind '2' and we will put that in the second basket.</p><p>The third tree produces the fruit of kind '1' and we have first basket that is already holding fruit of kind '1'. So we will put it in first basket.</p><p>Hence we were able to collect total of 3 fruits.</p>",
+      "<p><strong>Input :</strong> fruits = [1, 2, 3, 2, 2]</p><p><strong>Output :</strong> 4</p><p><strong>Explanation :</strong> we will start from second tree.</p><p>The first basket contains fruits from second , fourth and fifth.</p><p>The second basket will contain fruit from third tree.</p><p>Hence we collected total of 4 fruits.</p>"
+    ]
+  },
+  "a2z-928": {
+    "description": "<p>Given a string s and an integer k.Find the length of the <strong>longest substring</strong> with at most <strong>k</strong> distinct characters.</p>",
+    "constraints": "<ul><li>1 &lt;= s.length &lt;= 10<sup>5</sup></li><li>1 &lt;= k &lt;= 26</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = \"aababbcaacc\" , k = 2</p><p><strong>Output :</strong> 6</p><p><strong>Explanation :</strong> The longest substring with at most two distinct characters is \"aababb\".</p><p>The length of the string 6.</p>",
+      "<p><strong>Input :</strong> s = \"abcddefg\" , k = 3</p><p><strong>Output :</strong> 4</p><p><strong>Explanation :</strong> The longest substring with at most three distinct characters is \"bcdd\".</p><p>The length of the string 4.</p>"
+    ]
+  },
+  "a2z-927": {
+    "description": "<p>Given an integer k and a string s, any character in the string can be selected and changed to any other uppercase English character. This operation can be performed up to<strong> k </strong>times. After completing these steps, return the <strong>length</strong> of the longest substring that contains the same letter.</p>",
+    "constraints": "<ul><li>1 &lt;= s.length &lt;= 10<sup>5</sup></li><li>0 &lt;= k &lt;= s.length</li><li>s contains only English uppercase letters.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = \"BAABAABBBAAA\" , k = 2</p><p><strong>Output :</strong> 6</p><p><strong>Explanation :</strong> we can change the B present at index 0 , 3 (0 base indexing) to A.</p><p>The new string is \"<u>A</u>AA<u>A</u>AABBBAAA\".</p><p>The substring \"AAAAAA\" is the longest substring having same letter with length 6.</p>",
+      "<p><strong>Input :</strong> s = \"AABABBA\" , k = 1</p><p><strong>Output :</strong> 4</p><p><strong>Explanation :</strong> The underlined characters are changed in the new string obtained.</p><p>The new string is \"AAB<u>B</u>BBA\". The substring \"BBBB\" is the answer.</p><p>There are other ways to achieve this answer.</p>"
+    ]
+  },
+  "a2z-931": {
+    "description": "<p>Given two strings s and t. Find the <strong>smallest</strong> window substring of s that includes all characters in t (including duplicates) , in the window. Return the empty string \"\" if no such substring exists.</p>",
+    "constraints": "<ul><li>1 &lt;= n , m &lt;= 10<sup>5</sup></li><li>n = s.length</li><li>m = t.length</li><li>string s and t consist of uppercase and lowercase letters.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = \"ADOBECODEBANC\" , t = \"ABC\"</p><p><strong>Output :</strong> \"BANC\"</p><p><strong>Explanation :</strong> The minimum window substring of string s that contains the string t is \"BANC\".</p>",
+      "<p><strong>Input :</strong> s = \"a\" , t = \"a\"</p><p><strong>Output :</strong> \"a\"</p><p><strong>Explanation :</strong> The complete string is the minimum window</p>"
+    ]
+  },
+  "a2z-925": {
+    "description": "<p>Given a string s , consisting only of characters 'a' , 'b' , 'c'.Find the <strong>number</strong> of substrings that contain at least <strong>one</strong> occurrence of all these characters 'a' , 'b' , 'c'.</p>",
+    "constraints": "<ul><li>1 &lt;= s.length &lt;= 5*10<sup>4</sup></li><li>s consist only of characters 'a' , 'b' , 'c'.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = \"abcba\"</p><p><strong>Output :</strong> 5</p><p><strong>Explanation :</strong> The substrings containing at least one occurrence of the characters 'a' , 'b' , 'c' are \"abc\" , \"abcb\" , \"abcba\" , \"bcba\" , \"cba\".</p>",
+      "<p><strong>Input :</strong> s = \"ccabcc\"</p><p><strong>Output :</strong> 8</p><p><strong>Explanation :</strong> The substrings containing at least one occurrence of the characters 'a' , 'b' , 'c' are \"ccab\" , \"ccabc\" , \"ccabcc\" , \"cab\" , \"cabc\" , \"cabcc\" , \"abc\" , \"abcc\".</p>"
+    ]
+  },
+  "a2z-923": {
+    "description": "<p>Given a binary array nums and an integer goal. Return the <strong>number</strong> of <strong>non-empty subarrays </strong>with a sum goal.</p><p><br></p><p>A subarray is a continuous part of the array.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 3*10<sup>4</sup></li><li>0 &lt;= goal &lt;= nums.length</li><li><em>nums</em> consist of only 0 and 1.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [1, 1, 0, 1, 0, 0, 1] , goal = 3</p><p><strong>Output :</strong> 4</p><p><strong>Explanation :</strong> The subarray with sum 3 are</p><p>[1, 1, 0, 1]</p><p>[1, 1, 0, 1, 0]</p><p>[1, 1, 0, 1, 0, 0]</p><p>[1, 0, 1, 0, 0, 1].</p>",
+      "<p><strong>Input :</strong> nums = [0, 0, 0, 0, 1] , goal = 0</p><p><strong>Output :</strong> 10</p><p><strong>Explanation :</strong> Some of the subarray with sum 0 are</p><p>[0]</p><p>[0, 0]</p><p>[0, 0, 0]</p><p>[0, 0, 0, 0]</p>"
+    ]
+  },
+  "a2z-924": {
+    "description": "<p>Given an array nums and an integer k. An array is called nice if and only if it contains k odd numbers. Find the <strong>number</strong> of <strong>nice subarrays</strong> in the given array nums.</p><p><br></p><p>A subarray is continuous part of the array.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 5*10<sup>4</sup></li><li>1 &lt;= nums[i] &lt;= 10<sup>5</sup></li><li>1 &lt;= k &lt;= nums.length</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [1, 1, 2, 1, 1] , k = 3</p><p><strong>Output :</strong> 2</p><p><strong>Explanation :</strong> The subarrays with three odd numbers are</p><p>[1, 1, 2, 1]</p><p>[1, 2, 1, 1]</p>",
+      "<p><strong>Input :</strong> nums = [4, 8, 2] , k = 1</p><p><strong>Output :</strong> 0</p><p><strong>Explanation :</strong> The array does not contain any odd number.</p>"
+    ]
+  },
+  "a2z-988": {
+    "description": "<p>You are given an integer array <strong>nums </strong>and an integer k.</p><p>Return the number of good subarrays of <strong>nums</strong>.</p><p><br></p><p>A good subarray is defined as a contiguous subarray of <strong>nums </strong>that contains exactly k distinct integers.</p><p>A subarray is a contiguous part of the array.</p>",
+    "constraints": "<p>1 &lt;= nums.length &lt;= 2 * 10<sup>4</sup></p><p>1 &lt;= nums[i], k &lt;= nums.length</p>",
+    "examples": [
+      "<p><strong>Input:</strong> nums = [1, 2, 1, 2, 3], k = 2&nbsp;&nbsp;</p><p><strong>Output:</strong> 7&nbsp;&nbsp;</p><p><strong>Explanation: </strong>The 7 subarrays with exactly 2 different integers are:&nbsp;&nbsp;</p><p>[1,2], [2,1], [1,2], [2,3], [1,2,1], [2,1,2], [1,2,1,2]</p>",
+      "<p><strong>Input:</strong> nums = [1, 2, 1, 3, 4], k = 3&nbsp;&nbsp;</p><p><strong>Output:</strong> 3&nbsp;&nbsp;</p><p><strong>Explanation:</strong> The 3 subarrays with exactly 3 different integers are:&nbsp;&nbsp;</p><p>[1,2,1,3], [2,1,3], [1,3,4]</p>"
+    ]
+  }
+}

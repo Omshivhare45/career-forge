@@ -7,6 +7,7 @@ import logo from '../assets/logo-sidebar.png';
 const browseLinks = [
   ['/dashboard', 'Dashboard', FiGrid],
   ['/roadmap', 'Roadmaps', FiMap],
+  ['/striver-a2z', 'Striver A2Z Sheet', FiBookOpen],
   ['/ide', 'Code Editor', FiCode],
 ];
 const adminLinks = [

@@ -215,6 +215,13 @@ exports.updateProfile = async (req, res) => {
       return res.status(404).json({ success: false, message: 'User not found' });
     }
 
+    if (req.body.avatar !== undefined) {
+      const photo = req.body.avatar;
+      if (typeof photo !== 'string' || photo.length > 2048 || (photo && !/^https:\/\/[^\s]+$/i.test(photo))) {
+        return res.status(400).json({ message: 'Enter an HTTPS photo URL.' });
+      }
+      user.avatar = photo;
+    }
     if (fullName) user.fullName = fullName;
     if (phone !== undefined) user.phone = phone; // Allow empty string to clear phone
     
@@ -241,6 +248,7 @@ exports.updateProfile = async (req, res) => {
         fullName: user.fullName,
         email: user.email,
         phone: user.phone,
+        avatar: user.avatar,
         role: user.role,
         profile: user.profile,
         currentPhase: user.currentPhase,

@@ -1,0 +1,482 @@
+{
+  "a2z-401": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><p>*****</p><p>*****</p><p>*****</p><p>*****</p><p>*****</p><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789473420_lBHM1zFN.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789473426_2K9wAjee.webp\"></p>"
+    ]
+  },
+  "a2z-412": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><p>*</p><p>**</p><p>***</p><p>****</p><p>*****</p><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473496_ulnSdaZ6.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473503_2NeNpkgJ.webp\"></p>"
+    ]
+  },
+  "a2z-416": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><p>1</p><p>12</p><p>123</p><p>1234</p><p>12345</p><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473546_dNOADiGf.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473552_1En6ATeN.webp\"></p>"
+    ]
+  },
+  "a2z-417": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><p>1</p><p>22</p><p>333</p><p>4444</p><p>55555</p><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473574__dMkfH7G.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473580_R8dI7588.webp\"></p>"
+    ]
+  },
+  "a2z-418": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><p>*****</p><p>****</p><p>***</p><p>**</p><p>*</p><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473603_VKg_B73D.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473607_z_IL2Rcx.webp\"></p>"
+    ]
+  },
+  "a2z-419": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><p>12345</p><p>1234</p><p>123</p><p>12</p><p>1</p><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473632_Hl1KVAU6.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473637_avd9jVO5.webp\"></p>"
+    ]
+  },
+  "a2z-420": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><pre class=\"ql-syntax\" spellcheck=\"false\">    *\n   ***\n  *****\n *******\n*********\n</pre><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473657_3iS44lst.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473662_IkGcejRu.webp\"></p>"
+    ]
+  },
+  "a2z-421": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><pre class=\"ql-syntax\" spellcheck=\"false\">*********\n *******\n  *****\n   ***\n    *\n</pre><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473685_lGIa-Y53.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473690_KjERuCPb.webp\"></p>"
+    ]
+  },
+  "a2z-422": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><pre class=\"ql-syntax\" spellcheck=\"false\">    *&nbsp;\n   ***\n  *****\n *******\n*********\n*********\n *******\n  *****\n   ***\n    *\n</pre><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473714_sasHNKJ3.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473719__mykFCGA.webp\"></p>"
+    ]
+  },
+  "a2z-402": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><p>*</p><p>**</p><p>***</p><p>****</p><p>*****</p><p>****</p><p>***</p><p>**</p><p>*</p><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473744_TkrXZGTf.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473751_pLTCT9ua.webp\"></p>"
+    ]
+  },
+  "a2z-403": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><p>1&nbsp;</p><p>0 1&nbsp;</p><p>1 0 1&nbsp;</p><p>0 1 0 1&nbsp;</p><p>1 0 1 0 1</p><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473778_OySQDfWj.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473785_fRQqXeQe.webp\"></p>"
+    ]
+  },
+  "a2z-404": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><pre class=\"ql-syntax\" spellcheck=\"false\">1        1\n12      21\n123    321\n1234  4321\n1234554321\n</pre><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473808_6rg_5vBL.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473814_j5IerGEj.webp\"></p>"
+    ]
+  },
+  "a2z-405": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><p>1&nbsp;</p><p>2 3&nbsp;</p><p>4 5 6&nbsp;</p><p>7 8 9 10&nbsp;</p><p>11 12 13 14 15</p><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473843_zfVEt-Ez.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473849_8yODRmAm.webp\"></p>"
+    ]
+  },
+  "a2z-406": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><p>A</p><p>AB</p><p>ABC</p><p>ABCD</p><p>ABCDE</p><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 26</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473877_rIWmMLSV.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473882_mdLwHBnK.webp\"></p>"
+    ]
+  },
+  "a2z-407": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><p>ABCDE</p><p>ABCD</p><p>ABC</p><p>AB</p><p>A</p><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 26</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473929_wKPRxm1L.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473935_atjBfnR8.webp\"></p>"
+    ]
+  },
+  "a2z-408": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><p>A</p><p>BB</p><p>CCC</p><p>DDDD</p><p>EEEEE</p><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 26</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473960_SH8uTw6Z.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473968_Ljk8lpuD.webp\"></p>"
+    ]
+  },
+  "a2z-409": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><pre class=\"ql-syntax\" spellcheck=\"false\">&nbsp;&nbsp;  A\n&nbsp;&nbsp; ABA\n&nbsp; ABCBA\n&nbsp;ABCDCBA\nABCDEDCBA\n</pre><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 26</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789473990_RNgmi-a1.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output:</strong></p><p><img src=\"https://static.takeuforward.org/content/1789473996_L-wkj-VN.webp\"></p>"
+    ]
+  },
+  "a2z-410": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><p>E&nbsp;</p><p>D E&nbsp;</p><p>C D E&nbsp;</p><p>B C D E&nbsp;</p><p>A B C D E</p><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 26</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789474021_kKJtrnAd.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789474029_jQPx3m-R.webp\"></p>"
+    ]
+  },
+  "a2z-411": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><pre class=\"ql-syntax\" spellcheck=\"false\">**********\n**** &nbsp;****\n***&nbsp;&nbsp;  ***\n**&nbsp;&nbsp;&nbsp;   **\n*&nbsp;    &nbsp;&nbsp;&nbsp;*\n*&nbsp;    &nbsp;&nbsp;&nbsp;*\n**&nbsp;&nbsp;   &nbsp;**\n***  &nbsp;&nbsp;***\n**** &nbsp;****\n**********\n</pre><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789474065_eDSnBu9_.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789474073_tG6IiNZg.webp\"></p>"
+    ]
+  },
+  "a2z-413": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><pre class=\"ql-syntax\" spellcheck=\"false\">*&nbsp;&nbsp;    &nbsp;&nbsp;*\n**&nbsp;&nbsp;   &nbsp;**\n***&nbsp;  &nbsp;***\n**** &nbsp;****\n**********\n**** &nbsp;****\n***  &nbsp;&nbsp;***\n**&nbsp;   &nbsp;&nbsp;**\n*&nbsp;&nbsp;&nbsp;    &nbsp;*\n</pre><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789474095_2DzBmec6.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789474101_UKDICv5G.webp\"></p>"
+    ]
+  },
+  "a2z-414": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><pre class=\"ql-syntax\" spellcheck=\"false\">*****\n*&nbsp;&nbsp; *\n*&nbsp;&nbsp; *\n*&nbsp; &nbsp;*\n*****\n</pre><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789474124_PgTXVmLr.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789474129_IkJISNta.webp\"></p>"
+    ]
+  },
+  "a2z-415": {
+    "description": "<p>Given an integer n. You need to recreate the pattern given below for any value of N. Let's say for N = 5, the pattern should look like as below:</p><p><br></p><pre class=\"ql-syntax\" spellcheck=\"false\">5 5 5 5 5 5 5 5 5&nbsp;\n5 4 4 4 4 4 4 4 5&nbsp;\n5 4 3 3 3 3 3 4 5&nbsp;\n5 4 3 2 2 2 3 4 5&nbsp;\n5 4 3 2 1 2 3 4 5&nbsp;\n5 4 3 2 2 2 3 4 5&nbsp;\n5 4 3 3 3 3 3 4 5&nbsp;\n5 4 4 4 4 4 4 4 5&nbsp;\n5 5 5 5 5 5 5 5 5\n</pre><p><br></p><p>Print the pattern in the function given to you.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789474154_IkCwzjQa.webp\"></p>",
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>:</p><p><img src=\"https://static.takeuforward.org/content/1789474161_wHZwjHX3.webp\"></p>"
+    ]
+  },
+  "a2z-367": {
+    "description": "<p>You are given an integer <strong>n</strong>. You need to <strong>return </strong>the <strong>number </strong>of digits in the number.</p><p><br></p><p>The number will have <strong>no </strong>leading zeroes, except when the number is<strong> 0</strong> itself.</p>",
+    "constraints": "<ul><li>0 &lt;= n &lt;= 5000</li><li>n will contain no leading zeroes except when it is 0 itself.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>: 1</p><p><strong>Explanation</strong>: There is only 1 digit in 4.</p>",
+      "<p><strong>Input</strong>: n = 14</p><p><strong>Output</strong>: 2</p><p><strong>Explanation</strong>: There are 2 digits in 14.</p>"
+    ]
+  },
+  "a2z-368": {
+    "description": "<p>You are given an integer <strong>n</strong>. You need to <strong>return </strong>the <strong>number </strong>of <strong>odd </strong>digits present in the number.</p><p><br></p><p>The number will have <strong>no </strong>leading zeroes, except when the number is <strong>0 </strong>itself.</p>",
+    "constraints": "<ul><li>0 &lt;= n &lt;= 5000</li><li>n will contain no leading zeroes except when it is 0 itself.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 5</p><p><strong>Output</strong>: 1</p><p><strong>Explanation</strong>: 5 is an odd digit.</p>",
+      "<p><strong>Input</strong>: n = 25</p><p><strong>Output</strong>: 1</p><p><strong>Explanation</strong>: The only odd digit in 25 is 5.</p>"
+    ]
+  },
+  "a2z-376": {
+    "description": "<p>You are given an integer <strong>n</strong>. Return the integer formed by placing the <strong>digits </strong>of n in <strong>reverse</strong> order.</p>",
+    "constraints": "<ul><li>0 &lt;= n &lt;= 5000</li><li>n will contain no leading zeroes except when it is 0 itself.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 25</p><p><strong>Output</strong>: 52</p><p><strong>Explanation</strong>: Reverse of 25 is 52.</p>",
+      "<p><strong>Input</strong>: n = 123</p><p><strong>Output</strong>: 321</p><p><strong>Explanation</strong>: Reverse of 123 is 321.</p>"
+    ]
+  },
+  "a2z-374": {
+    "description": "<p>You are given an integer <strong>n</strong>. You need to check whether the number is a <strong>palindrome </strong>number or not. Return <strong>true </strong>if it's a <strong>palindrome </strong>number, otherwise return <strong>false</strong>.</p><p><br></p><p>A <strong>palindrome </strong>number is a number which reads the <strong>same </strong>both <strong>left to right</strong> and <strong>right to left</strong>.</p>",
+    "constraints": "<ul><li>0 &lt;= n &lt;= 5000</li><li>n will contain no leading zeroes except when it is 0 itself.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 121</p><p><strong>Output</strong>: true</p><p><strong>Explanation</strong>: When read from left to right : 121.</p><p>When read from right to left : 121.</p>",
+      "<p><strong>Input</strong>: n = 123</p><p><strong>Output</strong>: false</p><p><strong>Explanation</strong>: When read from left to right : 123.</p><p>When read from right to left : 321.</p>"
+    ]
+  },
+  "a2z-375": {
+    "description": "<p>You are given an integer <strong>n</strong>. Return the <strong>largest digit </strong>present in the number.</p>",
+    "constraints": "<ul><li>0 &lt;= n &lt;= 5000</li><li>n will contain no leading zeroes except when it is 0 itself.</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 25</p><p><strong>Output</strong>: 5</p><p><strong>Explanation</strong>: The largest digit in 25 is 5.</p>",
+      "<p><strong>Input</strong>: n = 99</p><p><strong>Output</strong>: 9</p><p><strong>Explanation</strong>: The largest digit in 99 is 9.</p>"
+    ]
+  },
+  "a2z-371": {
+    "description": "<p>You are given an integer <strong>n</strong>. Return the value of <strong>n!</strong> or <strong>n factorial</strong>.</p><p><br></p><p><strong>Factorial </strong>of a number is the <strong>product </strong>of <strong>all </strong>positive integers less than or equal to that number.</p>",
+    "constraints": "<ul><li>0 &lt;= n &lt;= 10</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>: 2</p><p><strong>Explanation</strong>: 2! = 1 * 2 = 2.</p>",
+      "<p><strong>Input</strong>: n = 0</p><p><strong>Output</strong>: 1</p><p><strong>Explanation</strong>: 0! is defined as 1.</p>"
+    ]
+  },
+  "a2z-366": {
+    "description": "<p>You are given an integer <strong>n</strong>. You need to check whether it is an <strong>armstrong </strong>number or not. Return <strong>true </strong>if it is an <strong>armstrong </strong>number, otherwise return <strong>false</strong>.</p><p><br></p><p>An <strong>armstrong </strong>number is a number which is <strong>equal </strong>to the <strong>sum </strong>of the <strong>digits </strong>of the number, raised to the <strong>power</strong> of the <strong>number </strong>of digits.</p>",
+    "constraints": "<ul><li>0 &lt;= n &lt;= 10<sup>9</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 153</p><p><strong>Output</strong>: true</p><p><strong>Explanation</strong>: Number of digits : 3.</p><p>1<sup>3</sup> + 5<sup>3</sup> + 3<sup>3</sup> = 1 + 125 + 27 = 153.</p><p>Therefore, it is an Armstrong number.</p>",
+      "<p><strong>Input</strong>: n = 12</p><p><strong>Output</strong>: false</p><p><strong>Explanation</strong>: Number of digits : 2.</p><p>1<sup>2</sup> + 2<sup>2</sup> = 1 + 4 = 5.</p><p>Therefore, it is not an Armstrong number.</p>"
+    ]
+  },
+  "a2z-364": {
+    "description": "<p>You are given an integer<strong> n</strong>. You need to check if the number is a <strong>perfect </strong>number or not. Return <strong>true </strong>if it is a <strong>perfect </strong>number, otherwise, return <strong>false</strong>.</p><p><br></p><p>A <strong>perfect </strong>number is a number whose proper <strong>divisors </strong>(excluding the number itself)<strong> </strong>add up to the number <strong>itself</strong>.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 5000</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 6</p><p><strong>Output</strong>: true</p><p><strong>Explanation</strong>: Proper divisors of 6 are 1, 2, 3.</p><p>1 + 2 + 3 = 6.</p>",
+      "<p><strong>Input</strong>: n = 4</p><p><strong>Output</strong>: false</p><p><strong>Explanation</strong>: Proper divisors of 4 are 1, 2.</p><p>1 + 2 = 3.</p>"
+    ]
+  },
+  "a2z-365": {
+    "description": "<p>You are given an integer <strong>n</strong>. You need to check if the number is <strong>prime </strong>or not. Return <strong>true </strong>if it is a <strong>prime </strong>number, otherwise return <strong>false</strong>.</p><p><br></p><p>A <strong>prime </strong>number is a number which has <strong>no </strong>divisors except <strong>1 </strong>and <strong>itself</strong>.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 5000</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 5</p><p><strong>Output</strong>: true</p><p><strong>Explanation</strong>: The only divisors of 5 are 1 and 5 , So the number 5 is prime.</p>",
+      "<p><strong>Input</strong>: n = 8</p><p><strong>Output</strong>: false</p><p><strong>Explanation</strong>: The divisors of 8 are 1, 2, 4, 8, thus it is not a prime number.</p>"
+    ]
+  },
+  "a2z-369": {
+    "description": "<p>You are given an integer <strong>n</strong>. You need to find out the <strong>number </strong>of <strong>prime </strong>numbers in the range<strong> [1, n] </strong>(inclusive). Return the <strong>number </strong>of <strong>prime </strong>numbers in the range.</p><p><br></p><p>A <strong>prime </strong>number is a number which has <strong>no </strong>divisors except, <strong>1 </strong>and <strong>itself</strong>.</p>",
+    "constraints": "<ul><li>2 &lt;= n &lt;= 1000</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 6</p><p><strong>Output</strong>: 3</p><p><strong>Explanation</strong>: Prime numbers in the range [1, 6] are 2, 3, 5.</p>",
+      "<p><strong>Input</strong>: n = 10</p><p><strong>Output</strong>: 4</p><p><strong>Explanation</strong>: Prime numbers in the range [1, 10] are 2, 3, 5, 7.</p>"
+    ]
+  },
+  "a2z-372": {
+    "description": "<p>You are given two integers <strong>n1</strong> and <strong>n2</strong>. You need find the <strong>Greatest Common Divisor (GCD)</strong> of the two given numbers. Return the <strong>GCD </strong>of the two numbers.</p><p><br></p><p>The <strong>Greatest Common Divisor (GCD)</strong> of two integers is the <strong>largest </strong>positive integer that <strong>divides </strong>both of the integers.</p>",
+    "constraints": "<ul><li>1 &lt;= n1, n2 &lt;= 1000</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n1 = 4, n2 = 6</p><p><strong>Output</strong>: 2</p><p><strong>Explanation</strong>: Divisors of n1 = 1, 2, 4, Divisors of n2 = 1, 2, 3, 6</p><p>Greatest Common divisor = 2.</p>",
+      "<p><strong>Input</strong>: n1 = 9, n2 = 8</p><p><strong>Output</strong>: 1</p><p><strong>Explanation</strong>: Divisors of n1 = 1, 3, 9 Divisors of n2 = 1, 2, 4, 8.</p><p>Greatest Common divisor = 1.</p>"
+    ]
+  },
+  "a2z-373": {
+    "description": "<p>You are given two integers <strong>n1</strong> and <strong>n2</strong>. You need find the <strong>Lowest Common Multiple (LCM)</strong> of the two given numbers. Return the <strong>LCM </strong>of the two numbers.</p><p><br></p><p>The <strong>Lowest Common Multiple (LCM)</strong> of two integers is the <strong>lowest </strong>positive integer that is <strong>divisible </strong>by<strong> </strong>both the integers.</p>",
+    "constraints": "<ul><li>1 &lt;= n1, n2 &lt;= 1000</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n1 = 4, n2 = 6</p><p><strong>Output</strong>: 12</p><p><strong>Explanation</strong>: 4 * 3 = 12, 6 * 2 = 12.</p><p>12 is the lowest integer that is divisible both 4 and 6.</p>",
+      "<p><strong>Input</strong>: n1 = 3, n2 = 5</p><p><strong>Output</strong>: 15</p><p><strong>Explanation</strong>: 3 * 5 = 15, 5 * 3 = 15.</p><p>15 is the lowest integer that is divisible both 3 and 5.</p>"
+    ]
+  },
+  "a2z-370": {
+    "description": "<p>You are given an integer <strong>n</strong>. You need to find <strong>all </strong>the <strong>divisors </strong>of n. Return all the <strong>divisors </strong>of <strong>n </strong>as an array or list in a sorted order.</p><p><br></p><p>A number which completely <strong>divides </strong>another number is called it's <strong>divisor</strong>.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 1000</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 6</p><p><strong>Output </strong>= [1, 2, 3, 6]</p><p><strong>Explanation</strong>: The divisors of 6 are 1, 2, 3, 6.</p>",
+      "<p><strong>Input</strong>: n = 8</p><p><strong>Output</strong>: [1, 2, 4, 8]</p><p><strong>Explanation</strong>: The divisors of 8 are 1, 2, 4, 8.</p>"
+    ]
+  },
+  "a2z-343": {
+    "description": "<p>Given an array arr of size n, the task is to find the sum of all the elements in the array.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 10<sup>5</sup></li><li>1 &lt;= arr[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p>Input: n=5, arr = [1,2,3,4,5]</p><p><br></p><p>Output: 15</p><p><br></p><p>Explanation: Sum of all the elements is 1+2+3+4+5 = 15</p>",
+      "<p>Input:&nbsp;n=6, arr = [1,2,1,1,5,1]</p><p><br></p><p>Output: 11</p><p><br></p><p>Explanation: Sum of all the elements is 1+2+1+1+5+1 = 11</p>"
+    ]
+  },
+  "a2z-341": {
+    "description": "<p>Given an array of n elements. The task is to return the count of the number of odd numbers in the array.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 10<sup>5</sup></li><li>1 &lt;= arr[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p>Input: n=5, array = [1,2,3,4,5]</p><p><br></p><p>Output: 3</p><p><br></p><p>Explanation: The three odd elements are (1,3,5).</p>",
+      "<p>Input:&nbsp;n=6, array = [1,2,1,1,5,1]</p><p><br></p><p>Output: 5</p><p><br></p><p>Explanation: The five odd elements are one 5 and four 1's.</p>"
+    ]
+  },
+  "a2z-340": {
+    "description": "<p>Given an array arr of size n, the task is to check if the given array is sorted in (ascending / Increasing / Non-decreasing) order. If the array is sorted then return True, else return False.</p>",
+    "constraints": "<ul><li>1 ≤ n ≤ 10<sup>6</sup></li><li>- 10<sup>9</sup> ≤ arr[i] ≤ 10<sup>9</sup></li></ul>",
+    "examples": [
+      "<p>Input: n = 5, arr = [1,2,3,4,5]</p><p><br></p><p>Output: True</p><p><br></p><p>Explanation: The given array is sorted i.e Every element in the array is smaller than or equals to its next values, So the answer is True.</p>",
+      "<p>Input: n = 5, arr = [5,4,6,7,8]</p><p><br></p><p>Output: False</p><p><br></p><p>Explanation: The given array is Not sorted i.e Every element in the array is not smaller than or equal to its next values, So the answer is False. Here element 5 is not smaller than or equal to its future elements.</p>"
+    ]
+  },
+  "a2z-342": {
+    "description": "<p>Given an array arr of n elements. The task is to reverse the given array. The reversal of array should be inplace.</p>",
+    "constraints": "<p>1 &lt;= n &lt;= 10<sup>4</sup></p><p>1 &lt;= arr[i] &lt;= 10<sup>5</sup></p>",
+    "examples": [
+      "<p>Input: n=5, arr = [1,2,3,4,5]</p><p><br></p><p>Output: [5,4,3,2,1]</p><p><br></p><p>Explanation: The reverse of the array [1,2,3,4,5] is [5,4,3,2,1]</p>",
+      "<p>Input:&nbsp;n=6, arr = [1,2,1,1,5,1]</p><p><br></p><p>Output: [1,5,1,1,2,1]</p><p><br></p><p>Explanation: The reverse of the array [1,2,1,1,5,1] is [1,5,1,1,2,1].</p>"
+    ]
+  },
+  "a2z-344": {
+    "description": "<p>Given an array <strong>nums </strong>of n integers, find the most frequent element in it i.e., the element that occurs the maximum number of times. If there are multiple elements that appear a maximum number of times, find the smallest of them.</p><p><br></p><p><em>Please note that this section might seem a bit difficult without prior knowledge on what hashing is, we will soon try to add basics concepts for your ease! If you know the concepts already please go ahead to give a shot to the problem. Cheers!</em></p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 10<sup>5</sup></li><li>1 &lt;= nums[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> nums = [1, 2, 2, 3, 3, 3]</p><p><strong>Output:</strong> 3</p><p><strong>Explanation: </strong>The number 3 appears the most (3 times).&nbsp;It is the most frequent element.</p>",
+      "<p><strong>Input:</strong> nums = [4, 4, 5, 5, 6]</p><p><strong>Output:</strong> 4</p><p><strong>Explanation:</strong> Both 4 and 5 appear twice, but 4 is smaller. So, 4 is the most frequent element.</p>"
+    ]
+  },
+  "a2z-345": {
+    "description": "<p>Given an array of n integers, find the second most frequent element in it. </p><p><br></p><p>If there are multiple elements that appear second most frequent times, find the smallest of them. </p><p><br></p><p>If second most frequent element does not exist return -1.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 10<sup>5</sup></li><li>1 &lt;= arr[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input: </strong>arr = [1, 2, 2, 3, 3, 3]</p><p><strong>Output:</strong> 2</p><p><strong>Explanation:</strong> </p><p>The number 2 appears the second most (2 times) and number 3 appears the most(3 times).&nbsp;</p>",
+      "<p><strong>Input: </strong>arr = [4, 4, 5, 5, 6, 7]</p><p><strong>Output: </strong>6</p><p><strong>Explanation: </strong></p><p>Both 6 and 7 appear second most times, but 6 is smaller.</p>"
+    ]
+  },
+  "a2z-346": {
+    "description": "<p>Given an array of n integers, find the sum of the frequencies of the highest occurring number and lowest occurring number.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 10<sup>5</sup></li><li>1 &lt;= arr[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> arr = [1, 2, 2, 3, 3, 3]</p><p><strong>Output:</strong> 4</p><p><strong>Explanation:</strong> The highest frequency is 3 (element 3), and the lowest frequency is 1 (element 1). Their sum is 3 + 1 = 4.</p>",
+      "<p><strong>Input:</strong> arr = [4, 4, 5, 5, 6]</p><p><strong>Output:</strong> 3</p><p><strong>Explanation:</strong> The highest frequency is 2 (elements 4 and 5), and the lowest frequency is 1 (element 6). Their sum is 2 + 1 = 3.</p>"
+    ]
+  },
+  "a2z-397": {
+    "description": "<p>Given a <strong>string</strong>, the task is to <strong>reverse</strong> it. The string is represented by an array of characters <strong>s.</strong> </p><p><br></p><p>Perform the reversal in place with <strong>O(1) extra memory</strong>.</p><p><br></p><p><strong>Note</strong>: no need to return anything, modify the given list.</p>",
+    "constraints": "<ul><li>1 &lt;= s.length &lt;= 10<sup>5</sup></li><li>s consist of only lowercase and uppercase English characters.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = [\"h\", \"e\" ,\"l\" ,\"l\" ,\"o\"]</p><p><strong>Output :</strong> [\"o\", \"l\", \"l\", \"e\", \"h\"]</p><p><strong>Explanation :</strong> </p><p>The given string is s = \"hello\" and after reversing it becomes s = \"olleh\".</p>",
+      "<p><strong>Input :</strong> s = [\"b\", \"y\" ,\"e\" ]</p><p><strong>Output :</strong> [\"e\", \"y\", \"b\"]</p><p><strong>Explanation :</strong> </p><p>The given string is s = \"bye\" and after reversing it becomes s = \"eyb\".</p>"
+    ]
+  },
+  "a2z-396": {
+    "description": "<p>You are given a string <strong>s</strong>. Return <strong>true</strong> if the string is palindrome, otherwise <strong>false</strong>. </p><p><br></p><p>A string is called <strong>palindrome</strong> if it reads the same forward and backward.</p>",
+    "constraints": "<ul><li>1 &lt;= s.length &lt;= 10<sup>5</sup></li><li>s consist of only uppercase and lowercase English characters.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = \"hannah\"</p><p><strong>Output :</strong> true</p><p><strong>Explanation :</strong> </p><p>The given string when read backward is -&gt; \"hannah\", which is same as when read forward.</p><p>Hence answer is true.</p>",
+      "<p><strong>Input :</strong> s = \"aabbaaa\"</p><p><strong>Output :</strong> false</p><p><strong>Explanation :</strong> </p><p>The given string when read backward is -&gt; \"aaabbaa\", which is not same as when read forward.</p><p>Hence answer is false.</p>"
+    ]
+  },
+  "a2z-394": {
+    "description": "<p>Given a string <strong>s</strong>, representing a large integer, the task is to return the largest-valued <strong>odd</strong> <strong>integer</strong> (as a string) that is a <strong>substring</strong> of the given string s.</p><p><br></p><p>The number returned should <strong>not</strong> have leading <strong>zero's</strong>. But the given input string may have leading zero. (If no odd number is found, then return empty string.)</p>",
+    "constraints": "<ul><li>1 &lt;= s.length &lt;= 10<sup>3</sup></li><li>'0' &lt;= s[i] &lt;= '9'</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = \"5347\"</p><p><strong>Output :</strong> \"5347\"</p><p><strong>Explanation :</strong> </p><p>The odd numbers formed by given strings are --&gt; 5, 3, 53, 347, 5347.</p><p>So the largest among all the possible odd numbers for given string is 5347.</p>",
+      "<p><strong>Input :</strong> s = \"0214638\"</p><p><strong>Output :</strong> \"21463\"</p><p><strong>Explanation :</strong> </p><p>The different odd numbers that can be formed by the given string are --&gt; 1, 3, 21, 63, 463, 1463, 21463.</p><p>We cannot include 021463 as the number contains leading zero.</p><p>So largest odd number in given string is 21463.</p>"
+    ]
+  },
+  "a2z-395": {
+    "description": "<p>Write a function to find the <strong>longest</strong> <strong>common</strong> <strong>prefix</strong> string amongst an array of strings.</p><p><br></p><p>If there is no common prefix, return an empty string \"\".</p>",
+    "constraints": "<ul><li>1 &lt;= str.length &lt;= 200</li><li>1 &lt;= str[i].length &lt;= 200</li><li>str[i] contains only lowercase English letters.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> str = [\"flowers\" , \"flow\" , \"fly\", \"flight\" ]</p><p><strong>Output :</strong> \"fl\"</p><p><strong>Explanation :</strong> </p><p>All strings given in array contains common prefix \"fl\".</p>",
+      "<p><strong>Input :</strong> str = [\"dog\" , \"cat\" , \"animal\", \"monkey\" ]</p><p><strong>Output :</strong> \"\"</p><p><strong>Explanation :</strong> </p><p>There is no common prefix among the given strings in array.</p>"
+    ]
+  },
+  "a2z-393": {
+    "description": "<p>Given two strings <strong>s</strong> and <strong>t</strong>, determine if they are <strong>isomorphic</strong>. Two strings s and t are <strong>isomorphic</strong> if the characters in s can be replaced to get t.</p><p><br></p><p>All occurrences of a character must be replaced with another character while preserving the order of characters. No two characters may map to the same character, but a character may map to itself.</p>",
+    "constraints": "<ul><li>1 &lt;= s.length &lt;= 10<sup>3</sup></li><li>s.length == t.length</li><li>s and t consist of only lowercase English letters.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = \"egg\" , t = \"add\"</p><p><strong>Output :</strong> true</p><p><strong>Explanation :</strong></p><p>The 'e' in string s can be replaced with 'a' of string t.</p><p>The 'g' in string s can be replaced with 'd' of t.</p><p>Hence all characters in s can be replaced to get t.</p>",
+      "<p><strong>Input :</strong> s = \"apple\" , t = \"bbnbm\"</p><p><strong>Output :</strong> false</p><p><strong>Explanation : </strong></p><p>Strings are matched <strong>index by index</strong>.</p><p>At index 0, 'a' maps to 'b'.</p><p> At index 1, 'p' also maps to 'b'.</p><p>This is invalid because <strong>two different characters (a and p) cannot map to the same character (b)</strong> in a one-to-one mapping.</p><p>Therefore, no valid mapping exists and the output is false.</p>"
+    ]
+  },
+  "a2z-398": {
+    "description": "<p>Given two strings <strong>s</strong> and <strong>goal</strong>, return <strong>true</strong> if and only if s can become goal after some number of shifts on s.</p><p><br></p><p>A <strong>shift</strong> on s consists of moving the leftmost character of s to the rightmost position.</p><p><br></p><p>For example, if s = \"abcde\", then it will be \"bcdea\" after one shift.</p>",
+    "constraints": "<ul><li>1 &lt;= s.length &lt;= 100</li><li>1 &lt;= goal.length &lt;= 100</li><li>s and goal consist of only lowercase English letters.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = \"abcde\" , goal = \"cdeab\"</p><p><strong>Output :</strong> true</p><p><strong>Explanation :</strong> </p><p>After performing 2 shifts we can achieve the goal string from string s.</p><p>After first shift the string s is =&gt; bcdea</p><p>After second shift the string s is =&gt; cdeab.</p>",
+      "<p><strong>Input :</strong> s = \"abcde\" , goal = \"adeac\"</p><p><strong>Output :</strong> false</p><p><strong>Explanation :</strong> </p><p>Any number of shift operations cannot convert string s to string goal.</p>"
+    ]
+  },
+  "a2z-400": {
+    "description": "<p>Given two strings <strong>s</strong> and <strong>t</strong>, return <strong>true</strong> if t is an anagram of s, and <strong>false</strong> otherwise.</p><p><br></p><p>An <strong>Anagram</strong> is a word or phrase formed by rearranging the letters of a different word or phrase, typically using all the original letters exactly once.</p>",
+    "constraints": "<ul><li>1 &lt;= s.length , t.length &lt;= 5*10<sup>4</sup></li><li>s and t consist of only lowercase English letters</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = \"anagram\" , t = \"nagaram\"</p><p><strong>Output :</strong> true</p><p><strong>Explanation :</strong> </p><p>We can rearrange the characters of string s to get string t as frequency of all characters from both strings is same.</p>",
+      "<p><strong>Input :</strong> s = \"dog\" , t = \"cat\"</p><p><strong>Output :</strong> false</p><p><strong>Explanation :</strong> </p><p>We cannot rearrange the characters of string s to get string t as frequency of all characters from both strings is not same.</p>"
+    ]
+  },
+  "a2z-399": {
+    "description": "<p>You are given a string <strong>s</strong>. Return the array of <strong>unique</strong> characters, sorted by <strong>highest to lowest</strong> occurring characters.</p><p><br></p><p>If two or more characters have same frequency then arrange them in alphabetic order.</p>",
+    "constraints": "<ul><li>1 &lt;= s.length &lt;= 10<sup>5</sup></li><li>s consist of only lowercase English characters.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = \"tree\"</p><p><strong>Output :</strong> ['e', 'r', 't' ]</p><p><strong>Explanation :</strong> </p><p>The occurrences of each character are as shown below :</p><p>e --&gt; 2</p><p>r --&gt; 1</p><p>t --&gt; 1.</p><p>The r and t have same occurrences , so we arrange them by alphabetic order.</p>",
+      "<p><strong>Input :</strong> s = \"raaaajj\"</p><p><strong>Output :</strong> ['a' , 'j', 'r' ]</p><p><strong>Explanation :</strong> </p><p>The occurrences of each character are as shown below :</p><p>a --&gt; 4</p><p>j --&gt; 2</p><p>r --&gt; 1</p>"
+    ]
+  },
+  "a2z-386": {
+    "description": "<p>Given an integer <strong>N,</strong> return the sum of first N natural numbers. Try to solve this using recursion.</p>",
+    "constraints": "<ul><li>1 &lt;= N &lt;= 10<sup>3</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> N = 4</p><p><strong>Output :</strong> 10</p><p><strong>Explanation :</strong> first four natural numbers are 1, 2, 3, 4.</p><p>Sum is 1 + 2 + 3 + 4 =&gt; 10.</p>",
+      "<p><strong>Input :</strong> N = 2</p><p><strong>Output :</strong> 3</p><p><strong>Explanation :</strong> first two natural numbers are 1, 2.</p><p>Sum is 1 + 2 =&gt; 3.</p>"
+    ]
+  },
+  "a2z-380": {
+    "description": "<p>Given an integer <strong>n, r</strong>eturn the factorial of n.</p><p><br></p><p><strong>Factorial</strong> of a non-negative integer, is the multiplication of all integers smaller than or equal to n (use 64-bits to return answer).</p>",
+    "constraints": "<ul><li>0 &lt;= n &lt;= 15</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> n = 3</p><p><strong>Output :</strong> 6</p><p><strong>Explanation :</strong> Factorial = 1 * 2 * 3 =&gt; 6</p>",
+      "<p><strong>Input :</strong> n = 5</p><p><strong>Output :</strong> 120</p><p><strong>Explanation :</strong> Factorial = 1 * 2 * 3 * 4 * 5 =&gt; 120</p>"
+    ]
+  },
+  "a2z-384": {
+    "description": "<p>Given an array <strong>nums,</strong> find the <strong>sum</strong> of elements of array using <strong>recursion</strong>.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li><li>0 &lt;= nums[i] &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [1, 2, 3]</p><p><strong>Output :</strong> 6</p><p><strong>Explanation :</strong> The sum of elements of array is 1 + 2 + 3 =&gt; 6.</p>",
+      "<p><strong>Input :</strong> nums = [5, 8, 1]</p><p><strong>Output :</strong> 14</p><p><strong>Explanation :</strong> The sum of elements of array is 5 + 8 + 1 =&gt; 14.</p>"
+    ]
+  },
+  "a2z-383": {
+    "description": "<p>Given an input string as an array of characters, write a function that <strong>reverses</strong> the string.</p>",
+    "constraints": "<ul><li>1 &lt;= s.length &lt;= 10<sup>3</sup></li><li>s consist of only lowercase and uppercase English characters.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = [\"h\", \"e\", \"l\", \"l\", \"o\"]</p><p><strong>Output :</strong> [\"o\", \"l\", \"l\", \"e\", \"h\"]</p><p><strong>Explanation :</strong> The given string is s = \"hello\" and after reversing it becomes s = \"olleh\".</p>",
+      "<p><strong>Input :</strong> s = [\"b\", \"y\", \"e\" ]</p><p><strong>Output :</strong> [\"e\", \"y\", \"b\"]</p><p><strong>Explanation :</strong> The given string is s = \"bye\" and after reversing it becomes s = \"eyb\".</p>"
+    ]
+  },
+  "a2z-378": {
+    "description": "<p>Given a string <strong>s, r</strong>eturn <strong>true</strong> if the string is palindrome, otherwise <strong>false</strong>.</p><p><br></p><p>A string is called <strong>palindrome</strong> if it reads the same forward and backward.</p>",
+    "constraints": "<ul><li>1 &lt;= s.length &lt;= 10<sup>3</sup></li><li>s consist of only uppercase and lowercase English characters.</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = \"hannah\"</p><p><strong>Output :</strong> true</p><p><strong>Explanation : </strong>The string when reversed is --&gt; \"hannah\", which is same as original string , so we return true.</p>",
+      "<p><strong>Input :</strong> s = \"aabbaA\"</p><p><strong>Output :</strong> false</p><p><strong>Explanation : </strong>The string when reversed is --&gt; \"Aabbaa\", which is not same as original string, So we return false.</p>"
+    ]
+  },
+  "a2z-377": {
+    "description": "<p>Given an integer <strong>num</strong>, return <strong>true </strong>if it is <strong>prime</strong> otherwise <strong>false</strong>.</p><p><br></p><p>A prime number is a number that is divisible only by 1 and itself.</p>",
+    "constraints": "<ul><li>1 &lt;= num &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> num = 5</p><p><strong>Output :</strong> true</p><p><strong>Explanation :</strong> The factors of 5 are 1 and 5 only.</p><p>So it satisfies the prime number condition.</p>",
+      "<p><strong>Input :</strong> num = 15</p><p><strong>Output :</strong> false</p><p><strong>Explanation :</strong> The factors of 15 are 1, 3, 5, 15 only.</p><p>As the number has factors other than 1 and itself, So it is not a prime number.</p>"
+    ]
+  },
+  "a2z-382": {
+    "description": "<p>Given an array <strong>nums</strong> of <strong>n</strong> integers, return reverse of the array.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li><li>1 &lt;= nums[i] &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [1, 2, 3, 4, 5]</p><p><strong>Output :</strong> [5, 4, 3, 2, 1]</p>",
+      "<p><strong>Input :</strong> nums = [1, 3, 3, 3, 5]</p><p><strong>Output :</strong> [5, 3, 3, 3, 1]</p>"
+    ]
+  },
+  "a2z-379": {
+    "description": "<p>Given an array <strong>nums</strong> of n integers, return true if the array nums is sorted in non-decreasing order or else false.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 100</li><li>1 &lt;= nums[i] &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [1, 2, 3, 4, 5]</p><p><strong>Output :</strong> true</p><p><strong>Explanation :</strong> For all i (1 &lt;= i &lt;= 4) it holds nums[i] &lt;= nums[i+1], hence it is sorted and we return true.</p>",
+      "<p><strong>Input :</strong> nums = [1, 2, 1, 4, 5]</p><p><strong>Output :</strong> false</p><p><strong>Explanation :</strong> For i == 2 it does not hold nums[i] &lt;= nums[i+1], hence it is not sorted and we return false.</p>"
+    ]
+  },
+  "a2z-385": {
+    "description": "<p>Given an integer <strong>num</strong>, repeatedly add all its digits until the result has only one digit, and return it.</p>",
+    "constraints": "<ul><li>0 &lt;= num &lt;= 2<sup>31</sup> - 1</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> num = 529</p><p><strong>Output :</strong> 7</p><p><strong>Explanation :</strong> In first iteration the digits sum will be = 5 + 2 + 9 =&gt; 16</p><p>In second iteration the digits sum will be 1 + 6 =&gt; 7.</p><p>Now single digit is remaining , so we return it.</p>",
+      "<p><strong>Input :</strong> num = 101</p><p><strong>Output :</strong> 2</p><p><strong>Explanation :</strong> In first iteration the digits sum will be = 1 + 0 + 1 =&gt; 2</p><p>Now single digit is remaining , so we return it.</p>"
+    ]
+  },
+  "a2z-381": {
+    "description": "<p>The <strong>Fibonacci</strong> numbers, commonly denoted F(n) form a sequence, called the Fibonacci sequence, such that each number is the sum of the two preceding ones, starting from 0 and 1. That is,</p><p><br></p><ul><li>F(0) = 0, F(1) = 1</li><li>F(n) = F(n - 1) + F(n - 2), for n &gt; 1.</li></ul><p><br></p><p>Given <strong>n</strong>, calculate <strong>F(n)</strong>.</p>",
+    "constraints": "<ul><li>0 &lt;= n &lt;= 20</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> n = 2</p><p><strong>Output :</strong> 1</p><p><strong>Explanation :</strong> F(2) = F(1) + F(0) =&gt; 1 + 0 =&gt; 1.</p>",
+      "<p><strong>Input :</strong> n = 3</p><p><strong>Output :</strong> 2</p><p><strong>Explanation :</strong> F(3) = F(2) + F(1) =&gt; 1 + 1 =&gt; 2.</p>"
+    ]
+  }
+}

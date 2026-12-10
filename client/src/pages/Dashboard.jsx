@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { FiArrowRight, FiAward, FiBookOpen, FiCode, FiSearch, FiZap } from 'react-icons/fi';
+import { FiArrowRight, FiAward, FiBookOpen, FiCalendar, FiCode, FiCompass, FiLayers, FiSearch, FiZap } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { getDomainDirectory } from '../api/curriculum';
@@ -52,7 +52,8 @@ function DashboardContent({ user, refreshUser }) {
   const activeDomain = account?.activeDomain || account?.selectedDomain;
   const activeDomainId = activeDomain?._id || activeDomain;
   const progress = (slug) => account?.domainsProgress?.[domainProgressKey(slug)] || {};
-  const activeProgress = progress(activeDomain?.slug);
+  const activeSlug = activeDomain?.slug || domains?.find(item => item._id === activeDomainId)?.slug;
+  const activeProgress = progress(activeSlug);
   const lastTopic = activeProgress.lastOpenedTopic?._id || activeProgress.lastOpenedTopic;
   const activeDomainName = activeDomain?.name || domains?.find((item) => item._id === activeDomainId)?.name;
   const recent = summary?.recentActivity?.slice().reverse() || [];
@@ -93,50 +94,47 @@ function DashboardContent({ user, refreshUser }) {
 
   return (
     <div ref={dashboard} className="dashboard-content mx-auto w-full max-w-6xl space-y-9 px-4 py-7 sm:px-7 lg:py-10">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-6">
-        <div>
-          <h1 className="dashboard-title">
-            {user ? 'Welcome back, ' + (user.fullName?.split(' ')[0] || 'learner') : 'Explore CareerForge'}
-          </h1>
-          <p className="mt-2 max-w-prose text-base text-[var(--text-muted)]">
-            {user ? 'Pick up where you left off or explore another learning domain.' : 'Browse lectures and practice problems as a guest. Sign in to save progress and run code.'}
-          </p>
-        </div>
-        <Link to="/ide" className="inline-flex items-center gap-2 rounded-lg bg-[var(--brand-green)] px-4 py-2.5 text-sm font-extrabold text-[var(--dashboard-on-accent)] shadow-[var(--shadow-soft)] transition-colors hover:bg-[var(--brand-green-hover)]"><FiCode /> Code Editor</Link>
+      <header className="dash-header">
+        <h1 className="dashboard-title">{user ? 'Welcome back, ' + (user.fullName?.split(' ')[0] || 'learner') : 'Learning dashboard'}</h1>
+        {user && <Link to="/profile" className="dash-profile">My profile <FiArrowRight /></Link>}
       </header>
 
-      {user && (
-        <div className="grid gap-3 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-          <section className="card p-4 sm:p-5">
-            <h2 className="flex items-center gap-2 text-lg font-black"><FiBookOpen className="text-[var(--primary)]" /> Continue Learning</h2>
-            {activeDomainId ? <>
-              <p className="mt-2 text-sm text-[var(--text-muted)]">{activeDomainName || 'Your active domain'} {summary?.currentPhaseData?.name && ' / ' + summary.currentPhaseData.name}</p>
-              <ProgressBar value={activeProgress.overallProgress} />
-              <Link to={lastTopic ? '/topic/' + encodeURIComponent(lastTopic) : roadmapPath(activeDomainId)}
-                className="mt-3 inline-flex items-center gap-2 font-black text-[var(--primary)]">Continue <FiArrowRight /></Link>
-            </> : <p className="mt-2 text-sm text-[var(--text-muted)]">Choose a domain to start your learning path.</p>}
-          </section>
-          <section className="card p-4 sm:p-5">
-            <h2 className="text-lg font-black">Your Progress</h2>
-            <div className="mt-3 grid grid-cols-3 gap-2 text-sm">
-              <div><FiZap className="text-[var(--warning)]" /><strong>{account?.totalXP ?? account?.xp ?? 0}</strong><br />XP</div>
-              <div><FiZap className="text-[var(--secondary)]" /><strong>{account?.dailyStreak ?? 0}</strong><br />Day streak</div>
-              <div><FiAward className="text-[var(--primary)]" /><strong>{summary?.totalBadges ?? user.earnedBadges?.length ?? 0}</strong><br />Badges</div>
-            </div>
-            <p className="mt-3 text-xs font-bold text-[var(--text-muted)]">Overall progress <strong className="ml-1 text-[var(--land-text)]">{overallProgress}%</strong></p>
-            <ProgressBar value={overallProgress} />
-          </section>
-        </div>
-      )}
+      <div className="dash-top">
+        <section className="dash-feature" aria-labelledby="featured-path">
+          <div className="dash-feature-copy">
+            <p><FiBookOpen /> {activeDomainId ? 'Continue learning' : 'Featured practice'}</p>
+            <h2 id="featured-path">{activeDomainId ? activeDomainName || 'Your learning path' : <>Striver&rsquo;s <em>A2Z</em><br />DSA Sheet</>}</h2>
+            <div className="dash-feature-detail">{activeDomainId
+              ? <>{summary?.currentPhaseData?.name && <span>{summary.currentPhaseData.name} &middot; </span>}{activeProgress.overallProgress || 0}% complete</>
+              : 'Practice by topic with worked examples and runnable test cases.'}</div>
+            <Link className="dash-primary" to={activeDomainId ? lastTopic ? '/topic/' + encodeURIComponent(lastTopic) : roadmapPath(activeDomainId) : '/striver-a2z'}>
+              {activeDomainId ? 'Resume learning' : 'Open sheet'} <FiArrowRight /></Link>
+          </div>
+          <img className="dash-cover" src="/images/forge-orbit-hero.webp" alt="" width="1254" height="1254" />
+        </section>
+        <nav className="dash-tools" aria-label="Learning shortcuts">
+          <h2>Quick access</h2>
+          <Link to="/ide"><FiCode /><span>Code editor</span><FiArrowRight /></Link>
+          {activeDomainId && <Link to="/striver-a2z"><FiLayers /><span>A2Z DSA sheet</span><FiArrowRight /></Link>}
+          <a href="#domains"><FiCompass /><span>Learning paths</span><FiArrowRight /></a>
+          {user ? <Link to="/career-guide"><FiBookOpen /><span>Career guide</span><FiArrowRight /></Link> : <Link to="/academics"><FiBookOpen /><span>Academics</span><FiArrowRight /></Link>}
+        </nav>
+      </div>
+
+      {user && <section className="dash-metrics" aria-label="Your progress">
+        <div><FiZap /><dl><dt>Total XP</dt><dd>{account?.totalXP ?? account?.xp ?? 0}</dd></dl></div>
+        <div><FiCalendar /><dl><dt>Day streak</dt><dd>{account?.dailyStreak ?? 0}</dd></dl></div>
+        <div><FiAward /><dl><dt>Badges</dt><dd>{summary?.totalBadges ?? user.earnedBadges?.length ?? 0}</dd></dl></div>
+        <div><dl><dt>Overall progress</dt><dd>{overallProgress}%</dd></dl><ProgressBar value={overallProgress} /></div>
+      </section>}
 
       <section id="domains" aria-labelledby="learning-domains" className="pathway-section">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
           <h2 id="learning-domains" className="dashboard-section-title">
-            Choose your <em className="dashboard-heading-accent">pathway.</em>
+            Learning paths
           </h2>
-          <p className="mt-2 text-base text-[var(--land-nav)]">Choose an available track, follow its roadmap, and practice as you learn.</p>
-          {user && <Link to="/career-guide" className="pathway-link mt-2 inline-block text-sm font-extrabold">Career guide</Link>}
+
           </div>
           <label className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3 text-[var(--text-muted)] shadow-sm sm:w-72">
             <FiSearch aria-hidden="true" />
@@ -148,7 +146,7 @@ function DashboardContent({ user, refreshUser }) {
         {domainsFailed ? <p role="status">Domains are unavailable. <button className="pathway-link underline" type="button" onClick={() => setDomainReload((count) => count + 1)}>Try again</button></p>
           : domains === null ? <div role="status" aria-label="Loading domains" className="pathway-grid">{[0, 1, 2].map((key) => <div key={key} className="h-52 animate-pulse rounded-3xl border border-[var(--border)] bg-[var(--land-bg)] motion-reduce:animate-none" />)}</div>
           : domains.length === 0 ? <p className="text-sm text-[var(--land-nav)]">No learning domains are available yet.</p>
-          : !availableDomains.length && !upcomingDomains.length ? <p className="text-sm text-[var(--land-nav)]">No learning paths match that search.</p>
+          : !availableDomains.length && !upcomingDomains.length ? <p className="text-sm text-[var(--land-nav)]">No paths match &ldquo;{domainSearch}&rdquo;. <button type="button" className="pathway-link underline" onClick={() => setDomainSearch('')}>Clear search</button></p>
           : availableDomains.length > 0 && <div className="pathway-grid">
             {availableDomains.map((domain) => {
               const selected = domain._id === activeDomainId;
@@ -179,7 +177,7 @@ function DashboardContent({ user, refreshUser }) {
             {item.topicId ? <Link className="font-bold text-[var(--primary)]" to={'/topic/' + item.topicId._id}>{item.topicId.title}</Link> : <span>Completed topic</span>}
             {item.completedAt && <time className="text-[var(--text-muted)]" dateTime={item.completedAt}>{new Date(item.completedAt).toLocaleDateString()}</time>}
           </li>)}
-        </ul> : <p className="mt-2 text-sm text-[var(--text-muted)]">{summaryFailed ? 'Learning activity is unavailable.' : summary ? 'Completed lessons will appear here.' : 'Loading recent activity?'}</p>}
+        </ul> : <p className="mt-2 text-sm text-[var(--text-muted)]">{summaryFailed ? 'Learning activity is unavailable.' : summary ? 'Completed lessons will appear here.' : 'Loading recent activity...'}</p>}
       </section>}
     </div>
   );

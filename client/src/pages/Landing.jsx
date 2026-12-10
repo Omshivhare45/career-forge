@@ -9,7 +9,11 @@ import LandingStats from '../components/LandingStats';
 import LandingPathways, { LandingFooter } from '../components/LandingPathways';
 import './landingOrbit.css';
 
-const sections = ['Courses & Roadmaps', 'Tutorials', 'Practice'];
+const sections = [
+  { label: 'Courses & Roadmaps', to: '#roadmaps' },
+  { label: 'Tutorials', to: '#roadmaps' },
+  { label: 'Practice', to: '/striver-a2z' }
+];
 const features = [
   [FiMap, '14+ structured roadmaps'],
   [FiZap, 'Interactive AI mentorship'],
@@ -43,8 +47,6 @@ function OrbitScene() {
         <div className="orbit-track orbit-track-c" aria-hidden="true" />
         <img className="orbit-astronaut" src="/images/forge-orbit-hero.webp" alt="A floating astronaut balances a coral-red brain above one hand." width="1254" height="1254" fetchPriority="high" draggable="false" />
       </div>
-      <div className="orbit-note orbit-note-mind" aria-hidden="true"><span />Independent thinking</div>
-      <div className="orbit-note orbit-note-build" aria-hidden="true"><span />Hands-on learning</div>
       <button className="orbit-motion" type="button" aria-label={paused ? 'Play animation' : 'Pause animation'} title={paused ? 'Play animation' : 'Pause animation'} onClick={() => { center(); setPaused(!paused); }}>
         {paused ? <FiPlay /> : <FiPause />}
       </button>
@@ -97,7 +99,7 @@ export default function Landing() {
         <div className="forge-wrap forge-nav">
           <Link to="/" className="forge-wordmark" aria-label="CareerForge home"><img src={logo} alt="" />CareerForge</Link>
           <nav className="forge-nav-links" aria-label="Learning navigation">
-            {sections.map(label => <a key={label} href="#roadmaps">{label}</a>)}
+            {sections.map(({ label, to }) => to.startsWith('#') ? <a key={label} href={to}>{label}</a> : <Link key={label} to={to}>{label}</Link>)}
           </nav>
           <div className="forge-nav-actions">
             {!isAuthenticated && <Link className="forge-signin" to="/login">Sign in</Link>}
@@ -107,7 +109,7 @@ export default function Landing() {
             </button>
           </div>
           {menuOpen && <nav className="forge-menu" id="forge-menu" aria-label="Mobile navigation">
-            {sections.map(label => <a key={label} href="#roadmaps" onClick={() => setMenuOpen(false)}>{label}</a>)}
+            {sections.map(({ label, to }) => to.startsWith('#') ? <a key={label} href={to} onClick={() => setMenuOpen(false)}>{label}</a> : <Link key={label} to={to} onClick={() => setMenuOpen(false)}>{label}</Link>)}
             {!isAuthenticated && <><button type="button" onClick={previewRoadmap}>Preview a roadmap</button><Link to="/login">Sign in</Link></>}
             <Link to="/dashboard">{isAuthenticated ? 'My dashboard' : 'Explore as guest'}</Link>
           </nav>}
@@ -115,10 +117,8 @@ export default function Landing() {
       </header>
       <main>
         <section className="forge-sky" aria-labelledby="forge-title">
-          <div className="forge-stars" aria-hidden="true" />
           <div className="forge-wrap forge-hero">
             <div className="forge-intro">
-              <p className="forge-kicker"><span /> Your tech learning platform</p>
               <h1 id="forge-title">Build your<br /><em>tech career.</em></h1>
               <p className="forge-lead">{isAuthenticated && user?.selectedDomain?.name ? <>Keep building your skills in {user.selectedDomain.name} with interactive roadmaps and AI mentorship.</> : <>Master data structures, web development, and AI with interactive roadmaps and hands-on practice.</>}</p>
               <div className="forge-hero-actions" id="get-started">

@@ -98,6 +98,7 @@ const CodeEditor = memo(({
   onChange,
   beforeMount,
   modelPath,
+  mobileInput = false,
   options = {},
   className = '',
 }) => {
@@ -157,6 +158,9 @@ const CodeEditor = memo(({
   };
 
   if (isMobile) {
+    if (mobileInput) return <textarea aria-label="Solution code" value={value}
+      onChange={event => onChange(event.target.value)} spellCheck={false} autoCapitalize="off"
+      className="h-full w-full resize-none bg-[#0f0f12] p-3 font-mono text-base text-white" />;
     return <MobileEditorNotice className={className} />;
   }
 

@@ -1,0 +1,250 @@
+{
+  "a2z-81": {
+    "description": "<p>Given a sorted array of integers nums with 0-based indexing, find the <strong>index</strong> of a specified <strong>target</strong> integer. If the target is found in the array, return its index. If the target is not found, return -1.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>&nbsp;&nbsp;-10<sup>5</sup> &lt; nums[i], target &lt; 10<sup>5</sup></li><li>&nbsp;&nbsp;nums is sorted in ascending order.</li></ul>",
+    "examples": [
+      "<p>Input: nums = [-1,0,3,5,9,12], target = 9</p><p>Output: 4</p><p>Explanation: The target integer 9 exists in nums and its index is 4</p>",
+      "<p>Input: nums = [-1,0,3,5,9,12], target = 2</p><p>Output: -1</p><p>Explanation: The target integer 2 does not exist in nums so return -1</p>"
+    ]
+  },
+  "a2z-80": {
+    "description": "<p>Given a sorted array of nums and an integer x, write a program to find the <strong>lower bound</strong> of <strong>x</strong>.</p><p><br></p><p>The lower bound algorithm finds the first and smallest index in a sorted array where the value at that index is greater than or equal to a given key i.e. x.</p><p><br></p><p>If no such index is found, return the size of the array.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>&nbsp;&nbsp;-10<sup>5</sup> &lt; nums[i], x &lt; 10<sup>5</sup></li><li>&nbsp;&nbsp;nums is sorted in ascending order.</li></ul>",
+    "examples": [
+      "<p><strong>Input </strong>: nums= [1,2,2,3], x = 2</p><p><strong>Output</strong>:1</p><p><strong>Explanation</strong>:</p><p>Index 1 is the smallest index such that arr[1] &gt;= x.</p>",
+      "<p><strong>Input </strong>: nums= [3,5,8,15,19], x = 9</p><p><strong>Output</strong>: 3</p><p><strong>Explanation</strong>:</p><p>Index 3 is the smallest index such that arr[3] &gt;= x.</p>"
+    ]
+  },
+  "a2z-82": {
+    "description": "<p>Given a sorted array of nums and an integer x, write a program to find the <strong>upper bound</strong> of <strong>x</strong>.</p><p><br></p><p>The <strong>upper bound</strong> of <strong>x</strong> is defined as the <strong>smallest index </strong>i such that <strong>nums[i] &gt; x</strong>.</p><p><br></p><p>If no such index is found, return the size of the array.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>&nbsp;&nbsp;-10<sup>5</sup> &lt; nums[i], x &lt; 10<sup>5</sup></li><li>&nbsp;&nbsp;nums is sorted in ascending order.</li></ul>",
+    "examples": [
+      "<p><strong>Input </strong>: n= 4, nums = [1,2,2,3], x = 2</p><p><strong>Output</strong>:3</p><p><strong>Explanation</strong>:</p><p>Index 3 is the smallest index such that arr[3] &gt; x.</p>",
+      "<p><strong>Input </strong>: n = 5, nums = [3,5,8,15,19], x = 9</p><p><strong>Output</strong>: 3</p><p><strong>Explanation</strong>:</p><p>Index 3 is the smallest index such that arr[3] &gt; x.</p>"
+    ]
+  },
+  "a2z-89": {
+    "description": "<p>Given a sorted array of nums consisting of distinct integers and a target value, return the <strong>index</strong> if the <strong>target</strong> is found. If not, return the index where it would be if it were inserted in order.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>&nbsp;&nbsp;-10<sup>5</sup> &lt;= nums[i] &lt;= 10<sup>5</sup></li><li>&nbsp;&nbsp;nums contains distinct values sorted in ascending order.</li><li>&nbsp;&nbsp;-10<sup>5</sup>&lt;= target &lt;= 10<sup>5</sup></li></ul>",
+    "examples": [
+      "<p>Input: nums = [1, 3, 5, 6], target = 5</p><p>Output: 2</p><p>Explanation: The target value 5 is found at index 2 in the sorted array. Hence, the function returns 2.</p>",
+      "<p>Input: nums = [1, 3, 5, 6], target = 2</p><p>Output: 1</p><p>Explanation: The target value 2 is not found in the array. However, it should be inserted at index 1 to maintain the sorted order of the array.</p>"
+    ]
+  },
+  "a2z-86": {
+    "description": "<p>Given a sorted array nums and an integer x. Find the <strong>floor</strong> and <strong>ceil</strong> of x in nums. The floor of x is the largest element in the array which is smaller than or equal to x. The ceiling of x is the smallest element in the array greater than or equal to x. If no floor or ceil exists, output -1.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 &lt;= nums.length &lt;= 10<sup>5</sup>&nbsp;</li><li>&nbsp;&nbsp;0 &lt; nums[i], x &lt; 10<sup>5&nbsp;</sup></li><li>&nbsp;&nbsp;nums is sorted in ascending order.</li></ul>",
+    "examples": [
+      "<p>Input : nums =[3, 4, 4, 7, 8, 10], x= 5</p><p>Output: 4 7</p><p>Explanation: The floor of 5 in the array is 4, and the ceiling of 5 in the array is 7.</p>",
+      "<p>Input : nums =[3, 4, 4, 7, 8, 10], x= 8</p><p>Output: 8 8</p><p>Explanation: The floor of 8 in the array is 8, and the ceiling of 8 in the array is also 8.</p>"
+    ]
+  },
+  "a2z-85": {
+    "description": "<p>Given an array of integers nums sorted in non-decreasing order, find the <strong>starting</strong> and <strong>ending</strong> position of a given target value. If the target is not found in the array, return [-1, -1].</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;0 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>&nbsp;&nbsp;-10<sup>9</sup> &lt;= nums[i] &lt;= 10<sup>9</sup></li><li>&nbsp;&nbsp;nums is a non-decreasing array.</li><li>&nbsp;&nbsp;-10<sup>9</sup> &lt;= target &lt;= 10<sup>9</sup></li></ul>",
+    "examples": [
+      "<p>Input: nums = [5, 7, 7, 8, 8, 10], target = 8</p><p>Output: [3, 4]</p><p>Explanation:The target is 8, and it appears in the array at indices 3 and 4, so the output is [3,4]</p>",
+      "<p>Input: nums = [5, 7, 7, 8, 8, 10], target = 6</p><p>Output: [-1, -1]</p><p>Expalantion:&nbsp;The target is 6, which is not present in the array. Therefore, the output is [-1, -1].</p>"
+    ]
+  },
+  "a2z-87": {
+    "description": "<p>Given an integer array nums, sorted in ascending order (with distinct values) and a target value k. The array is <strong>rotated</strong> at some pivot point that is unknown. Find the <strong>index</strong> at which k is present and if k is not present return -1.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 &lt;= nums.length &lt;= 10<sup>4</sup></li><li>&nbsp;&nbsp;-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li><li>&nbsp;&nbsp;All values of nums are unique.</li><li>&nbsp;&nbsp;nums is an ascending array that is possibly rotated.</li><li>&nbsp;&nbsp;-10<sup>4</sup> &lt;= k &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p>Input : nums = [4, 5, 6, 7, 0, 1, 2], k = 0</p><p>Output: 4</p><p>Explanation: Here, the target is 0. We can see that 0 is present in the given rotated sorted array, nums. Thus, we get output as 4, which is the index at which 0 is present in the array.</p>",
+      "<p>Input: nums = [4, 5, 6, 7, 0, 1, 2], k = 3</p><p>Output: -1</p><p>Explanation: Here, the target is 3. Since 3 is not present in the given rotated sorted array. Thus, we get the output as -1.</p>"
+    ]
+  },
+  "a2z-88": {
+    "description": "<p>Given an integer array nums, sorted in ascending order (may contain duplicate values) and a target value <strong>k</strong>. Now the array is <strong>rotated</strong> at some pivot point unknown to you. Return True if k is present and otherwise, return False.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 &lt;= nums.length &lt;= 10<sup>4 </sup></li><li>&nbsp;&nbsp;-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4 </sup></li><li>&nbsp;&nbsp;nums is guaranteed to be rotated at some pivot.</li><li>&nbsp;&nbsp;-10<sup>4</sup> &lt;= k &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p>Input :&nbsp;nums = [7, 8, 1, 2, 3, 3, 3, 4, 5, 6], k = 3</p><p>Output: True</p><p>Explanation: The element 3 is present in the array. So, the answer is True.</p>",
+      "<p>Input : nums = [7, 8, 1, 2, 3, 3, 3, 4, 5, 6], k = 10</p><p>Output: False</p><p>Explanation:The element 10 is not present in the array. So, the answer is False.</p>"
+    ]
+  },
+  "a2z-83": {
+    "description": "<p>Given an integer array nums of size N, sorted in ascending order with distinct values, and then <strong>rotated</strong> an unknown number of times (between 1 and N), find the <strong>minimum</strong> element in the array.</p>",
+    "constraints": "<ul><li>n == nums.length</li><li>&nbsp;1 &lt;= n &lt;= 10<sup>4</sup></li><li>&nbsp;-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li><li>&nbsp;All the integers of nums are unique.</li><li>&nbsp;nums is sorted and rotated between 1 and n times.</li></ul>",
+    "examples": [
+      "<p>Input : nums = [4, 5, 6, 7, 0, 1, 2, 3]</p><p>Output: 0</p><p>Explanation: Here, the element 0 is the minimum element in the array.</p>",
+      "<p>Input : nums = [3, 4, 5, 1, 2]</p><p>Output: 1</p><p>Explanation:Here, the element 1 is the minimum element in the array.</p>"
+    ]
+  },
+  "a2z-84": {
+    "description": "<p>Given an integer array nums of size n, sorted in ascending order with distinct values. The array has been <strong>right</strong> <strong>rotated</strong> an unknown number of times, between 0 and n-1 (including). Determine the <strong>number</strong> of rotations performed on the array.</p>",
+    "constraints": "<ul><li>&nbsp;n == nums.length</li><li>&nbsp;1 &lt;= n &lt;= 10<sup>4</sup></li><li>&nbsp;-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li><li>&nbsp;All the integers of nums are unique.</li></ul>",
+    "examples": [
+      "<p>Input : nums = [4, 5, 6, 7, 0, 1, 2, 3]</p><p>Output: 4</p><p>Explanation: The original array should be [0, 1, 2, 3, 4, 5, 6, 7]. So, we can notice that the array has been rotated 4 times.</p>",
+      "<p>Input: nums = [3, 4, 5, 1, 2]</p><p>Output: 3</p><p>Explanation: The original array should be [1, 2, 3, 4, 5]. So, we can notice that the array has been rotated 3 times.</p>"
+    ]
+  },
+  "a2z-90": {
+    "description": "<p>Given an array nums sorted in non-decreasing order. Every number in the array except one appears twice. Find the <strong>single</strong> number in the array.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;n == nums.length</li><li>&nbsp;&nbsp;1 &lt;= n &lt;= 10<sup>4</sup></li><li>&nbsp;&nbsp;-10<sup>4</sup> &lt;= nums[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p>Input :nums = [1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6]</p><p>Output:4</p><p>Explanation: Only the number 4 appears once in the array.</p>",
+      "<p>Input : nums = [1, 1, 3, 5, 5]</p><p>Output:3</p><p>Explanation: Only the number 3 appears once in the array.</p>"
+    ]
+  },
+  "a2z-92": {
+    "description": "<p>Given a positive integer n. Find and return its <strong>square root</strong>. If n is not a perfect square, then return the floor value of sqrt(n).</p>",
+    "constraints": "<ul><li>&nbsp;0 &lt;= n &lt;= 2<sup>31</sup> - 1</li></ul>",
+    "examples": [
+      "<p>Input: n = 36</p><p>Output: 6</p><p>Explanation: 6 is the square root of 36.</p>",
+      "<p>Input: n = 28</p><p>Output: 5</p><p>Explanation: The square root of 28 is approximately 5.292. So, the floor value will be 5.</p>"
+    ]
+  },
+  "a2z-91": {
+    "description": "<p>Given two numbers N and M, find the <strong>Nth</strong> root of M. The Nth root of a number M is defined as a number X such that when X is raised to the power of N, it equals M. If the Nth root is not an integer, return -1.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 &lt;= N &lt;= 30</li><li>&nbsp;&nbsp;1 &lt;= M &lt;= 10<sup>9</sup></li></ul>",
+    "examples": [
+      "<p>Input: N = 3, M = 27</p><p>Output: 3</p><p>Explanation: The cube root of 27 is equal to 3.</p>",
+      "<p>Input: N = 4, M = 69</p><p>Output:-1</p><p>Explanation: The 4th root of 69 does not exist. So, the answer is -1.</p>"
+    ]
+  },
+  "a2z-93": {
+    "description": "<p>Given an array of integers nums and an integer limit as the threshold value, find the <strong>smallest positive integer divisor</strong> such that upon dividing all the elements of the array by this divisor, the sum of the division results is less than or equal to the threshold value.</p><p>After dividing each element by the chosen divisor, take the <strong>ceiling </strong>of the result <strong>(i.e., round up to the next whole number)</strong>.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 5 * 10<sup>4</sup></li><li>&nbsp;1 &lt;= nums[i] &lt;= 10<sup>6</sup></li><li>&nbsp;nums.length &lt;= limit &lt;= 10<sup>6</sup></li></ul>",
+    "examples": [
+      "<p>Input: nums = [1, 2, 3, 4, 5], limit = 8</p><p>Output: 3</p><p>Explanation: We can get a sum of 15(1 + 2 + 3 + 4 + 5) if we choose 1 as a divisor.&nbsp;</p><p>The sum is 9(1 + 1 + 2 + 2 + 3)&nbsp;if we choose 2 as a divisor. Upon dividing all the elements of the array by 3, we get 1,1,1,2,2 respectively. Now, their sum is equal to 7 &lt;= 8 i.e. the threshold value. So, 3 is the minimum possible answer.</p>",
+      "<p>Input: nums = [8,4,2,3], limit = 10</p><p>Output: 2</p><p>Explanation: If we choose 1, we get 17 as the sum. If we choose 2, we get 9 (4+2+1+2) &lt;= 10 as the answer. So, 2 is the answer.</p>"
+    ]
+  },
+  "a2z-94": {
+    "description": "<p>A monkey is given n piles of bananas, where the 'ith' pile has nums[i] bananas. An integer h represents the total time in hours to eat all the bananas.</p><p><br></p><p>Each hour, the monkey chooses a non-empty pile of bananas and eats k bananas. If the pile contains fewer than k bananas, the monkey eats all the bananas in that pile and does not consume any more bananas in that hour.</p><p><br></p><p>Determine the <strong>minimum</strong> number of bananas the monkey must eat per hour to finish all the bananas within h hours.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 &lt;= n &lt;= 10<sup>4</sup></li><li>&nbsp;&nbsp;n &lt;= h &lt;= 10<sup>9</sup></li><li>&nbsp;&nbsp;1 &lt;= nums[i] &lt;= 10<sup>9</sup></li></ul>",
+    "examples": [
+      "<p>Input: n = 4, nums = [7, 15, 6, 3], h = 8</p><p>Output: 5</p><p>Explanation: If Koko eats 5 bananas/hr, he will take 2, 3, 2, and 1 hour to eat the piles accordingly. So, he will take 8 hours to complete all the piles.&nbsp;&nbsp;</p>",
+      "<p>Input: n = 5, nums = [25, 12, 8, 14, 19], h = 5</p><p>Output: 25</p><p>Explanation: If Koko eats 25 bananas/hr, he will take 1, 1, 1, 1, and 1 hour to eat the piles accordingly. So, he will take 5 hours to complete all the piles.</p>"
+    ]
+  },
+  "a2z-95": {
+    "description": "<p>Given n roses and an array nums where nums[i] denotes that the 'ith' rose will bloom on the nums[i]th day, only adjacent bloomed roses can be picked to make a bouquet. Exactly k adjacent bloomed roses are required to make a single bouquet. Find the <strong>minimum number of days</strong> required to make at least m bouquets, each containing k roses. Return -1 if it is not possible.</p>",
+    "constraints": "<ul><li>&nbsp;1 &lt;= n &lt;= 10<sup>5</sup></li><li>&nbsp;1 &lt;= nums[i] &lt;= 10<sup>9</sup></li><li>&nbsp;1 &lt;= m &lt;= 10<sup>6</sup></li><li>&nbsp;1 &lt;= k &lt;= n</li></ul>",
+    "examples": [
+      "<p>Input: n = 8, nums = [7, 7, 7, 7, 13, 11, 12, 7], m = 2, k = 3</p><p>Output: 12</p><p>Explanation: On the 12th the first 4 flowers and the last 3 flowers would have already bloomed. So, we can easily make 2 bouquets, one with the first 3 and another with the last 3 flowers.</p>",
+      "<p>Input: n = 5, nums = [1, 10, 3, 10, 2], m = 3, k = 2</p><p>Output: -1</p><p>Explanation: If we want to make 3 bouquets of 2 flowers each, we need at least 6 flowers. But we are given only 5 flowers, so, we cannot make the bouquets.</p>"
+    ]
+  },
+  "a2z-161": {
+    "description": "<p>You are given an array weights where <strong>weights[i]</strong> represents the weight of the <strong>i-th package</strong> on a conveyor belt. All the packages must be shipped in the order given from one port to another within days days.</p><p><br></p><p>Each day, the ship can carry a <strong>contiguous sequence of packages</strong>, as long as the total weight does <strong>not exceed</strong> its maximum capacity.</p><p><br></p><p>Your task is to find the <strong>minimum possible capacity</strong> of the ship so that all packages can be shipped within the given number of days.</p>",
+    "constraints": "<ul><li>1 &lt;= days &lt;= weights.length &lt;= 5 * 10⁴</li><li>1 &lt;= weights[i] &lt;= 500</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> weights = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], days = 5</p><p><strong>Output: </strong>15</p><p><strong>Explanation:</strong></p><p>Minimum ship <strong>capacity = 15</strong>. One way to ship in 5 days:</p><ul><li>Day 1: 1 + 2 + 3 + 4 + 5 = 15</li><li>Day 2: 6 + 7 = 13</li><li>Day 3: 8</li><li>Day 4: 9</li><li>Day 5: 10</li></ul><p><br></p><p>No day exceeds <strong>capacity 15</strong> and all packages are shipped in order in <strong>5 days</strong>.</p>",
+      "<p><strong>Input: </strong>weights = [3, 2, 2, 4, 1, 4], days = 3</p><p><strong>Output: </strong>6</p><p><strong>Explanation:</strong></p><p>One possible division with <strong>capacity 6:</strong></p><ul><li>Day 1: 3 + 2 = 5</li><li>Day 2: 2 + 4 = 6</li><li>Day 3: 1 + 4 = 5</li></ul><p><br></p><p>All packages shipped in order within <strong>3 days</strong>.</p>"
+    ]
+  },
+  "a2z-600": {
+    "description": "<p>Given a sorted array of unique positive integers <strong>arr</strong>, your task is to return the<strong> kᵗʰ</strong> missing positive number that is not present in arr.</p><p><br></p><p>The array is guaranteed to be <strong>strictly increasing</strong>, and the missing numbers are those positive integers that do not appear in <strong>arr </strong>but would appear in a full sequence starting from 1.</p>",
+    "constraints": "<ul><li><p>1 &lt;= arr.length &lt;= 1000</p></li><li><p>1 &lt;= arr[i] &lt;= 2000</p></li><li><p>1 &lt;= k &lt;= 1000</p></li><li><p>arr[i] &lt; arr[j] for all 1 &lt;= i &lt; j &lt;= arr.length</p></li></ul><p></p>",
+    "examples": [
+      "<p><strong>Input: </strong>arr = [3, 5, 7, 10], k = 6</p><p><strong>Output: 9</strong></p><p><strong>Explanation:</strong></p><p>The missing numbers are [1, 2, 4, 6, 8, 9, 11, ...]. The 6ᵗʰ missing number is 9.</p>",
+      "<p><strong>Input</strong>: arr = [1, 4, 6, 8, 9], k = 3</p><p><strong>Output: </strong>5</p><p><strong>Explanation:</strong></p><p>The missing numbers are [2, 3, 5, 7, 10, ...]. The 3ʳᵈ missing number is 5.</p>"
+    ]
+  },
+  "a2z-805": {
+    "description": "<p>You are given <strong>A</strong> painters and an array <strong>C </strong>of <strong>N </strong>integers where<strong> C[i] </strong>denotes the length of the<strong> i</strong><sup><strong>th</strong></sup> board. Each painter takes <strong>B</strong> units of time to paint 1 unit of board. You must assign boards to painters such that:</p><ul><li>Each painter paints only <strong>contiguous</strong> segments of boards.</li><li>No board can be <strong>split between painters</strong>.</li><li>The goal is to <strong>minimize</strong> the <strong>time </strong>to paint all boards.</li></ul><p><br></p><p>Return the minimum time required to paint all boards <strong>modulo 10000003</strong>.</p>",
+    "constraints": "<ul><li>1 &lt;= A &lt;= 1000</li><li>1 &lt;= B &lt;= 10<sup>6</sup></li><li>1 &lt;= N &lt;= 10<sup>5</sup></li><li>1 &lt;= C[i] &lt;= 10<sup>6</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> A = 2, B = 5, C = [1, 10]</p><p><strong>Output: </strong>50</p><p><strong>Explanation:</strong></p><ul><li>Painter 1 paints board 0 (length = 1), time = 5</li><li>Painter 2 paints board 1 (length = 10), time = 50</li><li>Max time = 50</li><li>Return 50 % 10000003 = 50</li></ul>",
+      "<p><strong>Input:</strong> A = 10, B = 1, C = [1, 8, 11, 3]</p><p><strong>Output: </strong>11</p><p><strong>Explanation:</strong></p><ul><li>Assign each board to a different painter</li><li>Max time = max(1, 8, 11, 3) = 11</li><li>Return 11 % 10000003 = 11</li></ul>"
+    ]
+  },
+  "a2z-73": {
+    "description": "<p>Given an array nums of size n, which denotes the positions of stalls, and an integer k, which denotes the number of aggressive cows, assign stalls to k cows such that the <strong>minimum</strong> <strong>distance</strong> between any two cows is the <strong>maximum possible</strong>. Find the maximum possible minimum distance.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;2 &lt;= n &lt;= 10<sup>5</sup></li><li>&nbsp;&nbsp;2 &lt;= k &lt;= n</li><li>&nbsp;&nbsp;0 &lt;= nums[i] &lt;= 10<sup>9</sup></li><li>Stall positions may repeat.</li></ul>",
+    "examples": [
+      "<p>Input: n = 6, k = 4, nums = [0, 3, 4, 7, 10, 9]</p><p>Output: 3</p><p>Explanation:</p><p>The maximum possible minimum distance between any two cows will be 3 when 4 cows are placed at positions [0, 3, 7, 10]. Here the distances between cows are 3, 4, and 3 respectively.</p><p>In no manner can we increase the minimum distance beyond 3.</p>",
+      "<p>Input : n = 5, k = 2, nums = [4, 2, 1, 3, 6]</p><p>Output: 5</p><p>Explanation: The maximum possible minimum distance between any two cows will be 5 when 2 cows are placed at positions [1, 6].&nbsp;</p>"
+    ]
+  },
+  "a2z-74": {
+    "description": "<p>Given an array nums of n integers, where nums[i] represents the number of pages in the i-th book, and an integer m representing the number of students, allocate all the books to the students so that each student gets at least one book, each book is allocated to only one student, and the allocation is contiguous.</p><p><br></p><p>Allocate the books to m students in such a way that the <strong>maximum number of pages</strong> assigned to a student is minimized. If the allocation of books is not possible, return -1.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 &lt;= n, m &lt;= 10<sup>4</sup></li><li>&nbsp;&nbsp;1 &lt;= nums[i] &lt;= 10<sup>5</sup></li></ul>",
+    "examples": [
+      "<p>Input: nums = [12, 34, 67, 90], m=2</p><p>Output: 113</p><p>Explanation: The allocation of books will be 12, 34, 67 | 90. One student will get the first 3 books and the other will get the last one.</p>",
+      "<p>Input:&nbsp;nums = [25, 46, 28, 49, 24], m=4</p><p>Output: 71</p><p>Explanation: The allocation of books will be 25, 46 | 28 | 49 | 24.</p>"
+    ]
+  },
+  "a2z-75": {
+    "description": "<p>Given an array arr of integers. A peak element is defined as an element greater than both of its neighbors.</p><p>Formally, if arr[i] is the peak element, arr[i - 1] &lt; arr[i] and arr[i + 1] &lt; arr[i].</p><p><br></p><p>Find the index(0-based) of a peak element in the array. If there are multiple peak numbers, return the index of any peak number.</p><p><br></p><p>Note:</p><ul><li>As there can be many peak values, \"true\" is given as output if the returned index is a peak number, otherwise the returned value of index.</li><li>The first and last elements of the array can also be considered peak elements. For boundary elements, assume the missing neighbor is smaller than any possible element in the array.</li></ul><p><br></p>",
+    "constraints": "<ul><li>&nbsp;1 &lt;= arr.length &lt;= 1000</li><li>&nbsp;-2<sup>31</sup> &lt;= arr[i] &lt;= 2<sup>31</sup> - 1</li><li>&nbsp;arr[i] != arr[i + 1] for all valid i.</li><li>For arr[0], its left element can be considered as -∞</li><li>For arr[n-1], its right element can be considered as -∞</li></ul>",
+    "examples": [
+      "<p><strong>Input </strong>: arr = [1, 2, 3, 4, 5, 6, 7, 8, 5, 1]</p><p><strong>Output</strong>: 7</p><p><strong>Explanation</strong>: In this example, there is only 1 peak that is at index 7.</p>",
+      "<p><strong>Input </strong>: arr = [1, 2, 1, 3, 5, 6, 4]</p><p><strong>Output</strong>: 1</p><p><strong>Explanation</strong>: In this example, there are 2 peak numbers at indices 1 and 5. We can consider any of them.</p>"
+    ]
+  },
+  "a2z-77": {
+    "description": "<p>Given two sorted arrays arr1 and arr2 of size m and n respectively, return the <strong>median</strong> of the two sorted arrays.</p><p><br></p><p>The median is defined as the middle value of a sorted list of numbers. In case the length of the list is even, the median is the average of the two middle elements.</p>",
+    "constraints": "<ul><li>0 &lt;= m &lt;= 1000</li><li>0 &lt;= n &lt;= 1000</li><li>1 &lt;= m + n &lt;= 2000</li><li>-10<sup>6</sup> &lt;= arr1[i], arr2[i] &lt;= 10<sup>6</sup></li></ul>",
+    "examples": [
+      "<p>Input: arr1 = [2, 4, 6], arr2 = [1, 3, 5]</p><p>Output: 3.5</p><p>Explanation: The array after merging arr1 and arr2 will be [ 1, 2, 3, 4, 5, 6 ]. As the length of the merged list is even, the median is the average of the two middle elements. Here two medians are 3 and 4. So the median will be the average of 3 and 4, which is 3.5.</p>",
+      "<p>Input: arr1 = [2, 4, 6], arr2 = [1, 3]</p><p>Output: 3.0</p><p>Explanation: The array after merging arr1 and arr2 will be [ 1, 2, 3, 4, 6 ]. The median is simply 3.</p>"
+    ]
+  },
+  "a2z-76": {
+    "description": "<p>Given two sorted arrays a and b of size m and n respectively. Find the <strong>kth</strong> element of the final sorted array.</p>",
+    "constraints": "<ul><li>1 &lt;= m, n &lt;= 10<sup>4</sup></li><li>0 &lt;= arr1[i[, arr2[i] &lt; 10<sup>9</sup></li><li>1 &lt;= k &lt;= m+n</li></ul>",
+    "examples": [
+      "<p>Input: a = [2, 3, 6, 7, 9], b = [1, 4, 8, 10], k = 5</p><p>Output: 6</p><p>Explanation: The final sorted array would be [1, 2, 3, 4, 6, 7, 8, 9, 10]. The 5th element of this array is 6.</p>",
+      "<p>Input: a = [100, 112, 256, 349, 770], b = [72, 86, 113, 119, 265, 445, 892], k = 7</p><p>Output: 256</p><p>Explanation: Final sorted array is - [72, 86, 100, 112, 113, 119, 256, 265, 349, 445, 770, 892], 7th element of this array is 256.</p>"
+    ]
+  },
+  "a2z-78": {
+    "description": "<p>Given a sorted array arr of size n, containing integer positions of n gas stations on the X-axis, and an integer k, place k new gas stations on the X-axis.</p><p><br></p><p>The new gas stations can be placed anywhere on the non-negative side of the X-axis, including non-integer positions.</p><p><br></p><p>Let <strong>dist</strong> be the maximum distance between adjacent gas stations after adding the k new gas stations.</p><p><br></p><p>Find the <strong>minimum value</strong> of dist.</p><p><br></p><p>Your answer will be accepted if it is within <strong>1e-6</strong> of the true value.</p>",
+    "constraints": "<ul><li>10 &lt;= n &lt;= 5000&nbsp;</li><li>0 &lt;= arr[i] &lt;= 10<sup>9</sup></li><li>arr is sorted in a strictly increasing order<sup>&nbsp;</sup></li><li>0 &lt;= k &lt;= 10<sup>5</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 10, arr = [1, 2, 3, 4, 5, 6 ,7, 8, 9, 10], k = 10</p><p><strong>Output</strong>: 0.50000</p><p><strong>Explanation</strong>:</p><ul><li>There are initially 10 gas stations from 1 to 10. We need to add 10 new gas stations.</li><li>Place the new stations at: [1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5, 10.5]</li><li>The resulting positions are: [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5]</li><li>The maximum distance between adjacent gas stations is 0.5.</li><li>Hence, the minimum possible value of dist is 0.5.</li></ul>",
+      "<p><strong>Input </strong>: n = 10, arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], k = 1</p><p><strong>Output</strong>: 1.00000</p><p><strong>Explanation</strong>:</p><ul><li>One of the possible ways to place 1 gas station is [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].</li><li>New Gas Station is at 11.</li><li>Thus the maximum difference between adjacent gas stations is still 1.</li><li>Hence, the value of dist is 1.</li><li>It can be shown that there is no possible way to add 1 gas station in such a way that the value of dist is lower than this.&nbsp;</li></ul>"
+    ]
+  },
+  "a2z-79": {
+    "description": "<p>Given an integer array a of size n and an integer k. Split the array a into k non-empty subarrays such that the largest sum of any subarray is minimized. Return the <strong>minimized largest sum</strong> of the split.</p>",
+    "constraints": "<ul><li>&nbsp;1 ≤ n ≤ 10<sup>4</sup></li><li>&nbsp;1 ≤ k ≤ n</li><li>&nbsp;1 ≤ a[i] ≤ 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p>Input: a = [1, 2, 3, 4, 5], k = 3</p><p>Output:6</p><p>Explanation: There are many ways to split the array a[] into k consecutive subarrays. The best way to do this is to split the array a[] into [1, 2, 3], [4], and [5], where the largest sum among the three subarrays is only 6.</p>",
+      "<p>Input: a = [3,5,1], k = 3</p><p>Output: 5</p><p>Explanation: There is only one way to split the array a[] into 3 subarrays, i.e., [3], [5], and [1]. The largest sum among these subarrays is 5.</p>"
+    ]
+  },
+  "a2z-66": {
+    "description": "<p>Given a non-empty grid mat consisting of only 0s and 1s, where all the rows are sorted in ascending order, find the <strong>index</strong> of the row with the <strong>maximum number</strong> of ones.</p><p>If two rows have the same number of ones, consider the one with a smaller index. If <strong>no 1 exists</strong> in the matrix, return -1.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;n == mat.length&nbsp;</li><li>&nbsp;&nbsp;m == mat[i].length&nbsp;</li><li>&nbsp;&nbsp;1 &lt;= n, m &lt;= 100&nbsp;</li><li>&nbsp;&nbsp;mat[i][j] is either 0 or 1.</li></ul>",
+    "examples": [
+      "<p>Input : mat = [ [1, 1, 1], [0, 0, 1], [0, 0, 0] ]</p><p>Output: 0</p><p>Explanation: The row with the maximum number of ones is 0 (0 - indexed).</p>",
+      "<p>Input: mat =&nbsp;[ [0, 0], [0, 0] ]</p><p>Output: -1</p><p>Explanation: The matrix does not contain any 1. So, -1 is the answer.</p>"
+    ]
+  },
+  "a2z-69": {
+    "description": "<p>Given a 2-D array mat where the elements of each row are sorted in non-decreasing order, and the first element of a row is greater than the last element of the previous row (if it exists), and an integer target, determine if the <strong>target</strong> exists in the given mat or not.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;n == mat.length</li><li>&nbsp;&nbsp;m == mat[i].length</li><li>&nbsp;&nbsp;1 &lt;= m, n &lt;= 100</li><li>&nbsp;&nbsp;-10<sup>4</sup> &lt;= mat[i][j], target &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p>Input: mat = [ [1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12] ], target = 8</p><p>Output: True</p><p>Explanation: The target = 8 exists in the 'mat' at index (1, 3).</p>",
+      "<p>Input: mat = [ [1, 2, 4], [6, 7, 8], [9, 10, 34] ], target = 78</p><p>Output: False</p><p>Explanation: The target = 78 does not exist in the 'mat'. Therefore in the output, we see 'false'.</p>"
+    ]
+  },
+  "a2z-68": {
+    "description": "<p>Given a 2D array matrix where each row is sorted in ascending order from left to right and each column is sorted in ascending order from top to bottom, write an efficient algorithm to search for a specific integer <strong>target</strong> in the matrix.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;n == matrix.length</li><li>&nbsp;&nbsp;m == matrix[i].length</li><li>&nbsp;&nbsp;1 &lt;= n, m &lt;= 300</li><li>&nbsp;&nbsp;-10<sup>9 </sup>&lt;= matrix[i][j] &lt;= 10<sup>9</sup></li><li>&nbsp;&nbsp;All the integers in each row are sorted in ascending order.</li><li>&nbsp;&nbsp;All the integers in each column are sorted in ascending order.</li><li>&nbsp;&nbsp;-10<sup>9 </sup>&lt;= target &lt;= 10<sup>9</sup></li></ul>",
+    "examples": [
+      "<p>Input: matrix = [ [1, 4, 7, 11, 15], [2, 5, 8, 12, 19], [3, 6, 9, 16, 22], [10, 13, 14, 17, 24], [18, 21, 23, 26, 30] ], target = 5</p><p>Output: True</p><p>Explanation: The target 5 exists in the matrix in the index (1,1)</p>",
+      "<p>Input: matrix= [ [1, 4, 7, 11, 15], [2, 5, 8, 12, 19], [3, 6, 9, 16, 22], [10, 13, 14, 17, 24], [18, 21, 23, 26, 30] ], target = 20</p><p>Output: False</p><p>Explanation: The target 20 does not exist in the matrix.</p>"
+    ]
+  },
+  "a2z-65": {
+    "description": "<p>Given a 0-indexed n x m matrix mat where no two adjacent cells are equal, find any <strong>peak element</strong> mat[i][j] and return the <strong>array [i, j]</strong>. A peak element in a 2D grid is an element that is strictly greater than all of its adjacent neighbours to the left, right, top, and bottom.</p><p><br></p><p>Assume that the entire matrix is surrounded by an outer perimeter with the value -1 in each cell.</p><p><br></p><p><strong>Note: As there can be many peak values, 1 is given as output if the returned index is a peak number, otherwise 0.</strong></p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;n == mat.length</li><li>&nbsp;&nbsp;m == mat[i].length</li><li>&nbsp;&nbsp;1 &lt;= m, n &lt;= 500</li><li>&nbsp;&nbsp;1 &lt;= mat[i][j] &lt;= 10<sup>5</sup></li><li>&nbsp;&nbsp;No two adjacent cells are equal</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> mat=[[10, 20, 15], [21, 30, 14], [7, 16, 32]]</p><p><strong>Output:</strong> [1, 1]</p><p><strong>Explanation:</strong> The value at index [1, 1] is 30, which is a peak element because all its neighbours are smaller or equal to it. Similarly, {2, 2} can also be picked as a peak.</p>",
+      "<p><strong>Input:</strong> mat=[[10, 7], [11, 17]]</p><p><strong>Output :</strong> [1, 1]</p><p><strong>Explanation:</strong> The value at index [1, 1] is 17, which is the only peak element because all its neighbours are smaller or equal to it.</p>"
+    ]
+  },
+  "a2z-67": {
+    "description": "<p>Given a 2D array <strong>matrix </strong>that is row-wise sorted. The task is to find the median of the given matrix.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;N==matrix.size</li><li>&nbsp;&nbsp;M==matrix[0].size</li><li>&nbsp;&nbsp;1 &lt;= N, M &lt;= 10<sup>5</sup></li><li>&nbsp;&nbsp;1 &lt;= N*M &lt;= 10<sup>6</sup></li><li>&nbsp;&nbsp;1 &lt;= matrix[i] &lt;= 10<sup>9</sup></li><li>&nbsp;N*M is odd</li></ul>",
+    "examples": [
+      "<p>Input:&nbsp;matrix=[ [1, 4, 9], [2, 5, 6], [3, 7, 8] ]&nbsp;</p><p>Output: 5</p><p>Explanation: If we find the linear sorted array, the array becomes 1 2 3 4 5 6 7 8 9. So, median = 5</p>",
+      "<p>Input:&nbsp;matrix=[ [1, 3, 8], [2, 3, 4], [1, 2, 5] ]&nbsp;</p><p>Output: 3</p><p>Explanation: If we find the linear sorted array, the array becomes 1 1 2 2 3 3 4 5 8. So, median = 3</p>"
+    ]
+  }
+}

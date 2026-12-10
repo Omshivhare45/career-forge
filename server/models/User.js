@@ -65,8 +65,10 @@ const userSchema = new mongoose.Schema({
   avatar: { type: String, default: '' },
   phone: { type: String, default: '' },
   
+  watchedDays: [String],
   // Student profile fields
   profile: {
+    about: { type: String, default: '', maxlength: 600 },
     collegeName: { type: String, default: '' },
     branch: { type: String, default: '' },
     year: { type: Number, min: 1, max: 5 },

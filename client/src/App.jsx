@@ -25,6 +25,8 @@ const AiChat = lazy(() => import('./pages/AiChat'));
 const Resources = lazy(() => import('./pages/Resources'));
 const CareerGuide = lazy(() => import('./pages/CareerGuide'));
 const ZeroToCoding = lazy(() => import('./pages/ZeroToCoding'));
+const StriverPractice = lazy(() => import('./pages/StriverPractice'));
+const StriverSheet = lazy(() => import('./pages/StriverSheet'));
 const Ide = lazy(() => import('./pages/Ide'));
 const Profile = lazy(() => import('./pages/Profile'));
 const Feedback = lazy(() => import('./pages/Feedback'));
@@ -70,9 +72,9 @@ function App() {
           toastOptions={{
             className: 'premium-toast',
             style: {
-              background: '#ffffff',
-              color: '#101828',
-              border: '1px solid #eaecf0',
+              background: 'var(--bg-card)',
+              color: 'var(--text-main)',
+              border: '1px solid var(--border)',
               borderRadius: '12px',
               boxShadow: '0 4px 6px -1px rgba(16, 24, 40, 0.1)',
             },
@@ -110,6 +112,8 @@ function App() {
               <Route path="/domains" element={<Dashboard />} />
               <Route path="/roadmap" element={<Roadmap />} />
               <Route path="/topic/:id" element={<TopicDetail />} />
+              <Route path="/striver-a2z" element={<StriverSheet />} />
+              <Route path="/striver-a2z/:problemId" element={<StriverPractice />} />
               <Route path="/ide" element={<Ide />} />
 
               {/* Academics */}

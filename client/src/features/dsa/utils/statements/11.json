@@ -1,0 +1,178 @@
+{
+  "a2z-390": {
+    "description": "<p>Implement a Last-In-First-Out (LIFO) stack using an array. The implemented stack should support the following operations: push, pop, peek, and isEmpty.</p><p><br></p><p>You will be provided two arrays <strong>operations </strong>which contains what operation need to perform and <strong>nums </strong>which contains the values corresponding to the operations.</p><p><br></p><p>Implement the ArrayStack class:</p><p><br></p><p>void push(int x): Pushes element x onto the stack.</p><p>int pop(): Removes and returns the top element of the stack.</p><p>int top(): Returns the top element of the stack without removing it.</p><p>boolean isEmpty(): Returns true if the stack is empty, false otherwise.</p><p><br></p><p><br></p><p><br></p><p><em style=\"color: rgb(245, 245, 245);\">Please note that this section might seem a bit difficult without prior knowledge on what stacks is, we will soon try to add basics concepts for your ease! If you know the concepts already please go ahead to give a shot to the problem. Cheers!</em></p>",
+    "constraints": "<ul><li>1 &lt;= numbers of calls made &lt;= 100</li><li>1 &lt;= x &lt;= 100</li></ul>",
+    "examples": [
+      "<p>Input: operations = [\"ArrayStack\", \"push\", \"push\", \"top\", \"pop\", \"isEmpty\"]</p><p>nums = [[], [5], [10], [], [], []]</p><p>Output: [null, null, null, 10, 10, false]</p><p>Explanation:</p><p>ArrayStack stack = new ArrayStack();</p><p>stack.push(5);</p><p>stack.push(10);</p><p>stack.top(); // returns 10</p><p>stack.pop(); // returns 10</p><p>stack.isEmpty(); // returns false</p>",
+      "<p>Input: operations = [\"ArrayStack\",\"isEmpty\", \"push\", \"pop\", \"isEmpty\"]</p><p>nums = [[], [], [1], [], []]</p><p>Output: [null, true, null, 1, true]</p><p>Explanation:&nbsp;</p><p>ArrayStack stack = new ArrayStack();</p><p>stack.push(1);</p><p>stack.pop(); // returns 1</p><p>stack.isEmpty(); // returns true</p>"
+    ]
+  },
+  "a2z-387": {
+    "description": "<p>Implement a First-In-First-Out (FIFO) queue using an array. The implemented queue should support the following operations: push, peek, pop, and isEmpty.</p><p><br></p><p>Implement the ArrayQueue class:</p><p><br></p><p>void push(int x): Adds element x to the end of the queue.</p><p>int pop(): Removes and returns the front element of the queue.</p><p>int peek(): Returns the front element of the queue without removing it.</p><p>boolean isEmpty(): Returns true if the queue is empty, false otherwise.</p>",
+    "constraints": "<ul><li>1 &lt;= numbers of calls made &lt;= 100</li><li>1 &lt;= x &lt;= 100</li></ul>",
+    "examples": [
+      "<p>Input:</p><p>[\"ArrayQueue\", \"push\", \"push\", \"peek\", \"pop\", \"isEmpty\"]</p><p>[[], [5], [10], [], [], []]</p><p>Output: [null, null, null, 5, 5, false]</p><p>Explanation:</p><p>ArrayQueue queue = new ArrayQueue();</p><p>queue.push(5);</p><p>queue.push(10);</p><p>queue.peek(); // returns 5</p><p>queue.pop(); // returns 5</p><p>queue.isEmpty(); // returns false</p>",
+      "<p>Input:</p><p>[\"ArrayQueue\", \"isEmpty\"]</p><p>[[]]</p><p>Output:[null, true]</p><p>Explanation:</p><p>ArrayQueue queue = new ArrayQueue();</p><p>queue.isEmpty(); // returns true</p>"
+    ]
+  },
+  "a2z-392": {
+    "description": "<p>Implement a Last-In-First-Out (LIFO) stack using a single queue. The implemented stack should support the following operations: push, pop, top, and isEmpty.</p><p><br></p><p>Implement the QueueStack class:</p><p><br></p><p>void push(int x): Pushes element x onto the stack.</p><p>int pop(): Removes and returns the top element of the stack.</p><p>int top(): Returns the top element of the stack without removing it.</p><p>boolean isEmpty(): Returns true if the stack is empty, false otherwise.</p>",
+    "constraints": "<ul><li>1 &lt;= numbers of calls made &lt;= 100</li><li>1 &lt;= x &lt;= 100</li></ul>",
+    "examples": [
+      "<p>Input:</p><p>[\"QueueStack\", \"push\", \"push\", \"pop\", \"top\", \"isEmpty\"]</p><p>[[], [4], [8], [], [], []]</p><p>Output: [null, null, null, 8, 4, false]</p><p>Explanation:</p><p>QueueStack stack = new QueueStack();</p><p>stack.push(4);</p><p>stack.push(8);</p><p>stack.pop(); // returns 8</p><p>stack.top(); // returns 4</p><p>stack.isEmpty(); // returns false</p>",
+      "<p>Input:</p><p>[\"QueueStack\", \"isEmpty\"]</p><p>[[]]</p><p>Output:[null, true]</p><p>Explanation:</p><p>&nbsp;QueueStack stack = new QueueStack();</p><p>stack.isEmpty(); // returns true</p>"
+    ]
+  },
+  "a2z-389": {
+    "description": "<p>Implement a First-In-First-Out (FIFO) queue using two stacks. The implemented queue should support the following operations: push, pop, peek, and isEmpty.</p><p><br></p><p>Implement the StackQueue class:</p><p><br></p><p>void push(int x): Adds element x to the end of the queue.</p><p>int pop(): Removes and returns the front element of the queue.</p><p>int peek(): Returns the front element of the queue without removing it.</p><p>boolean isEmpty(): Returns true if the queue is empty, false otherwise.</p>",
+    "constraints": "<ul><li>1 &lt;= numbers of calls made &lt;= 100</li><li>1 &lt;= x &lt;= 100</li></ul>",
+    "examples": [
+      "<p>Input:</p><p>[\"StackQueue\", \"push\", \"push\", \"pop\", \"peek\", \"isEmpty\"]</p><p>[[], [4], [8], [], [], []]</p><p>Output:[null, null, null, 4, 8, false]</p><p>Explanation:</p><p>StackQueue queue = new StackQueue();</p><p>queue.push(4);</p><p>queue.push(8);</p><p>queue.pop(); // returns 4</p><p>queue.peek(); // returns 8</p><p>queue.isEmpty(); // returns false</p>",
+      "<p>Input:</p><p>[\"StackQueue\", \"isEmpty\"]</p><p>[[]]</p><p>Output: [null, true]</p><p>Explanation:</p><p>StackQueue queue = new StackQueue();</p><p>queue.isEmpty(); // returns true</p>"
+    ]
+  },
+  "a2z-391": {
+    "description": "<p>Implement a Last-In-First-Out (LIFO) stack using a singly linked list. The implemented stack should support the following operations: push, pop, top, and isEmpty.</p><p><br></p><p>Implement the LinkedListStack class:</p><p><br></p><p>void push(int x): Pushes element x onto the stack.</p><p>int pop(): Removes and returns the top element of the stack.</p><p>int top(): Returns the top element of the stack without removing it.</p><p>boolean isEmpty(): Returns true if the stack is empty, false otherwise.</p>",
+    "constraints": "<ul><li>1 &lt;= numbers of calls made &lt;= 100</li><li>1 &lt;= x &lt;= 100</li></ul>",
+    "examples": [
+      "<p>Input:</p><p>[\"LinkedListStack\", \"push\", \"push\", \"pop\", \"top\", \"isEmpty\"]</p><p>[[], [3], [7], [], [], []]</p><p><br></p><p>Output: [null, null, null, 7, 3, false]</p><p>Explanation:</p><p>LinkedListStack stack = new LinkedListStack();</p><p>stack.push(3);</p><p>stack.push(7);</p><p>stack.pop(); // returns 7</p><p>stack.top(); // returns 3</p><p>stack.isEmpty(); // returns false</p>",
+      "<p>Input:</p><p>[\"LinkedListStack\", \"isEmpty\"]</p><p>[[]]</p><p><br></p><p>Output: [null, true]</p><p>Explanation:</p><p>LinkedListStack stack = new LinkedListStack();</p><p>stack.isEmpty(); // returns true</p>"
+    ]
+  },
+  "a2z-388": {
+    "description": "<p>Implement a First-In-First-Out (FIFO) queue using a singly linked list. The implemented queue should support the following operations: push, pop, peek, and isEmpty.</p><p><br></p><p>Implement the LinkedListQueue class:</p><p><br></p><p>void push(int x): Adds element x to the end of the queue.</p><p>int pop(): Removes and returns the front element of the queue.</p><p>int peek(): Returns the front element of the queue without removing it.</p><p>boolean isEmpty(): Returns true if the queue is empty, false otherwise.</p>",
+    "constraints": "<ul><li>1 &lt;= numbers of calls made &lt;= 100</li><li>1 &lt;= x &lt;= 100</li></ul>",
+    "examples": [
+      "<p>Input:</p><p>[\"LinkedListQueue\", \"push\", \"push\", \"peek\", \"pop\", \"isEmpty\"]</p><p>[[], [3], [7], [], [], []]</p><p>Output:[null, null, null, 3, 3, false]</p><p>Explanation:</p><p>LinkedListQueue queue = new LinkedListQueue();</p><p>queue.push(3);</p><p>queue.push(7);</p><p>queue.peek(); // returns 3</p><p>queue.pop(); // returns 3</p><p>queue.isEmpty(); // returns false</p>",
+      "<p>Input:</p><p>[\"LinkedListQueue\", \"push\", \"pop\", \"isEmpty\"]</p><p>[[], [2], [], []]</p><p>Output: [null, null, 2, true]</p><p>Explanation:</p><p>LinkedListQueue queue = new LinkedListQueue();</p><p>queue.push(2);</p><p>queue.pop(); // returns 2</p><p>queue.isEmpty(); // returns true</p>"
+    ]
+  },
+  "a2z-966": {
+    "description": "<p>Given string <strong>str</strong> containing just the characters '(', ')', '{', '}', '[' and ']', check if the input string is valid and return true if the string is balanced otherwise return false.</p>",
+    "constraints": "<p>1 &lt;= str.length &lt;= 10<sup>4</sup></p><p>str consists of parentheses only '()[]{}'.</p>",
+    "examples": [
+      "<p>Input: str = “()[{}()]”</p><p>Output: True</p><p>Explanation: As every open bracket has its corresponding&nbsp;close bracket. Match parentheses are in correct order&nbsp;hence they are balanced.</p>",
+      "<p>Input: str = “[()”</p><p>Output: False</p><p>Explanation: As ‘[‘ does not have ‘]’ hence it is&nbsp;not valid and will return false.</p>"
+    ]
+  },
+  "a2z-968": {
+    "description": "<p>Given an array arr of size n containing elements, find the <strong>next greater element</strong> for each element in the array in the order of their appearance.</p><p><br></p><p>The next greater element of an element in the array is the nearest element on the right that is greater than the current element.</p><p><br></p><p>If there does not exist a next greater element for the current element, then the next greater element for that element is -1.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 ≤ n ≤ 10<sup>5</sup></li><li>&nbsp;&nbsp;0 ≤ arr[i] ≤ 10<sup>9</sup></li></ul>",
+    "examples": [
+      "<p>Input: arr = [1, 3, 2, 4]</p><p>Output: [3, 4, 4, -1]</p><p>Explanation: In the array, the next larger element to 1 is 3, 3 is 4, 2 is 4 and for 4 is -1, since it does not exist.</p>",
+      "<p>Input: arr = [6, 8, 0, 1, 3]</p><p>Output: [8, -1, 1, 3, -1]</p><p>Explanation: In the array, the next larger element to 6 is 8, for 8 there is no larger elements hence it is -1, for 0 it is 1 , for 1 it is 3 and then for 3 there is no larger element on the right and hence -1.</p>"
+    ]
+  },
+  "a2z-969": {
+    "description": "<p>Given a <strong>circular</strong> integer array arr, return the <strong>next greater element</strong> for every element in arr.</p><p><br></p><p>The next greater element for an element x is the first element greater than x that we come across while traversing the array in a <strong>clockwise</strong> manner.</p><p><br></p><p>If it doesn't exist, return -1 for that element.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 ≤ n≤ 10<sup>5</sup></li><li>&nbsp;&nbsp;0 ≤ arr[i] ≤ 10<sup>9</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: arr = [3, 10, 4, 2, 1, 2, 6, 1, 7, 2, 9]</p><p><strong>Output</strong>: [10, -1, 6, 6, 2, 6, 7, 7, 9, 9, 10]</p><p><strong>Explanation</strong>: </p><p>For the first element in arr i.e, 3, the greater element which comes next to it while traversing and is closest to it is 10. Hence,10 is present on index 0 in the resultant array. Now for the second element i.e, 10, there is no greater number and hence -1 is it’s next greater element (NGE). Similarly, we got the NGEs for all other elements present in arr.&nbsp;&nbsp;</p>",
+      "<p><strong>Input</strong>:&nbsp;arr = [5, 7, 1, 7, 6, 0]</p><p><strong>Output</strong>: [7, -1, 7, -1, 7, 5]</p><p><strong>Explanation</strong>:</p><p>For the first element in arr i.e, 5, the greater element which comes next to it while traversing and is closest to it is 7. Now for the second element i.e, 7, there is no greater number and hence -1 is it’s next greater element (NGE). Similarly, we got the NGEs for all other elements present in arr.</p>"
+    ]
+  },
+  "a2z-967": {
+    "description": "<p>You are given an integer array <strong>asteroids </strong>representing asteroids in a row. <strong>Each asteroid moves at the</strong> <strong>same speed.</strong></p><p><br></p><p>The <strong>absolute value </strong>of an asteroid represents its <strong>size</strong>. The sign of an asteroid represents its direction: <strong>positive (+) means moving right, negative (-) means moving left.</strong></p><p><br></p><p><strong>Collision rules:</strong></p><ul><li>Asteroids moving in the same direction never collide.</li><li>When two asteroids moving in opposite directions collide, the smaller asteroid explodes and the larger asteroid continues moving in the same direction.</li><li>If both asteroids are equal in size, both explode.</li><li>Collisions are resolved one at a time, from left to right. If an asteroid survives a collision, it continues moving and may collide immediately with the next asteroid in its path.</li></ul><p><br></p><p>Return the <strong>state </strong>of the <strong>asteroids </strong>after all collisions as an array in the <strong>same order.</strong></p>",
+    "constraints": "<p>·&nbsp;&nbsp;2 &lt;= asteroids.length &lt;= 10<sup>5</sup></p><p>·&nbsp;&nbsp;-10<sup>6</sup> &lt;= asteroids[i] &lt;= 10<sup>6</sup></p><p>·&nbsp;&nbsp;asteroids[i] != 0</p>",
+    "examples": [
+      "<p><strong>Input: </strong>asteroids = [1, 2, 3, -4, -2]</p><p><strong>Output:</strong> [-4, -2]</p><p><strong>Explanation:</strong></p><ul><li>Asteroid 3 and -4 collide → 3 explodes, -4 survives.</li><li>Asteroid -4 continues and collides with 2 → 2 explodes, -4 continues.</li><li>Asteroid -4 collides with 1 → 1 explodes, -4 continues.</li><li>Next asteroid -2 is moving left → no collision.</li></ul><p><strong>Final state: [-4, -2].</strong></p>",
+      "<p><strong>Input:</strong> asteroids = [5, 10, -5, -10, 8, -8, -3, 12]</p><p><strong>Output:</strong> [5, 12]</p><p><strong>Explanation:</strong></p><ul><li>Asteroid 10 and -5 collide → -5 explodes, 10 survives.</li><li>Asteroid 10 and -10 collide → both explode.</li><li>Asteroid 8 and -8 collide → both explode.</li><li>Asteroid -3 moves left → collides with 5 (right-moving) → 5 &gt; 3 → -3 explodes, 5 survives.</li><li>Asteroid 12 moves right → no collision with 5 because it is behind → 12 survives.</li></ul><p><strong>Final state: [5, 12]</strong></p>"
+    ]
+  },
+  "a2z-971": {
+    "description": "<p>Given an array of integers arr of size n, calculate the sum of the minimum value in each (contiguous) <strong>subarray</strong> of arr. Since the result may be large, return the answer modulo 10<sup>9</sup> +7.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 &lt;= arr.length &lt;= 10<sup>5</sup></li><li>&nbsp;&nbsp;1 &lt;= arr[i] &lt;= 10<sup>6</sup></li></ul>",
+    "examples": [
+      "<p>Input: arr = [3, 1, 2, 5]</p><p>Output: 18</p><p>Explanation: The minimum of subarrays: [3], [1], [2], [5], [3, 1], [1, 2], [2, 5], [3, 1, 2], [1, 2, 5], [3, 1, 2, 5] are 3, 1, 2, 5, 1, 1, 2, 1, 1, 1 respectively and their sum is 18.</p>",
+      "<p>Input: arr = [2, 3, 1]</p><p>Output: 10</p><p>Explanation: The minimum of subarrays: [2], [3], [1], [2,3], [3,1], [2,3,1] are&nbsp;2, 3, 1, 2, 1, 1 respectively and their sum is 10.</p>"
+    ]
+  },
+  "a2z-972": {
+    "description": "<p>Given an integer array nums, determine the range of a subarray, defined as the difference between the largest and smallest elements within the subarray. Calculate and return the sum of all <strong>subarray ranges</strong> of nums.</p><p><br></p><p>A subarray is defined as a contiguous, non-empty sequence of elements within the array.</p>",
+    "constraints": "<p>·&nbsp;&nbsp;1 &lt;= nums.length &lt;= 1000</p><p>·&nbsp;&nbsp;-10<sup>9</sup> &lt;= nums[i] &lt;= 10<sup>9</sup></p>",
+    "examples": [
+      "<p>Input: nums = [1, 2, 3]</p><p>Output: 4</p><p>Explanation: The 6 subarrays of nums are the following:</p><p>[1], range = largest - smallest = 1 - 1 = 0&nbsp;</p><p>[2], range = 2 - 2 = 0</p><p>[3], range = 3 - 3 = 0</p><p>[1,2], range = 2 - 1 = 1</p><p>[2,3], range = 3 - 2 = 1</p><p>[1,2,3], range = 3 - 1 = 2</p><p>So the sum of all ranges is 0 + 0 + 0 + 1 + 1 + 2 = 4.</p>",
+      "<p>Input: nums = [1, 3, 3]</p><p>Output: 4</p><p>Explanation: The 6 subarrays of nums are the following:</p><p>[1], range = largest - smallest = 1 - 1 = 0</p><p>[3], range = 3 - 3 = 0</p><p>[3], range = 3 - 3 = 0</p><p>[1,3], range = 3 - 1 = 2</p><p>[3,3], range = 3 - 3 = 0</p><p>[1,3,3], range = 3 - 1 = 2</p><p>So the sum of all ranges is 0 + 0 + 0 + 2 + 0 + 2 = 4.</p>"
+    ]
+  },
+  "a2z-970": {
+    "description": "<p>Given a string nums representing a non-negative integer, and an integer k, find the <strong>smallest</strong> possible integer after removing <strong>k</strong> digits from num.</p><p><br></p><p><strong>Note: </strong>If removing k digits deletes all digits, <strong>return \"0\"</strong>. <strong>The result must be a valid non-negative integer without leading zeros.</strong></p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 &lt;= k &lt;= nums.length &lt;= 10<sup>4</sup></li><li>&nbsp;&nbsp;nums consists of only digits.</li><li>&nbsp;&nbsp;nums does not have any leading zeros except for the zero itself.</li></ul>",
+    "examples": [
+      "<p>Input: nums = \"541892\", k = 2</p><p>Output: \"1892\"</p><p>Explanation: Removing the two digits 5 and 4 yields the smallest number, 1892.</p>",
+      "<p>Input: nums = \"1002991\", k = 3</p><p>Output: \"21\"</p><p>Explanation: Remove the three digits 1(leading one), 9, and 9 to form the new number 21(Note that the output must not contain leading zeroes) which is the smallest.</p>"
+    ]
+  },
+  "a2z-958": {
+    "description": "<p>Design a stack that supports the following operations in constant time: <strong>push</strong>, <strong>pop</strong>, <strong>top</strong>, and <strong>retrieving the minimum element</strong>.</p><p><br></p><p>Implement the MinStack class:</p><p><br></p><p><strong>MinStack():</strong> Initializes the stack object.</p><p><strong>void push(int val):</strong> Pushes the element val onto the stack.</p><p><strong>void pop():</strong> removes the element on the top of the stack.</p><p><strong>int top():</strong> gets the top element of the stack.</p><p><strong>int getMin():</strong> retrieves the minimum element in the stack.</p>",
+    "constraints": "<ul><li>-10<sup>5</sup> &lt;= val &lt;=10<sup>5</sup></li><li>Methods pop, top and getMin operations will always be called on non-empty stacks.</li><li>At most 5*10<sup>4</sup> calls will be made to push, pop, top, and getMin.</li></ul>",
+    "examples": [
+      "<p>Input:</p><p>[\"MinStack\", \"push\", \"push\", \"push\", \"getMin\", \"pop\", \"top\", \"getMin\"]</p><p>[ [], [-2], [0], [-3], [ ], [ ], [ ], [ ] ]</p><p><br></p><p>Output:</p><p>[null, null, null, null, -3, null, 0, -2]</p><p><br></p><p>Explanation:</p><p>MinStack minStack = new MinStack();</p><p>minStack.push(-2);</p><p>minStack.push(0);</p><p>minStack.push(-3);</p><p>minStack.getMin(); // returns -3</p><p>minStack.pop();</p><p>minStack.top();&nbsp;&nbsp;// returns 0</p><p>minStack.getMin(); // returns -2</p>",
+      "<p>Input:</p><p>[\"MinStack\", \"push\", \"push\", \"getMin\", \"push\", \"pop\", \"getMin\", \"top\"]</p><p>[ [ ], [5], [1], [ ], [3], [ ], [ ], [ ] ]</p><p><br></p><p>Output:</p><p>[null, null, null, 1, null, null, 1, 1]</p><p><br></p><p>Explanation:</p><p>MinStack minStack = new MinStack();</p><p>minStack.push(5);</p><p>minStack.push(1);</p><p>minStack.getMin(); // returns 1</p><p>minStack.push(3);</p><p>minStack.pop();</p><p>minStack.getMin(); // returns 1</p><p>minStack.top();&nbsp;&nbsp;// returns 1</p>"
+    ]
+  },
+  "a2z-963": {
+    "description": "<p>Given an array of integers arr, there is a sliding window of size<strong> k</strong> which is moving from the very left of the array to the very right. You can only see the k numbers in the window. Each time the sliding window moves right by one position. Return the <strong>max</strong> sliding window.</p>",
+    "constraints": "<ul><li>1 &lt;= arr.length &lt;= 10<sup>5</sup></li><li>-10<sup>4</sup> &lt;= arr[i] &lt;= 10<sup>4</sup></li><li>1 &lt;= k &lt;= arr.length</li></ul>",
+    "examples": [
+      "<p>Input: arr = [4, 0, -1, 3, 5, 3, 6, 8], k = 3</p><p>Output: [4, 3, 5, 5, 6, 8]</p><p>Explanation:&nbsp;</p><p><img src=\"https://static.takeuforward.org/content/1789481812_MbelfJDp.webp\"></p><p>For each window of size k=3, we find the maximum element in the window and add it to our output array.</p>",
+      "<p>Input: arr = [20, 25], k = 2</p><p>Output: [25]</p><p>Explanation: There’s just one window of size 2 that is possible and the maximum of the two elements is our answer.</p>"
+    ]
+  },
+  "a2z-965": {
+    "description": "<p>Given an array of non-negative integers, <strong>height</strong> representing the elevation of ground. Calculate the <strong>amount</strong> of water that can be trapped after rain.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;n == height.length</li><li>&nbsp;&nbsp;1 &lt;= n &lt;= 10<sup>5</sup></li><li>&nbsp;&nbsp;0 &lt;= height[i] &lt;= 10<sup>5</sup></li></ul>",
+    "examples": [
+      "<p>Input: height= [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]</p><p>Output: 6</p><p>Explanation: As seen from the diagram 1+1+2+1+1=6 unit of water can be trapped</p><p><br></p><p><img src=\"https://static.takeuforward.org/content/1789481863_WyL4xpuo.webp\"></p>",
+      "<p>Input: height= [4, 2, 0, 3, 2, 5]</p><p>Output: 9</p><p>Expalanation: 2+4+1+2=9 unit of water can be trapped</p>"
+    ]
+  },
+  "a2z-959": {
+    "description": "<p>Given an array of integers heights representing the histogram's bar height where the width of each bar is 1&nbsp;return the area of the largest rectangle in the histogram.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 &lt;= heights.length &lt;= 10<sup>5</sup></li><li>&nbsp;&nbsp;0 &lt;= heights[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p>Input: heights = [2, 1, 5, 6, 2, 3]</p><p><br></p><p>Output: 10</p><p><br></p><p>Explanation: The largest rectangle is highlighted, which has an area of 5*2 = 10 units.</p><p><img src=\"https://static.takeuforward.org/content/1791829354_gHNn3_qo.webp\"></p>",
+      "<p>Input: heights = [3, 5, 1, 7, 5, 9]</p><p><br></p><p>Output: 15</p><p><br></p><p>Explanation: The largest rectangle has an area of 5*3 = 15 units.</p><p><img src=\"https://static.takeuforward.org/content/1791829379_WfZl0HIT.webp\"></p>"
+    ]
+  },
+  "a2z-962": {
+    "description": "<p>Given a m x n binary matrix filled with 0's and 1's, find the <strong>largest</strong> rectangle containing only 1's and return its <strong>area</strong>.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1&lt;=n,m&lt;=1000</li><li>&nbsp;&nbsp;0&lt;=matrix[i][j]&lt;=1</li></ul>",
+    "examples": [
+      "<p>Input: matrix = [[1, 0, 1, 0, 0], [1, 0, 1, 1, 1], [1, 1, 1, 1, 1], [1, 0, 0, 1, 0]]</p><p>Output: 6</p><p>Explanation: The highlighted part depicts the rectangle with the largest area i.e. 6.</p><p><img src=\"https://static.takeuforward.org/content/1789481770_IJuZWtKp.webp\"></p>",
+      "<p>Input : matrix = [[1]]&nbsp;</p><p>Output: 1&nbsp;</p><p>Explanation: In this case, there is only one rectangle with area 1.</p>"
+    ]
+  },
+  "a2z-964": {
+    "description": "<p>Given an array arr of size n, where each element arr[i] represents the stock price on day i. Calculate the <strong>span</strong> of stock prices for each day.</p><p><br></p><p>The span S<sub>i</sub> for a specific day i is defined as the<strong> </strong>maximum number of consecutive previous days (including the current day) for which the stock price was less than or equal to the price on day i.</p>",
+    "constraints": "<ul><li>1 ≤ n ≤ 10<sup>5</sup></li><li>1 ≤ arr[i] ≤ 10<sup>9</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 7, arr = [120, 100, 60, 80, 90, 110, 115]</p><p><strong>Output</strong>: [1, 1, 1, 2, 3, 5, 6]</p><p><strong>Explanation</strong>:</p><p>Traversing the given input span:</p><p>120 is greater than or equal to 120 and there are no more elements behind it so the span is 1,</p><p>100 is greater than or equal to 100 and smaller than 120 so the span is 1,</p><p>60 is greater than or equal to 60 and smaller than 100 so the span is 1,</p><p>80 is greater than or equal to 60, 80 and smaller than 100 so the span is 2,</p><p>90 is greater than or equal to 60, 80, 90 and smaller than 100 so the span is 3,</p><p>110 is greater than or equal to 60, 80, 90, 100, 110 and smaller than 120 so the span is 5,</p><p>115 is greater than or equal to all previous elements and smaller than 120 so the span is 6.</p><p>Hence the output will be 1 1 1 2 3 5 6.</p>",
+      "<p><strong>Input</strong>: n = 6, arr = [15, 13, 12, 14, 16, 20]</p><p><strong>Output</strong>: [1, 1, 1, 3, 5, 6]</p><p><strong>Explanation</strong>:</p><p>Traversing the given input span:</p><p>15 is greater than or equal to 15 and there are no more elements behind it, so the span is 1.</p><p>13 is smaller than 15, so the span is 1.</p><p>12 is smaller than 13, so the span is 1.</p><p>14 is greater than or equal to 12 and 13, but smaller than 15, so the span is 3 (days with values 12, 13, and 14).</p><p>16 is greater than or equal to 14, 12, 13, and 15, so the span is 5.</p><p>20 is greater than or equal to all previous elements, so the span is 6.</p><p>Hence the output will be <span style=\"color: rgb(245, 245, 245);\">1 1 1 3 5 6.</span></p>"
+    ]
+  },
+  "a2z-957": {
+    "description": "<p>A celebrity is a person who is known by everyone else at the party but does not know anyone in return. Given a square matrix M of size N x N where M[i][j] is 1 if person i knows person j, and 0 otherwise, determine if there is a celebrity at the party. Return the <strong>index</strong> of the <strong>celebrity</strong> or -1 if no such person exists.</p><p><br></p><p><strong>Note</strong> that M[i][i] is always 0.</p>",
+    "constraints": "<ul><li>&nbsp;&nbsp;1 &lt;= N &lt;= 3000</li><li>&nbsp;&nbsp;0 &lt;= M[][] &lt;= 1</li></ul>",
+    "examples": [
+      "<p>Input: M = [ [0, 1, 1, 0], [0, 0, 0, 0], [1, 1, 0, 0], [0, 1, 1, 0] ]</p><p>Output: 1</p><p>Explanation: Person 1 does not know anyone and is known by persons 0, 2, and 3. Therefore, person 1 is the celebrity.</p>",
+      "<p>Input: M = [ [0, 1], [1, 0] ]</p><p>Output: -1</p><p>Explanation: Both persons know each other, so there is no celebrity.</p>"
+    ]
+  },
+  "a2z-961": {
+    "description": "<p>Design a data structure that follows the constraints of <strong>Least Recently Used (LRU) </strong>cache.</p><p><br></p><p>Implement the LRUCache class:</p><p><br></p><p><strong>LRUCache(int capacity):</strong> We need to initialize the LRU cache with positive size capacity.</p><p><strong>int get(int key):</strong> Returns the value of the key if the key exists, otherwise return -1.</p><p><strong>void put(int key,int value):</strong> Update the value of the key if the key exists. Otherwise, add the key-value pair to the cache. If the number of keys exceeds the capacity from this operation, evict the least recently used key.</p><p><br></p><p>The functions get and put must each run in <strong>O(1)</strong> average time complexity.</p><p><br></p><p>Note : In Input is provided in 2D array format where the first number in each array denotes the operation (1-put, 2-get) to perform. The next integers are the values used for the operation.</p>",
+    "constraints": "<ul><li>1 &lt;= capacity &lt;= 1000</li><li>0 &lt;= key &lt;= 10<sup>4</sup></li><li>0 &lt;= value &lt;= 10<sup>5</sup></li><li>At most 10<sup>5</sup> calls will be made to get and put.</li></ul>",
+    "examples": [
+      "<p>Input: Capacity = 2, nums = [ [1, 1, 1], [1, 2, 2], [2, 1], [1, 3, 3], [2, 2], [1, 4, 4], [2, 1], [2, 3], [2, 4] ]</p><p>Output:</p><p>&nbsp;[null, null, 1, null, -1, null, -1, 3, 4]</p><p>Explanation:</p><p>LRUCache lRUCache = new LRUCache(2);</p><p>1<sup>st</sup> entry of nums is (<strong>1</strong>, 1, 1). 1 - represents put call. lRUCache.put(1, 1); // cache is {1=1}</p><p>2<sup>nd</sup> entry of nums is (<strong>1</strong>, 2, 2). 1 - represents put call. lRUCache.put(2, 2); // cache is {1=1, 2=2}</p><p>3<sup>rd</sup> entry of nums is (<strong>2</strong>, 1). 2 - represents get call. lRUCache.get(1);&nbsp;&nbsp;// return 1</p><p>lRUCache.put(3, 3); // LRU key was 2, evicts key 2, cache is {1=1, 3=3}</p><p>lRUCache.get(2);&nbsp;&nbsp;// returns -1 (not found)</p><p>lRUCache.put(4, 4); // LRU key was 1, evicts key 1, cache is {4=4, 3=3}</p><p>lRUCache.get(1);&nbsp;&nbsp;// return -1 (not found)</p><p>lRUCache.get(3);&nbsp;&nbsp;// return 3</p><p>lRUCache.get(4);&nbsp;&nbsp;// return 4</p>",
+      "<p>Input: Capacity = 1, nums = [[1, 1, 1], [1, 2, 2], [2, 1], [1, 3, 3], [2, 2], [1, 4, 4], [2, 3]]</p><p>Output:</p><p>[null, null, -1, null, -1, null, -1]</p><p>Explanation:</p><p>LRUCache lRUCache = new LRUCache(1);</p><p>lRUCache.put(1, 1); // cache is {1=1}</p><p>lRUCache.put(2, 2); // evicts key 1, cache is {2=2}</p><p>lRUCache.get(1);&nbsp;&nbsp;// returns -1 (not found)</p><p>lRUCache.put(3, 3); // evicts key 2, cache is {3=3}</p><p>lRUCache.get(2);&nbsp;&nbsp;// returns -1 (not found)</p><p>lRUCache.put(4, 4); // evicts key 3, cache is {4=4}</p><p>lRUCache.get(3);&nbsp;&nbsp;// returns -1 (not found)</p>"
+    ]
+  },
+  "a2z-960": {
+    "description": "<p>Design and implement a data structure for a <strong>Least Frequently Used (LFU) </strong>cache.</p><p><br></p><p>Implement the LFUCache class with the following functions:</p><p><br></p><p><strong>LFUCache(int capacity):</strong> Initialize the object with the specified capacity.</p><p><strong>int get(int key):</strong> Retrieve the value of the key if it exists in the cache; otherwise, return -1.</p><p><strong>void put(int key, int value):</strong> Update the value of the key if it is present in the cache, or insert the key if it is not already present. If the cache has reached its capacity, invalidate and remove the least frequently used key before inserting a new item. In case of a tie (i.e., two or more keys with the same frequency), invalidate the least recently used key.</p><p><br></p><p>A use counter is maintained for each key in the cache to determine the least frequently used key. The key with the smallest use counter is considered the least frequently used.</p><p><br></p><p>When a key is first inserted into the cache, its use counter is set to 1 due to the put operation. The use counter for a key in the cache is incremented whenever a get or put operation is called on it.</p><p><br></p><p>Ensure that the functions get and put run in <strong>O(1)</strong> average time complexity.</p>",
+    "constraints": "<ul><li>1 &lt;= capacity &lt;= 10<sup>3</sup></li><li>0 &lt;= key &lt;= 10<sup>4</sup></li><li>0 &lt;= value &lt;= 10<sup>5</sup></li><li>At most 10<sup>5</sup> calls will be made to get and put.</li></ul>",
+    "examples": [
+      "<p>Input:</p><p>[\"LFUCache\", \"put\", \"put\", \"get\", \"put\", \"get\", \"get\", \"put\", \"get\", \"get\", \"get\"]</p><p>[[2], [1, 1], [2, 2], [1], [3, 3], [2], [3], [4, 4], [1], [3], [4]]</p><p>Output:</p><p>[null, null, null, 1, null, -1, 3, null, -1, 3, 4]</p><p>Explanation:</p><p>// cnt(x) = the use counter for key x</p><p>// cache=[] will show the last used order for tiebreakers (leftmost element is most recent)</p><p>LFUCache lfu = new LFUCache(2);</p><p>lfu.put(1, 1);&nbsp;&nbsp;// cache=[1,_], cnt(1)=1</p><p>lfu.put(2, 2);&nbsp;&nbsp;// cache=[2,1], cnt(2)=1, cnt(1)=1</p><p>lfu.get(1);&nbsp;&nbsp;&nbsp;// return 1</p><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// cache=[1,2], cnt(2)=1, cnt(1)=2</p><p>lfu.put(3, 3);&nbsp;&nbsp;// 2 is the LFU key because cnt(2)=1 is the smallest, invalidate 2.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// cache=[3,1], cnt(3)=1, cnt(1)=2</p><p>lfu.get(2);&nbsp;&nbsp;&nbsp;// return -1 (not found)</p><p>lfu.get(3);&nbsp;&nbsp;&nbsp;// return 3</p><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// cache=[3,1], cnt(3)=2, cnt(1)=2</p><p>lfu.put(4, 4);&nbsp;&nbsp;// Both 1 and 3 have the same cnt, but 1 is LRU, invalidate 1.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// cache=[4,3], cnt(4)=1, cnt(3)=2</p><p>lfu.get(1);&nbsp;&nbsp;&nbsp;// return -1 (not found)</p><p>lfu.get(3);&nbsp;&nbsp;&nbsp;// return 3</p><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// cache=[3,4], cnt(4)=1, cnt(3)=3</p><p>lfu.get(4);&nbsp;&nbsp;&nbsp;// return 4</p><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// cache=[4,3], cnt(4)=2, cnt(3)=3</p>",
+      "<p>Input:</p><p>[\"LFUCache\", \"put\", \"put\", \"put\", \"put\", \"put\", \"get\", \"get\", \"get\", \"get\", \"get\"]</p><p>[[3], [5, 7], [4, 6], [3, 5], [2, 4], [1, 3], [1], [2], [3], [4], [5]]</p><p>Output:</p><p>[null, null, null, null, null, null, 3, 4, 5, -1, -1]</p><p>Explanation:</p><p>// cnt(x) = the use counter for key x</p><p>// cache=[] will show the last used order for tiebreakers (leftmost element is most recent)</p><p>LFUCache lfu = new LFUCache(3);</p><p>lfu.put(5, 7);&nbsp;&nbsp;// cache=[5], cnt(5)=1</p><p>lfu.put(4, 6);&nbsp;&nbsp;// cache=[4,5], cnt(4)=1, cnt(5)=1</p><p>lfu.put(3, 5);&nbsp;&nbsp;// cache=[3,4,5], cnt(3)=1, cnt(4)=1, cnt(5)=1</p><p>lfu.put(2, 4);&nbsp;&nbsp;// 5 is the LFU key because cnt(5)=1 is the smallest, invalidate 5.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// cache=[2,3,4], cnt(2)=1, cnt(3)=1, cnt(4)=1</p><p>lfu.put(1, 3);&nbsp;&nbsp;// 4 is the LFU key because cnt(4)=1 is the smallest, invalidate 4.</p><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// cache=[1,2,3], cnt(1)=1, cnt(2)=1, cnt(3)=1</p><p>lfu.get(1);&nbsp;&nbsp;&nbsp;// return 3</p><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// cache=[1,2,3], cnt(1)=2, cnt(2)=1, cnt(3)=1</p><p>lfu.get(2);&nbsp;&nbsp;&nbsp;// return 4</p><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// cache=[2,1,3], cnt(1)=2, cnt(2)=2, cnt(3)=1</p><p>lfu.get(3);&nbsp;&nbsp;&nbsp;// return 5</p><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// cache=[3,2,1], cnt(1)=2, cnt(2)=2, cnt(3)=2</p><p>lfu.get(4);&nbsp;&nbsp;&nbsp;// return -1 (not found)</p><p>lfu.get(5);&nbsp;&nbsp;&nbsp;// return -1 (not found)</p>"
+    ]
+  }
+}

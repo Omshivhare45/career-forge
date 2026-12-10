@@ -1,0 +1,378 @@
+{
+  "a2z-287": {
+    "description": "<p>Given an integer n, there is a staircase with n steps, starting from the 0<sup>th</sup> step. </p><p><br></p><p>Determine the number of <strong>unique ways</strong> to reach the n<sup>th</sup> step, given that each move can be either 1 or 2 steps at a time.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 45</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: n = 2</p><p><strong>Output</strong>: 2</p><p><strong>Explanation</strong>: </p><p>There are 2 unique ways to climb to the 2nd step:</p><p>1) 1 step + 1 step</p><p>2) 2 steps</p>",
+      "<p><strong>Input</strong>: n = 3</p><p><strong>Output</strong>: 3</p><p><strong>Explanation</strong>: </p><p>There are 3 unique ways to climb to the 3rd step:</p><p>1) 1 step + 1 step + 1 step</p><p>2) 2 steps + 1 step</p><p>3) 1 step + 2 steps</p>"
+    ]
+  },
+  "a2z-288": {
+    "description": "<p>A frog wants to climb a staircase with <strong>n </strong>steps. Given an integer array <strong>heights</strong>, where heights[i] contains the height of the i<sup>th</sup> step.</p><p><br></p><p>To jump from the<strong> </strong>i<sup>th</sup> step to the<strong> </strong>j<sup>th</sup><strong> </strong>step, the frog requires <strong>abs(heights[i] - heights[j])</strong> energy, where abs() denotes the absolute difference. The frog can jump from any step (i<sup>th</sup>) either <strong>one </strong>(i+1) or <strong>two </strong>(i+2)<strong> </strong>steps, provided it exists.</p><p><br></p><p>Return the <strong>minimum</strong> amount of energy required by the frog to go from the<strong> 0</strong><sup><strong>th</strong></sup> step to the <strong>(n-1)</strong><sup><strong>th</strong></sup> step.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 10<sup>4</sup></li><li>0 &lt;= heights[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: heights = [2, 1, 3, 5, 4]</p><p><strong>Output</strong>: 2</p><p><strong>Explanation</strong>:</p><p>One possible route can be,</p><p>0th step -&gt; 2nd Step = abs(2 - 3) = 1</p><p>2nd step -&gt; 4th step = abs(3 - 4) = 1</p><p>Total = 1 + 1 = 2.</p>",
+      "<p><strong>Input</strong>: heights = [7, 5, 1, 2, 6]</p><p><strong>Output</strong>: 9</p><p><strong>Explanation</strong>:</p><p>One possible route can be,</p><p>0th step -&gt; 1st Step = abs(7 - 5) = 2</p><p>1st step -&gt; 3rd step = abs(5 - 2) = 3</p><p>3rd step -&gt; 4th step = abs(2 - 6) = 4</p><p>Total = 2 + 3 + 4 = 9.</p>"
+    ]
+  },
+  "a2z-289": {
+    "description": "<p>A frog wants to climb a staircase with n steps. Given an integer array heights, where heights[i] contains the height of the i<sup>th</sup> step, and an integer k.</p><p><br></p><p>To jump from the i<sup>th</sup> step to the j<sup>th</sup> step, the frog requires <strong>abs(heights[i] - heights[j])</strong> energy, where abs() denotes the absolute difference. The frog can jump from the i<sup>th</sup> step to any step in the range [i + 1, i + k], provided it exists. </p><p><br></p><p>Return the <strong>minimum</strong> amount of energy required by the frog to go from the 0<sup>th</sup> step to the (n-1)<sup>th </sup>step.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 10<sup>4</sup></li><li>1 &lt;= k &lt;= 10</li><li>0 &lt;= heights[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: heights = [10, 5, 20, 0, 15], k = 2</p><p><strong>Output</strong>: 15</p><p><strong>Explanation</strong>:</p><p>0th step -&gt; 2nd step, cost = abs(10 - 20) = 10</p><p>2nd step -&gt; 4th step, cost = abs(20 - 15) = 5</p><p>Total cost = 10 + 5 = 15.</p>",
+      "<p><strong>Input</strong>: heights = [15, 4, 1, 14, 15], k = 3</p><p><strong>Output</strong>: 2</p><p><strong>Explanation</strong>:</p><p>0th step -&gt; 3rd step, cost = abs(15 - 14) = 1</p><p>3rd step -&gt; 4th step, cost = abs(14 - 15) = 1</p><p>Total cost = 1 + 1 = 2.</p>"
+    ]
+  },
+  "a2z-291": {
+    "description": "<p>Given an integer array nums of size n. Return the <strong>maximum sum</strong> possible using the elements of nums such that no two elements taken are adjacent in nums.</p><p><br></p>",
+    "constraints": "<ul><li>n == nums.length</li><li>1 &lt;= n &lt;= 10<sup>5</sup></li><li>0 &lt;= nums[i] &lt;= 1000</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [1, 2, 4]</p><p><strong>Output</strong>: 5</p><p><strong>Explanation</strong>: </p><p>[<u>1</u>, 2, <u>4</u>], the underlined elements are taken to get the maximum sum.</p>",
+      "<p><strong>Input</strong>: nums = [2, 1, 4, 9]</p><p><strong>Output</strong>: 11</p><p><strong>Explanation</strong>: </p><p>[<u>2</u>, 1, 4, <u>9</u>], the underlined elements are taken to get the maximum sum.</p>"
+    ]
+  },
+  "a2z-290": {
+    "description": "<p>A robber is targeting to rob houses from a street. Each house has security measures that alert the police when two adjacent houses are robbed. The houses are arranged in a <strong>circular manner</strong>, thus the first and last houses are adjacent to each other.</p><p><br></p><p>Given an integer array money, where money[i] represents the amount of money that can be looted from the (i+1)<sup>th</sup> house. Return the <strong>maximum</strong> amount of money that the robber can loot without alerting the police.</p>",
+    "constraints": "<ul><li>1 &lt;= money.length &lt;= 10<sup>5</sup></li><li>0 &lt;= money[i] &lt;= 1000</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: money = [2, 1, 4, 9]</p><p><strong>Output</strong>: 10</p><p><strong>Explanation</strong>: </p><p>[2, <u>1</u>, 4, <u>9</u>] The underlined houses would give the maximum loot.</p><p>Note that we cannot loot the 1st and 4th houses together.</p>",
+      "<p><strong>Input</strong>: money = [1, 5, 2, 1, 6]</p><p><strong>Output</strong>: 11</p><p><strong>Explanation</strong>: </p><p>[1, <u>5</u>, 2, 1, <u>6</u>] The underlined houses would give the maximum loot.</p>"
+    ]
+  },
+  "a2z-292": {
+    "description": "<p>A ninja has planned a n-day training schedule. Each day he has to perform one of <strong>three activities</strong> - running, stealth training, or fighting practice. The same activity cannot be done on two consecutive days and the ninja earns a specific number of merit points, based on the activity and the given day.</p><p><br></p><p>Given a n x 3-sized matrix, where matrix[i][0], matrix[i][1], and matrix[i][2], represent the merit points associated with running, stealth and fighting practice, on the (i+1)<sup>th</sup> day respectively. Return the <strong>maximum</strong> possible merit points that the ninja can earn.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 10<sup>4</sup></li><li>n == number of rows in matrix</li><li>3 == number of columns in matrix</li><li>0 &lt;= matrix[i][j] &lt;= 1000</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: matrix = [[10, 40, 70], [20, 50, 80], [30, 60, 90]]</p><p><strong>Output</strong>: 210</p><p><strong>Explanation</strong>:</p><p>Day 1: fighting practice = 70</p><p>Day 2: stealth training = 50</p><p>Day 3: fighting practice = 90</p><p>Total = 70 + 50 + 90 = 210</p><p>This gives the optimal points.</p>",
+      "<p><strong>Input</strong>: matrix = [[70, 40, 10], [180, 20, 5], [200, 60, 30]]</p><p><strong>Output</strong>: 290</p><p><strong>Explanation</strong>:</p><p>Day 1: running = 70</p><p>Day 2: stealth training = 20</p><p>Day 3: running = 200</p><p>Total = 70 + 20 + 200 = 290</p><p>This gives the optimal points.</p>"
+    ]
+  },
+  "a2z-297": {
+    "description": "<p>Given two integers m and n, representing the number of rows and columns of a 2d array named matrix. Return the number of <strong>unique ways</strong> to go from the top-left cell (matrix[0][0]) to the bottom-right cell (matrix[m-1][n-1]).</p><p><br></p><p>&nbsp;Movement is allowed only in two directions from a cell: <strong>right</strong> and <strong>bottom</strong>.</p>",
+    "constraints": "<ul><li>1 &lt;= n, m &lt;= 100</li><li>The answer will not exceed 10<sup>9</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: m = 3, n = 2</p><p><strong>Output</strong>: 3</p><p><strong>Explanation</strong>: </p><p>There are 3 unique ways to go from the top left to the bottom right cell.</p><p>1) right -&gt; down -&gt; down</p><p>2) down -&gt; right -&gt; down</p><p>3) down -&gt; down -&gt; right</p>",
+      "<p><strong>Input</strong>: m = 2, n = 4</p><p><strong>Output</strong>: 4</p><p><strong>Explanation</strong>: </p><p>There are 4 unique ways to go from the top left to the bottom right cell.</p><p>1) down -&gt; right -&gt; right -&gt; right</p><p>2) right -&gt; down -&gt; right -&gt; right</p><p>3) right -&gt; right -&gt; down -&gt; right</p><p>4) right -&gt; right -&gt; right -&gt; down</p>"
+    ]
+  },
+  "a2z-300": {
+    "description": "<p>Given an m x n 2d array named matrix, where each cell is either 0 or 1. Return the number of <strong>unique ways</strong> to go from the top-left cell (matrix[0][0]) to the bottom-right cell (matrix[m-1][n-1]). A cell is blocked if its value is 1, and no path is possible through that cell.</p><p><br></p><p>Movement is allowed in only two directions from a cell - <strong>right</strong> and <strong>bottom</strong>.</p>",
+    "constraints": "<ul><li>m == number of rows in matrix</li><li>n == number of columns in matrix</li><li>1 &lt;= n, m &lt;= 100</li><li>Value of each cell in matrix is either 0 or 1</li><li>The answer will not exceed 10<sup>9</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: matrix = [[0, 0, 0], [0, 1, 0], [0, 0, 0]]</p><p><strong>Output</strong>: 2</p><p><strong>Explanation</strong>: </p><p>The two possible paths are:</p><p>1) down -&gt; down-&gt; right -&gt; right</p><p>2) right -&gt; right -&gt; down -&gt; down</p>",
+      "<p><strong>Input</strong>: matrix = [[0, 0, 0], [0, 0, 1], [0, 1, 0]]</p><p><strong>Output</strong>: 0</p><p><strong>Explanation</strong>: </p><p>There is no way to reach the bottom-right cell.</p>"
+    ]
+  },
+  "a2z-298": {
+    "description": "<p>Given a <strong>2d</strong> array called <strong>matrix </strong>consisting of <strong>integer </strong>values. Return the <strong>minimum </strong>path sum that can be obtained by <strong>starting </strong>at <strong>any </strong>cell in the <strong>first </strong>row and <strong>ending </strong>at <strong>any </strong>cell in the <strong>last </strong>row.</p><p><br></p><p>Movement is allowed only to the <strong>bottom</strong>, <strong>bottom-right</strong>, or <strong>bottom-left </strong>cell of the current cell.</p>",
+    "constraints": "<ul><li>m == number of rows in matrix</li><li>n == number of columns in matrix</li><li>1 &lt;= n, m &lt;= 100</li><li>-1000 &lt;= matrix[i][j] &lt;= 1000</li><li>The answer will not exceed 10<sup>9</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: matrix = [[1, 2, 10, 4], [100, 3, 2, 1], [1, 1, 20, 2], [1, 2, 2, 1]]</p><p><strong>Output</strong>: 6</p><p><strong>Explanation</strong>: </p><p>One optimal route can be:-</p><p>Start at 1st cell of 1st row -&gt; bottom-right -&gt; bottom -&gt; bottom-left.</p>",
+      "<p><strong>Input</strong>: matrix = [[1, 4, 3, 1], [2, 3, -1, -1], [1, 1, -1, 8]]</p><p><strong>Output</strong>: -1</p><p><strong>Explanation</strong>: </p><p>One optimal route can be:-</p><p>Start at 4th cell of 1st row -&gt; bottom-left -&gt; bottom.</p>"
+    ]
+  },
+  "a2z-299": {
+    "description": "<p>Given a 2d integer array named triangle with n rows. Its first row has 1 element and each succeeding row has one more element in it than the row above it. </p><p><br></p><p>Return the<strong> minimum falling path</strong> sum from the first row to the last.</p><p><br></p><p>Movement is allowed only to the<strong> bottom </strong>or <strong>bottom-right</strong> cell from the current cell.</p>",
+    "constraints": "<ul><li>n == number of rows in triangle</li><li>1 &lt;= n &lt;= 200</li><li>-10<sup>4</sup> &lt;= triangle[i][j] &lt;= 10<sup>4</sup></li><li>triangle[0].length == 1</li><li>triangle[i].length = triangle[i-1].length + 1</li><li>The answer will not exceed 10<sup>9</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: triangle = [[1], [1, 2], [1, 2, 4]]</p><p><strong>Output</strong>: 3</p><p><strong>Explanation</strong>: </p><p>One possible route can be:</p><p>Start at 1st row -&gt; bottom -&gt; bottom.</p>",
+      "<p><strong>Input</strong>: triangle = [[1], [4, 7], [4,10, 50], [-50, 5, 6, -100]]</p><p><strong>Output</strong>: -42</p><p><strong>Explanation</strong>: </p><p>One possible route can be:</p><p>Start at 1st row -&gt; bottom-right -&gt; bottom-right -&gt; bottom-right</p>"
+    ]
+  },
+  "a2z-296": {
+    "description": "<p>Given a n x m 2d integer array called matrix where matrix[i][j] represents the number of cherries you can pick up from the (i, j) cell.Given two robots that can collect cherries, one is located at the <strong>top-leftmost (0, 0)</strong> cell and the other at the <strong>top-rightmost (0, m-1)</strong> cell.</p><p><br></p><p>Return the<strong> maximum</strong> number of cherries that can be picked by the two robots in total, following these rules:</p><p><br></p><ul><li>Robots that are standing on (i, j) cell can only move to cell (i + 1, j - 1), (i + 1, j), or (i + 1, j + 1), if it exists in the matrix.</li></ul><p><br></p><ul><li>A robot will pick up all the cherries in a given cell when it passes through that cell.</li></ul><p><br></p><ul><li>If both robots come to the same cell at the same time, only one robot takes the cherries.</li></ul><p><br></p><ul><li>Both robots must reach the bottom row in matrix.</li></ul>",
+    "constraints": "<ul><li>n == number of rows in matrix</li><li>m == number of columns in matrix</li><li>2 &lt;= n, m &lt;= 70</li><li>0 &lt;= matrix[i][j] &lt;= 1000</li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: matrix = [[2, 1, 3], [4, 2, 5], [1, 6, 2], [7, 2, 8]]</p><p><strong>Output</strong>: 37</p><p><strong>Explanation</strong>: </p><p>Possible left robot path:-</p><p>Start at 0th cell (2) -&gt; down (4) -&gt; down-right (6) -&gt;down-left (7)</p><p>Possible right robot path:-</p><p>Start at 2nd cell (3) -&gt; down (5) -&gt; down (2) -&gt; down (8)</p>",
+      "<p><strong>Input</strong>: matrix = [[1, 4, 4, 1], [1, 2, 2, 1], [5, 6, 10, 11], [8, 1, 1, 1]]</p><p><strong>Output</strong>: 32</p><p><strong>Explanation</strong>: </p><p>Possible left robot path:-</p><p>Start at 0th cell (1) -&gt; down-right (2) -&gt; down (6) -&gt;down-left (8)</p><p>Possible right robot path:-</p><p>Start at 3rd cell (1) -&gt; down-left (2) -&gt; down-right (11) -&gt; down (1)</p>"
+    ]
+  },
+  "a2z-301": {
+    "description": "<p>Given an array arr of n integers, where arr[i] represents price of the stock on the ith day.&nbsp;Determine the<strong> maximum profit</strong> achievable by buying and selling the stock at most once.&nbsp;</p><p><br></p><p>The stock should be purchased before selling it, and both actions cannot occur on the same day.</p>",
+    "constraints": "<ul><li>1 &lt;= n&lt;= 10<sup>5</sup></li><li>0 &lt;= arr[i] &lt;= 10<sup>6</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> arr = [10, 7, 5, 8, 11, 9]</p><p><strong>Output:</strong> 6</p><p><strong>Explanation:</strong> Buy on day 3 (price = 5) and sell on day 5 (price = 11), profit = 11 - 5 = 6.</p>",
+      "<p><strong>Input:</strong>&nbsp;arr = [5, 4, 3, 2, 1]</p><p><strong>Output:</strong> 0</p><p><strong>Explanation:</strong> In this case, no transactions are made. Therefore, the maximum profit remains 0.</p>"
+    ]
+  },
+  "a2z-302": {
+    "description": "<p>Given an array arr of n integers, where arr[i] represents price of the stock on the ith day. Determine the <strong>maximum profit</strong> achievable by buying and selling the stock any number of times.</p><p><br></p><p>Holding <strong>at most </strong>one share of the stock at any given time is allowed, meaning buying and selling the stock can be done any number of times, but the stock must be sold before buying it again. Buying and selling the stock on the same day is permitted.</p>",
+    "constraints": "<ul><li>1 &lt;= n&lt;= 10<sup>5</sup></li><li>0 &lt;= arr[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> arr = [9, 2, 6, 4, 7, 3]</p><p><strong>Output: </strong>7</p><p><strong>Explanation:</strong> Buy on day 2 (price = 2) and sell on day 3 (price = 6), profit = 6 - 2 = 4. Then buy on day 4 (price = 4) and sell on day 5 (price = 7), profit = 7 - 4 = 3. Total profit is 4 + 3 = 7.</p>",
+      "<p><strong>Input:</strong> arr = [2, 3, 4, 5, 6]</p><p><strong>Output:</strong> 4</p><p><strong>Explanation:</strong> Buy on day 1 (price = 2) and sell on day 5 (price = 6), profit = 6 - 2 = 4. Total profit is 4.</p>"
+    ]
+  },
+  "a2z-303": {
+    "description": "<p>Given an array, arr, of n integers, where arr[i] represents the price of the stock on an ith day, determine the<strong> maximum profit</strong> achievable by completing at most two transactions in total.</p><p><br></p><p>Holding <strong>at most</strong> one share of the stock at any time is allowed, meaning buying and selling the stock twice is permitted, but the stock must be sold before buying it again. Buying and selling the stock on the same day is allowed.</p>",
+    "constraints": "<ul><li>1 &lt;= n&lt;= 10<sup>5</sup></li><li>0 &lt;= arr[i] &lt;= 10<sup>6</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> arr = [4, 2, 7, 1, 11, 5]</p><p><strong>Output:</strong> 15</p><p><strong>Explanation:</strong> Buy on day 2 (price = 2) and sell on day 3 (price = 7), profit = 7 - 2 = 5. Then buy on day 4 (price = 1) and sell on day 5 (price = 11), profit = 11 - 1 = 10. Total profit is 5 + 10 = 15.</p>",
+      "<p><strong>Input:</strong> arr = [1, 3, 2, 8, 4, 9]</p><p><strong>Output:</strong> 12</p><p><strong>Explanation:</strong> Buy on day 1 (price = 1) and sell on day 4 (price = 8), profit = 8 - 1 = 7. Then buy on day 5 (price = 4) and sell on day 6 (price = 9), profit = 9 - 4 = 5. Total profit is 7 + 5 = 12.</p>"
+    ]
+  },
+  "a2z-304": {
+    "description": "<p>Given an array, arr, of n integers, where arr[i] represents the price of the stock on an i<sup>th</sup> day, determine the<strong> maximum profit</strong> achievable by completing at most k transactions in total. Holding<strong> at most </strong>one share of the stock at any given time is allowed, meaning buying and selling the stock k times is permitted, but the stock must be sold before buying it again. Buying and selling the stock on the same day is allowed.</p>",
+    "constraints": "<ul><li>1 &lt;= n&lt;= 10<sup>3</sup></li><li>0 &lt;= arr[i] &lt;= 10<sup>4</sup></li><li>0 &lt;= k &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> arr = [3, 2, 6, 5, 0, 3], k = 2</p><p><strong>Output:</strong> 7</p><p><strong>Explanation:</strong> Buy on day 2 (price = 2) and sell on day 3 (price = 6), profit = 6 - 2 = 4. Then buy on day 5 (price = 0) and sell on day 6 (price = 3), profit = 3 - 0 = 3. Total profit is 4 + 3 = 7.</p>",
+      "<p><strong>Input:</strong> arr = [1, 2, 4, 2, 5, 7, 2, 4, 9, 0], k = 3</p><p><strong>Output:</strong> 15</p><p><strong>Explanation:</strong> Buy on day 1 (price = 1) and sell on day 3 (price = 4), profit = 4 - 1 = 3. Then buy on day 4 (price = 2) and sell on day 6 (price = 7), profit = 7 - 2 = 5. Then buy on day 7 (price = 2) and sell on day 9 (price = 9), profit = 9 - 2 = 7. Total profit is 3 + 5 + 7 = 15.</p>"
+    ]
+  },
+  "a2z-305": {
+    "description": "<p>Given an array arr where arr[i] represents the price of a given stock on the ith day. Additionally, you are given an integer fee representing a transaction fee for each trade. The task is to determine the maximum profit you can achieve such that<strong> y</strong>ou need to pay a transaction fee for each buy and sell transaction. The transaction fee is only charged once for each stock purchase and sale.</p><p>You may complete as many transactions. You may not engage in multiple transactions simultaneously (i.e., you must sell the stock before buying again).</p>",
+    "constraints": "<ul><li>1 &lt;= n&lt;= 10<sup>5</sup></li><li>0 &lt;= arr[i] ,fee&lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p>Input: arr = [1, 3, 4, 0, 2], fee = 1</p><p>Output: 3</p><p>Explanation: Buy at day 1, sell at day 3, then, buy at day 4, sell at day 5.</p><p>Profit calculation: ((4 - 1) - 1) + ((2 - 0) - 1) = 2 + 1 = 3.</p>",
+      "<p>Input: arr = [1, 3, 2, 8, 4, 9], fee = 2</p><p>Output: 8</p><p>Explanation: Buy at day 1 (price = 1), sell at day 4 (price = 8), then<span style=\"color: rgb(245, 245, 245);\"> Buy at day 5 (price = 4), sell at day 6 (price = 9),</span></p><p>Profit calculation: ((9 - 4) - 2) + <span style=\"color: rgb(245, 245, 245);\">((8 - 1) - 2)</span>= 8.</p>"
+    ]
+  },
+  "a2z-323": {
+    "description": "<p>Given an array arr of n integers and an integer target, determine if there is a <strong>subset</strong> of the given array with a sum equal to the given target.</p>",
+    "constraints": "<ul><li>1 &lt;= n = 100</li><li>1&lt;= arr[i] &lt;= 100</li><li>0&lt;= target &lt;= 5*10<sup>3</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> arr = [1, 2, 7, 3], target = 6</p><p><strong>Output:</strong> True</p><p><strong>Explanation:</strong> There is a subset (1, 2, 3) with sum 6.</p>",
+      "<p><strong>Input:</strong> arr = [2, 3, 5], target = 6</p><p><strong>Output:</strong> False</p><p><strong>Explanation:</strong> There is no subset with sum 6.</p>"
+    ]
+  },
+  "a2z-321": {
+    "description": "<p>Given an array arr of n integers, return <strong>true</strong> if the array can be partitioned into <strong>two subsets</strong> such that the sum of elements in both subsets is equal else return <strong>false</strong>.</p>",
+    "constraints": "<ul><li>1 ≤ n ≤ 100</li><li>1 ≤ arr[i] ≤ 1000</li><li>n*sum of elements ≤ 10<sup>5</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input: </strong>arr = [1, 10, 21, 10]</p><p><strong>Output:</strong> True</p><p><strong>Explanation:</strong> The array can be partitioned as [1, 10, 10] and [21].</p>",
+      "<p><strong>Input: </strong>arr = [1, 2, 3, 5]</p><p><strong>Output: </strong>False</p><p><strong>Explanation:</strong> The array cannot be partitioned into equal sum subsets.</p>"
+    ]
+  },
+  "a2z-320": {
+    "description": "<p>Given an array arr of n integers, partition the array into two <strong>subsets</strong> such that the <strong>absolute difference</strong> between their sums is minimized.</p>",
+    "constraints": "<ul><li>1 ≤ n * sum of array elements ≤ 10<sup>6</sup></li><li>0 &lt; arr[i] &lt;= 10<sup>4</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> arr = [1, 7, 14, 5]</p><p><strong>Output: </strong>1</p><p><strong>Explanation:</strong> The array can be partitioned as [1, 7, 5] and [14], with an absolute difference of 1.</p>",
+      "<p><strong>Input:</strong> arr = [3, 1, 6, 2, 2]</p><p><strong>Output:</strong> 0</p><p><strong>Explanation:</strong> The array can be partitioned as [3, 2, 2] and [6, 1], with an absolute difference of 0.</p>"
+    ]
+  },
+  "a2z-318": {
+    "description": "<p>Given an array arr of n integers and an integer K, count the number of subsets of the given array that have a sum equal to K. Return the result modulo (10<sup>9</sup> + 7).</p>",
+    "constraints": "<ul><li>&nbsp;1 &lt;= n &lt;= 100</li><li>1 &lt;= arr[i] &lt;= 10<sup>3</sup></li><li>1 &lt;= K &lt;= 10<sup>3</sup></li></ul>",
+    "examples": [
+      "<p>Input: arr = [2, 3, 5, 16, 8, 10], K = 10</p><p>Output: 3</p><p>Explanation: The subsets are [2, 8], [10], and [2, 3, 5].</p>",
+      "<p>Input: arr = [1, 2, 3, 4, 5], K = 5</p><p>Output: 3</p><p>Explanation: The subsets are [5], [2, 3], and [1, 4].</p>"
+    ]
+  },
+  "a2z-317": {
+    "description": "<p>Given an array arr of n integers and an integer diff, count the number of ways to partition the array into two subsets, S1 and S2, such that:</p><ul><li><strong>sum(S1) ≥ sum(S2)</strong></li><li><strong>sum(S1) − sum(S2) = diff</strong></li></ul><p>Here, sum(S1) and sum(S2) denote the sums of the elements in the respective subsets.</p><p>Return the result modulo&nbsp;10<sup>9 </sup>+ 7.</p><p><br></p><p><strong>Note: </strong>A partition means that the union of <strong>S1</strong> and <strong>S2</strong> is the original array, and no element is left out or used twice — every element of the array belongs to exactly one of the two subsets.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 200</li><li>0 &lt;= d&nbsp;&lt;= 10<sup>4</sup></li><li>0 &lt;= arr[i] &lt;= 50</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> arr = [1, 1, 2, 3], diff = 1</p><p><strong>Output:</strong> 3</p><p><strong>Explanation:</strong> The subsets are [1, 2] and [1, 3], [1, 3] and [1, 2], [1, 1, 2] and [3].</p>",
+      "<p><strong>Input:</strong> arr = [1, 2, 3, 4], diff = 2</p><p><strong>Output:</strong> 2</p><p><strong>Explanation: </strong>The subsets are [1, 3] and [2, 4],&nbsp;[1, 2, 3] and [4].</p>"
+    ]
+  },
+  "a2z-315": {
+    "description": "<p>Given two integer arrays, val and wt, each of size n, which represent the values and weights of n items respectively, and an integer W representing the maximum capacity of a knapsack, determine the <strong>maximum</strong> value achievable by selecting a <strong>subset</strong> of the items such that the total weight of the selected items does not exceed the knapsack capacity W.</p><p><br></p><p>Each item can either be picked in its entirety or not picked at all (0-1 property). The goal is to <strong>maximize</strong> the sum of the values of the selected items while keeping the total weight within the <strong>knapsack's</strong> capacity.</p>",
+    "constraints": "<ul><li>1 ≤ N ≤ 500</li><li>1 ≤ W ≤ 1000</li><li>1 ≤ wt[i] ≤ 500</li><li>1 ≤ val[i] ≤ 500</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> val = [60, 100, 120], wt = [10, 20, 30], W = 50</p><p><strong>Output:</strong> 220</p><p><strong>Explanation:</strong> Select items with weights 20 and 30 for a total value of 100 + 120 = 220.</p>",
+      "<p><strong>Input:</strong> val = [10, 40, 30, 50], wt = [5, 4, 6, 3], W = 10</p><p><strong>Output:</strong> 90</p><p><strong>Explanation:</strong> Select items with weights 4 and 3 for a total value of 40 + 50 = 90.</p>"
+    ]
+  },
+  "a2z-319": {
+    "description": "<p>Given an integer array of coins representing coins of different denominations and an integer amount representing a total amount of money. Return the <strong>fewest</strong> number of coins that are needed to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1. There are <strong>infinite</strong> numbers of coins of each type</p>",
+    "constraints": "<ul><li>n=<span style=\"color: rgb(245, 245, 245);\">number of distinct denominations</span></li><li>1 &lt;= n &lt;= 100</li><li>1 &lt;= coins[i], amount &lt;= 10<sup>3</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input: </strong>coins = [1, 2, 5], amount = 11</p><p><strong>Output:</strong> 3</p><p><strong>Explanation:&nbsp;</strong>11 = 5 + 5 + 1. We need 3 coins to make up the amount 11.</p>",
+      "<p><strong>Input:</strong> coins = [2, 5], amount = 3</p><p><strong>Output: </strong>-1</p><p><strong>Explanation:</strong> It's not possible to make amount 3 with coins 2 and 5. Since we can't combine the coin 2 and 5 to make the amount 3, the output is -1.</p>"
+    ]
+  },
+  "a2z-324": {
+    "description": "<p>Given an array nums of n integers and an integer target, build an expression using the integers from nums where each integer can be prefixed with either a <strong>'+'</strong> or <strong>'-'</strong> sign.</p><p><br></p><p>The goal is to achieve the target sum by evaluating all possible combinations of these signs.</p><p><br></p><p>Determine the <strong>number</strong> of ways to achieve the target sum and return your answer with modulo 10<sup>9</sup>+7.</p>",
+    "constraints": "<ul><li>1 ≤ n ≤ 100</li><li>0 ≤ nums[i] ≤ 1000</li><li>0 &lt;= sum(A[i]) &lt;= 10<sup>4</sup></li><li>-1000 &lt;= target &lt;= 1000</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> nums = [1, 2, 7, 1, 5], target = 4</p><p><strong>Output:</strong> 2</p><p><strong>Explanation:</strong> There are 2 ways to assign symbols to make the sum of nums be target 4.</p><p>+1 + 2 + 7 - 1 - 5 = 4</p><p>-1 + 2 + 7 + 1 - 5 = 4</p>",
+      "<p><strong>Input:</strong> nums = [1], target = 1</p><p><strong>Output:</strong> 1</p><p><strong>Explanation:</strong> There is only one way to assign symbols to make the sum of nums be target 1.</p>"
+    ]
+  },
+  "a2z-316": {
+    "description": "<p>Give an array coins of n integers representing coin denominations. Your task is to find the number of distinct combinations that sum up to a specified amount of money. If it's impossible to achieve the exact amount with any combination of coins, return 0.</p><p>Single coin can be used any number of times.</p><p>Return your answer with modulo 10<sup>9</sup>+7.</p>",
+    "constraints": "<ul><li>1 &lt;= n, coins[i], amount &lt;= 10<sup>3</sup></li><li>All the values of <strong>coins </strong>are unique.</li></ul>",
+    "examples": [
+      "<p>Input: coins = [2, 4,10], amount = 10</p><p><br></p><p>Output: 4</p><p><br></p><p>Explanation: The four combinations are:</p><p>10 = 10</p><p>10 = 4 + 4 + 2</p><p>10 = 4 + 2 + 2 + 2</p><p>10 = 2 + 2 + 2 + 2 + 2</p>",
+      "<p>Input: coins = [5], amount = 5</p><p><br></p><p>Output: 1</p><p><br></p><p>Explanation: There is one combination: 5 = 5.</p>"
+    ]
+  },
+  "a2z-325": {
+    "description": "<p>Given two integer arrays, val and wt, each of size N, representing the values and weights of N items respectively, and an integer W, representing the maximum capacity of a knapsack, determine the maximum value achievable by selecting a subset of the items such that the total weight of the selected items does not exceed the knapsack capacity W. The goal is to <strong>maximize</strong> the sum of the values of the selected items while keeping the total weight within the knapsack's capacity.</p><p><br></p><p>An <strong>infinite</strong> supply of each item can be assumed.</p>",
+    "constraints": "<ul><li>1 ≤ N ≤ 500</li><li>1 ≤ W ≤ 1000</li><li>1 ≤ wt[i] ≤ 500</li><li>1 ≤ val[i] ≤ 500</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> val = [5, 11, 13], wt = [2, 4, 6], W = 10</p><p><strong>Output: </strong>27</p><p><strong>Explanation:</strong> Select 2 items with weights 4 and 1 item with weight 2 for a total value of 11+11+5 = 27.</p>",
+      "<p><strong>Input:</strong> val = [10, 40, 50, 70], wt = [1, 3, 4, 5], W = 8</p><p><strong>Output:</strong> 110</p><p><strong>Explanation:</strong> Select items with weights 3 and 5 for a total value of 40 + 70 = 110.</p>"
+    ]
+  },
+  "a2z-322": {
+    "description": "<p>Given a rod of length N inches and an array price[] where price[i] denotes the value of a piece of rod of length i inches (1-based indexing). Determine the <strong>maximum value</strong> obtainable by cutting up the rod and selling the pieces. Make any number of cuts, or none at all, and sell the resulting pieces.</p>",
+    "constraints": "<ul><li>1 ≤ N ≤ 1000</li><li>1 ≤ price[i] ≤ 10<sup>5</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> price = [1, 6, 8, 9, 10, 19, 7, 20], N = 8</p><p><strong>Output:</strong> 25</p><p><strong>Explanation:</strong> Cut the rod into lengths of 2 and 6 for a total price of 6 + 19= 25.</p>",
+      "<p><strong>Input:</strong> price = [1, 5, 8, 9], N = 4</p><p><strong>Output:</strong> 10</p><p><strong>Explanation:</strong> Cut the rod into lengths of 2 and 2 for a total price of 5 + 5 = 10.</p>"
+    ]
+  },
+  "a2z-636": {
+    "description": "<p>Given an integer array nums, return the length of the longest strictly increasing subsequence.</p><p><br></p><p>A subsequence is a sequence derived from an array by deleting some or no elements without changing the order of the remaining elements. For example, [3, 6, 2, 7] is a subsequence of [0, 3, 1, 6, 2, 2, 7].</p><p><br></p><p>The task is to find the length of the longest subsequence in which every element is greater than the previous one.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>5</sup></li><li>-10<sup>6</sup> &lt;= nums[i] &lt;= 10<sup>6</sup></li></ul>",
+    "examples": [
+      "<p>Input: nums = [10, 9, 2, 5, 3, 7, 101, 18]</p><p>Output: 4</p><p>Explanation: The longest increasing subsequence is [2, 3, 7, 101], and its length is 4.</p>",
+      "<p>Input: nums = [0, 1, 0, 3, 2, 3]</p><p>Output: 4</p><p>Explanation: The longest increasing subsequence is [0, 1, 2, 3], and its length is 4</p>"
+    ]
+  },
+  "a2z-851": {
+    "description": "<p>Given an array of n integers arr, return the Longest Increasing Subsequence (LIS) that is Index-wise Lexicographically Smallest.</p><p><br></p><p>The Longest Increasing Subsequence (LIS) is the longest subsequence where all elements are in strictly increasing order.</p><p>A subsequence A1 is Index-wise Lexicographically Smaller than another subsequence A2 if, at the first position where A1 and A2 differ, the element in A1 appears earlier in the array arr than corresponding element in S2.</p><p><br></p><p>Your task is to return the LIS that is Index-wise Lexicographically Smallest from the given array.</p>",
+    "constraints": "<ul><li>1 &lt;= arr.length &lt;= 10<sup>3</sup></li><li>-10<sup>6</sup> &lt;= <span style=\"color: rgb(245, 245, 245);\">arr</span>[i] &lt;= 10<sup>6</sup></li></ul>",
+    "examples": [
+      "<p>Input: arr = [10, 22, 9, 33, 21, 50, 41, 60, 80]</p><p>Output: [10, 22, 33, 50, 60, 80]</p><p>Explanation: The LIS is [10, 22, 33, 41, 60, 80] and it is the index-wise lexicographically smallest.</p>",
+      "<p>Input: arr = [1, 3, 2, 4, 6, 5]</p><p>Output: [1, 3, 4, 6]</p><p>Explanation: Possible LIS sequences are [1, 3, 4, 6] and [1, 2, 4, 6]. Since [1, 3, 4, 6] is Index-wise Lexicographically Smaller, it is the result.</p>"
+    ]
+  },
+  "a2z-603": {
+    "description": "<p>Given an array <strong>nums </strong>of positive integers, the task is to find the largest subset such that every pair<strong> (a, b)</strong> of elements in the subset satisfies <strong>a % b == 0</strong> or <strong>b % a == 0</strong>. </p><p><br></p><p>Return the subset in any order. If there are multiple solutions, return any one of them.</p><p><br></p><p><strong>Note</strong>: As there can be multiple correct answers, the compiler returns 1 if the answer is valid, else 0.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>3</sup></li><li>1 &lt;= nums[i] &lt;= 10<sup>6</sup></li></ul>",
+    "examples": [
+      "<p><strong>Input</strong>: nums = [3, 5, 10, 20]</p><p><strong>Output</strong>: [5, 10, 20]</p><p><strong>Explanation</strong>: </p><p>The subset [5, 10, 20] satisfies the divisibility condition: 10 % 5 == 0 and 20 % 10 == 0.</p>",
+      "<p><strong>Input</strong>: nums = [16, 8, 2, 4, 32]</p><p><strong>Output</strong>: [2, 4, 8, 16, 32]</p><p><strong>Explanation</strong>: </p><p>The entire array forms a divisible subset since 32 % 16 == 0, 16 % 8 == 0, and so on.</p>"
+    ]
+  },
+  "a2z-640": {
+    "description": "<p>You are given an <strong>array </strong>of words where each word consists of lowercase English letters.</p><p><br></p><p>word<sub>A</sub> is a <strong>predecessor </strong>of word<sub>B</sub> if and only if we can insert <strong>exactly one letter</strong> anywhere in word<sub>A</sub> <strong>without changing the order of the other characters</strong> to make it equal to word<sub>B</sub>.</p><p><br></p><p>For example, \"abc\" is a predecessor of \"ab<strong>a</strong>c\", while \"cba\" is not a predecessor of \"bca<strong>d</strong>\".</p><p><br></p><p>A word chain is a sequence of words [word<sub>1</sub>, word<sub>2</sub>, ..., word<sub>k</sub>] with k &gt;= 1, where word<sub>1</sub> is a predecessor of word<sub>2</sub>, word<sub>2</sub> is a predecessor of word<sub>3</sub>, and so on. A single word is trivially a word chain with k == 1.</p><p><br></p><p>Return the length of the<strong><em> longest possible word </em></strong>chain with words chosen from the given list of words.</p>",
+    "constraints": "<ul><li>1 &lt;= words.length &lt;= 1000</li><li>1 &lt;= words[i].length &lt;= 25</li><li>words[i] only consists of lowercase English letters.</li></ul>",
+    "examples": [
+      "<p>Input: words = [\"a\", \"ab\", \"abc\", \"abcd\", \"abcde\"]</p><p>Output: 5</p><p>Explanation: The longest chain is [\"a\", \"ab\", \"abc\", \"abcd\", \"abcde\"].</p><p>Each word in the chain is formed by adding exactly one character to the previous word.</p>",
+      "<p>Input: words = [\"dog\", \"dogs\", \"dots\", \"dot\", \"d\", \"do\"]</p><p>Output: 4</p><p>Explanation: The longest chain is [\"d\", \"do\", \"dot\", \"dots\"].</p><p>Each word is formed by inserting one character into the previous word.</p>"
+    ]
+  },
+  "a2z-633": {
+    "description": "<p>Given an array arr of n integers, the task is to find the length of the longest bitonic sequence. A sequence is considered bitonic if it is strictly increasing, strictly decreasing, or strictly increases and then strictly decreases.. The sequence does not have to be contiguous.</p>",
+    "constraints": "<ul><li>1 &lt;= arr.length &lt;= 10<sup>3</sup></li><li><span style=\"color: rgb(245, 245, 245);\"> -10</span><sup style=\"color: rgb(245, 245, 245);\">6</sup>&lt;= arr[i] &lt;= 10<sup>6</sup></li></ul>",
+    "examples": [
+      "<p>Input: arr = [5, 1, 4, 2, 3, 6, 8, 7]</p><p>Output: 6</p><p>Explanation: The longest bitonic sequence is [1, 2, 3, 6, 8, 7] with length 6.</p>",
+      "<p>Input: arr = [10, 20, 30, 40, 50, 40, 30, 20]</p><p>Output: 8</p><p>Explanation: The entire array is bitonic, increasing up to 50 and then decreasing.</p>"
+    ]
+  },
+  "a2z-780": {
+    "description": "<p>Given an integer array nums, find the number of Longest Increasing Subsequences (LIS) in the array.</p>",
+    "constraints": "<ul><li>1 &lt;= nums.length &lt;= 10<sup>3</sup></li><li>-10<sup>6</sup> &lt;= nums[i] &lt;= 10<sup>6</sup></li></ul>",
+    "examples": [
+      "<p>Input: nums = [1, 3, 5, 4, 7]</p><p>Output: 2</p><p>Explanation: There are two LIS of length 4:</p><p>[1, 3, 4, 7]</p><p>[1, 3, 5, 7].</p>",
+      "<p>Input: nums = [2, 2, 2, 2, 2]</p><p>Output: 5</p><p>Explanation: All elements are the same, so every single element can form an LIS of length 1. There are 5 such subsequences.</p>"
+    ]
+  },
+  "a2z-308": {
+    "description": "<p>Given two strings str1 and str2, find the<strong> length</strong> of their longest common subsequence.</p><p><br></p><p>A subsequence is a sequence that appears in the same relative order but not necessarily contiguous and a common subsequence of two strings is a subsequence that is common to both strings.</p>",
+    "constraints": "<ul><li>n=str1.length</li><li>m=str2.length</li><li>1&lt;= n, m &lt;=10<sup>3</sup></li><li>str1 and str2 are in lowercase alphabet</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> str1 = \"bdefg\", str2 = \"bfg\"</p><p><strong>Output: </strong>3</p><p><strong>Explanation:</strong> The longest common subsequence is \"bfg\", which has a length of 3.</p>",
+      "<p><strong>Input:</strong> str1 = \"mnop\", str2 = \"mnq\"</p><p><strong>Output: </strong>2</p><p><strong>Explanation:</strong> The longest common subsequence is \"mn\", which has a length of 2.</p>"
+    ]
+  },
+  "a2z-309": {
+    "description": "<p>Given two strings str1 and str2, find the length of their <strong>longest common</strong> substring.</p><p><br></p><p>A substring is a contiguous sequence of characters within a string.</p>",
+    "constraints": "<ul><li>n=str1.length</li><li>m=str2.length</li><li>1&lt;= n, m &lt;=10<sup>3</sup></li><li>str1 and str2 are in lowercase alphabet</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> str1 = \"abcde\", str2 = \"abfce\"</p><p><strong>Output:</strong> 2</p><p><strong>Explanation:</strong> The longest common substring is \"ab\", which has a length of 2.</p>",
+      "<p><strong>Input: </strong>str1 = \"abcdxyz\", str2 = \"xyzabcd\"</p><p><strong>Output:</strong> 4</p><p><strong>Explanation:</strong> The longest common substring is \"abcd\", which has a length of 4.</p>"
+    ]
+  },
+  "a2z-310": {
+    "description": "<p>Given a string, Find the longest palindromic subsequence length in given string. </p><p><br></p><p>A palindrome is a sequence that reads the same backwards as forward.</p><p>A subsequence is a sequence that can be derived from another sequence by deleting some or no elements without changing the order of the remaining elements.</p>",
+    "constraints": "<ul><li>1 ≤ s.length ≤ 1000</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> s = \"eeeme\"</p><p><strong>Output:</strong> 4</p><p><strong>Explanation:</strong> The longest palindromic subsequence is \"eeee\", which has a length of 4.</p>",
+      "<p><strong>Input:</strong> s = \"annb\"</p><p><strong>Output:</strong> 2</p><p><strong>Explanation:</strong> The longest palindromic subsequence is \"nn\", which has a length of 2.</p>"
+    ]
+  },
+  "a2z-312": {
+    "description": "<p>Given a string s, find the minimum number of insertions needed to make it a palindrome. A palindrome is a sequence that reads the same backward as forward. You can insert characters at any position in the string.</p>",
+    "constraints": "<ul><li>1 &lt;= s.length &lt;= 1000,</li><li>s consists of only lowercase English letters</li></ul>",
+    "examples": [
+      "<p>Input: s = \"abcaa\"</p><p><br></p><p>Output: 2</p><p><br></p><p>Explanation: Insert 2 characters \"c\", and \"b\" to make \"abca<strong>cb</strong>a\", which is a palindrome.</p>",
+      "<p>Input: s = \"ba\"</p><p><br></p><p>Output: 1</p><p><br></p><p>Explanation: Insert \"a\" at the beginning to make \"aba\", which is a palindrome.</p>"
+    ]
+  },
+  "a2z-311": {
+    "description": "<p>Given two strings str1 and str2, find the minimum number of <strong>insertions</strong> and <strong>deletions</strong> in string str1 required to <strong>transform</strong> str1 into str2.</p><p><br></p><p>Insertion and deletion of characters can take place at any position in the string.</p>",
+    "constraints": "<ul><li>1 ≤ str1.length, str2.length ≤ 1000</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> str1 = \"kitten\", str2 = \"sitting\"</p><p><strong>Output:</strong> 5</p><p><strong>Explanation:</strong>  To transform \"kitten\" to \"sitting\", delete \"k\" to get \"itten\", insert \"s\" at the beginning to get \"sitten\", delete \"e\" to get \"sittn\", then insert \"i\" to get \"sittin\", and insert \"g\" at the end to get \"sitting\".To transform \"kitten\" to \"sitting\", delete \"k\" and insert \"s\" to get \"sitten\", then insert \"i\" to get \"sittin\", and insert \"g\" at the end to get \"sitting\".</p>",
+      "<p><strong>Input:</strong> str1 = \"flaw\", str2 = \"lawn\"</p><p><strong>Output:</strong> 2</p><p><strong>Explanation:</strong> To transform \"flaw\" to \"lawn\", delete \"f\" and insert \"n\" at the end. Hence minimum number of operations required is 2\".</p>"
+    ]
+  },
+  "a2z-313": {
+    "description": "<p>Given two strings str1 and str2, find the <strong>shortest common supersequence</strong>.</p><p><br></p><p>The shortest common supersequence is the shortest string that contains both str1 and str2 as subsequences.</p><p><br></p><p><strong>Note</strong>: The problem may have multiple valid answers. Since the return type is a string, the judge will output 1 if your returned string is a valid shortest common supersequence and 0 otherwise.</p>",
+    "constraints": "<ul><li>1 &lt;= str1.length, str2.length &lt;= 1000</li><li>str1 and str2 consist of lowercase English letters.</li></ul>",
+    "examples": [
+      "<p><strong>Input: </strong>str1 = \"mno\", str2 = \"nop\"</p><p><strong>Output:</strong> \"mnop\"</p><p><strong>Explanation:</strong> The shortest common supersequence is \"mnop\". It contains \"mno\" as the first three characters and \"nop\" as the last three characters, thus including both strings as subsequences.</p>",
+      "<p><strong>Input:</strong> str1 = \"dynamic\", str2 = \"program\"</p><p><strong>Output:</strong> \"dynprogramic\"</p><p><strong>Explanation:</strong> The shortest common supersequence is \"<span style=\"color: rgb(245, 245, 245);\">dynprogramic</span>\". It includes all characters from both \"dynamic\" and \"program\", with minimal overlap. For example, \"dynamic\" appears as \"dyn...amic\" and \"program\" appears as \"...program...\" within \"<span style=\"color: rgb(245, 245, 245);\">dynprogramic</span>\".</p>"
+    ]
+  },
+  "a2z-306": {
+    "description": "<p>Given two strings s and t, return the number of distinct subsequences of s that equal t.</p><p><br></p><p>A subsequence of a string is a new string generated from the original string with some characters (can be none) deleted without changing the relative order of the remaining characters. For example, \"ace\" is a subsequence of \"abcde\" while \"aec\" is not.</p><p><br></p><p>The task is to count how many different ways we can form t from s by deleting some (or no) characters from s. Return the result modulo 10<sup>9</sup>+7.</p>",
+    "constraints": "<ul><li>1 &lt;= s.length, t.length &lt;= 1000</li></ul>",
+    "examples": [
+      "<p>Input: s = \"axbxax\", t = \"axa\"</p><p><br></p><p>Output: 2</p><p><br></p><p>Explanation: In the string \"axbxax\", there are two distinct subsequences \"axa\":</p><p><br></p><p>(a)(x)bx(a)x</p><p>(a)xb(x)(a)x</p>",
+      "<p>Input: s = \"babgbag\", t = \"bag\"</p><p><br></p><p>Output: 5</p><p><br></p><p>Explanation: In the string \"babgbag\", there are five distinct subsequences \"bag\":</p><p><br></p><p>(ba)(b)(ga)(g)</p><p>(ba)(bg)(ag)</p><p>(bab)(ga)(g)</p><p>(bab)(g)(ag)</p><p>(babg)(a)(g)</p>"
+    ]
+  },
+  "a2z-307": {
+    "description": "<p>Given two strings start and target, you need to determine the minimum number of operations required to convert the string start into the string target. The operations you can use are:</p><p><br></p><p><strong>Insert a character:</strong> Add any single character at any position in the string.</p><p><strong>Delete a character:</strong> Remove any single character from the string.</p><p><strong>Replace a character:</strong> Change any single character in the string to another character.</p><p><br></p><p>The goal is to transform start into target using the<strong> fewest number</strong> of these operations.</p>",
+    "constraints": "<ul><li>1 ≤ start.length, target.length ≤ 1000</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> start = \"planet\", target = \"plan\"</p><p><strong>Output:</strong> 2</p><p><strong>Explanation:&nbsp;</strong></p><p>To transform \"planet\" into \"plan\", the following operations are required:</p><p>1. Delete the character 'e': \"planet\" -&gt; \"plan\"</p><p>2. Delete the character 't': \"plan\" -&gt; \"plan\"</p><p>Thus, a total of 2 operations are needed.</p>",
+      "<p><strong>Input:</strong> start = \"abcdefg\", target = \"azced\"</p><p><strong>Output:</strong> 4</p><p><strong>Explanation:</strong>&nbsp;</p><p>To transform \"abcdefg\" into \"azced\", the following operations are required:</p><p>1. Replace 'b' with 'z': \"abcdefg\" -&gt; \"azcdefg\"</p><p>2. Delete 'd': \"azcdefg\" -&gt; \"azcefg\"</p><p>3. Delete 'f': \"azcefg\" -&gt; \"azceg\"</p><p>4. Replace 'g' with 'd': \"azceg\" -&gt; \"azced\"</p><p>Thus, a total of 4 operations are needed.</p>"
+    ]
+  },
+  "a2z-314": {
+    "description": "<p>Given a string str and a pattern pat, implement a pattern matching function that supports the following special characters:</p><p><br></p><p>'?' Matches any single character.</p><p>'*' Matches any sequence of characters (including the empty sequence).</p><p><br></p><p>The pattern must match the entire string.</p>",
+    "constraints": "<ul><li>0 &lt;= length of(str, pattern) &lt;= 200</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> str = \"xaylmz\", pat = \"x?y*z\"</p><p><strong>Output:</strong> true</p><p><strong>Explanation:&nbsp;</strong></p><p>The pattern \"x?y*z\" matches the string \"xaylmz\":</p><p>- '?' matches 'a'</p><p>- '*' matches \"lm\"</p><p>- 'z' matches 'z'</p>",
+      "<p><strong>Input:</strong> str = \"xyza\", pat = \"x*z\"</p><p><strong>Output:</strong> false</p><p><strong>Explanation:&nbsp;</strong></p><p>The pattern \"x*z\" does not match the string \"xyza\" because there is an extra 'a' at the end of the string that is not matched by the pattern.</p>"
+    ]
+  },
+  "a2z-327": {
+    "description": "<p>Given a chain of matrices A<sub>1</sub>, A<sub>2</sub>, A<sub>3</sub>,.....A<sub>n</sub>, you have to figure out the most efficient way to multiply these matrices. In other words, determine where to place parentheses to<strong> minimize</strong> the number of<strong> multiplications.</strong></p><p><br></p><p>Given an array nums of size n. Dimension of matrix A<sub>i </sub>( 0 &lt; i &lt; n ) is nums[i - 1] x nums[i].Find a minimum number of multiplications needed to multiply the chain.</p>",
+    "constraints": "<ul><li>2 &lt;= n &lt;= 100</li><li>1 &lt;= nums[i] &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [10, 15, 20, 25]</p><p><strong>Output :</strong> 8000</p><p><strong>Explanation :</strong> There are two ways to multiply the chain - A1*(A2*A3) or (A1*A2)*A3.</p><p>If we multiply in order- A1*(A2*A3), then number of multiplications required are 11250.</p><p>If we multiply in order- (A1*A2)*A3, then number of multiplications required are 8000.</p><p>Thus minimum number of multiplications required is 8000.</p>",
+      "<p><strong>Input :</strong> nums = [4, 2, 3]</p><p><strong>Output :</strong> 24</p><p><strong>Explanation : </strong>There is only one way to multiply the chain - A1*A2.</p><p>Thus minimum number of multiplications required is 24.</p>"
+    ]
+  },
+  "a2z-326": {
+    "description": "<p>Given n balloons, indexed from 0 to n - 1, each balloon is painted with a number on it represented by an array nums. Burst all the balloons.</p><p><br></p><p>If the ith balloon is burst, the coins obtained are <strong>nums[i - 1] * nums[i] * nums[i + 1]</strong>. If i - 1 or i + 1 goes out of bounds of the array, treat it as if there is a balloon with a 1 painted on it.</p><p><br></p><p>Return the <strong>maximum coins</strong> that can be collected by bursting the balloons wisely.</p>",
+    "constraints": "<ul><li>1 &lt;= n &lt;= 300</li><li>1 &lt;= nums[i] &lt;= 100</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> nums = [3, 1, 5, 8]</p><p><strong>Output :</strong> 167</p><p><strong>Explanation :</strong></p><p>nums = [3, 1, 5, 8] --&gt; [3, 5, 8] --&gt; [3, 8] --&gt; [8] --&gt; []</p><p>coins =&nbsp;3*1*5&nbsp;&nbsp;+&nbsp;&nbsp;3*5*8&nbsp;&nbsp;+&nbsp;1*3*8&nbsp;+ 1*8*1 = 167.</p>",
+      "<p><strong>Input :</strong> nums = [1, 2, 3, 4]</p><p><strong>Output :</strong> 40</p><p><strong>Explanation :</strong></p><p>nums = [1, 2, 3, 4] --&gt; [1, 2, 4] --&gt; [1, 4] --&gt; [4] --&gt; []</p><p>coins = 2*3*4 + 1*2*4 + 1*1*4 + 1*4*1 = 40.</p>"
+    ]
+  },
+  "a2z-329": {
+    "description": "<p>Given a string s, partition s such that every&nbsp;substring of the partition is a&nbsp;palindrome.Return the<strong> minimum cuts</strong> needed for a palindrome partitioning of s.</p>",
+    "constraints": "<ul><li>1 &lt;= s.length &lt;= 2000</li><li>s consist of only lowercase English letters</li></ul>",
+    "examples": [
+      "<p><strong>Input :</strong> s = \"aab\"</p><p><strong>Output :</strong> 1</p><p><strong>Explanation :</strong> The palindrome partitioning [\"aa\", \"b\"] could be produced using 1 cut.</p>",
+      "<p><strong>Input :</strong> s = \"abaaba\"</p><p><strong>Output :</strong> 0</p><p><strong>Explanation :</strong> The complete string can be considered as a partition as the string itself is palindrome.</p><p>There are other ways to partition the string but it requires more number of cuts.</p>"
+    ]
+  },
+  "a2z-810": {
+    "description": "<p>You are given an integer array arr with length n, and an integer k.</p><p><br></p><p>You may partition arr into one or more contiguous sub-arrays, where each sub-array has length in the range 1 … k (inclusive).</p><p>After you pick a partition, replace every element in each sub-array with the maximum value found in that sub-array. The array is modified in-place for the purpose of computing the total.</p><p><br></p><p>Return the largest possible sum of the entire array after performing exactly one such partition-and-replace operation.</p><p><br></p><p>The test cases are guaranteed to have an answer that fits in a 32-bit signed integer.</p><p><br></p>",
+    "constraints": "<ul><li>1 ≤ arr.length ≤ 500</li><li>0 ≤ arr[i] ≤ 10⁹</li><li>1 ≤ k ≤ arr.length</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong>&nbsp;arr = [1,15,7,9,2,5,10], k = 3</p><p><strong>Output: </strong>84</p><p><strong>Explanation:</strong></p><p>Choose blocks </p><ul><li>[1,15,7] → max = 15,</li><li>[9]&nbsp;→ max = 9,</li><li>[2,5,10] → max = 10.</li><li>The array becomes [15,15,15,9,10,10,10]; sum = 84.</li></ul><p><br></p>",
+      "<p><strong>Input:</strong>&nbsp;arr = [2,2,2,2], k = 2</p><p><strong>Output:</strong> 8</p><p><strong>Explanation:</strong></p><ul><li>Partition as [2,2] and [2,2]; each sub-array’s max is 2.&nbsp;&nbsp;</li><li>The array stays [2,2,2,2] and the sum is 8.</li></ul>"
+    ]
+  },
+  "a2z-276": {
+    "description": "<p>You are given a string expr consisting of the characters</p><ul><li>'T' — represents true</li><li>'F' — represents false</li><li>'&amp;' — the logical AND operator</li><li>'|' — the logical OR operator</li><li>'^' — the logical XOR (exclusive-or) operator</li></ul><p><br></p><p><strong>expr </strong>is guaranteed to follow the pattern operand operator operand operator … operand (i.e. it always starts and ends with an operand and no two operators are adjacent).</p><p><br></p><p>Return the number of distinct ways to fully parenthesize expr such that the whole expression evaluates to true.</p><p>Because the answer can be very large, return it modulo 10<sup>9</sup>+7.</p>",
+    "constraints": "<ul><li>1 &lt;= expr.length &lt;= 100</li><li>expr[i] is 'T', 'F', '&amp;', '|', or '^'.</li><li>Operands ('T' or 'F') and operators alternate, so expr always has odd length.</li><li>The answer fits in a signed 32-bit integer.</li></ul>",
+    "examples": [
+      "<p><strong>Input:</strong> expr = \"T|T&amp;F^T\"</p><p><strong>Output:</strong> 4</p><p><strong>Explanation:</strong></p><p>The expression can be parenthesized as follows (✓ marks variants that evaluate to true):</p><p>1. ((T|T)&amp;(F^T))&nbsp;✓</p><p>2. (T|(T&amp;(F^T)))&nbsp;✓</p><p>3. (((T|T)&amp;F)^T)&nbsp;✓</p><p>4. (T|((T&amp;F)^T))&nbsp;✓</p><p>5. ((T|(T&amp;F))^T)&nbsp;&nbsp;&nbsp;→ false</p><p>6. (T|T)&amp;F^T&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ false</p><p>Therefore 4 distinct parenthesizations evaluate to true.</p>",
+      "<p><strong>Input:</strong> expr = \"T^F|F\"</p><p><strong>Output:</strong> 2</p><p><strong>Explanation:</strong></p><p>Two parenthesizations evaluate to true:</p><p>• ((T ^ F) | F)</p><p>• (T ^ (F | F))</p><p><br></p>"
+    ]
+  }
+}

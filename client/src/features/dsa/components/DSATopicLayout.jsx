@@ -9,6 +9,7 @@ import { TopicNavigation } from './TopicNavigation';
 import { CelebrationOverlay } from './CelebrationOverlay';
 import { SubmissionModal } from './SubmissionModal';
 import StepperBar from './StepperBar';
+import LectureTerminalLayout from '../../../components/LectureTerminalLayout';
 
 // Unified coordinating shell for the topic page.
 // Determines the variant entirely from ctx and renders the single appropriate
@@ -186,7 +187,13 @@ export const DSATopicLayout = ({ ctx }) => {
           {!shouldSplitWorkspace ? (
             /* Non-coding / DevOps */
             <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar bg-[var(--bg-card)]">
-              <VideoPlayer ctx={ctx} variant="devops" />
+              {topic.domainId?.slug === 'devops' ? (
+                <LectureTerminalLayout levelKey={`devops:${topic?._id}`} title="Linux and Bash lab" className="h-[520px]">
+                  <VideoPlayer ctx={ctx} variant="devops" />
+                </LectureTerminalLayout>
+              ) : (
+                <VideoPlayer ctx={ctx} variant="devops" />
+              )}
               <ProblemSection ctx={ctx} variant="noncoding" />
               {topic.domainId?.slug === 'devops' && (
                 <section className="space-y-5 rounded-2xl border border-[var(--border)] bg-[var(--bg-main)] p-5" aria-label="DevOps lesson resources">

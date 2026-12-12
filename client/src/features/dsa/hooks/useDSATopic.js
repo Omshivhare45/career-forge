@@ -77,6 +77,8 @@ export const useDSATopic = (topic, selection = {}) => {
   const phaseId = topic.phaseId?._id || topic.phaseId;
   const phase = useCurriculum(!isDsaDomain && phaseId ? paths.phase(phaseId) : null);
   const allTopics = phase.data?.data || [];
+  const domain = useCurriculum(!isDsaDomain && topicDomainId ? paths.domain(topicDomainId) : null);
+  const domainTopics = useCurriculum(!isDsaDomain && topicDomainId ? paths.domainTopics(topicDomainId) : null);
   const [studyTime, setStudyTime] = useState(30);
   const completed = canSaveTopic && activeDomainProgress.completedTopics?.find(t => (t.topicId?._id || t.topicId) === id);
   const [notes, setNotes] = useState(completed?.notes || '');
@@ -110,6 +112,28 @@ export const useDSATopic = (topic, selection = {}) => {
     }
     return null;
   }, [allTopics, id, topic]);
+
+  const nextLevel = useMemo(() => {
+    const phases = domain.data?.data?.phases;
+    if (!Array.isArray(phases) || !topic?.phaseId) return null;
+    const currentPhaseId = topic.phaseId?._id || topic.phaseId;
+    const sorted = [...phases].sort((a, b) => (a.phaseNumber || 0) - (b.phaseNumber || 0));
+    const currentIndex = sorted.findIndex(phaseItem => (phaseItem._id || phaseItem.id) === currentPhaseId);
+    return currentIndex >= 0 ? sorted[currentIndex + 1] || null : null;
+  }, [domain.data, topic]);
+
+  const nextLevelTopic = useMemo(() => {
+    if (!nextLevel) return null;
+    const topics = domainTopics.data?.data || [];
+    const nextPhaseId = nextLevel._id;
+    const sorted = topics
+      .filter(item => {
+        const itemPhaseId = item.phaseId?._id || item.phaseId;
+        return itemPhaseId === nextPhaseId;
+      })
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+    return sorted[0] || null;
+  }, [domainTopics.data, nextLevel]);
 
   const prevTopic = useMemo(() => {
     if (!topic || allTopics.length === 0) return null;
@@ -1179,7 +1203,14 @@ export const useDSATopic = (topic, selection = {}) => {
         leveledUp: false,
         newlyEarnedBadges: finalBadges,
         newlyEarnedCertificate,
-        navigateOnClose: '/roadmap'
+        navigateOnClose: nextTopic
+          ? `/topic/${nextTopic._id}`
+          : nextLevelTopic
+            ? `/topic/${nextLevelTopic._id}`
+            : nextLevel
+              ? `/roadmap?domain=${encodeURIComponent(topicDomainId)}&level=${encodeURIComponent(nextLevel.phaseNumber)}`
+              : roadmapPath(topicDomainId),
+        actionLabel: nextTopic ? 'Move to the next lesson' : 'Move to the next level'
       });
     } catch (err) {
       toast.error('Failed to log quest completion progress');

@@ -105,6 +105,7 @@ const userSchema = new mongoose.Schema({
   dailyStreak: { type: Number, default: 0 },
   lastActiveDate: { type: Date },
   totalStudyMinutes: { type: Number, default: 0 },
+  terminalProgress: { type: mongoose.Schema.Types.Mixed, default: {} },
 
   // Badges earned
   earnedBadges: [{

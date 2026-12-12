@@ -30,6 +30,7 @@ app.use(cors({
     // Allow any localhost, Vercel, or Netlify URL to prevent deployment friction
     if (!origin || 
         origin.includes('localhost') || 
+        origin.includes('127.0.0.1') ||
         origin.includes('vercel.app') || 
         origin.includes('netlify.app') || 
         origin === process.env.CLIENT_URL) {
@@ -73,6 +74,7 @@ app.use('/api/code', require('./routes/codeRoutes'));
 app.use('/api/submissions', require('./routes/submissionRoutes'));
 app.use('/api/feedback', require('./routes/feedback'));
 app.use('/api/jobs', require('./routes/jobs'));
+app.use('/api/terminal', require('./routes/terminal'));
 
 // Health check
 app.get('/api/health', (req, res) => {

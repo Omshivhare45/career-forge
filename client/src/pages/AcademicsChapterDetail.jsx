@@ -208,7 +208,6 @@ const AcademicsChapterWorkspace = ({ user, data }) => {
                   />
                 </div>
               </div>
-
             </div>
           ) : (
             <div className="aspect-video bg-slate-900 rounded-3xl flex items-center justify-center border border-[var(--border)] text-slate-400">

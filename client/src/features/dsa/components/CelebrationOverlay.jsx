@@ -58,7 +58,7 @@ export const CelebrationOverlay = ({ ctx }) => {
                     return (
                       <div key={idx} className="flex flex-col items-center gap-1 p-2 rounded-xl bg-slate-950/45 border border-white/5 max-w-[90px] text-center">
                         <BadgeVisual badge={badge} size="sm" />
-                        <div className="text-[8px] font-black text-white truncate w-full mt-1">{badge.name}</div>
+                        <div className="text-[8px] font-black text-white w-full mt-1 break-words leading-tight">{badge.name}</div>
                         <div className={`text-[6px] font-black tracking-wider uppercase ${metadata.rarity.textColor}`}>{metadata.rarity.name}</div>
                       </div>
                     );

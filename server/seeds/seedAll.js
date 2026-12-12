@@ -7,6 +7,7 @@ const Topic = require('../models/Topic');
 const Assessment = require('../models/Assessment');
 const Badge = require('../models/Badge');
 const CloudCredit = require('../models/CloudCredit');
+const { getBadgeVisual } = require('../services/devopsBadgeConfig');
 
 const domainData = require('./domainData');
 const phaseData = require('./phaseData');
@@ -117,9 +118,10 @@ async function seedDB(admin) {
         await saveCurriculum(Badge,
           { domainId: domain._id, phaseId: phase._id, topicId: topic._id, type: 'topic-completion' },
           {
-            name: `${topic.title} Badge`,
-            description: `Completed "${topic.title}" in ${domain.name}`,
-            icon: '📜',
+            name: isDevOps ? getBadgeVisual(adjustedPhaseNumber + 1, topic.title, topic.order, false).name : `${topic.title} Badge`,
+            description: `Completed "${topic.title}" in ${phase.name}`,
+            icon: isDevOps ? '🛠️' : '📜',
+            ...(isDevOps ? getBadgeVisual(adjustedPhaseNumber + 1, topic.title, topic.order, false) : {}),
             domainId: domain._id,
             phaseId: phase._id,
             topicId: topic._id,
@@ -160,9 +162,10 @@ async function seedDB(admin) {
       await saveCurriculum(Badge,
         { domainId: domain._id, phaseId: phase._id, type: 'phase-completion' },
         {
-          name: `${phase.name} Badge`,
+          name: isDevOps ? getBadgeVisual(adjustedPhaseNumber + 1, '', 1, true).name : `${phase.name} Badge`,
           description: `Completed ${phase.name} in ${domain.name}`,
-          icon: '🏅',
+          icon: isDevOps ? '🏆' : '🏅',
+          ...(isDevOps ? getBadgeVisual(adjustedPhaseNumber + 1, '', 1, true) : {}),
           domainId: domain._id,
           phaseId: phase._id,
           type: 'phase-completion',

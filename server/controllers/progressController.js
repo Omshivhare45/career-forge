@@ -8,6 +8,7 @@ const Topic = require('../models/Topic');
 const Badge = require('../models/Badge');
 const Certificate = require('../models/Certificate');
 const WebDevProject = require('../models/WebDevProject');
+const { getBadgeVisual } = require('../services/devopsBadgeConfig');
 
 // Helper function to map database slugs to domainsProgress keys
 const getProgressKey = (slug) => {
@@ -258,14 +259,20 @@ exports.completeTopic = async (req, res) => {
     // 1. Topic completion badge (One video = One badge)
     let topicBadge = await Badge.findOne({ topicId });
     if (!topicBadge) {
-      const topicObj = await Topic.findById(topicId);
+      const topicObj = await Topic.findById(topicId).populate('phaseId');
+      const devopsTopic = user.activeDomain.slug === 'devops';
+      const visual = devopsTopic
+        ? getBadgeVisual(topicObj?.phaseId?.phaseNumber + 1 || 1, topicObj?.title || 'DevOps Topic', topicObj?.order || 1, false)
+        : null;
       topicBadge = await Badge.create({
-        name: `Mastered: ${topicObj ? topicObj.title : 'Topic'}`,
+        name: visual?.name || `Mastered: ${topicObj ? topicObj.title : 'Topic'}`,
         description: 'Successfully completed the lecture and code exercises.',
         icon: '🎖️',
         type: 'topic-completion',
         topicId: topicId,
-        domainId: user.activeDomain._id
+        domainId: user.activeDomain._id,
+        phaseId: topicObj?.phaseId?._id,
+        ...(visual || {})
       });
     }
 
@@ -304,7 +311,20 @@ exports.completeTopic = async (req, res) => {
         domainProgress.xp = (domainProgress.xp || 0) + 500; // Bonus XP for phase completion
         
         // Award phase badge if exists
-        const badge = await Badge.findOne({ phaseId: currentPhase._id });
+        let badge = await Badge.findOne({ phaseId: currentPhase._id, type: 'phase-completion', isActive: true });
+        if (!badge && user.activeDomain.slug === 'devops') {
+          const visual = getBadgeVisual(currentPhase.phaseNumber + 1, '', 1, true);
+          badge = await Badge.create({
+            name: visual.name,
+            description: `Completed all lessons in ${currentPhase.name}`,
+            icon: '🏆',
+            type: 'phase-completion',
+            topicId: null,
+            domainId: user.activeDomain._id,
+            phaseId: currentPhase._id,
+            ...visual
+          });
+        }
         if (badge) {
           const alreadyEarned = user.earnedBadges.some(b => b.badgeId.toString() === badge._id.toString());
           if (!alreadyEarned) {
@@ -483,7 +503,7 @@ exports.getPublicProfile = async (req, res, next) => {
     const user = await User.findOne({ username })
       .select(['username', 'fullName', 'avatar', 'profile.about', 'profile.collegeName', 'dailyStreak', 'earnedBadges', 'activeDomain', ...fields].join(' '))
       .populate('activeDomain', 'slug')
-      .populate('earnedBadges.badgeId', 'name description icon color type').lean();
+      .populate('earnedBadges.badgeId', 'name description icon color accent rarity lessonNumber levelMastery type domainId').lean();
     if (!user) return res.sendStatus(404);
     const [submissionCounts, statuses] = await Promise.all([
       profileSubmissionCounts(user, req.query.timeZone), sheetStatuses(user._id)

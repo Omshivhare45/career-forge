@@ -30,6 +30,7 @@ app.use(cors({
     // Allow any localhost, Vercel, or Netlify URL to prevent deployment friction
     if (!origin || 
         origin.includes('localhost') || 
+        origin.includes('127.0.0.1') ||
         origin.includes('vercel.app') || 
         origin.includes('netlify.app') || 
         origin === process.env.CLIENT_URL) {

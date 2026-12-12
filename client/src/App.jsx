@@ -25,6 +25,7 @@ const AiChat = lazy(() => import('./pages/AiChat'));
 const Resources = lazy(() => import('./pages/Resources'));
 const CareerGuide = lazy(() => import('./pages/CareerGuide'));
 const ZeroToCoding = lazy(() => import('./pages/ZeroToCoding'));
+const Contest = lazy(() => import('./pages/Contest'));
 const StriverPractice = lazy(() => import('./pages/StriverPractice'));
 const StriverSheet = lazy(() => import('./pages/StriverSheet'));
 const Ide = lazy(() => import('./pages/Ide'));
@@ -108,10 +109,13 @@ function App() {
 
             <Route element={<Layout />}>
               {/* Public Learning Routes */}
+              <Route path="/u/:username" element={<Profile />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/domains" element={<Dashboard />} />
               <Route path="/roadmap" element={<Roadmap />} />
               <Route path="/topic/:id" element={<TopicDetail />} />
+              <Route path="/contest" element={<Contest />} />
+              <Route path="/contest/:problemId" element={<Contest><StriverPractice contestMode /></Contest>} />
               <Route path="/striver-a2z" element={<StriverSheet />} />
               <Route path="/striver-a2z/:problemId" element={<StriverPractice />} />
               <Route path="/ide" element={<Ide />} />
@@ -151,6 +155,7 @@ function App() {
                 element={<ProtectedRoute allowedRoles={['admin']} />}
               >
                 <Route path="/admin" element={<AdminDashboard />} />
+                <Route path="/admin/contest" element={<Contest />} />
                 <Route path="/admin/users" element={<AdminDashboard />} />
                 <Route path="/admin/problems" element={<ManageProblems />} />
                 <Route path="/admin/problems/create" element={<CreateProblem />} />

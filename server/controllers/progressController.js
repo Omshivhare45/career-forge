@@ -1,5 +1,7 @@
+const contest = require('../shared/striver/contest.json');
 const SheetAttempt = require('../models/SheetAttempt');
 const User = require('../models/User');
+const Submission = require('../models/Submission');
 const Domain = require('../models/Domain');
 const Phase = require('../models/Phase');
 const Topic = require('../models/Topic');
@@ -406,15 +408,96 @@ exports.recordWatch = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
+async function sheetStatuses(userId, contestId) {
+  const rows = await SheetAttempt.aggregate([
+    { $match: contestId ? { user: userId, contest: contestId } : { user: userId } },
+    { $group: { _id: '$problem', solved: { $max: { $eq: ['$status', 'solved'] } } } }
+  ]);
+  return Object.fromEntries(rows.map(row => [row._id, row.solved ? 'solved' : 'attempted']));
+}
+
+exports.getSheetStatus = async (req, res, next) => {
+  try {
+    const contestId = req.query.contest;
+    if (contestId !== undefined && contestId !== contest.id) return res.sendStatus(404);
+    res.json({ statuses: await sheetStatuses(req.user._id, contestId) });
+  } catch (err) { next(err); }
+};
+
 exports.submitSheetAttempt = async (req, res, next) => {
-  const { problem, code, language } = req.body;
+  const { problem, code, language, contest: contestId } = req.body;
+  if (contestId !== undefined && (contestId !== contest.id || !contest.problems.includes(problem))) {
+    return res.status(400).json({ message: 'Question is outside this contest.' });
+  }
   if (![problem, code, language].every(value => typeof value === 'string' && value.trim()) ||
       problem.length > 200 || language.length > 40 || code.length > 100000) {
     return res.status(400).json({ message: 'Provide a question, language, and solution of at most 100,000 characters.' });
   }
   try {
-    await SheetAttempt.create({ user: req.user._id, problem, language, code, day: new Date().toISOString().slice(0, 10) });
-    res.sendStatus(201);
+    const { judgeSheet } = require('../services/sheetJudge');
+    if (contestId && !await require('./contestController').canSubmit(req.user._id)) {
+      return res.status(403).json({ message: 'Contest submissions require registration and an active timer.' });
+    }
+    const verdict = await judgeSheet(problem, language, code);
+    if (!verdict) return res.status(400).json({ message: 'Unknown sheet question or language.' });
+    await SheetAttempt.create({ user: req.user._id, contest: contestId, problem, language, code, status: verdict.status, day: new Date().toISOString().slice(0, 10) });
+    res.status(201).json(verdict);
+  } catch (err) { next(err); }
+};
+
+async function profileSubmissionCounts(user, requestedZone) {
+  let timeZone = 'UTC';
+  if (typeof requestedZone === 'string') {
+    try { timeZone = new Intl.DateTimeFormat('en', { timeZone: requestedZone }).resolvedOptions().timeZone; }
+    catch { /* Older clients can fall back to UTC. */ }
+  }
+  const dates = new Intl.DateTimeFormat('en-CA', {
+    timeZone, year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  const groups = await Promise.all([[SheetAttempt, 'createdAt'], [Submission, 'submittedAt']].map(([model, field]) =>
+    model.aggregate([
+      { $match: { user: user._id, [field]: { $type: 'date' } } },
+      { $group: { _id: { $dateToString: { format: '%Y-%m-%d', date: '$' + field, timezone: timeZone } }, count: { $sum: 1 } } }
+    ])
+  ));
+  const counts = {};
+  for (const row of groups.flat()) counts[row._id] = (counts[row._id] || 0) + row.count;
+  for (const key of ['dsa', 'webdev', 'devops', 'opensource']) {
+    for (const attempt of user.domainsProgress?.[key]?.codeSubmissions || []) {
+      if (attempt.submittedAt) {
+        const parts = Object.fromEntries(dates.formatToParts(attempt.submittedAt).map(part => [part.type, part.value]));
+        const day = [parts.year, parts.month, parts.day].join('-');
+        counts[day] = (counts[day] || 0) + 1;
+      }
+    }
+  }
+  return counts;
+}
+
+exports.getPublicProfile = async (req, res, next) => {
+  try {
+    const username = req.params.username.toLowerCase();
+    if (!/^[a-z0-9_]{3,24}$/.test(username)) return res.sendStatus(404);
+    const domains = ['dsa', 'webdev', 'devops', 'opensource'];
+    const fields = domains.flatMap(key => ['xp', 'codeSubmissions.submittedAt'].map(field => 'domainsProgress.' + key + '.' + field));
+    const user = await User.findOne({ username })
+      .select(['username', 'fullName', 'avatar', 'profile.about', 'profile.collegeName', 'dailyStreak', 'earnedBadges', 'activeDomain', ...fields].join(' '))
+      .populate('activeDomain', 'slug')
+      .populate('earnedBadges.badgeId', 'name description icon color type').lean();
+    if (!user) return res.sendStatus(404);
+    const [submissionCounts, statuses] = await Promise.all([
+      profileSubmissionCounts(user, req.query.timeZone), sheetStatuses(user._id)
+    ]);
+    const badges = (user.earnedBadges || []).filter(b => b.badgeId).map(({ badgeId, earnedAt }) => ({ badgeId, earnedAt }));
+    res.json({ data: {
+      user: {
+        username: user.username, fullName: user.fullName, avatar: user.avatar,
+        profile: { about: user.profile?.about, collegeName: user.profile?.collegeName },
+        dailyStreak: user.dailyStreak, xp: user.domainsProgress?.[getProgressKey(user.activeDomain?.slug)]?.xp || 0,
+        earnedBadges: badges
+      },
+      totalBadges: badges.length, submissionCounts, sheetStatuses: statuses
+    } });
   } catch (err) { next(err); }
 };
 
@@ -463,6 +546,7 @@ exports.getDashboard = async (req, res) => {
       data: {
         user: {
           fullName: user.fullName,
+          username: user.username,
           phone: summary ? undefined : user.phone,
           avatar: summary ? undefined : user.avatar,
           email: user.email,
@@ -489,12 +573,8 @@ exports.getDashboard = async (req, res) => {
         testsPassed,
         totalBadges,
         completedTopicsCount: completed.length,
-        learningDays: req.query.view === 'profile' ? [...new Set([
-          ...(user.watchedDays || []),
-          ...await SheetAttempt.distinct('day', { user: user._id }),
-          ...(user.domainsProgress.dsa?.codeSubmissions || []).filter(s => s.submittedAt)
-            .map(s => s.submittedAt.toISOString().slice(0, 10))
-        ])] : undefined,
+        submissionCounts: req.query.view === 'profile' ? await profileSubmissionCounts(user, req.query.timeZone) : undefined,
+        sheetStatuses: req.query.view === 'profile' ? await sheetStatuses(user._id) : undefined,
         activityLog: summary ? undefined : user.activityLog.slice(-365),
         recentActivity: completedWithDetails.slice(-5)
       }

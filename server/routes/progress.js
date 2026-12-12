@@ -1,13 +1,20 @@
 const express = require('express');
 const router = express.Router();
 const c = require('../controllers/progressController');
-const { protect } = require('../middleware/auth');
+const { protect, authorize } = require('../middleware/auth');
+const contest = require('../controllers/contestController');
+
+router.get('/contest', protect, contest.details);
+router.post('/contest/register', protect, contest.register);
+router.put('/contest/schedule', protect, authorize('admin'), contest.schedule);
 
 router.post('/select-domain', protect, c.selectDomain);
 router.post('/start-topic', protect, c.startTopic);
 router.post('/complete-topic', protect, c.completeTopic);
 router.post('/submit-assessment', protect, c.submitAssessment);
 router.post('/watch', protect, c.recordWatch);
+router.get('/public-profile/:username', c.getPublicProfile);
+router.get('/sheet-status', protect, c.getSheetStatus);
 router.post('/sheet-attempt', protect, c.submitSheetAttempt);
 router.post('/study-time', protect, c.addStudyTime);
 router.post('/submit-code', protect, c.submitCode);

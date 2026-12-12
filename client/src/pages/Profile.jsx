@@ -1,18 +1,22 @@
+import SheetProfileStats from '../components/SheetProfileStats';
+import './Profile.css';
+import SubmissionCalendar from '../components/SubmissionCalendar';
 import GlobalLoader from '../components/GlobalLoader';
 import React, { useState, useEffect } from 'react';
 
-import api from '../api/axios';
-import { FiEdit2,  FiStar, FiAward, FiActivity, FiEye, FiX } from 'react-icons/fi';
+import { useParams } from 'react-router-dom';
+import api, { submissionActivityEvent } from '../api/axios';
+import { FiEdit2,  FiStar, FiAward, FiActivity, FiX } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import BadgeVisual, { getBadgeMetadata } from '../components/BadgeVisual';
 
 const profileFields = user => ({
-  fullName: user.fullName || '', phone: user.phone || '', avatar: user.avatar || '',
+  username: user.username || '', fullName: user.fullName || '', phone: user.phone || '', avatar: user.avatar || '',
   about: user.profile?.about || '', collegeName: user.profile?.collegeName || ''
 });
 
-const Profile = () => {
+const ProfileView = ({ username }) => {
   const [brokenPhoto, setBrokenPhoto] = useState('');
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -22,26 +26,44 @@ const Profile = () => {
   const [selectedBadge, setSelectedBadge] = useState(null);
 
   useEffect(() => {
-    fetchProfileData();
-  }, []);
+    let controller;
+    const params = { timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone };
+    if (!username) params.view = 'profile';
+    const path = username ? '/progress/public-profile/' + encodeURIComponent(username) : '/progress/dashboard';
+    const load = async () => {
+      controller?.abort();
+      controller = new AbortController();
+      const { signal } = controller;
+      try {
+        const { data } = await api.get(path, { params, signal, skipAuth: Boolean(username) });
+        if (!signal.aborted) setData(data.data);
+      } catch (err) {
+        if (!signal.aborted && err.response?.status !== 404) toast.error('Failed to load profile data');
+      } finally {
+        if (!signal.aborted) setLoading(false);
+      }
+    };
+    const onStorage = event => { if (event.key === submissionActivityEvent) load(); };
+    load();
+    window.addEventListener(submissionActivityEvent, load);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      controller.abort();
+      window.removeEventListener(submissionActivityEvent, load);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, [username]);
 
-  const fetchProfileData = async () => {
-    try {
-      // Reusing dashboard progress API as it contains user stats, activity log, and badges
-      const res = await api.get('/progress/dashboard?view=profile');
-      setData(res.data.data);
-      setEditForm(profileFields(res.data.data.user));
-    } catch (err) {
-      toast.error('Failed to load profile data');
-    } finally {
-      setLoading(false);
-    }
+  const startEditing = () => {
+    setEditForm(profileFields(data.user));
+    setIsEditing(true);
   };
 
   const handleSaveProfile = async () => {
     try {
       setIsSaving(true);
-      const { about, collegeName, ...identity } = editForm;
+      const { about, collegeName, username: handle, ...identity } = editForm;
+      if (handle || data.user.username) identity.username = handle.trim().toLowerCase();
       const res = await api.put('/auth/profile', { ...identity, profile: { about, collegeName } });
       setData(prev => ({
         ...prev,
@@ -64,22 +86,14 @@ const Profile = () => {
     </div>
   );
 
-  const { user, learningDays = [], totalBadges } = data;
-  
-  const activeDates = new Set(learningDays);
-  const today = new Date();
-  const heatmapDays = Array.from({ length: 84 }, (_, index) => {
-    const date = new Date(today);
-    date.setUTCDate(today.getUTCDate() - 83 + index);
-    return date.toISOString().slice(0, 10);
-  });
+  const { user, submissionCounts = {}, sheetStatuses = {}, totalBadges } = data;
 
   return (
     <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col lg:flex-row gap-6">
         
         {/* LEFT COLUMN: User Card */}
-        <div className="w-full lg:w-1/3 flex flex-col gap-4">
+        <div className="w-full lg:w-1/4 flex flex-col gap-4">
           <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm">
             <div className="flex items-start gap-4 mb-4">
               <div className="w-20 h-20 rounded-2xl bg-[var(--primary-light)] text-[var(--primary)] flex items-center justify-center text-3xl font-black shrink-0 border border-[var(--border)]">
@@ -108,7 +122,7 @@ const Profile = () => {
                 ) : (
                   <>
                     <h1 className="text-xl font-black text-[var(--text-main)]">{user.fullName}</h1>
-                    <p className="text-sm text-[var(--text-muted)] font-semibold mb-2">@{user.fullName.split(' ')[0].toLowerCase()}</p>
+                    {user.username && <p className="text-sm text-[var(--text-muted)] font-semibold mb-2">@{user.username}</p>}
                     {user.phone && <p className="text-xs text-[var(--text-muted)] font-semibold mb-2">📞 {user.phone}</p>}
                   </>
                 )}
@@ -116,6 +130,12 @@ const Profile = () => {
             </div>
 
             {isEditing && <div className="space-y-3 mb-4">
+              <label className="block text-sm font-semibold">Public username
+                <input className="input-field" value={editForm.username} maxLength={24}
+                  placeholder="e.g. om_shivhare" autoCapitalize="none" spellCheck={false}
+                  onChange={e => setEditForm({ ...editForm, username: e.target.value.toLowerCase() })} />
+                <small className="block text-[var(--text-muted)]">Use 3 to 24 letters, numbers, or underscores. Saving a username publishes your profile at /u/username.</small>
+              </label>
               {['avatar', 'collegeName', 'about'].map(field => <label key={field} className="block text-sm font-semibold text-[var(--text-main)]">
                 {{ avatar: 'Photo URL (HTTPS)', collegeName: 'College', about: 'About' }[field]}
                 {field === 'about'
@@ -144,23 +164,30 @@ const Profile = () => {
                 </button>
               </div>
             ) : (
-              <button onClick={() => setIsEditing(true)} className="w-full flex items-center justify-center gap-2 py-2 bg-[var(--bg-sub)] hover:bg-[var(--border)] text-[var(--text-main)] rounded-xl text-xs font-black transition-colors mb-6 border border-[var(--border)]">
+              !username && <button onClick={startEditing} className="w-full flex items-center justify-center gap-2 py-2 bg-[var(--bg-sub)] hover:bg-[var(--border)] text-[var(--text-main)] rounded-xl text-xs font-black transition-colors mb-6 border border-[var(--border)]">
                 <FiEdit2 size={12} /> Edit Profile
               </button>
             )}
 
+            {!isEditing && user.username && <div className="mb-5 space-y-2">
+              <a className="block break-all text-sm underline" href={'/u/' + user.username}>/u/{user.username}</a>
+              <button type="button" className="text-sm font-semibold" onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(new URL('/u/' + user.username, window.location.origin).href);
+                  toast.success('Profile link copied');
+                } catch { toast.error('Copy the profile link shown above.'); }
+              }}>Copy profile link</button>
+            </div>}
+            {!username && !user.username && !isEditing && <button type="button" className="mb-5 text-sm underline" onClick={startEditing}>Choose a username to share your profile</button>}
             <dl className="space-y-4 mb-6 text-sm">
-              <div><dt className="font-bold">College</dt><dd className="text-[var(--text-muted)] break-words">{user.profile?.collegeName || 'Add your college'}</dd></div>
-              <div><dt className="font-bold">About</dt><dd className="text-[var(--text-muted)] whitespace-pre-wrap break-words">{user.profile?.about || 'Introduce yourself'}</dd></div>
+              <div><dt className="font-bold">College</dt><dd className="text-[var(--text-muted)] break-words">{user.profile?.collegeName || (username ? 'Not listed' : 'Add your college')}</dd></div>
+              <div><dt className="font-bold">About</dt><dd className="text-[var(--text-muted)] whitespace-pre-wrap break-words">{user.profile?.about || (username ? 'Not listed' : 'Introduce yourself')}</dd></div>
             </dl>
 
             <div className="border-t border-[var(--border)] pt-4">
               <h3 className="text-xs font-black text-[var(--text-main)] uppercase tracking-widest mb-3">Community Stats</h3>
               <div className="space-y-4">
-                <div className="flex justify-between items-center text-sm">
-                  <div className="flex items-center gap-2 text-[var(--text-muted)] font-semibold"><FiEye /> Views</div>
-                  <div className="font-black text-[var(--text-main)]">{user.xp ? Math.floor(user.xp * 1.5) : 0}</div>
-                </div>
+
                 <div className="flex justify-between items-center text-sm">
                   <div className="flex items-center gap-2 text-[var(--text-muted)] font-semibold"><FiStar /> Reputation</div>
                   <div className="font-black text-[var(--text-main)]">{user.xp || 0}</div>
@@ -175,58 +202,18 @@ const Profile = () => {
         </div>
 
         {/* RIGHT COLUMN: Stats & Progress */}
-        <div className="w-full lg:w-2/3 flex flex-col gap-6">
-          
-          <div className="grid md:grid-cols-2 gap-6">
-            {/* Domain Completion Ring */}
-            <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm">
-              <h2 className="text-sm font-black text-[var(--text-main)] mb-6">Domain Completion</h2>
-              <div className="flex items-center justify-between">
-                
-                {/* Progress Ring */}
-                <div className="relative w-28 h-28 shrink-0">
-                  <svg className="w-full h-full transform -rotate-90">
-                    <circle cx="56" cy="56" r="48" fill="none" stroke="var(--bg-sub)" strokeWidth="6" />
-                    <circle cx="56" cy="56" r="48" fill="none" stroke="var(--primary)" strokeWidth="6" strokeDasharray="301.59" strokeDashoffset={301.59 - ((user.overallProgress || 0) / 100 * 301.59)} />
-                  </svg>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-2xl font-black text-[var(--text-main)] leading-none">{user.overallProgress || 0}%</span>
-                    <span className="text-[9px] text-[var(--text-light)] font-bold uppercase mt-1">Completed</span>
-                  </div>
-                </div>
-
-                <div className="flex-1 ml-6 space-y-4">
-                  <div>
-                    <div className="flex justify-between items-end mb-1">
-                      <span className="text-xs font-bold text-[var(--primary)]">Learned</span>
-                      <span className="text-xs font-black text-[var(--text-main)]">{user.overallProgress || 0}%</span>
-                    </div>
-                    <div className="h-1.5 bg-[var(--bg-sub)] rounded-full overflow-hidden">
-                      <div className="h-full bg-[var(--primary)]" style={{ width: `${user.overallProgress || 0}%` }}></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between items-end mb-1">
-                      <span className="text-xs font-bold text-[var(--text-muted)]">Remaining</span>
-                      <span className="text-xs font-black text-[var(--text-main)]">{100 - (user.overallProgress || 0)}%</span>
-                    </div>
-                    <div className="h-1.5 bg-[var(--bg-sub)] rounded-full overflow-hidden">
-                      <div className="h-full bg-[var(--text-muted)] opacity-50" style={{ width: `${100 - (user.overallProgress || 0)}%` }}></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
+        <div className="w-full min-w-0 lg:w-3/4 flex flex-col gap-6">
+          <div className="profile-practice-summary">
+            <SheetProfileStats statuses={sheetStatuses} />
             {/* Badges Box */}
-            <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm">
+            <div className="practice-card">
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-sm font-black text-[var(--text-main)]">Badges</h2>
                 <span className="text-xs font-bold text-[var(--text-light)]">{totalBadges}</span>
               </div>
               {totalBadges > 0 ? (
                 <div className="flex flex-wrap gap-4">
-                  {user.earnedBadges?.slice(0, 3).map((b, i) => (
+                  {[...(user.earnedBadges || [])].sort((a,b) => new Date(b.earnedAt) - new Date(a.earnedAt)).slice(0, 3).map((b, i) => (
                     <div 
                       key={i} 
                       onClick={() => setSelectedBadge({ ...b.badgeId, earnedAt: b.earnedAt })}
@@ -239,49 +226,16 @@ const Profile = () => {
                   ))}
                 </div>
               ) : (
-                <div className="h-full flex flex-col items-center justify-center text-[var(--text-light)] opacity-60 mt-4">
-                  <div className="text-3xl mb-2 grayscale">🏆</div>
+                <div className="flex flex-col items-center justify-center text-[var(--text-light)] opacity-60 mt-4">
+                  <FiAward size={28} className="mb-2" />
                   <span className="text-xs font-bold">No badges yet</span>
                 </div>
               )}
             </div>
           </div>
+          <SubmissionCalendar counts={submissionCounts} />
 
-          {/* Activity Heatmap */}
-          <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm overflow-hidden">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-sm font-black text-[var(--text-main)]">Learning Activity Heatmap</h2>
-            </div>
-            
-            <div className="flex flex-col gap-2">
-              {/* Responsive Grid container for the heatmap */}
-              <div className="flex gap-1 overflow-x-auto custom-scrollbar pb-2">
-                {/* Group days into weeks (7 rows) */}
-                {Array.from({ length: 12 }).map((_, weekIdx) => (
-                  <div key={weekIdx} className="flex flex-col gap-1 shrink-0">
-                    {Array.from({ length: 7 }).map((_, dayIdx) => {
-                      const day = heatmapDays[weekIdx * 7 + dayIdx];
-                      if (!day) return <div key={dayIdx} className="w-3 h-3 md:w-4 md:h-4"></div>;
-                      
-                      const bgClass = activeDates.has(day) ? 'bg-green-600' : 'bg-[var(--bg-sub)]';
 
-                      return (
-                        <div 
-                          key={day} 
-                          className={`w-3 h-3 md:w-4 md:h-4 rounded-[2px] md:rounded-sm ${bgClass} transition-colors hover:ring-2 hover:ring-[var(--border)]`}
-                          role="img" aria-label={day + (activeDates.has(day) ? ", active" : ", no activity")} title={day + (activeDates.has(day) ? ", active" : ", no activity")}
-                        ></div>
-                      );
-                    })}
-                  </div>
-                ))}
-              </div>
-              <div className="flex justify-end items-center gap-2 text-[10px] text-[var(--text-light)] font-bold mt-2">
-                <span className="w-3 h-3 rounded-sm bg-green-600" />
-                Watched a video or submitted a question | Last 84 days (UTC)
-              </div>
-            </div>
-          </div>
 
         </div>
 
@@ -378,4 +332,7 @@ const Profile = () => {
   );
 };
 
-export default Profile;
+export default function Profile() {
+  const { username } = useParams();
+  return <ProfileView key={username ? 'public/' + username : 'owner'} username={username} />;
+}

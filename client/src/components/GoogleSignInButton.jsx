@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { GoogleLogin } from '@react-oauth/google';
+import GoogleLogin from './ConfiguredGoogleLogin';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';

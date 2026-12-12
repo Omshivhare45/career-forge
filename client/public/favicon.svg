@@ -1,3 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <image href="/favicon.png" width="512" height="512" />
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">CareerForge</title>
+  <rect width="64" height="64" rx="13" fill="#221c19"/>
+  <path fill="#ff904d" d="M9 24 22 11H49L42 18H25L17 26V43H34L27 51H9Z"/>
+  <path fill="#fff2df" d="M23 25H55L48 32H31V36H44L37 43H31L23 51Z"/>
 </svg>

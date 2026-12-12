@@ -649,8 +649,6 @@ if __cf_result is None:
             print(",".join(str(__cf_item) for __cf_item in __cf_out))
         else:
             print(",".join(str(__cf_k) + ":" + str(__cf_v) for __cf_k, __cf_v in __cf_out.items()))
-    else:
-        print("None")
 elif isinstance(__cf_result, (list, tuple)):
     print(",".join(str(__cf_item) for __cf_item in __cf_result))
 else:
@@ -687,7 +685,7 @@ const __cf_result = ${functionName}(...__cf_args);
 const __cf_format = (value) => Array.isArray(value) ? value.join(",") : String(value);
 if (__cf_result === undefined || __cf_result === null) {
   const __cf_mutated = __cf_args.find((a) => Array.isArray(a));
-  console.log(__cf_mutated ? __cf_format(__cf_mutated) : "undefined");
+  if (__cf_mutated) console.log(__cf_format(__cf_mutated));
 } else {
   console.log(__cf_format(__cf_result));
 }

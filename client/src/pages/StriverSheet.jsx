@@ -1,10 +1,11 @@
-﻿import { useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import './StriverSheet.css';
 import { FiArrowRight, FiBookOpen, FiChevronDown, FiCode, FiExternalLink, FiSearch } from 'react-icons/fi';
 import { Link, useSearchParams } from 'react-router-dom';
-import sheet from '../features/dsa/utils/striverA2z.json';
+import sheet from '../../../server/shared/striver/striverA2z.json';
 
-const progressKey = 'cf_striver_a2z_completed';
+import api from '../api/axios';
+import { useAuth } from '../context/AuthContext';
 const topicsByStep = sheet.steps.map(step => {
   const topics = new Map();
   for (const row of sheet.problems.filter(problem => problem.step === step.n)) {
@@ -14,16 +15,22 @@ const topicsByStep = sheet.steps.map(step => {
   return { ...step, topics: [...topics] };
 });
 
-function readProgress() {
-  try {
-    return new Set(JSON.parse(localStorage.getItem(progressKey)) || []);
-  } catch {
-    return new Set();
-  }
-}
-
 export default function StriverSheet() {
-  const [completed, setCompleted] = useState(readProgress);
+  const { user } = useAuth();
+  const userId = user?._id;
+  const [progress, setProgress] = useState(null);
+  useEffect(() => {
+    if (!userId) return;
+    let active = true;
+    api.get('/progress/sheet-status').then(({ data }) => {
+      if (active) setProgress({ userId, statuses: data.statuses });
+    }).catch(() => {
+      if (active) setProgress({ userId, error: true });
+    });
+    return () => { active = false; };
+  }, [userId]);
+  const statuses = progress?.userId === userId ? progress?.statuses || {} : {};
+  const completed = new Set(Object.keys(statuses).filter(id => statuses[id] === 'solved'));
   const [params, setParams] = useSearchParams();
   const query = params.get('q') || '';
   const difficulty = params.get('level') || 'All levels';
@@ -40,14 +47,6 @@ export default function StriverSheet() {
   const search = query.trim().toLowerCase();
   const solved = sheet.problems.filter(row => completed.has(row.id)).length;
 
-  function toggle(id) {
-    const next = new Set(completed);
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
-    setCompleted(next);
-    try { localStorage.setItem(progressKey, JSON.stringify([...next])); } catch { /* Storage unavailable */ }
-  }
-
   const modules = topicsByStep.map(step => {
     if (moduleId && step.n !== moduleId) return null;
     const topics = step.topics.map(([name, rows]) => [name, rows.filter(row =>
@@ -63,8 +62,9 @@ export default function StriverSheet() {
           <ul className="divide-y divide-[var(--border-light)]">
             {rows.map(row => <li key={row.id} className="a2z-row" data-complete={completed.has(row.id)}>
               <div className="a2z-question">
-                <input type="checkbox" aria-label={'Mark ' + row.title + ' complete'} checked={completed.has(row.id)}
-                  onChange={() => toggle(row.id)} className="accent-orange-600" />
+                <span className={completed.has(row.id) ? 'text-green-600' : 'text-[var(--text-muted)]'}>
+                  {completed.has(row.id) ? 'Solved' : statuses[row.id] === 'attempted' ? 'Attempted' : 'Unattempted'}
+                </span>
                 <Link state={practiceState} to={'/striver-a2z/' + row.id}>{row.title}</Link>
               </div>
               <span className="a2z-level" data-level={row.difficulty}>{row.difficulty}</span>
@@ -110,6 +110,7 @@ export default function StriverSheet() {
       <label><FiSearch /><input aria-label="Search questions or topics" type="search" placeholder="Search questions or topics" value={query} onChange={e => filter('q', e.target.value)} /></label>
       <select aria-label="Filter by difficulty" value={difficulty} onChange={e => filter('level', e.target.value === 'All levels' ? '' : e.target.value)}>
         {['All levels','Easy','Medium','Hard'].map(level => <option key={level}>{level}</option>)}</select></div>
+    {progress?.userId === userId && progress?.error && <p role="alert">Could not load your submission history.</p>}
     {modules}
     {!modules.some(Boolean) && <div className="a2z-empty"><FiSearch /><h3>No matching questions</h3><button onClick={() => setParams({}, { replace: true })}>Clear filters</button></div>}
       </section></div>

@@ -28,6 +28,7 @@ const baseURL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl.replace(/\
 console.log('🔌 Axios API baseURL:', baseURL);
 
 const api = axios.create({ baseURL });
+export const submissionActivityEvent = 'careerforge:submission-recorded';
 
 let sessionToken = null;
 
@@ -51,6 +52,12 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(response => {
   const { method, url } = response.config;
   if (method !== 'get' && method !== 'head') {
+    if (method === 'post' && ['/progress/sheet-attempt', '/progress/submit-code', '/code/submit', '/submissions'].includes(url)) {
+      window.dispatchEvent(new Event(submissionActivityEvent));
+      try {
+        localStorage.setItem(submissionActivityEvent, String(Date.now()));
+      } catch { /* Same-tab updates still work when storage is unavailable. */ }
+    }
     if (url === '/academics/progress' || url.startsWith('/admin/academics/')) academicProgress.clear();
     if (/^\/(admin\/academics|topics|domains|phases|badges|assessments)(\/|$)/.test(url)) {
       publicCurriculum.clear();

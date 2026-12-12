@@ -3,7 +3,8 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  cacheDir: 'node_modules/.vite-' + mode,
   plugins: [
     react(), 
     tailwindcss(),
@@ -43,6 +44,7 @@ export default defineConfig({
     })
   ],
   server: {
+    fs: { allow: ['.', '../server/shared/striver'] },
     proxy: {
       '/api': {
         target: 'http://localhost:5000',
@@ -50,4 +52,4 @@ export default defineConfig({
       }
     }
   }
-})
+}))

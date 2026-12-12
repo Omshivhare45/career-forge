@@ -1,5 +1,5 @@
 import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
-import { FiBookOpen, FiCode, FiFolder, FiGrid, FiLogOut, FiMap, FiMoon, FiSettings, FiShield, FiSun, FiUser } from 'react-icons/fi';
+import { FiAward, FiBookOpen, FiCode, FiFolder, FiGrid, FiLogOut, FiMap, FiMoon, FiSettings, FiShield, FiSun, FiUser } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import { loginPath } from '../utils/guestNavigation';
 import logo from '../assets/logo-sidebar.png';
@@ -8,10 +8,12 @@ const browseLinks = [
   ['/dashboard', 'Dashboard', FiGrid],
   ['/roadmap', 'Roadmaps', FiMap],
   ['/striver-a2z', 'Striver A2Z Sheet', FiBookOpen],
+  ['/contest', 'Contest', FiAward],
   ['/ide', 'Code Editor', FiCode],
 ];
 const adminLinks = [
   ['/admin', 'Overview', FiGrid],
+  ['/admin/contest', 'Contest timer', FiAward],
   ['/admin/users', 'Users', FiUser],
   ['/admin#analytics', 'Analytics', FiShield],
   ['/admin#domains', 'Domains', FiMap],

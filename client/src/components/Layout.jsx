@@ -14,7 +14,7 @@ export default function Layout() {
   const drawer = useRef(null);
   const main = useRef(null);
   const admin = /^\/admin(?:\/|$)/i.test(location.pathname);
-  const editorRoute = /^(?:\/(?:topic|striver-a2z)\/[^/]+|\/(?:ide|zero-to-coding)\/?$)/.test(location.pathname);
+  const editorRoute = /^(?:\/(?:topic|striver-a2z|contest)\/[^/]+|\/(?:ide|zero-to-coding)\/?$)/.test(location.pathname);
   const mode = editorRoute ? 'editor' : 'browse';
   const [sidebar, setSidebar] = useState({ editor: true, browse: false });
   const [savedTheme, setSavedTheme] = useState(() => localStorage.getItem('careerforge_theme'));

@@ -2,7 +2,7 @@ import { useRunSignIn } from '../context/RunSignInContext';
 import { useState, useEffect, useRef } from 'react';
 import {
   FiPlay, FiTrash2, FiRotateCcw, FiCode, FiTerminal,
-  FiAlertTriangle, FiSun, FiMoon, FiChevronDown
+  FiAlertTriangle, FiSun, FiMoon
 } from 'react-icons/fi';
 import profileApi from '../api/axios';
 import toast from 'react-hot-toast';
@@ -12,6 +12,8 @@ import codeApi from '../api/codeApi';
 
 import SheetTestPanel from '../features/dsa/components/SheetTestPanel';
 import { runSheetCases } from '../features/dsa/utils/runSheetCases';
+
+import { sheetStarter, sheetProgram, parameterNames } from '../../../server/shared/striver/sheetStarter.mjs';
 
 const LANGUAGE_KEY = 'cf_ide_lang';
 const CODE_KEY = 'cf_ide_code';
@@ -47,42 +49,44 @@ const LANGUAGES = [
 
 const DEFAULT_STDIN = '';
 
-const buildDefaultCodeMap = () =>
+const buildDefaultCodeMap = (problem, example) =>
   LANGUAGES.reduce((acc, lang) => {
-    acc[lang.key] = lang.boilerplate;
+    acc[lang.key] = (problem && sheetStarter(problem, lang.key, example)) ?? lang.boilerplate;
     return acc;
   }, {});
 
-const readStoredCode = (key) => {
+const readStoredCode = (key, problem, example) => {
   try {
     const raw = localStorage.getItem(key);
-    if (!raw) return buildDefaultCodeMap();
+    if (!raw) return buildDefaultCodeMap(problem, example);
     const parsed = JSON.parse(raw);
-    const defaults = buildDefaultCodeMap();
+    const defaults = buildDefaultCodeMap(problem, example);
     return LANGUAGES.reduce((acc, lang) => {
-      acc[lang.key] = typeof parsed[lang.key] === 'string' ? parsed[lang.key] : defaults[lang.key];
+      const saved = parsed[lang.key];
+      const originalStarter = problem && sheetStarter(problem, lang.key, example, true);
+      const previousStarter = problem?.topic === 'Patterns' && sheetStarter(problem, lang.key, example, false, true);
+      acc[lang.key] = typeof saved === 'string' && saved !== originalStarter && saved !== previousStarter ? saved : defaults[lang.key];
       return acc;
     }, {});
   } catch {
-    return buildDefaultCodeMap();
+    return buildDefaultCodeMap(problem, example);
   }
 };
 
-export const IdeWorkspace = ({ canSave, problem, cases }) => {
-  const codeKey = problem ? CODE_KEY + '_' + problem.id : CODE_KEY;
+export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) => {
+  const codeKey = problem ? CODE_KEY + '_function_v1_' + problem.id : CODE_KEY;
   const stdinKey = problem ? STDIN_KEY + '_' + problem.id : STDIN_KEY;
   const promptRunSignIn = useRunSignIn();
   const rootRef = useRef(null);
 
   const [languageKey, setLanguageKey] = useState(() => (canSave && localStorage.getItem(LANGUAGE_KEY)) || 'cpp');
-  const [codeByLang, setCodeByLang] = useState(() => canSave ? readStoredCode(codeKey) : buildDefaultCodeMap());
+  const [codeByLang, setCodeByLang] = useState(() => canSave ? readStoredCode(codeKey, problem, example) : buildDefaultCodeMap(problem, example));
   const [stdin, setStdin] = useState(() => {
     if (!canSave) return DEFAULT_STDIN;
     const stored = localStorage.getItem(stdinKey);
     return stored === null ? DEFAULT_STDIN : stored;
   });
   const [editorTheme, setEditorTheme] = useState('vs-dark');
-  const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
 
   const [activeTab, setActiveTab] = useState('output');
   const [sampleResults, setSampleResults] = useState(null);
@@ -139,7 +143,7 @@ export const IdeWorkspace = ({ canSave, problem, cases }) => {
   };
 
   const handleResetCode = () => {
-    setCodeByLang((prev) => ({ ...prev, [languageKey]: activeLang.boilerplate }));
+    setCodeByLang((prev) => ({ ...prev, [languageKey]: buildDefaultCodeMap(problem, example)[languageKey] }));
     setSampleResults(null);
     toast.success(`${activeLang.label} code reset to the default template.`);
   };
@@ -154,12 +158,17 @@ export const IdeWorkspace = ({ canSave, problem, cases }) => {
   const submitSolution = async () => {
     if (!canSave) return promptRunSignIn();
     if (!code.trim()) return toast.error('Write a solution first.');
+    if (running || submitting) return;
+    setRequestError('');
+    setSampleResults(null);
     setSubmitting(true);
     try {
-      await profileApi.post('/progress/sheet-attempt', { problem: problem.id, language: activeLang.label, code });
-      toast.success('Solution submitted.');
+      const { data } = await profileApi.post('/progress/sheet-attempt', { problem: problem.id, language: activeLang.label, code, contest: contestId });
+      setSampleResults(data.results);
+      if (data.status === 'solved') toast.success('Accepted. Question solved.');
+      else toast.error('Attempted. Some test cases failed.');
     } catch (error) {
-      toast.error(error.response?.data?.message || 'Could not submit your solution.');
+      setRequestError(error.response?.data?.message || 'Could not judge your submission. Please retry.');
     } finally {
       setSubmitting(false);
     }
@@ -167,7 +176,7 @@ export const IdeWorkspace = ({ canSave, problem, cases }) => {
 
   const handleRun = async () => {
     if (!canSave) return promptRunSignIn();
-    if (running) return;
+    if (running || submitting) return;
     if (!code.trim()) {
       toast.error('Write some code first.');
       return;
@@ -180,7 +189,9 @@ export const IdeWorkspace = ({ canSave, problem, cases }) => {
     try {
       if (cases) {
         setSampleResults(null);
-        setSampleResults(await runSheetCases(codeApi.execute, { language: activeLang.label, code }, cases));
+        setSampleResults(await runSheetCases(({ stdin }) => codeApi.execute({
+          language: activeLang.label, code: sheetProgram(problem, languageKey, code, stdin, example)
+        }), {}, cases));
         return;
       }
       const response = await codeApi.execute({
@@ -220,6 +231,22 @@ export const IdeWorkspace = ({ canSave, problem, cases }) => {
     }
   };
 
+  useEffect(() => {
+    function onShortcut(event) {
+      if (!event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.isComposing) return;
+      const run = event.key === "'" || event.code === 'Quote';
+      const submit = problem && event.key === 'Enter';
+      if ((!run && !submit) || document.querySelector('[aria-modal="true"]')) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.repeat) return;
+      if (run && !running) handleRun();
+      if (submit && !submitting) submitSolution();
+    }
+    window.addEventListener('keydown', onShortcut, true);
+    return () => window.removeEventListener('keydown', onShortcut, true);
+  });
+
   const hasErrors = Boolean(
     requestError ||
     result?.compileOutput ||
@@ -257,44 +284,17 @@ export const IdeWorkspace = ({ canSave, problem, cases }) => {
 
         <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
           {/* Language selector */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setIsLangMenuOpen((prev) => !prev)}
-              disabled={running}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--bg-sub)] border border-[var(--border)] hover:border-[var(--primary)]/50 text-[var(--text-main)] text-[11px] font-black transition-all disabled:opacity-60"
-            >
-              {activeLang.label}
-              <FiChevronDown className={`text-[10px] transition-transform ${isLangMenuOpen ? 'rotate-180' : ''}`} />
-            </button>
-            {isLangMenuOpen && (
-              <>
-                <div className="fixed inset-0 z-40" onClick={() => setIsLangMenuOpen(false)} />
-                <div className="absolute right-0 mt-2 w-40 bg-[var(--bg-card)] border border-[var(--border)] rounded-xl shadow-2xl z-50 overflow-hidden py-1">
-                  {LANGUAGES.map((lang) => (
-                    <button
-                      key={lang.key}
-                      type="button"
-                      onClick={() => {
-                        setSampleResults(null);
-                        setLanguageKey(lang.key);
-                        setIsLangMenuOpen(false);
-                      }}
-                      className={`w-full text-left px-3.5 py-2 text-[11px] font-bold transition-colors ${
-                        lang.key === languageKey
-                          ? 'bg-[var(--primary)]/10 text-[var(--primary)]'
-                          : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-sub)]'
-                      }`}
-                    >
-                      {lang.label}
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
+          <select aria-label="Programming language" value={languageKey} disabled={running || submitting}
+            onChange={event => {
+              setSampleResults(null);
+              setRequestError('');
+              setLanguageKey(event.target.value);
+            }}
+            className="rounded-lg border border-[var(--border)] bg-[var(--bg-sub)] px-3 py-2 text-xs font-bold text-[var(--text-main)]">
+            {LANGUAGES.map(lang => <option key={lang.key} value={lang.key}>{lang.label}</option>)}
+          </select>
 
-          {problem && <button type="button" disabled={submitting} onClick={submitSolution}
+          {problem && <button type="button" title="Submit (Ctrl + Enter)" aria-keyshortcuts="Control+Enter" disabled={submitting || running} onClick={submitSolution}
             className="rounded-lg bg-green-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">
             {submitting ? 'Submitting...' : 'Submit'}
           </button>}
@@ -310,7 +310,7 @@ export const IdeWorkspace = ({ canSave, problem, cases }) => {
           <button
             type="button"
             onClick={handleResetCode}
-            disabled={running}
+            disabled={running || submitting}
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--bg-sub)] border border-[var(--border)] text-[var(--text-muted)] hover:text-rose-400 text-[10px] font-black uppercase transition-all disabled:opacity-60"
             title="Reset code to the default template"
           >
@@ -320,8 +320,8 @@ export const IdeWorkspace = ({ canSave, problem, cases }) => {
 
           <button
             type="button"
-            onClick={handleRun}
-            disabled={running}
+            title="Run (Ctrl + ')" aria-keyshortcuts="Control+'" onClick={handleRun}
+            disabled={running || submitting}
             className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-[var(--dashboard-on-accent)] text-[11px] font-black uppercase tracking-wide shadow-md shadow-[var(--primary)]/25 transition-all disabled:opacity-60"
           >
             {running ? (
@@ -343,6 +343,7 @@ export const IdeWorkspace = ({ canSave, problem, cases }) => {
       <div className="flex-1 min-h-0 flex flex-col">
         <div className="flex-1 min-w-0 w-full min-h-0 relative overflow-hidden bg-[#1e1e1e]">
           <CodeEditor
+            key={activeLang.key}
             mobileInput={Boolean(problem)}
             modelPath={problem ? problem.id + '/' + activeLang.key : undefined}
             language={activeLang.monaco}
@@ -367,7 +368,7 @@ export const IdeWorkspace = ({ canSave, problem, cases }) => {
           className="shrink-0 border-t border-[var(--border)] bg-[#0b0b0d] flex flex-col overflow-hidden"
           style={{ height: `${panelHeight}px`, maxHeight: problem ? '45%' : undefined }}
         >
-          {cases ? <SheetTestPanel cases={cases} results={sampleResults} running={running} error={requestError} /> : <>
+          {cases ? <SheetTestPanel names={parameterNames(problem, example)} submitting={submitting} cases={cases} results={sampleResults} running={running} error={requestError} /> : <>
           {/* Panel header */}
           <div className="bg-[#111113] px-3 sm:px-4 py-2 border-b border-[var(--border)] flex items-center justify-between shrink-0 gap-2">
             <div className="flex items-center gap-1.5">

@@ -5,7 +5,7 @@ import { loginDestination } from '../utils/guestNavigation';
 import logoImg from '../assets/logo.png';
 import toast from 'react-hot-toast';
 import { BsLightningFill } from 'react-icons/bs';
-import { GoogleLogin } from '@react-oauth/google';
+import GoogleLogin from '../components/ConfiguredGoogleLogin';
 
 const Signup = () => {
   const [isLoading, setIsLoading] = useState(false);

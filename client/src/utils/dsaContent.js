@@ -1053,102 +1053,102 @@ export const getDsaLanguageContent = (topicTitle, languageKey = 'cpp', difficult
     patterns: {
       beginner: {
         title: "Star Sequence",
-        desc: "Given an integer n, return a string containing n asterisks (*).",
+        desc: "Print n stars on one line.",
         constraints: "1 <= n <= 50",
         functionName: "starSequence",
         testCases: [
           { input: "3", expected: "***" },
           { input: "5", expected: "*****" }
         ],
-        hints: ["Use a simple loop to append '*' to a string n times.", "Return the constructed string."],
-        time: "O(N)", space: "O(N)",
-        approach: "Hinglish: Ek loop chalaein 0 se n tak, aur ek string accumulator me '*' characters append karte rahein.",
+        hints: ["Use a loop to print one star at a time."],
+        time: "O(N)", space: "O(1)",
+        approach: "Use a loop to print one star at a time.",
         bp: {
-          cpp: `#include <string>\nusing namespace std;\n\nstring starSequence(int n) {\n    // TODO: Build star string\n    \n}`,
-          java: `public class Solution {\n    public static String starSequence(int n) {\n        // TODO: Build star string\n        return "";\n    }\n}`,
-          python: `def starSequence(n: int) -> str:\n    # TODO: Build star string\n    pass`,
-          javascript: `function starSequence(n) {\n    // TODO: Build star string\n    \n}`
+          cpp: "#include <iostream>\nusing namespace std;\n\nvoid starSequence(int n) {\n    // Print the pattern here.\n}",
+          java: "public class Solution {\n    public static void starSequence(int n) {\n        // Print the pattern here.\n    }\n}",
+          python: "def starSequence(n: int) -> None:\n    # Print the pattern here.\n    pass",
+          javascript: "function starSequence(n) {\n    // Print the pattern here.\n}"
         },
         sol: {
-          cpp: `string starSequence(int n) { string s = ""; for(int i=0; i<n; i++) s += "*"; return s; }`,
-          java: `public static String starSequence(int n) { StringBuilder sb = new StringBuilder(); for(int i=0; i<n; i++) sb.append("*"); return sb.toString(); }`,
-          python: `def starSequence(n):\n    return "*" * n`,
-          javascript: `function starSequence(n) { return "*".repeat(n); }`
+          cpp: "#include <iostream>\nusing namespace std;\n\nvoid starSequence(int n) {\n    for (int col = 1; col <= n; col++) {\n        cout << \"*\";\n    }\n    cout << '\\n';\n}",
+          java: "public static void starSequence(int n) {\n    for (int col = 1; col <= n; col++) {\n        System.out.print(\"*\");\n    }\n    System.out.println();\n}",
+          python: "def starSequence(n: int) -> None:\n    for col in range(1, n + 1):\n        print(\"*\", end=\"\")\n    print()",
+          javascript: "function starSequence(n) {\n    for (let col = 1; col <= n; col++) {\n        process.stdout.write(\"*\");\n    }\n    console.log();\n}"
         }
       },
       easy: {
         title: "Square Star Pattern",
-        desc: "Given n, return a square grid pattern of stars with dimension n x n. Rows should be separated by a newline (\\n). E.g. for n=2, return '**\\n**'.",
+        desc: "Print n rows with n stars in each row.",
         constraints: "1 <= n <= 10",
         functionName: "squarePattern",
         testCases: [
-          { input: "2", expected: "**\\n**" },
-          { input: "3", expected: "***\\n***\\n***" }
+          { input: "2", expected: "**\n**" },
+          { input: "3", expected: "***\n***\n***" }
         ],
-        hints: ["Use nested loops. Outer loop for rows, inner loop for stars in each row.", "Join rows using '\\n' character. Ensure there is no trailing newline at the very end."],
-        time: "O(N^2)", space: "O(N^2)",
-        approach: "Hinglish: Nested loops use karein. Row count and column count same honi chahiye. Har row ke beech me '\\n' insert karein.",
+        hints: ["Start a new line after every n stars."],
+        time: "O(N^2)", space: "O(1)",
+        approach: "Start a new line after every n stars.",
         bp: {
-          cpp: `#include <string>\nusing namespace std;\n\nstring squarePattern(int n) {\n    // TODO: Build grid pattern\n    \n}`,
-          java: `public class Solution {\n    public static String squarePattern(int n) {\n        // TODO: Build grid pattern\n        return "";\n    }\n}`,
-          python: `def squarePattern(n: int) -> str:\n    # TODO: Build grid pattern\n    pass`,
-          javascript: `function squarePattern(n) {\n    // TODO: Build grid pattern\n    \n}`
+          cpp: "#include <iostream>\nusing namespace std;\n\nvoid squarePattern(int n) {\n    // Print the pattern here.\n}",
+          java: "public class Solution {\n    public static void squarePattern(int n) {\n        // Print the pattern here.\n    }\n}",
+          python: "def squarePattern(n: int) -> None:\n    # Print the pattern here.\n    pass",
+          javascript: "function squarePattern(n) {\n    // Print the pattern here.\n}"
         },
         sol: {
-          cpp: `string squarePattern(int n) { string s = ""; for(int i=0; i<n; i++) { for(int j=0; j<n; j++) s += "*"; if(i < n-1) s += "\\n"; } return s; }`,
-          java: `public static String squarePattern(int n) { StringBuilder sb = new StringBuilder(); for(int i=0; i<n; i++) { for(int j=0; j<n; j++) sb.append("*"); if(i < n-1) sb.append("\\n"); } return sb.toString(); }`,
-          python: `def squarePattern(n):\n    return "\\n".join(["*" * n for _ in range(n)])`,
-          javascript: `function squarePattern(n) { return Array(n).fill("*".repeat(n)).join("\\n"); }`
+          cpp: "#include <iostream>\nusing namespace std;\n\nvoid squarePattern(int n) {\n    for (int row = 1; row <= n; row++) {\n        for (int col = 1; col <= n; col++) {\n            cout << \"*\";\n        }\n        cout << '\\n';\n    }\n}",
+          java: "public static void squarePattern(int n) {\n    for (int row = 1; row <= n; row++) {\n        for (int col = 1; col <= n; col++) {\n            System.out.print(\"*\");\n        }\n        System.out.println();\n    }\n}",
+          python: "def squarePattern(n: int) -> None:\n    for row in range(1, n + 1):\n        for col in range(1, n + 1):\n            print(\"*\", end=\"\")\n        print()",
+          javascript: "function squarePattern(n) {\n    for (let row = 1; row <= n; row++) {\n        for (let col = 1; col <= n; col++) {\n            process.stdout.write(\"*\");\n        }\n        console.log();\n    }\n}"
         }
       },
       medium: {
         title: "Right Triangle Pattern",
-        desc: "Return a right-angled triangle star pattern of height n. Row i has i+1 stars. E.g. n=3: '*\\n**\\n***'.",
+        desc: "Print n rows of stars, starting with one star and adding one per row.",
         constraints: "1 <= n <= 15",
         functionName: "rightTriangle",
         testCases: [
-          { input: "2", expected: "*\\n**" },
-          { input: "3", expected: "*\\n**\\n***" }
+          { input: "2", expected: "*\n**" },
+          { input: "3", expected: "*\n**\n***" }
         ],
-        hints: ["Inner loop runs up to index of outer loop.", "Rows joined by '\\n'."],
-        time: "O(N^2)", space: "O(N^2)",
-        approach: "Hinglish: Row 1 me 1 star, Row 2 me 2 stars... is tarah outer loop limit se inner loop limits coordinate karein.",
+        hints: ["Use the row number as the inner loop limit."],
+        time: "O(N^2)", space: "O(1)",
+        approach: "Use the row number as the inner loop limit.",
         bp: {
-          cpp: `#include <string>\nusing namespace std;\n\nstring rightTriangle(int n) {\n    // TODO: Build triangle\n    \n}`,
-          java: `public class Solution {\n    public static String rightTriangle(int n) {\n        // TODO: Build triangle\n        return "";\n    }\n}`,
-          python: `def rightTriangle(n: int) -> str:\n    # TODO: Build triangle\n    pass`,
-          javascript: `function rightTriangle(n) {\n    // TODO: Build triangle\n    \n}`
+          cpp: "#include <iostream>\nusing namespace std;\n\nvoid rightTriangle(int n) {\n    // Print the pattern here.\n}",
+          java: "public class Solution {\n    public static void rightTriangle(int n) {\n        // Print the pattern here.\n    }\n}",
+          python: "def rightTriangle(n: int) -> None:\n    # Print the pattern here.\n    pass",
+          javascript: "function rightTriangle(n) {\n    // Print the pattern here.\n}"
         },
         sol: {
-          cpp: `string rightTriangle(int n) { string s = ""; for(int i=1; i<=n; i++) { for(int j=1; j<=i; j++) s += "*"; if(i < n) s += "\\n"; } return s; }`,
-          java: `public static String rightTriangle(int n) { StringBuilder sb = new StringBuilder(); for(int i=1; i<=n; i++) { for(int j=1; j<=i; j++) sb.append("*"); if(i < n) sb.append("\\n"); } return sb.toString(); }`,
-          python: `def rightTriangle(n):\n    return "\\n".join(["*" * i for i in range(1, n+1)])`,
-          javascript: `function rightTriangle(n) { return Array.from({length: n}, (_, i) => "*".repeat(i+1)).join("\\n"); }`
+          cpp: "#include <iostream>\nusing namespace std;\n\nvoid rightTriangle(int n) {\n    for (int row = 1; row <= n; row++) {\n        for (int col = 1; col <= row; col++) {\n            cout << \"*\";\n        }\n        cout << '\\n';\n    }\n}",
+          java: "public static void rightTriangle(int n) {\n    for (int row = 1; row <= n; row++) {\n        for (int col = 1; col <= row; col++) {\n            System.out.print(\"*\");\n        }\n        System.out.println();\n    }\n}",
+          python: "def rightTriangle(n: int) -> None:\n    for row in range(1, n + 1):\n        for col in range(1, row + 1):\n            print(\"*\", end=\"\")\n        print()",
+          javascript: "function rightTriangle(n) {\n    for (let row = 1; row <= n; row++) {\n        for (let col = 1; col <= row; col++) {\n            process.stdout.write(\"*\");\n        }\n        console.log();\n    }\n}"
         }
       },
       challenge: {
         title: "Number Pyramid",
-        desc: "Return a number pyramid of height n. E.g. n=3: '1\\n12\\n123'.",
+        desc: "Print n rows of digits. In each row, print the numbers from 1 through the row number.",
         constraints: "1 <= n <= 9",
         functionName: "numberPyramid",
         testCases: [
-          { input: "2", expected: "1\\n12" },
-          { input: "3", expected: "1\\n12\\n123" }
+          { input: "2", expected: "1\n12" },
+          { input: "3", expected: "1\n12\n123" }
         ],
-        hints: ["Inner loop appends loop index (1 to i) as strings instead of stars."],
-        time: "O(N^2)", space: "O(N^2)",
-        approach: "Hinglish: Inner loop numbers output karta hai. Har step pe string representation append karein.",
+        hints: ["Print the column number on each inner loop iteration."],
+        time: "O(N^2)", space: "O(1)",
+        approach: "Print the column number on each inner loop iteration.",
         bp: {
-          cpp: `#include <string>\nusing namespace std;\n\nstring numberPyramid(int n) {\n    // TODO: Build pyramid\n    \n}`,
-          java: `public class Solution {\n    public static String numberPyramid(int n) {\n        // TODO: Build pyramid\n        return "";\n    }\n}`,
-          python: `def numberPyramid(n: int) -> str:\n    # TODO: Build pyramid\n    pass`,
-          javascript: `function numberPyramid(n) {\n    // TODO: Build pyramid\n    \n}`
+          cpp: "#include <iostream>\nusing namespace std;\n\nvoid numberPyramid(int n) {\n    // Print the pattern here.\n}",
+          java: "public class Solution {\n    public static void numberPyramid(int n) {\n        // Print the pattern here.\n    }\n}",
+          python: "def numberPyramid(n: int) -> None:\n    # Print the pattern here.\n    pass",
+          javascript: "function numberPyramid(n) {\n    // Print the pattern here.\n}"
         },
         sol: {
-          cpp: `string numberPyramid(int n) { string s = ""; for(int i=1; i<=n; i++) { for(int j=1; j<=i; j++) s += to_string(j); if(i < n) s += "\\n"; } return s; }`,
-          java: `public static String numberPyramid(int n) { StringBuilder sb = new StringBuilder(); for(int i=1; i<=n; i++) { for(int j=1; j<=i; j++) sb.append(j); if(i < n) sb.append("\\n"); } return sb.toString(); }`,
-          python: `def numberPyramid(n):\n    return "\\n".join(["".join(str(j) for j in range(1, i+1)) for i in range(1, n+1)])`,
-          javascript: `function numberPyramid(n) { return Array.from({length: n}, (_, i) => Array.from({length: i+1}, (_, j) => j+1).join("")).join("\\n"); }`
+          cpp: "#include <iostream>\nusing namespace std;\n\nvoid numberPyramid(int n) {\n    for (int row = 1; row <= n; row++) {\n        for (int col = 1; col <= row; col++) {\n            cout << col;\n        }\n        cout << '\\n';\n    }\n}",
+          java: "public static void numberPyramid(int n) {\n    for (int row = 1; row <= n; row++) {\n        for (int col = 1; col <= row; col++) {\n            System.out.print(col);\n        }\n        System.out.println();\n    }\n}",
+          python: "def numberPyramid(n: int) -> None:\n    for row in range(1, n + 1):\n        for col in range(1, row + 1):\n            print(col, end=\"\")\n        print()",
+          javascript: "function numberPyramid(n) {\n    for (let row = 1; row <= n; row++) {\n        for (let col = 1; col <= row; col++) {\n            process.stdout.write(String(col));\n        }\n        console.log();\n    }\n}"
         }
       }
     },

@@ -57,6 +57,7 @@ const domainProgressSchema = new mongoose.Schema({
 
 const userSchema = new mongoose.Schema({
   fullName: { type: String, required: true, trim: true },
+  username: { type: String, lowercase: true, trim: true, match: /^[a-z0-9_]{3,24}$/, unique: true, sparse: true },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   password: { type: String, required: function() { return this.provider !== 'google'; }, minlength: 6 },
   role: { type: String, enum: ['student', 'admin', 'mentor'], default: 'student' },

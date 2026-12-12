@@ -151,4 +151,6 @@
 .careerforge-app .dashboard-content .dashboard-section-title {font-family:var(--font-display)}
 .careerforge-app .pathway-card {border-radius:14px}
 .careerforge-app [aria-label="Code workspace"] {border-inline-start:1px solid var(--border)}
-.careerforge-app [aria-label="Sheet test cases"] button[aria-pressed=true] {background:var(--brand-green-light);color:var(--primary);border-color:var(--primary)}
+[aria-label="Sheet test cases"] button[aria-pressed=true] {outline:2px solid currentColor;outline-offset:2px}
+[aria-label="Sheet test cases"] button[data-verdict=passed] {background:#15803d;border-color:#15803d;color:white}
+[aria-label="Sheet test cases"] button[data-verdict=failed] {background:#b91c1c;border-color:#b91c1c;color:white}

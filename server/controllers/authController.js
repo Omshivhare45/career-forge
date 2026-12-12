@@ -215,6 +215,13 @@ exports.updateProfile = async (req, res) => {
       return res.status(404).json({ success: false, message: 'User not found' });
     }
 
+    if (req.body.username !== undefined) {
+      const username = typeof req.body.username === 'string' ? req.body.username.trim().toLowerCase() : '';
+      if (!/^[a-z0-9_]{3,24}$/.test(username)) {
+        return res.status(400).json({ message: 'Use 3 to 24 letters, numbers, or underscores for your username.' });
+      }
+      user.username = username;
+    }
     if (req.body.avatar !== undefined) {
       const photo = req.body.avatar;
       if (typeof photo !== 'string' || photo.length > 2048 || (photo && !/^https:\/\/[^\s]+$/i.test(photo))) {
@@ -246,6 +253,7 @@ exports.updateProfile = async (req, res) => {
       user: {
         _id: user._id,
         fullName: user.fullName,
+        username: user.username,
         email: user.email,
         phone: user.phone,
         avatar: user.avatar,
@@ -256,6 +264,9 @@ exports.updateProfile = async (req, res) => {
       }
     });
   } catch (error) {
+    if (error.code === 11000 && error.keyPattern?.username) {
+      return res.status(409).json({ message: 'That username is already taken.' });
+    }
     res.status(500).json({ success: false, message: error.message });
   }
 };

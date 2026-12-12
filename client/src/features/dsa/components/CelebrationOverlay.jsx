@@ -127,7 +127,7 @@ export const CelebrationOverlay = ({ ctx }) => {
               }}
               className="w-full py-3.5 bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] hover:shadow-lg text-[var(--text-main)] font-black text-xs uppercase tracking-widest rounded-2xl shadow-md transition-all active:scale-[0.98] cursor-pointer"
             >
-              Continue Quest
+              {celebrationData.actionLabel || 'Continue Quest'}
             </button>
           </motion.div>
         </motion.div>

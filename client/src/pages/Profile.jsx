@@ -221,7 +221,7 @@ const ProfileView = ({ username }) => {
                       title={b.badgeId?.description}
                     >
                       <BadgeVisual badge={b.badgeId} size="sm" />
-                      <span className="text-[9px] font-bold text-slate-400 group-hover:text-white transition-colors text-center w-16 truncate mt-1">{b.badgeId?.name}</span>
+                      <span className="text-[9px] font-bold text-slate-400 group-hover:text-white transition-colors text-center w-20 break-words leading-tight mt-1">{b.badgeId?.name}</span>
                     </div>
                   ))}
                 </div>

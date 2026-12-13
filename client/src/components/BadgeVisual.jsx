@@ -5,6 +5,7 @@ export const getBadgeMetadata = (badge) => {
   const name = (badge?.name || '').toLowerCase();
   const desc = (badge?.description || '').toLowerCase();
   const type = (badge?.type || '').toLowerCase();
+  const explicitRarity = (badge?.rarity || '').toUpperCase();
 
   // 1. Determine Category
   let category = 'Learning';
@@ -19,34 +20,40 @@ export const getBadgeMetadata = (badge) => {
   }
 
   // 2. Determine Rarity Class
-  let rarity = 'Common';
-  if (category === 'Mastery') {
-    rarity = 'Legendary';
-  } else if (category === 'Career') {
-    rarity = 'Epic';
-  } else if (type === 'phase-completion') {
-    if (name.includes('backend') || name.includes('final') || name.includes('deployment') || name.includes('monitoring') || name.includes('security audit')) {
+  let rarity = explicitRarity === 'LEGENDARY' ? 'Legendary'
+    : explicitRarity === 'EPIC' ? 'Epic'
+      : explicitRarity === 'RARE' ? 'Rare'
+        : explicitRarity === 'COMMON' ? 'Common'
+          : 'Common';
+  if (!explicitRarity) {
+    if (category === 'Mastery') {
+      rarity = 'Legendary';
+    } else if (category === 'Career') {
       rarity = 'Epic';
-    } else if (name.includes('react') || name.includes('javascript') || name.includes('sql') || name.includes('docker') || name.includes('kubernetes')) {
-      rarity = 'Rare';
-    } else {
-      rarity = 'Uncommon';
-    }
-  } else if (type === 'special') {
-    if (name.includes('warrior') || name.includes('survivor') || name.includes('wizard') || name.includes('recursion survivor')) {
-      rarity = 'Rare';
-    } else if (name.includes('explorer') || name.includes('stack explorer')) {
-      rarity = 'Uncommon';
-    } else {
-      rarity = 'Common';
-    }
-  } else if (type === 'streak') {
-    if (name.includes('monthly') || name.includes('30')) {
-      rarity = 'Epic';
-    } else if (name.includes('weekly') || name.includes('7') || name.includes('5')) {
-      rarity = 'Uncommon';
-    } else {
-      rarity = 'Common';
+    } else if (type === 'phase-completion') {
+      if (name.includes('backend') || name.includes('final') || name.includes('deployment') || name.includes('monitoring') || name.includes('security audit')) {
+        rarity = 'Epic';
+      } else if (name.includes('react') || name.includes('javascript') || name.includes('sql') || name.includes('docker') || name.includes('kubernetes')) {
+        rarity = 'Rare';
+      } else {
+        rarity = 'Uncommon';
+      }
+    } else if (type === 'special') {
+      if (name.includes('warrior') || name.includes('survivor') || name.includes('wizard') || name.includes('recursion survivor')) {
+        rarity = 'Rare';
+      } else if (name.includes('explorer') || name.includes('stack explorer')) {
+        rarity = 'Uncommon';
+      } else {
+        rarity = 'Common';
+      }
+    } else if (type === 'streak') {
+      if (name.includes('monthly') || name.includes('30')) {
+        rarity = 'Epic';
+      } else if (name.includes('weekly') || name.includes('7') || name.includes('5')) {
+        rarity = 'Uncommon';
+      } else {
+        rarity = 'Common';
+      }
     }
   }
 
@@ -229,23 +236,31 @@ const getDomainVisuals = (badge) => {
   }
 
   // 6. DevOps
-  if (slug === 'devops' || name.includes('devops') || name.includes('docker') || name.includes('kubernetes')) {
+  if (slug === 'devops' || name.includes('devops') || name.includes('linux') || name.includes('git') || name.includes('github') || name.includes('docker') || name.includes('kubernetes') || name.includes('ci/cd') || name.includes('jenkins') || name.includes('terraform') || name.includes('aws') || name.includes('cloud infrastructure')) {
+    const accent = badge?.accent || badge?.color;
+    let devopsVisual;
+    if (name.includes('linux')) {
+      devopsVisual = { name: 'Linux', accent: accent || '#84cc16', icon: <g stroke="url(#linuxGrad)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h5M8 15h8"/><polyline points="8 15 11 18 8 21"/></g>, grad: ['#84cc16', '#22c55e'], id: 'linuxGrad' };
+    } else if (name.includes('git') || name.includes('github')) {
+      devopsVisual = { name: 'Git & GitHub', accent: accent || '#f97316', icon: <g stroke="url(#gitGrad)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 16V8a2 2 0 0 1 2-2h8M18 8v8M8 14l8-6"/></g>, grad: ['#fb923c', '#ef4444'], id: 'gitGrad' };
+    } else if (name.includes('docker')) {
+      devopsVisual = { name: 'Docker', accent: accent || '#38bdf8', icon: <g stroke="url(#dockerGrad)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="3" height="3"/><rect x="7" y="11" width="3" height="3"/><rect x="11" y="11" width="3" height="3"/><rect x="7" y="7" width="3" height="3"/><rect x="11" y="7" width="3" height="3"/><path d="M3 14c1 5 6 6 11 6 5 0 7-3 7-6H14"/><path d="M20 12h2"/></g>, grad: ['#38bdf8', '#2563eb'], id: 'dockerGrad' };
+    } else if (name.includes('kubernetes') || name.includes('helm')) {
+      devopsVisual = { name: 'Kubernetes', accent: accent || '#2563eb', icon: <g stroke="url(#kubeGrad)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M12 14v6M4 12h6M14 12h6M6.3 6.3l4.2 4.2M13.5 13.5l4.2 4.2M17.7 6.3l-4.2 4.2M10.5 13.5l-4.2 4.2"/></g>, grad: ['#60a5fa', '#1d4ed8'], id: 'kubeGrad' };
+    } else if (name.includes('ci/cd') || name.includes('jenkins') || name.includes('actions')) {
+      devopsVisual = { name: 'CI/CD', accent: accent || '#8b5cf6', icon: <g stroke="url(#pipelineGrad)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h10M9 8l3-3 3 3M12 5v14M9 16l3 3 3-3"/></g>, grad: ['#a78bfa', '#4f46e5'], id: 'pipelineGrad' };
+    } else if (name.includes('terraform') || name.includes('infrastructure')) {
+      devopsVisual = { name: 'Terraform', accent: accent || '#8b5cf6', icon: <g stroke="url(#terraformGrad)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2l5 3v6l-5 3-5-3V5l5-3zM12 14l5 3v5l-5-3v-5zM7 14l4 2v5l-4-2v-5zM18 14l4 2v5l-4-2v-5z"/></g>, grad: ['#c084fc', '#7c3aed'], id: 'terraformGrad' };
+    } else if (name.includes('aws') || name.includes('cloud')) {
+      devopsVisual = { name: 'AWS Cloud', accent: accent || '#f59e0b', icon: <g stroke="url(#awsGrad)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M17.5 19H6a4 4 0 0 1-.7-7.94A6 6 0 0 1 17 9.5a4.5 4.5 0 0 1 .5 9.5z"/><path d="M8 16c2.5 2 5.5 2 8 0"/></g>, grad: ['#fbbf24', '#ea580c'], id: 'awsGrad' };
+    } else {
+      devopsVisual = { name: 'DevOps', accent: accent || '#22c55e', icon: <g stroke="url(#devopsGrad)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></g>, grad: ['#22c55e', '#0f766e'], id: 'devopsGrad' };
+    }
     return {
-      name: 'DevOps',
-      colors: { from: '#f97316', to: '#ef4444' },
-      icon: (
-        <g stroke="url(#devopsGrad)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M17.5 19A3.5 3.5 0 0 0 21 15.5c0-2.79-2.54-4.5-5-4.5-.42 0-.83.07-1.22.2A6 6 0 0 0 3 11.5c0 3.4 2.6 6 6 6" />
-          <circle cx="12" cy="15" r="2.5" />
-          <path d="M12 11v1 M12 17v1 M8.5 13.5l.7.7 M14.8 15.8l.7.7 M8.5 16.5l.7-.7 M14.8 14.2l.7-.7" />
-        </g>
-      ),
-      defs: (
-        <linearGradient id="devopsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#f97316" />
-          <stop offset="100%" stopColor="#ef4444" />
-        </linearGradient>
-      )
+      name: devopsVisual.name,
+      colors: { from: devopsVisual.grad[0], to: devopsVisual.grad[1] },
+      icon: devopsVisual.icon,
+      defs: <linearGradient id={devopsVisual.id} x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor={devopsVisual.grad[0]}/><stop offset="100%" stopColor={devopsVisual.grad[1]}/></linearGradient>
     };
   }
 
@@ -500,6 +515,14 @@ const BadgeVisual = ({ badge, size = 'md', locked = false }) => {
         <g transform={`translate(${currentSize.svg * 0.2}, ${currentSize.svg * 0.2}) scale(${currentSize.svg * 0.6 / 24})`}>
           {domain.icon}
         </g>
+        {!locked && badge?.lessonNumber && (
+          <g transform={`translate(${currentSize.svg - 25}, ${currentSize.svg - 22})`}>
+            <circle cx="10" cy="10" r="9" fill={badge.accent || badge.color || '#38bdf8'} stroke="#020617" strokeWidth="2" />
+            <text x="10" y="13.5" fill="#020617" fontSize="9" fontWeight="900" textAnchor="middle">
+              {badge.lessonNumber}
+            </text>
+          </g>
+        )}
 
         {/* Locked Lock Icon */}
         {locked && (

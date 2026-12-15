@@ -14,6 +14,101 @@ CareerForge is a career-guidance and skill-tracking platform for BTech/engineeri
 - `/client` - Frontend React application (Vite)
 - `/server` - Backend Node/Express API
 
+## Docker containers
+
+The application is split into three independently runnable containers:
+
+| Container | Module | Host port | Internal port |
+| --- | --- | ---: | ---: |
+| `careerforge-mongo` | MongoDB data store | `27017` | `27017` |
+| `careerforge-backend` | Express API | `5000` | `5000` |
+| `careerforge-frontend` | React build served by Nginx | `5173` | `80` |
+
+Persistent MongoDB data is stored in the `mongo-data` Docker volume.
+
+### Run the complete application
+
+Docker Engine with Docker Compose v2 is required.
+
+```bash
+# From the project root
+cp .env.example .env
+docker compose up --build
+```
+
+Open `http://localhost:5173`. The API is available at `http://localhost:5000` and the health check is `http://localhost:5000/api/health`.
+
+Stop the stack without deleting data:
+
+```bash
+docker compose down
+```
+
+Stop the stack and delete database data:
+
+```bash
+docker compose down -v
+```
+
+### Run containers separately
+
+Start only the database:
+
+```bash
+docker compose up mongo
+```
+
+Start only the backend:
+
+```bash
+docker compose up --build backend
+```
+
+Start only the frontend:
+
+```bash
+docker compose up --build frontend
+```
+
+Build and run individual images without Compose:
+
+```bash
+docker build -t careerforge-backend ./server
+docker run --rm -p 5000:5000 \
+  -e NODE_ENV=development \
+  -e MONGODB_URI=mongodb://host.docker.internal:27017/careerforge \
+  -e JWT_SECRET=replace-this-secret \
+  careerforge-backend
+
+docker build -t careerforge-frontend ./client
+docker run --rm -p 5173:80 careerforge-frontend
+
+docker run --name careerforge-mongo -d -p 27017:27017 \
+  -v careerforge-mongo-data:/data/db mongo:7
+```
+
+To use ports or public settings other than the defaults, copy `.env.example` to `.env` and update `FRONTEND_PORT`, `BACKEND_PORT`, `MONGO_PORT`, `VITE_API_URL`, `CLIENT_URL`, `JWT_SECRET`, and the optional AI/Google/Judge0 values before starting Compose.
+
+### Seed the containerized database
+
+The seed is an on-demand tool, not a persistent container:
+
+```bash
+docker compose --profile tools run --rm seed
+```
+
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` to provision an administrator during seeding. Existing accounts are not modified.
+
+### Docker troubleshooting
+
+```bash
+docker compose ps
+docker compose logs frontend
+docker compose logs backend
+docker compose logs mongo
+docker compose exec backend node -e "console.log(process.env.MONGODB_URI)"
+```
+
 ## Features
 - **14 Career Domains**: Comprehensive roadmaps from Web Dev to Data Science.
 - **Progress Tracking**: Heatmaps, topic completion, phase-wise tracking.

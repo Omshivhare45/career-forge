@@ -222,8 +222,13 @@ const ProfileView = ({ username }) => {
                       className="flex flex-col items-center group cursor-pointer" 
                       title={b.badgeId?.description}
                     >
+<<<<<<< HEAD
                       {b.badgeId?.group ? <ForgeMedal badge={b.badgeId} size={48} /> : <BadgeVisual badge={b.badgeId} size="sm" />}
                       <span className="text-[9px] font-bold text-slate-400 group-hover:text-white transition-colors text-center w-16 truncate mt-1">{b.badgeId?.name}</span>
+=======
+                      <BadgeVisual badge={b.badgeId} size="sm" />
+                      <span className="text-[9px] font-bold text-slate-400 group-hover:text-white transition-colors text-center w-20 break-words leading-tight mt-1">{b.badgeId?.name}</span>
+>>>>>>> 041594e65f9fbf310d4d12de9d0eea47bdf21ec6
                     </div>
                   ))}
                 </div>

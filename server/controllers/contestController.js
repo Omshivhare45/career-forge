@@ -65,7 +65,6 @@ exports.schedule = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-exports.canSubmit = async userId => {
-  const now = new Date();
+exports.canSubmit = async (userId, now = new Date()) => {
   return ContestEvent.exists({ _id: id, participants: userId, startsAt: { $lte: now }, endsAt: { $gt: now } });
 };

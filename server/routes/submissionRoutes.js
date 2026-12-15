@@ -15,6 +15,8 @@ router.get('/', protect, adminOnly, getSubmissions);
 router.get('/my', protect, getMySubmissions);
 router.get('/problem/:problemId', protect, getSubmissionsByProblem);
 router.get('/user/:userId', protect, getSubmissionsByUser);
-router.post('/', protect, createSubmission);
+// Students cannot self-report verdicts. Retain manual imports for admins.
+router.post('/', protect, (req, res) => req.user.role === 'admin'
+  ? createSubmission(req, res) : require('../controllers/codeController').submit(req, res));
 
 module.exports = router;

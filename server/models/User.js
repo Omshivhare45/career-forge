@@ -39,7 +39,7 @@ const domainProgressSchema = new mongoose.Schema({
     topicId: { type: mongoose.Schema.Types.ObjectId, ref: 'Topic' },
     code: { type: String },
     language: { type: String },
-    status: { type: String, enum: ['Accepted', 'Wrong Answer', 'Runtime Error', 'Pending'], default: 'Pending' },
+    status: { type: String, enum: ['Accepted', 'Wrong Answer', 'Runtime Error', 'Compilation Error', 'Time Limit Exceeded', 'Memory Limit Exceeded', 'Pending'], default: 'Pending' },
     passedCount: { type: Number, default: 0 },
     totalCount: { type: Number, default: 0 },
     runtime: { type: Number },

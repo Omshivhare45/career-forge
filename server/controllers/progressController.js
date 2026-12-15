@@ -446,27 +446,7 @@ exports.getSheetStatus = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-exports.submitSheetAttempt = async (req, res, next) => {
-  const { problem, code, language, contest: contestId } = req.body;
-  if (contestId !== undefined && (contestId !== contest.id || !contest.problems.includes(problem))) {
-    return res.status(400).json({ message: 'Question is outside this contest.' });
-  }
-  if (![problem, code, language].every(value => typeof value === 'string' && value.trim()) ||
-      problem.length > 200 || language.length > 40 || code.length > 100000) {
-    return res.status(400).json({ message: 'Provide a question, language, and solution of at most 100,000 characters.' });
-  }
-  try {
-    const { judgeSheet } = require('../services/sheetJudge');
-    if (contestId && !await require('./contestController').canSubmit(req.user._id)) {
-      return res.status(403).json({ message: 'Contest submissions require registration and an active timer.' });
-    }
-    const submittedAt = new Date();
-    const verdict = await judgeSheet(problem, language, code);
-    if (!verdict) return res.status(400).json({ message: 'Unknown sheet question or language.' });
-    await SheetAttempt.create({ user: req.user._id, contest: contestId, problem, language, code, status: verdict.status, createdAt: submittedAt, day: submittedAt.toISOString().slice(0, 10) });
-    res.status(201).json(verdict);
-  } catch (err) { next(err); }
-};
+exports.submitSheetAttempt = (req, res) => require('./codeController').sheet(req, res);
 
 async function profileSubmissionCounts(user, requestedZone) {
   let timeZone = 'UTC';
@@ -671,7 +651,7 @@ exports.submitCode = async (req, res) => {
       status,
       passedCount,
       totalCount,
-      runtime: runtime || Math.round(Math.random() * 50 + 10), // mock runtime in ms
+      runtime: Number.isFinite(runtime) ? runtime : undefined,
       submittedAt: new Date()
     };
 

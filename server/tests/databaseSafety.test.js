@@ -141,6 +141,8 @@ test('normal startup serves health and the former migration path returns 404', a
   const app = express();
   let listener;
   let connections = 0;
+  const db = {};
+  let queueDb;
   let userReads = 0;
   const seedImports = [];
   const errors = [];
@@ -160,7 +162,8 @@ test('normal startup serves health and the former migration path returns 404', a
         return Object.assign(() => app, express);
       }
       if (id === 'dotenv') return { config() {} };
-      if (id === './config/db') return async () => { connections++; };
+      if (id === './config/db') return async () => { connections++; return { conn: { connection: { db } } }; };
+      if (id === "./services/execution/queue") return { async startQueue(database) { queueDb = database; } };
       if (id === './models/User') {
         return { collection: { name: 'users' }, async countDocuments() { userReads++; return 0; } };
       }
@@ -174,6 +177,7 @@ test('normal startup serves health and the former migration path returns 404', a
       return load(id);
     }
   });
+  assert.equal(queueDb, db);
   assert.ok(listener);
   t.after(() => new Promise((resolveClose, reject) => {
     listener.close(error => error ? reject(error) : resolveClose());

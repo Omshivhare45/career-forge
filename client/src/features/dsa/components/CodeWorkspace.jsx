@@ -473,7 +473,7 @@ style={{
                             🏆 Accepted! All test cases passed! +100 XP 🏆
                           </div>
                           <p className="text-[10px] font-bold text-emerald-200">
-                            Congratulations! All sample and hidden test cases passed perfectly. Your solution is highly optimal! 🚀
+                            All practice tests passed.
                           </p>
                         </div>
                       )}
@@ -543,7 +543,7 @@ style={{
                         ))}
                       </div>
                       <div className="text-[8.5px] text-[var(--text-muted)] italic mt-1 font-bold uppercase tracking-wider">
-                        🔒 Hidden Test Cases are active and will run on "Submit Code" to verify optimality.
+                        Submit your code to run the practice tests.
                       </div>
                     </div>
                   ) : (

@@ -1,20 +1,20 @@
 // Builds a small, language-native test harness around a user's function so that
-// CareerForge's function-style DSA exercises can be judged by Judge0 exactly like
+// CareerForge's function-style DSA exercises can be judged by the sandbox exactly like
 // a normal program.
 //
 // The DSA content stores each exercise as:
 //   { functionName: 'multiply', testCases: [{ input: '5, 10', expected: '50' }] }
 // where `input` is a comma separated list of language-native argument literals.
-// Judge0 only runs complete programs that read stdin, so for each test case we
+// the sandbox only runs complete programs that read stdin, so for each test case we
 // wrap the user's function with a generated `main`/runner that calls it with the
 // test's arguments and prints the return value. Every verdict therefore comes
-// from real compilation + execution of the user's code on Judge0.
+// from real compilation + execution of the user's code on the sandbox.
 //
 // If a signature cannot be trusted/handled we throw a HarnessError and the caller
 // falls back to executing the raw program with the test input on stdin. We never
 // fabricate output.
 
-const { runCode, normalizeOutput } = require('./codeRunnerService');
+
 
 class HarnessError extends Error {
   constructor(message) {
@@ -548,7 +548,7 @@ const buildJavaProgram = ({ code, functionName, input }) => {
   let callTarget = `${functionName}`;
 
   if (/class\s+Solution\b/.test(stripped)) {
-    // Judge0 compiles a single public class; demote it and keep a stable name.
+    // the sandbox compiles a single public class; demote it and keep a stable name.
     body = code.replace(/public\s+class\s+Solution/g, 'class Solution');
     callTarget = `Solution.${functionName}`;
   } else {
@@ -605,7 +605,7 @@ ${JAVA_PRINTER}
       ${declarations.join('\n      ')}
       ${output}
     } catch (Throwable t) {
-      System.out.print(t.toString());
+      System.err.print(t.toString());
       System.exit(1);
     }
   }
@@ -710,34 +710,6 @@ const buildProgram = ({ language, code, functionName, input }) => {
 };
 
 // ─── Judging ────────────────────────────────────────────────────────────────
-const HEAVY_LANGUAGES = new Set(['C++', 'Java']);
-const HEAVY_LANGUAGE_DELAY_MS = process.env.NODE_ENV === 'test' ? 0 : 1500;
-const LIGHT_LANGUAGE_DELAY_MS = process.env.NODE_ENV === 'test' ? 0 : 400;
-
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-const classifyExecution = (execution) => {
-  const statusId = execution.judgeStatusId;
-  if (execution.compile_output || statusId === 6) return 'Compilation Error';
-  if (statusId === 5) return 'Time Limit Exceeded';
-  if (statusId === 13) return 'Judge Error';
-  if ([7, 8, 9, 10, 11, 12, 14].includes(statusId) || execution.stderr) return 'Runtime Error';
-  return null;
-};
-
-const executeProgram = async ({ language, source, stdin, returnType }) => {
-  const execution = await runCode({ sourceCode: source, language, stdin });
-
-  // The Java shim prints uncaught exceptions to stdout; surface them as errors.
-  if (returnType === undefined && language === 'Java' && execution.stdout && execution.stderr === '') {
-    if (/^[a-zA-Z_$][\w$.]*(Exception|Error):/.test(execution.stdout.trim())) {
-      return { ...execution, stderr: execution.stdout, stdout: '' };
-    }
-  }
-
-  return execution;
-};
-
 const buildForCase = (language, code, functionName, input) => {
   try {
     return { program: buildProgram({ language, code, functionName, input }), harnessed: true };
@@ -749,121 +721,4 @@ const buildForCase = (language, code, functionName, input) => {
   }
 };
 
-const judgeWithHarness = async ({ language, code, functionName, testCases = [] }) => {
-  const results = [];
-  let passedCount = 0;
-  let fatalStatus = null;
-  let runtimeValue = 0;
-  let memoryValue = 0;
-  let harnessed = true;
-  let harnessNote = '';
-
-  for (let index = 0; index < testCases.length; index += 1) {
-    const testCase = testCases[index];
-    const { program, harnessed: isHarnessed, reason } = buildForCase(
-      language,
-      code,
-      functionName,
-      testCase.input || ''
-    );
-
-    if (!isHarnessed && !harnessNote) {
-      harnessed = false;
-      harnessNote = reason;
-    }
-
-    // Sequential Judge0 submissions hit rate limits; add a small gap between tests.
-    if (index > 0) {
-      await delay(HEAVY_LANGUAGES.has(language) ? HEAVY_LANGUAGE_DELAY_MS : LIGHT_LANGUAGE_DELAY_MS);
-    }
-
-    const execution = await executeProgram({
-      language,
-      source: program.source,
-      stdin: isHarnessed ? '' : (testCase.input || ''),
-      returnType: program.returnType
-    });
-
-    const fatalExecutionError = classifyExecution(execution);
-    const actualOutput = normalizeOutput(execution.stdout);
-    const expectedOutput = normalizeOutput(testCase.expectedOutput);
-    const passed = !fatalExecutionError && actualOutput === expectedOutput;
-
-    if (execution.time) {
-      const parsed = Number.parseFloat(execution.time);
-      if (!Number.isNaN(parsed)) runtimeValue += parsed;
-    }
-    if (execution.memory) {
-      const parsed = Number.parseInt(execution.memory, 10);
-      if (!Number.isNaN(parsed)) memoryValue = Math.max(memoryValue, parsed);
-    }
-    if (passed) passedCount += 1;
-
-    results.push({
-      input: testCase.input || '',
-      expectedOutput,
-      actualOutput,
-      passed,
-      status: fatalExecutionError || (passed ? 'Accepted' : 'Wrong Answer'),
-      runtime: execution.time ? `${execution.time}s` : '',
-      memory: execution.memory || '',
-      stderr: execution.stderr || '',
-      compile_output: execution.compile_output || ''
-    });
-
-    if (fatalExecutionError) {
-      fatalStatus = fatalExecutionError;
-      break;
-    }
-  }
-
-  const finalStatus =
-    fatalStatus || (passedCount === testCases.length ? 'Accepted' : 'Wrong Answer');
-
-  return {
-    status: finalStatus,
-    passedCount,
-    totalCount: testCases.length,
-    runtime: runtimeValue ? `${runtimeValue.toFixed(3)}s` : '',
-    memory: memoryValue ? `${memoryValue} KB` : '',
-    harnessed,
-    harnessNote,
-    results
-  };
-};
-
-const runWithCustomInput = async ({ language, code, functionName, input }) => {
-  const { program, harnessed: isHarnessed, reason } = buildForCase(
-    language,
-    code,
-    functionName,
-    input || ''
-  );
-
-  const execution = await executeProgram({
-    language,
-    source: program.source,
-    stdin: isHarnessed ? '' : (input || ''),
-    returnType: program.returnType
-  });
-
-  return {
-    stdout: execution.stdout || '',
-    stderr: execution.stderr || '',
-    compile_output: execution.compile_output || '',
-    status: execution.status || 'Unknown',
-    executionStatus: classifyExecution(execution),
-    runtime: execution.time ? `${execution.time}s` : '',
-    memory: execution.memory || '',
-    harnessed: isHarnessed,
-    harnessNote: isHarnessed ? '' : reason
-  };
-};
-
-module.exports = {
-  HarnessError,
-  parseArgs,
-  buildProgram,
-  judgeWithHarness,
-  runWithCustomInput
-};
+module.exports = { HarnessError, parseArgs, buildProgram, buildForCase };

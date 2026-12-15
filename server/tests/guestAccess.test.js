@@ -183,6 +183,8 @@ test('guest, Google-authenticated student, logout and admin boundaries over HTTP
     ['/progress/complete-topic', 'POST'], ['/progress/video-progress', 'POST'],
     ['/progress/submit-code', 'POST'], ['/submissions/my', 'GET'],
     ['/certificates/my', 'GET'], ['/code/execute', 'POST'], ['/code/judge', 'POST'],
+    ['/code/executions/123', 'GET'], ['/code/sheet-history', 'GET'], ['/code/sheet-preview', 'POST'],
+    ['/progress/sheet-attempt', 'POST'], ['/code/submit', 'POST'], ['/submissions', 'POST'],
     ['/academics/progress?subjectId=' + subjectId, 'GET'], ['/academics/progress', 'POST'],
     ['/ai/history', 'GET'], ['/auth/me', 'GET'], ['/admin/users', 'GET'],
     ['/admin/academics/video', 'POST'],

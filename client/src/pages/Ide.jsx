@@ -11,15 +11,14 @@ import CodeEditor from '../components/CodeEditor';
 import codeApi from '../api/codeApi';
 
 import SheetTestPanel from '../features/dsa/components/SheetTestPanel';
-import { runSheetCases } from '../features/dsa/utils/runSheetCases';
 
-import { sheetStarter, sheetProgram, parameterNames } from '../../../server/shared/striver/sheetStarter.mjs';
+import { sheetStarter, parameterNames } from '../../../server/shared/striver/sheetStarter.mjs';
 
 const LANGUAGE_KEY = 'cf_ide_lang';
 const CODE_KEY = 'cf_ide_code';
 const STDIN_KEY = 'cf_ide_stdin';
 
-// Languages supported by the Judge0 backend (/api/code/execute).
+// Languages supported by the execution service (/api/code/execute).
 const LANGUAGES = [
   {
     key: 'cpp',
@@ -165,8 +164,11 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) =>
     try {
       const { data } = await profileApi.post('/progress/sheet-attempt', { problem: problem.id, language: activeLang.label, code, contest: contestId });
       setSampleResults(data.results);
+      if (data.hiddenCount && data.status !== 'solved' && data.results.every(row => row.passed)) {
+        setRequestError('A private test failed (' + data.verdict + ').');
+      }
       if (data.status === 'solved') toast.success('Accepted. Question solved.');
-      else toast.error('Attempted. Some test cases failed.');
+      else toast.error('Submission failed (' + data.verdict + ').');
     } catch (error) {
       setRequestError(error.response?.data?.message || 'Could not judge your submission. Please retry.');
     } finally {
@@ -189,9 +191,10 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) =>
     try {
       if (cases) {
         setSampleResults(null);
-        setSampleResults(await runSheetCases(({ stdin }) => codeApi.execute({
-          language: activeLang.label, code: sheetProgram(problem, languageKey, code, stdin, example)
-        }), {}, cases, problem.id));
+        const { data } = await profileApi.post('/code/sheet-preview', {
+          problem: problem.id, language: activeLang.label, code
+        });
+        setSampleResults(data.results);
         return;
       }
       const response = await codeApi.execute({

@@ -1,26 +1,43 @@
 const catalog = require('../shared/striver/striverA2z.json');
 const cases = require('../shared/striver/striverCases.json');
-const { runCode } = require('./codeRunnerService');
+const { languages } = require('./execution/languageMapping');
+const { ExecutionError } = require('./execution/verdictMapper');
 
-const languages = new Map([['C++', 'cpp'], ['Java', 'java'], ['Python', 'python'], ['JavaScript', 'javascript']]);
-
-async function judgeSheet(id, language, code, execute = runCode) {
-  const problem = catalog.problems.find(row => row.id === id);
-  const lang = languages.get(language);
-  if (!problem || !lang) return null;
-  const { sheetProgram } = await import('../shared/striver/sheetStarter.mjs');
-  const { matchesSample } = await import('../shared/striver/matchesSample.mjs');
-  const results = [];
-  for (const sample of cases[id]) {
-    const sourceCode = sheetProgram(problem, lang, code, sample.input);
-    const run = await execute({ sourceCode, language, stdin: '' });
-    if (!run.judgeStatusId || run.judgeStatusId === 13) throw new Error('Judge unavailable. Please retry your submission.');
-    const error = run.compile_output || run.stderr || (run.judgeStatusId !== 3 && run.status);
-    const actual = run.stdout || '';
-    results.push({ actual, error, passed: run.judgeStatusId === 3 && !error && matchesSample(actual, sample.expected, id) });
-    if (run.compile_output) break;
+// Private regression cases are outside the directory shared with Vite.
+// Add new contests here or load their versioned fixtures from MongoDB.
+function parentheses(n) {
+  const rows = [];
+  function build(prefix, left, right) {
+    if (!right) rows.push(prefix);
+    if (left) build(prefix + '(', left - 1, right);
+    if (right > left) build(prefix + ')', left, right - 1);
   }
-  return { results, status: results.length === cases[id].length && results.every(result => result.passed) ? 'solved' : 'attempted' };
+  build('', n, n);
+  return rows;
 }
 
-module.exports = { judgeSheet };
+const privateCases = new Map([
+  ['a2z-42', [[ [Array(37).fill(1).concat(0, 1, 1)] , 37 ]]],
+  ['a2z-400', [[['abcbcaab', 'bccbaaac'], false]]],
+  ['a2z-29', [[[[4,-6,7,-2,8,-14,9]], 13]]],
+  ['a2z-87', [[[[51,60,72,83,2,7,18,29,33], 29], 7]]],
+  ['a2z-876', [[[6], parentheses(6)]]]
+]);
+
+async function sheetTasks(id, language, code, visibleOnly) {
+  const problem = catalog.problems.find(row => row.id === id);
+  if (!problem) throw new ExecutionError(400, 'Unknown sheet problem.');
+  const { sheetProgram } = await import('../shared/striver/sheetStarter.mjs');
+  const tests = cases[id].map(sample => ({ ...sample, hidden: false }));
+  if (!visibleOnly) {
+    for (const [args, answer] of privateCases.get(id) || []) {
+      tests.push({ input: args.map(value => JSON.stringify(value)).join('\n'), expected: JSON.stringify(answer), hidden: true });
+    }
+  }
+  return tests.map(test => ({
+    source: sheetProgram(problem, languages[language].key, code, test.input),
+    input: '', expected: test.expected, hidden: test.hidden
+  }));
+}
+
+module.exports = { sheetTasks };

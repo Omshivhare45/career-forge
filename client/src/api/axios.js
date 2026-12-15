@@ -46,10 +46,26 @@ api.interceptors.request.use((config) => {
   if (!config.skipAuth && sessionToken && !config.headers.has("Authorization")) {
     config.headers.set("Authorization", "Bearer " + sessionToken);
   }
+  if (config.method === 'post' && (config.url.startsWith('/code/') || config.url === '/progress/sheet-attempt' || config.url === '/submissions')) {
+    config.headers.set('Prefer', 'respond-async');
+  }
   return config;
 });
 
-api.interceptors.response.use(response => {
+// Long-poll a private result, never re-POST source on a slow connection.
+api.interceptors.response.use(async response => {
+  if (response.config.method === 'post' && response.status === 202 && response.data?.executionId) {
+    const id = response.data.executionId;
+    if (!/^[a-f0-9]{24}$/.test(id)) throw new Error('Invalid execution receipt.');
+    const token = sessionToken;
+    while (response.status === 202) {
+      if (token !== sessionToken) throw new Error('Session changed during execution.');
+      const poll = await api.get('/code/executions/' + id, { signal: response.config.signal });
+      if (token !== sessionToken) throw new Error('Session changed during execution.');
+      response.data = poll.data;
+      response.status = poll.status;
+    }
+  }
   const { method, url } = response.config;
   if (method !== 'get' && method !== 'head') {
     if (method === 'post' && ['/progress/sheet-attempt', '/progress/submit-code', '/code/submit', '/submissions'].includes(url)) {

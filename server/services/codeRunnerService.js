@@ -1,283 +1,164 @@
-const axios = require('axios');
+const Problem = require('../models/Problem');
+const Submission = require('../models/Submission');
+const SheetAttempt = require('../models/SheetAttempt');
+const contest = require('../shared/striver/contest.json');
+const { sheetTasks } = require('./sheetJudge');
+const { buildForCase } = require('./codeHarnessService');
+const { normalizeLanguage } = require('./execution/languageMapping');
+const { labels, ExecutionError, unavailable } = require('./execution/verdictMapper');
+const { updateAfterSubmission } = require('./progressService');
 
-const LANGUAGE_MAP = {
-  Java: 62,
-  Python: 71,
-  'C++': 54,
-  JavaScript: 63
-};
+function check(condition, message = 'Invalid execution request.') {
+  if (!condition) throw new ExecutionError(400, message);
+}
 
-// The frontend uses short keys ('cpp', 'js', 'py'...) while Judge0 uses
-// canonical names. Accept both and resolve to the canonical key.
-const LANGUAGE_ALIASES = {
-  cpp: 'C++',
-  'c++': 'C++',
-  cplusplus: 'C++',
-  java: 'Java',
-  python: 'Python',
-  py: 'Python',
-  python3: 'Python',
-  javascript: 'JavaScript',
-  js: 'JavaScript',
-  node: 'JavaScript',
-  nodejs: 'JavaScript'
-};
+function text(value, limit = 65536) {
+  check(typeof value === 'string' && Buffer.byteLength(value) <= limit, 'Invalid or oversized code or input.');
+  return value;
+}
 
-const normalizeLanguage = (language) => {
-  if (!language) {
-    return null;
-  }
-  const raw = String(language).trim();
-  if (LANGUAGE_MAP[raw]) {
-    return raw;
-  }
-  return LANGUAGE_ALIASES[raw.toLowerCase()] || null;
-};
-
-const TERMINAL_STATUSES = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
-
-const normalizeOutput = (output) => {
-  if (output === undefined || output === null) {
-    return '';
-  }
-
-  return output
-    .toString()
-    .replace(/\r\n/g, '\n')
-    .split('\n')
-    .map((line) => line.replace(/[ \t]+$/g, ''))
-    .join('\n')
-    .trim();
-};
-
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-// Judge0 (especially the free CE instance) rejects payloads it cannot prove are
-// valid UTF-8. User code can legitimately contain non-ASCII characters, so all
-// submissions are sent with base64_encoded=true and decoded on the way back.
-const encodeBase64 = (value) =>
-  value === undefined || value === null ? '' : Buffer.from(String(value), 'utf8').toString('base64');
-
-const decodeBase64 = (value) => {
-  if (value === undefined || value === null || value === '') {
-    return '';
-  }
-  try {
-    return Buffer.from(String(value), 'base64').toString('utf8');
-  } catch (error) {
-    return '';
-  }
-};
-
-// Judge0 is exposed in three common shapes:
-//   1. RapidAPI  -> JUDGE0_API_KEY + JUDGE0_API_HOST (X-RapidAPI-* headers)
-//   2. Judge0 CE -> JUDGE0_AUTH_TOKEN (X-Auth-Token) or nothing for a public instance
-//   3. Self-host -> JUDGE0_API_URL only
-const getJudgeHeaders = () => {
-  const headers = { 'Content-Type': 'application/json' };
-
-  if (process.env.JUDGE0_API_HOST) {
-    if (process.env.JUDGE0_API_KEY) {
-      headers['X-RapidAPI-Key'] = process.env.JUDGE0_API_KEY;
+function validate(kind, body) {
+  check(body && typeof body === 'object' && !Array.isArray(body));
+  const language = normalizeLanguage(body.language);
+  check(language, 'Choose C++, Java, Python or JavaScript.');
+  const code = text(body.code, 100000);
+  check(code.trim(), 'Source code is required.');
+  const spec = { kind, language, code };
+  if (kind === 'sheet' || kind === 'preview') {
+    check(typeof body.problem === 'string' && /^a2z-\d{1,8}$/.test(body.problem));
+    spec.problem = body.problem;
+    if (body.contest !== undefined) {
+      check(kind === 'sheet' && body.contest === contest.id && contest.problems.includes(body.problem), 'Invalid contest problem.');
+      spec.contest = contest.id;
     }
-    headers['X-RapidAPI-Host'] = process.env.JUDGE0_API_HOST;
-    return headers;
-  }
-
-  const token = process.env.JUDGE0_AUTH_TOKEN || process.env.JUDGE0_API_KEY;
-  if (token) {
-    headers['X-Auth-Token'] = token;
-  }
-
-  return headers;
-};
-
-const getJudgeBaseUrl = () => {
-  const baseUrl = process.env.JUDGE0_API_URL || '';
-  if (!baseUrl) {
-    throw new Error('Code execution is not configured. Set JUDGE0_API_URL on the server.');
-  }
-  return baseUrl.replace(/\/$/, '');
-};
-
-// Lets the API report whether code execution is configured without ever
-// leaking the credentials to the client.
-const getJudgeConfigStatus = () => ({
-  configured: Boolean(process.env.JUDGE0_API_URL),
-  baseUrl: process.env.JUDGE0_API_URL || null,
-  authMode: process.env.JUDGE0_API_HOST
-    ? (process.env.JUDGE0_API_KEY ? 'rapidapi' : 'rapidapi-no-key')
-    : (process.env.JUDGE0_AUTH_TOKEN || process.env.JUDGE0_API_KEY ? 'auth-token' : 'none')
-});
-
-const mapExecutionFailure = (result) => {
-  const statusId = result.judgeStatusId;
-
-  if (result.compile_output || statusId === 6) {
-    return 'Compilation Error';
-  }
-
-  if (statusId === 5) {
-    return 'Time Limit Exceeded';
-  }
-
-  if (statusId === 13) {
-    return 'Judge Error';
-  }
-
-  if ([7, 8, 9, 10, 11, 12, 14].includes(statusId) || result.stderr) {
-    return 'Runtime Error';
-  }
-
-  return null;
-};
-
-const submitToJudge = async ({ sourceCode, languageId, stdin }) => {
-  const baseUrl = getJudgeBaseUrl();
-  const response = await axios.post(
-    `${baseUrl}/submissions?base64_encoded=true`,
-    {
-      source_code: encodeBase64(sourceCode),
-      language_id: languageId,
-      stdin: encodeBase64(stdin),
-      cpu_time_limit: 2,
-      cpu_extra_time: 0.5,
-      wall_time_limit: 5,
-      memory_limit: 262144
-    },
-    {
-      headers: getJudgeHeaders(),
-      timeout: 15000
+  } else if (kind === 'execute') {
+    spec.custom = text(body.stdin ?? '');
+  } else if (kind === 'judge') {
+    check(typeof body.functionName === 'string' && /^[A-Za-z_$][\w$]{0,127}$/.test(body.functionName));
+    spec.functionName = body.functionName;
+    if (body.customInput != null) spec.custom = text(body.customInput);
+    else {
+      check(Array.isArray(body.testCases) && body.testCases.length > 0 && body.testCases.length <= 32);
+      spec.tests = body.testCases.map(row => ({
+        input: text(row?.input ?? '', 8192), expected: text(row?.expectedOutput ?? row?.expected, 8192)
+      }));
     }
-  );
+  } else {
+    check(['run','submit'].includes(kind) && typeof body.problemId === 'string' && /^[a-f\d]{24}$/i.test(body.problemId));
+    spec.problemId = body.problemId;
+    if (kind === 'run' && body.customInput != null && body.customInput !== '') spec.custom = text(body.customInput);
+  }
+  return spec;
+}
 
-  return response.data.token;
-};
-
-const fetchJudgeResult = async (token) => {
-  const baseUrl = getJudgeBaseUrl();
-
-  for (let attempt = 0; attempt < 20; attempt += 1) {
-    const response = await axios.get(
-      `${baseUrl}/submissions/${token}?base64_encoded=true&fields=*`,
-      {
-        headers: getJudgeHeaders(),
-        timeout: 15000
+async function prepare(spec, user, received) {
+  const { language, code, custom, kind } = spec;
+  let tasks;
+  const meta = {};
+  if (spec.problem) {
+    if (spec.contest && !await require('../controllers/contestController').canSubmit(user._id, received)) {
+      throw new ExecutionError(403, 'Register and submit during the contest.');
+    }
+    tasks = await sheetTasks(spec.problem, language, code, kind === 'preview');
+  } else if (kind === 'judge') {
+    meta.harnessed = true;
+    tasks = (spec.tests || [{ input: custom }]).map(test => {
+      const { program, harnessed, reason } = buildForCase(language, code, spec.functionName, test.input);
+      if (!harnessed) {
+        meta.harnessed = false;
+        meta.harnessNote = reason;
       }
-    );
-
-    const result = response.data;
-    const statusId = result.status?.id;
-    if (TERMINAL_STATUSES.has(statusId)) {
-      return result;
-    }
-
-    await delay(800);
-  }
-
-  throw new Error('Judge execution timed out while waiting for a result.');
-};
-
-const runCode = async ({ sourceCode, language, stdin }) => {
-  if (!sourceCode || !sourceCode.trim()) {
-    throw new Error('Source code is required.');
-  }
-
-  const canonical = normalizeLanguage(language);
-  const languageId = canonical ? LANGUAGE_MAP[canonical] : null;
-  if (!languageId) {
-    throw new Error(`Unsupported language: ${language}`);
-  }
-
-  const token = await submitToJudge({ sourceCode, languageId, stdin });
-  const result = await fetchJudgeResult(token);
-
-  return {
-    token,
-    stdout: decodeBase64(result.stdout),
-    stderr: decodeBase64(result.stderr),
-    compile_output: decodeBase64(result.compile_output),
-    status: result.status?.description || 'Unknown',
-    time: result.time || '',
-    memory: result.memory ? `${result.memory} KB` : '',
-    judgeStatusId: result.status?.id || null
-  };
-};
-
-const runAgainstTestCases = async ({ code, language, testCases = [] }) => {
-  const results = [];
-  let passedCount = 0;
-  let fatalStatus = null;
-  let runtimeValue = 0;
-  let memoryValue = 0;
-
-  for (const testCase of testCases) {
-    const execution = await runCode({
-      sourceCode: code,
-      language,
-      stdin: testCase.input || ''
+      return { source: program.source, input: harnessed ? '' : test.input, display: test.input,
+        expected: test.expected, hidden: false };
     });
-
-    const fatalExecutionError = mapExecutionFailure(execution);
-    const actualOutput = normalizeOutput(execution.stdout);
-    const expectedOutput = normalizeOutput(testCase.expectedOutput);
-    const passed = !fatalExecutionError && actualOutput === expectedOutput;
-
-    if (execution.time) {
-      const parsed = Number.parseFloat(execution.time);
-      if (!Number.isNaN(parsed)) {
-        runtimeValue += parsed;
-      }
-    }
-
-    if (execution.memory) {
-      const parsed = Number.parseInt(execution.memory, 10);
-      if (!Number.isNaN(parsed)) {
-        memoryValue = Math.max(memoryValue, parsed);
-      }
-    }
-
-    if (passed) {
-      passedCount += 1;
-    }
-
-    results.push({
-      input: testCase.input || '',
-      expectedOutput,
-      actualOutput,
-      passed,
-      status: fatalExecutionError || (passed ? 'Accepted' : 'Wrong Answer'),
-      runtime: execution.time ? `${execution.time}s` : '',
-      memory: execution.memory || '',
-      stderr: execution.stderr || '',
-      compile_output: execution.compile_output || ''
-    });
-
-    if (fatalExecutionError) {
-      fatalStatus = fatalExecutionError;
-      break;
-    }
+  } else if (spec.problemId) {
+    const filter = { _id: spec.problemId };
+    if (user.role !== 'admin') filter.isPublished = true;
+    const problem = await Problem.findOne(filter).lean();
+    if (!problem) throw new ExecutionError(404, 'Problem not found.');
+    check(problem.problemType === 'Coding', 'Select a coding problem.');
+    meta.problem = { _id: problem._id, domain: problem.domain, topic: problem.topic,
+      title: problem.title, difficulty: problem.difficulty };
+    const group = (rows, hidden) => (rows || []).map(row => ({
+      native: true, source: code, input: text(row.input ?? ''), expected: text(row.expectedOutput), hidden
+    }));
+    if (custom === undefined) tasks = [
+      ...group(problem.visibleTestCases, false),
+      ...(kind === 'submit' ? group(problem.hiddenTestCases, true) : [])
+    ];
   }
+  if (custom !== undefined && !tasks) tasks = [{ source: code, input: custom, hidden: false }];
+  check(tasks?.length && tasks.length <= 128, 'This problem needs between 1 and 128 tests.');
+  for (const task of tasks) text(task.source, 100000);
+  check(Buffer.byteLength(JSON.stringify(tasks)) <= 6000000, 'Test suite exceeds the execution size limit.');
+  return { spec, tasks, meta };
+}
 
-  const finalStatus =
-    fatalStatus ||
-    (passedCount === testCases.length ? 'Accepted' : 'Wrong Answer');
+const trim = str => str.replace(/\r\n?/g, '\n').replace(/[ \t]+$/gm, '').trimEnd();
 
-  return {
-    status: finalStatus,
-    passedCount,
-    totalCount: testCases.length,
-    runtime: runtimeValue ? `${runtimeValue.toFixed(3)}s` : '',
-    memory: memoryValue ? `${memoryValue} KB` : '',
-    results
-  };
-};
+async function evaluate(spec, task, run) {
+  let { verdict, stdout = '', stderr = '', compile_output = '', runtime = '', memory = '' } = run;
+  if (!['AC','WA','CE','RE','MLE','TLE'].includes(verdict)) throw unavailable();
+  if (verdict === 'AC' && !task.native && task.expected != null) {
+    const matched = spec.problem
+      ? (await import('../shared/striver/matchesSample.mjs')).matchesSample(stdout, task.expected, spec.problem)
+      : trim(stdout) === trim(task.expected);
+    if (!matched) verdict = 'WA';
+  }
+  const result = { verdict, status: labels[verdict], passed: verdict === 'AC' };
+  if (task.hidden) return { ...result, hidden: true };
+  return { ...result, actualOutput: stdout, input: task.display ?? task.input,
+    expectedOutput: task.expected, stderr, compile_output, runtime, memory };
+}
 
-module.exports = {
-  LANGUAGE_MAP,
-  normalizeLanguage,
-  normalizeOutput,
-  getJudgeConfigStatus,
-  runCode,
-  runAgainstTestCases
-};
+function summarize(job) {
+  const { results, spec, tasks, meta } = job;
+  const failed = results.find(row => !['AC','WA'].includes(row.verdict)) || results.find(row => !row.passed);
+  if (!tasks.length || (!failed && results.length !== tasks.length)) throw unavailable();
+  const verdict = failed?.verdict || 'AC';
+  const visible = results.filter(r => !r.hidden);
+  const times = visible.map(r => parseFloat(r.runtime)).filter(Number.isFinite);
+  const peaks = visible.map(r => parseFloat(r.memory)).filter(Number.isFinite);
+  const summary = { status: labels[verdict], verdict, passedCount: results.filter(r => r.passed).length,
+    totalCount: tasks.length, runtime: times.length ? times.reduce((a,b) => a+b,0).toFixed(3) + 's' : '',
+    memory: peaks.length ? Math.max(...peaks) + ' KB' : '' };
+  if (spec.problem) {
+    return { ...summary, status: verdict === 'AC' ? 'solved' : 'attempted',
+      hiddenCount: tasks.filter(t => t.hidden).length,
+      results: visible.map(r => ({ passed: r.passed, actual: r.actualOutput,
+        error: r.passed || r.verdict === 'WA' ? '' : r.compile_output || r.stderr || r.status,
+        verdict: r.verdict, runtime: r.runtime, memory: r.memory })) };
+  }
+  if (spec.kind === 'submit') {
+    const failure = visible.find(r => !r.passed);
+    return { success: true, data: { ...summary, submissionId: job._id,
+      passedTestCases: summary.passedCount, totalTestCases: tasks.length, failedTestCase: failure || null } };
+  }
+  return { success: true, data: {
+    ...summary, harnessed: meta.harnessed, harnessNote: meta.harnessNote, mode: spec.custom != null ? 'run' : 'judge',
+    stdout: visible.map(r => r.actualOutput).join('\n'),
+    stderr: visible.find(r => r.stderr)?.stderr || '',
+    compile_output: visible.find(r => r.compile_output)?.compile_output || '',
+    executionStatus: ['AC','WA'].includes(verdict) ? null : summary.status,
+    testCaseResults: visible
+  } };
+}
+
+async function record(job, response) {
+  const { spec, owner: user, received, _id } = job;
+  const { language, code } = spec;
+  if (spec.kind === 'sheet') {
+    await SheetAttempt.updateOne({ _id }, { $setOnInsert: {
+      user, contest: spec.contest, problem: spec.problem, language, code, status: response.status,
+      verdict: response.verdict, createdAt: received, updatedAt: new Date(), day: received.toISOString().slice(0,10)
+    } }, { upsert: true, timestamps: false });
+  } else if (spec.kind === 'submit') {
+    const { problem } = job.meta;
+    const { status, passedTestCases, totalTestCases, runtime, memory } = response.data;
+    await Submission.create({ _id, user, problem: problem._id, domain: problem.domain, topic: problem.topic,
+      language, code, status, passedTestCases, totalTestCases, runtime, memory, submittedAt: received });
+    await updateAfterSubmission({ userId: user, problem, status });
+  }
+}
+
+module.exports = { validate, prepare, evaluate, summarize, record };

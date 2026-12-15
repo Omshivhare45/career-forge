@@ -14,6 +14,7 @@ const buildFilters = (query = {}) => {
 
 const populateSubmissionQuery = (query) =>
   query
+    .select('-errorMessage') // Older submissions may contain hidden-case stderr.
     .populate('user', 'fullName email')
     .populate('problem', 'title slug difficulty')
     .populate('domain', 'name slug')

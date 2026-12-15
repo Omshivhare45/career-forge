@@ -695,14 +695,14 @@ export const useDSATopic = (topic, selection = {}) => {
     }, 3000);
   };
 
-  // Real code evaluation through the backend (Judge0). Function-style DSA
+  // Real code evaluation through the execution service. Function-style DSA
   // exercises are wrapped in a generated per-language harness on the server,
   // so every verdict comes from actual compilation + execution.
   const evaluateCode = async (content, { useCustom = false } = {}) => {
     const testCases = content?.testCases || [];
     const functionName = content?.functionName || 'solution';
 
-    // HTML/CSS can't run on Judge0 — keep the browser parser sandbox for those.
+    // HTML/CSS use local checks — keep the browser parser sandbox for those.
     if (selectedLang === 'html' || selectedLang === 'css') {
       const { results, logs } = executeSandbox(editorCode, selectedLang, testCases, functionName);
       const passedAll = results.length > 0 && results.every(r => r.status === 'passed');
@@ -758,7 +758,7 @@ export const useDSATopic = (topic, selection = {}) => {
 
     const testResults = (data.testCaseResults || []).map((r, idx) => {
       const passed = Boolean(r.passed);
-      const isHidden = idx >= 2;
+      const isHidden = Boolean(r.hidden);
       if (passed) {
         logs.push(`🟢 ${isHidden ? 'Hidden' : 'Sample'} Test Case ${idx + 1}: Passed!`);
       } else {
@@ -1070,7 +1070,7 @@ export const useDSATopic = (topic, selection = {}) => {
       const parsedRuntime = Number.parseFloat(result.runtime);
       const runtime = Number.isFinite(parsedRuntime) ? Math.max(1, Math.round(parsedRuntime * 1000)) : 0;
 
-      const status = passedAll ? 'Accepted' : 'Wrong Answer';
+      const status = result.status || (passedAll ? 'Accepted' : 'Wrong Answer');
 
       if (result.executionStatus === 'Compilation Error') {
         setCompilerStatus('compile_error');

@@ -23,7 +23,7 @@ export default function SheetTestPanel({ linked, cases, names, results, running,
   return <section aria-label="Sheet test cases" className="flex h-full flex-col overflow-auto bg-[var(--bg-card)] p-4 text-sm text-[var(--text-main)]">
     <header className="flex flex-wrap items-center justify-between gap-2">
       <h2 className="font-bold">Test cases</h2>
-      <span role="status" className="text-xs">{submitting ? 'Judging submission…' : running ? 'Running tests…' : results && passed + ' / ' + cases.length + ' passed'}</span>
+      <span role="status" className="text-xs">{submitting ? 'Judging submission…' : running ? 'Running tests…' : results && passed + ' / ' + cases.length + ' visible tests passed'}</span>
     </header>
     <div className="my-3 flex flex-wrap gap-2">{cases.map((_, i) => {
       const verdict = results?.[i];

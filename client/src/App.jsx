@@ -1,8 +1,9 @@
 import GuestVisit from './components/GuestVisit';
 import RunSignInProvider from './components/RunSignInProvider';
-import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider } from './context/AuthContext';
+import { lazy, Suspense, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { resumePath } from './features/dsa/utils/resume';
 import { Toaster } from 'react-hot-toast';
 
 import ProtectedRoute from './components/ProtectedRoute';
@@ -63,6 +64,19 @@ const ManageTestCases = lazy(() => import('./pages/admin/ManageTestCases'));
 const ManageTopics = lazy(() => import('./pages/admin/ManageTopics'));
 const ManageAcademics = lazy(() => import('./pages/admin/ManageAcademics'));
 
+function ResumeOnLaunch({ children }) {
+  const location = useLocation();
+  const [initial] = useState(location);
+  const { user, loading } = useAuth();
+  if (location === initial && !location.search && !location.hash &&
+      ['/', '/dashboard', '/roadmap'].includes(location.pathname)) {
+    if (loading) return <ContentSkeleton />;
+    const path = resumePath(user, location);
+    if (path) return <Navigate replace to={path} />;
+  }
+  return children;
+}
+
 function App() {
   return (
     <AuthProvider>
@@ -85,6 +99,7 @@ function App() {
         <GuestVisit />
         <InstallPrompt />
 
+        <ResumeOnLaunch>
         <Suspense fallback={<ContentSkeleton />}>
           <Routes>
             {/* Public Routes */}
@@ -173,6 +188,7 @@ function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
+        </ResumeOnLaunch>
         </RunSignInProvider>
       </Router>
     </AuthProvider>

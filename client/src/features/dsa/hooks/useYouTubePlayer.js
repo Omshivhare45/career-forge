@@ -74,6 +74,7 @@ export const useYouTubePlayer = ({
   enabled = true,
   identity = '',
   resumeTime = 0,
+  onProgress,
   onReady,
   onStateChange,
   onBeforeDestroy,
@@ -87,7 +88,7 @@ export const useYouTubePlayer = ({
   // Keep the latest callbacks without re-initialising the player. This effect
   // intentionally has no dependency array: it runs on every render.
   useEffect(() => {
-    callbacksRef.current = { onReady, onStateChange, onBeforeDestroy, onError };
+    callbacksRef.current = { onReady, onStateChange, onBeforeDestroy, onError, onProgress };
     resumeRef.current = resumeTime;
   });
 
@@ -98,6 +99,16 @@ export const useYouTubePlayer = ({
     let cancelled = false;
     let pollTimer = null;
     let attempts = 0;
+    let started = false;
+    const snapshot = () => {
+      if (!started || !readyRef.current) return;
+      try {
+        callbacksRef.current.onProgress?.(playerRef.current.getCurrentTime());
+      } catch { /* The iframe may already be gone. */ }
+    };
+    const saveWhenHidden = () => {
+      if (document.hidden) snapshot();
+    };
 
     const destroyPlayer = (player) => {
       if (!player) return;
@@ -155,6 +166,7 @@ export const useYouTubePlayer = ({
               const player = event.target;
               if (!player || typeof player.getCurrentTime !== 'function') return;
               if (event.data === YT.PlayerState.PLAYING) {
+                started = true;
                 recordAudience('viewer');
                 if (hasApiSession()) api.post('/progress/watch').catch(console.error);
               }
@@ -186,15 +198,21 @@ export const useYouTubePlayer = ({
     };
 
     waitForIframe();
+    const timer = window.setInterval(snapshot, 5000);
+    window.addEventListener('pagehide', snapshot);
+    document.addEventListener('visibilitychange', saveWhenHidden);
 
     return () => {
       cancelled = true;
+      window.clearInterval(timer);
+      window.removeEventListener('pagehide', snapshot);
+      document.removeEventListener('visibilitychange', saveWhenHidden);
       if (pollTimer) window.clearTimeout(pollTimer);
 
       const player = playerRef.current;
       playerRef.current = null;
 
-      if (readyRef.current && player) {
+      if (started && readyRef.current && player) {
         try {
           persistOnDestroy?.(player);
         } catch {

@@ -22,6 +22,7 @@ import {
   getYouTubeEmbedUrl,
 } from '../utils/dsaExecutor';
 import { useYouTubePlayer } from './useYouTubePlayer';
+import { rememberLesson, readPosition, savePosition } from '../utils/resume';
 import toast from 'react-hot-toast';
 
 // Central hook backing the unified DSA topic learning page.
@@ -70,6 +71,10 @@ export const useDSATopic = (topic, selection = {}) => {
                       (typeof topic?.domainId === 'object' && topic?.domainId?.slug === 'dsa');
   const { dsaTutor, topicVideos = [], activeVideo, activeVideoKey, selectDsaTutor, setActiveVideoKey } = selection;
   const videoCheckpointId = activeVideo?.checkpointId;
+  const resumeUser = isDsaDomain && canSaveTopic ? user?._id : null;
+  useEffect(() => {
+    rememberLesson(resumeUser, topicDomainId, id, dsaTutor, activeVideoKey);
+  }, [resumeUser, topicDomainId, id, dsaTutor, activeVideoKey]);
 
   // Learning flow step state: 1=Video, 2=Assessment/Challenge, 'transition'=overlay
   const [learningStep, setLearningStep] = useState(1);
@@ -532,6 +537,7 @@ export const useDSATopic = (topic, selection = {}) => {
   // { checkpointId, timestamp, currentCheckpoint, lastOpenedTopic }.
   const persistVideoProgress = useCallback((checkpointId, timestamp) => {
     if (!canSaveTopic || !id || !checkpointId || !Number.isFinite(Number(timestamp))) return;
+    savePosition(resumeUser, checkpointId, timestamp);
     api.post('/progress/video-progress', {
       checkpointId,
       timestamp: Math.max(0, Math.round(Number(timestamp))),
@@ -540,18 +546,14 @@ export const useDSATopic = (topic, selection = {}) => {
     }).catch(() => {
       // Best-effort persistence; a transient network error must not stop video.
     });
-  }, [id, canSaveTopic]);
+  }, [id, canSaveTopic, resumeUser]);
 
   const savedVideoProgress = user?.domainsProgress?.[activeDomainKey]?.videoProgress;
   const checkpointProgressKey = activeCompletionKey || `${activeDomainKey}_${id}_${activeCheckpoint}`;
   const tutorialProgressKey = activeCompletionKey || `tutorial_${id}`;
 
-  const checkpointResumeTime = savedVideoProgress?.checkpointId === checkpointProgressKey
-    ? Number(savedVideoProgress.timestamp) || 0
-    : 0;
-  const tutorialResumeTime = savedVideoProgress?.checkpointId === tutorialProgressKey
-    ? Number(savedVideoProgress.timestamp) || 0
-    : 0;
+  const checkpointResumeTime = readPosition(resumeUser, checkpointProgressKey, savedVideoProgress);
+  const tutorialResumeTime = readPosition(resumeUser, tutorialProgressKey, savedVideoProgress);
 
   const handleCheckpointPlayerStateChange = useCallback((event) => {
     const state = event.data;
@@ -614,6 +616,7 @@ export const useDSATopic = (topic, selection = {}) => {
     enabled: showCheckpointPlayer,
     identity: `${activeCheckpoint}|${selectedLang}|${checkpointVideoEmbedUrl || ''}`,
     resumeTime: checkpointResumeTime,
+    onProgress: seconds => savePosition(resumeUser, checkpointProgressKey, seconds),
     onStateChange: handleCheckpointPlayerStateChange,
     onBeforeDestroy: handleCheckpointBeforeDestroy,
   });
@@ -623,6 +626,7 @@ export const useDSATopic = (topic, selection = {}) => {
     enabled: showTutorialPlayer,
     identity: `${activeVideo?.key || 'default'}|${selectedLang}|${activeVideoEmbedUrl || ''}|${learningStep}`,
     resumeTime: tutorialResumeTime,
+    onProgress: seconds => savePosition(resumeUser, tutorialProgressKey, seconds),
     onStateChange: handleTutorialPlayerStateChange,
     onBeforeDestroy: handleTutorialBeforeDestroy,
   });

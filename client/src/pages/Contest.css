@@ -1,0 +1,48 @@
+.contest-ticket {
+  position: relative;
+  margin: 1rem 0 2rem;
+  padding: clamp(1.4rem, 5vw, 3rem);
+  color: white;
+  background: radial-gradient(circle at 85% 40%, #85431f, transparent 34%),
+    linear-gradient(120deg, #191b26, #282332);
+  border: 1px solid #ffffff30;
+  border-radius: 24px;
+  box-shadow: 0 7px #593526, 0 9px #ff884b, 0 22px 35px #0003;
+  transform-style: preserve-3d;
+  transition: transform .3s;
+}
+.contest-ticket h1 { color: white !important; }
+.contest-medal {
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 145px;
+  aspect-ratio: 1;
+  margin: 2rem 1rem 1rem;
+  border-radius: 50%;
+  color: #743209;
+  background: linear-gradient(135deg, #fff0ac, #ffa332 70%);
+  border: 6px solid #ffd779;
+  box-shadow: inset 3px 4px 6px #a0421670, 6px 8px #bd580e, 14px 22px 24px #0006;
+  transform: translateZ(45px) rotate(-12deg) rotateY(-22deg);
+}
+.contest-register {
+  display: inline-block;
+  background: #ffad62;
+  color: #281608;
+  padding: .8rem 1.4rem;
+  border-radius: .8rem;
+  box-shadow: 0 4px #b75017;
+  font-weight: 800;
+  cursor: pointer;
+  transform: translateZ(16px);
+}
+.contest-register:hover { background: #ffc48e; }
+.contest-register:active { translate: 0 3px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contest-ticket:hover { transform: perspective(1200px) rotateX(3deg) rotateY(-2deg); }
+}
+@media (max-width: 620px) {
+  .contest-medal { width: 58px; margin: 0 0 1rem .6rem; border-width: 3px; }
+  .contest-medal svg { width: 32px; }
+}

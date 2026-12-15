@@ -1,8 +1,9 @@
+import ForgeCollection, { ForgeMedal } from '../components/ForgeCollection';
 import SheetProfileStats from '../components/SheetProfileStats';
 import './Profile.css';
 import SubmissionCalendar from '../components/SubmissionCalendar';
 import GlobalLoader from '../components/GlobalLoader';
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 import { useParams } from 'react-router-dom';
 import api, { submissionActivityEvent } from '../api/axios';
@@ -122,6 +123,7 @@ const ProfileView = ({ username }) => {
                 ) : (
                   <>
                     <h1 className="text-xl font-black text-[var(--text-main)]">{user.fullName}</h1>
+                    {user.publicId && <p className="text-xs font-mono">User ID · {user.publicId}</p>}
                     {user.username && <p className="text-sm text-[var(--text-muted)] font-semibold mb-2">@{user.username}</p>}
                     {user.phone && <p className="text-xs text-[var(--text-muted)] font-semibold mb-2">📞 {user.phone}</p>}
                   </>
@@ -220,7 +222,7 @@ const ProfileView = ({ username }) => {
                       className="flex flex-col items-center group cursor-pointer" 
                       title={b.badgeId?.description}
                     >
-                      <BadgeVisual badge={b.badgeId} size="sm" />
+                      {b.badgeId?.group ? <ForgeMedal badge={b.badgeId} size={48} /> : <BadgeVisual badge={b.badgeId} size="sm" />}
                       <span className="text-[9px] font-bold text-slate-400 group-hover:text-white transition-colors text-center w-16 truncate mt-1">{b.badgeId?.name}</span>
                     </div>
                   ))}
@@ -233,6 +235,7 @@ const ProfileView = ({ username }) => {
               )}
             </div>
           </div>
+          {data.collection?.length > 0 && <ForgeCollection collection={data.collection} onSelect={setSelectedBadge} />}
           <SubmissionCalendar counts={submissionCounts} />
 
 
@@ -276,7 +279,7 @@ const ProfileView = ({ username }) => {
 
                 <div className="flex flex-col items-center gap-2 relative z-10 pt-4">
                   <div className="animate-[bounce_3s_ease-in-out_infinite]">
-                    <BadgeVisual badge={selectedBadge} size="lg" locked={!selectedBadge.earnedAt} />
+                    {selectedBadge.group ? <ForgeMedal badge={selectedBadge} size={120} locked={!selectedBadge.earnedAt} /> : <BadgeVisual badge={selectedBadge} size="lg" locked={!selectedBadge.earnedAt} />}
                   </div>
                   
                   {/* Rarity & Category Pill */}
@@ -288,7 +291,7 @@ const ProfileView = ({ username }) => {
                           ✨ {metadata.rarity.name} Rank
                         </span>
                         <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">
-                          Category: {metadata.category}
+                          Category: {selectedBadge.group || metadata.category}
                         </span>
                       </div>
                     );
@@ -310,7 +313,7 @@ const ProfileView = ({ username }) => {
 
                   {selectedBadge.earnedAt && (
                     <p className="text-[9px] text-slate-500 font-black uppercase tracking-widest pt-2">
-                      Earned on {new Date(selectedBadge.earnedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}
+                      Earned on {new Date(selectedBadge.earnedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', ...(selectedBadge.type === 'streak' && { timeZone: 'UTC' }) })}
                     </p>
                   )}
                 </div>

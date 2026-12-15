@@ -1,11 +1,56 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useLocation } from 'react-router-dom';
-import { FiArrowLeft, FiBookOpen, FiExternalLink, FiLock } from 'react-icons/fi';
+import { FiArrowLeft, FiBookOpen, FiExternalLink } from 'react-icons/fi';
 import { paths } from '../../api/curriculum';
 import { useCurriculum } from '../../hooks/useCurriculum';
 import ContentSkeleton from '../../components/ContentSkeleton';
 import { loginPath } from '../../utils/guestNavigation';
 import SignInPrompt from './SignInPrompt';
+
+import { getYouTubeEmbedUrl } from '../../features/dsa/utils/dsaExecutor';
+
+function embedSource(url) {
+  const { hostname, pathname, searchParams } = new URL(url);
+  if (hostname.endsWith('vimeo.com')) {
+    const id = pathname.match(/[/](\d+)\/?$/)?.[1];
+    return id ? 'https://player.vimeo.com/video/' + id : null;
+  }
+  const source = getYouTubeEmbedUrl(url);
+  if (!source) return null;
+  const embed = new URL(source);
+  const start = searchParams.get('t')?.match(/^(\d+)s?$/)?.[1];
+  if (start) embed.searchParams.set('start', start);
+  return embed.href;
+}
+
+function GuestVideos({ videos }) {
+  const [selected, setSelected] = useState(0);
+  const { url, label } = videos[selected];
+  const src = embedSource(url);
+  return (
+    <section className="mt-8" aria-label="Video lesson">
+      {src && (
+        <iframe key={src} className="aspect-video w-full rounded-xl bg-black" src={src}
+          title={label} allow="encrypted-media; picture-in-picture" allowFullScreen />
+      )}
+      <a href={url} target="_blank" rel="noopener noreferrer"
+        className="mt-3 inline-flex items-center gap-2 font-bold text-slate-700">
+        Watch {label} in a new tab <FiExternalLink />
+      </a>
+      {videos.length > 1 && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {videos.map((video, index) => (
+            <button key={video.url} type="button" aria-pressed={selected === index}
+              onClick={() => setSelected(index)}
+              className="rounded-lg border px-3 py-2 text-sm font-bold text-slate-700 aria-pressed:bg-slate-900 aria-pressed:text-white">
+              {index + 1}. {video.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
 
 const GuestLearningMaterial = () => {
   const { topicId, id } = useParams();
@@ -13,7 +58,6 @@ const GuestLearningMaterial = () => {
   const location = useLocation();
   const signIn = loginPath({ ...location, pathname: '/topic/' + (topicId || id) });
   const navigate = useNavigate();
-  const [videoPrompt, setVideoPrompt] = useState(false);
   const { data, loading, error } = useCurriculum(paths.guestTopic(topicId || id));
   const topic = data?.data;
   if (loading) return <ContentSkeleton title="Loading learning material" />;
@@ -49,6 +93,8 @@ const GuestLearningMaterial = () => {
         <h1 className="text-3xl font-black text-slate-900">{topic.title}</h1>
         {topic.description && <p className="mt-4 text-base font-semibold leading-relaxed text-slate-600">{topic.description}</p>}
 
+        {topic.videos?.length > 0 && <GuestVideos key={topic._id} videos={topic.videos} />}
+
         {topic.theoryNotes ? (
           <section className="mt-8 rounded-2xl bg-slate-50 p-5 sm:p-7" aria-label="Written lesson">
             <h2 className="mb-4 text-lg font-black text-slate-900">Written lesson</h2>
@@ -76,29 +122,7 @@ const GuestLearningMaterial = () => {
             </div>
           </section>
         )}
-
-        {topic.hasVideo && (
-          <button
-            type="button"
-            onClick={() => setVideoPrompt(true)}
-            className="mt-8 flex w-full items-center justify-between gap-4 rounded-2xl border border-orange-200 bg-orange-50 p-5 text-left transition hover:border-orange-400"
-          >
-            <span>
-              <span className="block font-black text-slate-900">Video lesson</span>
-              <span className="mt-1 block text-sm font-semibold text-slate-600">Sign in to watch this video.</span>
-            </span>
-            <FiLock className="shrink-0 text-xl text-orange-600" />
-          </button>
-        )}
       </article>
-      {videoPrompt && (
-        <SignInPrompt
-          signIn={signIn}
-          onClose={() => setVideoPrompt(false)}
-          title="Sign in to watch the video"
-          message="Written learning materials are available to guests. Sign in or create a free account to watch video lessons."
-        />
-      )}
     </Container>
   );
 };

@@ -1,3 +1,4 @@
+import { listStarter, listProgram, listSpec } from './linkedList.mjs';
 import samples from './striverCases.json' with { type: 'json' };
 
 function shape(values) {
@@ -66,6 +67,7 @@ function contract(problem, example, legacyNames = false) {
 
 export function sheetStarter(problem, lang, example, legacyNames = false, legacyReturn = legacyNames) {
   const {args, name, result, pattern} = contract(problem, example, legacyNames);
+  if (problem.step === 7) return listStarter(problem, lang, name);
   const names = args.map(a => a.name).join(', ');
   if (lang === 'python') return `def ${name}(${names}):\n    pass\n`;
   if (lang === 'javascript') return `function ${name}(${names}) {\n    // Write your solution here.\n}\n`;
@@ -79,6 +81,7 @@ export function sheetStarter(problem, lang, example, legacyNames = false, legacy
 }
 
 export function parameterNames(problem, example) {
+  if (problem.step === 7) return listSpec(problem).labels;
   return contract(problem, example).args.map(arg => arg.name);
 }
 
@@ -119,6 +122,7 @@ public class Main {
 export function sheetProgram(problem, lang, code, input, example) {
   const {args, name, pattern, result} = contract(problem, example);
   const values = input.split('\n').map(line => JSON.parse(line));
+  if (problem.step === 7) return listProgram(problem, lang, name, code, values, lang === 'cpp' ? cppSupport : javaSupport);
   const json = JSON.stringify(values);
   if (lang === 'python') {
     const call = name + '(*json.loads(' + JSON.stringify(json) + '))';

@@ -1,4 +1,6 @@
+const { careerBadges } = require('../services/careerBadges');
 const contest = require('../shared/striver/contest.json');
+const publicUserId = require('../utils/publicUserId');
 const SheetAttempt = require('../models/SheetAttempt');
 const User = require('../models/User');
 const Submission = require('../models/Submission');
@@ -438,9 +440,10 @@ exports.submitSheetAttempt = async (req, res, next) => {
     if (contestId && !await require('./contestController').canSubmit(req.user._id)) {
       return res.status(403).json({ message: 'Contest submissions require registration and an active timer.' });
     }
+    const submittedAt = new Date();
     const verdict = await judgeSheet(problem, language, code);
     if (!verdict) return res.status(400).json({ message: 'Unknown sheet question or language.' });
-    await SheetAttempt.create({ user: req.user._id, contest: contestId, problem, language, code, status: verdict.status, day: new Date().toISOString().slice(0, 10) });
+    await SheetAttempt.create({ user: req.user._id, contest: contestId, problem, language, code, status: verdict.status, createdAt: submittedAt, day: submittedAt.toISOString().slice(0, 10) });
     res.status(201).json(verdict);
   } catch (err) { next(err); }
 };
@@ -481,17 +484,19 @@ exports.getPublicProfile = async (req, res, next) => {
     const domains = ['dsa', 'webdev', 'devops', 'opensource'];
     const fields = domains.flatMap(key => ['xp', 'codeSubmissions.submittedAt'].map(field => 'domainsProgress.' + key + '.' + field));
     const user = await User.findOne({ username })
-      .select(['username', 'fullName', 'avatar', 'profile.about', 'profile.collegeName', 'dailyStreak', 'earnedBadges', 'activeDomain', ...fields].join(' '))
+      .select(['username', 'fullName', 'avatar', 'profile.about', 'profile.collegeName', 'activityLog', 'dailyStreak', 'earnedBadges', 'activeDomain', ...fields].join(' '))
       .populate('activeDomain', 'slug')
       .populate('earnedBadges.badgeId', 'name description icon color type').lean();
     if (!user) return res.sendStatus(404);
-    const [submissionCounts, statuses] = await Promise.all([
-      profileSubmissionCounts(user, req.query.timeZone), sheetStatuses(user._id)
+    const [submissionCounts, statuses, collection] = await Promise.all([
+      profileSubmissionCounts(user, req.query.timeZone), sheetStatuses(user._id), careerBadges(user)
     ]);
     const badges = (user.earnedBadges || []).filter(b => b.badgeId).map(({ badgeId, earnedAt }) => ({ badgeId, earnedAt }));
+    badges.push(...collection.filter(b => b.earnedAt));
     res.json({ data: {
+      collection,
       user: {
-        username: user.username, fullName: user.fullName, avatar: user.avatar,
+        publicId: publicUserId(user._id), username: user.username, fullName: user.fullName, avatar: user.avatar,
         profile: { about: user.profile?.about, collegeName: user.profile?.collegeName },
         dailyStreak: user.dailyStreak, xp: user.domainsProgress?.[getProgressKey(user.activeDomain?.slug)]?.xp || 0,
         earnedBadges: badges
@@ -538,13 +543,16 @@ exports.getDashboard = async (req, res) => {
       topicId: byId.get(String(item.topicId)) || null,
     }));
     const testsPassed = (domainProgress.testResults || []).filter(t => t.passed).length;
-    const totalBadges = user.earnedBadges.length;
+    const collection = await careerBadges(user);
+    const badges = [...user.earnedBadges.filter(b => b.badgeId), ...collection.filter(b => b.earnedAt)];
+    const totalBadges = badges.length;
 
     res.set("Cache-Control", "private, no-store");
     res.json({
       success: true,
       data: {
         user: {
+          publicId: publicUserId(user._id),
           fullName: user.fullName,
           username: user.username,
           phone: summary ? undefined : user.phone,
@@ -560,7 +568,7 @@ exports.getDashboard = async (req, res) => {
           xp: domainProgress.xp || 0,
           totalXP: user.totalXP,
           dsaStats: domainProgress.dsaStats || {},
-          earnedBadges: summary ? undefined : user.earnedBadges,
+          earnedBadges: summary ? undefined : badges,
           completedTopics: completedWithDetails,
           domainsProgress: summary ? Object.fromEntries(Object.entries((user.toObject().domainsProgress || {})).map(([key, progress]) => [key, {
             overallProgress: progress.overallProgress,
@@ -571,6 +579,7 @@ exports.getDashboard = async (req, res) => {
         currentPhaseData,
         upcomingAssessment,
         testsPassed,
+        collection: summary ? undefined : collection,
         totalBadges,
         completedTopicsCount: completed.length,
         submissionCounts: req.query.view === 'profile' ? await profileSubmissionCounts(user, req.query.timeZone) : undefined,

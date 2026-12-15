@@ -74,7 +74,7 @@ const readStoredCode = (key, problem, example) => {
 };
 
 export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) => {
-  const codeKey = problem ? CODE_KEY + '_function_v1_' + problem.id : CODE_KEY;
+  const codeKey = problem ? CODE_KEY + (problem.step === 7 ? '_nodes_v2_' : '_function_v1_') + problem.id : CODE_KEY;
   const stdinKey = problem ? STDIN_KEY + '_' + problem.id : STDIN_KEY;
   const promptRunSignIn = useRunSignIn();
   const rootRef = useRef(null);
@@ -191,7 +191,7 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) =>
         setSampleResults(null);
         setSampleResults(await runSheetCases(({ stdin }) => codeApi.execute({
           language: activeLang.label, code: sheetProgram(problem, languageKey, code, stdin, example)
-        }), {}, cases));
+        }), {}, cases, problem.id));
         return;
       }
       const response = await codeApi.execute({
@@ -368,7 +368,7 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) =>
           className="shrink-0 border-t border-[var(--border)] bg-[#0b0b0d] flex flex-col overflow-hidden"
           style={{ height: `${panelHeight}px`, maxHeight: problem ? '45%' : undefined }}
         >
-          {cases ? <SheetTestPanel names={parameterNames(problem, example)} submitting={submitting} cases={cases} results={sampleResults} running={running} error={requestError} /> : <>
+          {cases ? <SheetTestPanel linked={problem.step === 7 && problem.id !== 'a2z-347'} names={parameterNames(problem, example)} submitting={submitting} cases={cases} results={sampleResults} running={running} error={requestError} /> : <>
           {/* Panel header */}
           <div className="bg-[#111113] px-3 sm:px-4 py-2 border-b border-[var(--border)] flex items-center justify-between shrink-0 gap-2">
             <div className="flex items-center gap-1.5">

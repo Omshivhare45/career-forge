@@ -17,9 +17,10 @@ async function judgeSheet(id, language, code, execute = runCode) {
     if (!run.judgeStatusId || run.judgeStatusId === 13) throw new Error('Judge unavailable. Please retry your submission.');
     const error = run.compile_output || run.stderr || (run.judgeStatusId !== 3 && run.status);
     const actual = run.stdout || '';
-    results.push({ actual, error, passed: run.judgeStatusId === 3 && !error && matchesSample(actual, sample.expected) });
+    results.push({ actual, error, passed: run.judgeStatusId === 3 && !error && matchesSample(actual, sample.expected, id) });
+    if (run.compile_output) break;
   }
-  return { results, status: results.length && results.every(result => result.passed) ? 'solved' : 'attempted' };
+  return { results, status: results.length === cases[id].length && results.every(result => result.passed) ? 'solved' : 'attempted' };
 }
 
 module.exports = { judgeSheet };

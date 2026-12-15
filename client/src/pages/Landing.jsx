@@ -6,19 +6,23 @@ import logo from '../assets/logo-sidebar.png';
 import GuestExplorePipeline from '../pipelines/guestExplore/GuestExplorePipeline';
 import GoogleSignInButton from '../components/GoogleSignInButton';
 import LandingStats from '../components/LandingStats';
-import LandingPathways, { LandingFooter } from '../components/LandingPathways';
+import LandingFooter from '../components/LandingFooter';
+import SearchPreview from '../components/SearchPreview';
+import LandingPathways from '../components/LandingPathways';
+import contest from '../../../server/shared/striver/contest.json';
 import './landingOrbit.css';
 
 const sections = [
-  { label: 'Courses & Roadmaps', to: '#roadmaps' },
-  { label: 'Tutorials', to: '#roadmaps' },
-  { label: 'Practice', to: '/striver-a2z' }
+  { label: 'Roadmaps', to: '#roadmaps' },
+  { label: 'Academics', to: '/academics' },
+  { label: 'Practice', to: '/striver-a2z' },
+  { label: 'Contests', to: '/contest' }
 ];
 const features = [
-  [FiMap, '14+ structured roadmaps'],
-  [FiZap, 'Interactive AI mentorship'],
-  [FiAward, 'Industry verified badges'],
-  [FiBarChart2, 'Real-time skill tracking'],
+  [FiMap, 'Guided roadmaps'],
+  [FiZap, 'AI coding help'],
+  [FiAward, 'Skill badges'],
+  [FiBarChart2, 'Progress tracking'],
 ];
 
 function OrbitScene() {
@@ -94,7 +98,7 @@ export default function Landing() {
   }
 
   return (
-    <div className="forge-landing">
+    <div className="forge-landing" id="home">
       <header ref={header} className="forge-header">
         <div className="forge-wrap forge-nav">
           <Link to="/" className="forge-wordmark" aria-label="CareerForge home"><img src={logo} alt="" />CareerForge</Link>
@@ -117,10 +121,12 @@ export default function Landing() {
       </header>
       <main>
         <section className="forge-sky" aria-labelledby="forge-title">
+          <div className="forge-stars" aria-hidden="true" />
           <div className="forge-wrap forge-hero">
             <div className="forge-intro">
+              <Link to="/contest" className="forge-invite"><FiAward /> {contest.title} <span>View contest &rarr;</span></Link>
               <h1 id="forge-title">Build your<br /><em>tech career.</em></h1>
-              <p className="forge-lead">{isAuthenticated && user?.selectedDomain?.name ? <>Keep building your skills in {user.selectedDomain.name} with interactive roadmaps and AI mentorship.</> : <>Master data structures, web development, and AI with interactive roadmaps and hands-on practice.</>}</p>
+              <p className="forge-lead">{isAuthenticated && user?.selectedDomain?.name ? <>Keep building your skills in {user.selectedDomain.name} with interactive roadmaps and AI mentorship.</> : <>Watch a lesson, solve a coding problem, and put your skills to the test in a timed contest.</>}</p>
               <div className="forge-hero-actions" id="get-started">
                 <Link className="forge-button forge-primary" to="/dashboard"><FiCompass />{isAuthenticated ? 'Continue learning' : 'Explore as guest'}</Link>
                 {isAuthenticated ? <a className="forge-button forge-secondary" href="#roadmaps"><FiLayers />Browse roadmaps</a> : <button type="button" className="forge-button forge-secondary" onClick={previewRoadmap}><FiLayers />Preview a roadmap</button>}
@@ -136,6 +142,7 @@ export default function Landing() {
           </div>
         </section>
         <LandingStats />
+        <SearchPreview />
         <LandingPathways />
       </main>
       <LandingFooter />

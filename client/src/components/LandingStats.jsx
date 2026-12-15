@@ -2,8 +2,8 @@ import useCountUp from '../hooks/useCountUp';
 
 const stats = [
   [5, '', 'Active domains'],
-  [350, '+', 'DSA questions'],
-  [300, '+', 'Learners'],
+  [402, '', 'DSA questions'],
+  [19, '', 'DSA topics'],
   [500, '+', 'Videos'],
   [10, '+', 'Real projects'],
 ];

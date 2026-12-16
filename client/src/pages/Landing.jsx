@@ -99,6 +99,7 @@ export default function Landing() {
 
   return (
     <div className="forge-landing" id="home">
+      <link rel="canonical" href="https://careerfor.vercel.app/" />
       <header ref={header} className="forge-header">
         <div className="forge-wrap forge-nav">
           <Link to="/" className="forge-wordmark" aria-label="CareerForge home"><img src={logo} alt="" />CareerForge</Link>

@@ -1,4 +1,4 @@
-import { FiBookOpen, FiCheckCircle, FiExternalLink } from 'react-icons/fi';
+import { FiCheckCircle } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import RecursionVisualizer from '../../../components/RecursionVisualizer';
 import TopicSidebar from './TopicSidebar';
@@ -10,6 +10,7 @@ import { CelebrationOverlay } from './CelebrationOverlay';
 import { SubmissionModal } from './SubmissionModal';
 import StepperBar from './StepperBar';
 import LectureTerminalLayout from '../../../components/LectureTerminalLayout';
+import './devopsInsideLevel.css';
 
 // Unified coordinating shell for the topic page.
 // Determines the variant entirely from ctx and renders the single appropriate
@@ -185,44 +186,29 @@ export const DSATopicLayout = ({ ctx }) => {
         >
           {!shouldSplitWorkspace ? (
             /* Non-coding / DevOps */
-            <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar bg-[var(--bg-card)]">
+            <div className={`flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar ${topic.domainId?.slug === 'devops' ? 'devops-inside-level' : 'bg-[var(--bg-card)]'}`}>
               {topic.domainId?.slug === 'devops' ? (
-                <LectureTerminalLayout levelKey={`devops:${topic?._id}`} title="Linux and Bash lab" className="h-[520px]">
-                  <VideoPlayer ctx={ctx} variant="devops" />
+                <LectureTerminalLayout
+                  levelKey={`devops:${topic?.phaseId?._id || topic?.phaseId}:${topic?._id}`}
+                  title="Linux and Bash lab"
+                  tasks={[
+                    { id: 'make-directory', title: `Create workspace for ${topic?.title || 'this lesson'}`, hint: 'Try: mkdir workspace' },
+                    { id: 'create-file', title: 'Create a lesson practice file', hint: 'Try: touch lesson.txt' },
+                    { id: 'disk-usage', title: 'Inspect sandbox disk usage', hint: 'Try: du or df' },
+                    { id: 'run-script', title: 'Create and run a shell script', hint: 'Try: bash script.sh' }
+                  ]}
+                  className="h-[calc(100vh-190px)] min-h-[620px]"
+                >
+                  <div className="devops-center-column">
+                    <VideoPlayer ctx={ctx} variant="devops" />
+                    <ProblemSection ctx={ctx} variant="noncoding" />
+                  </div>
                 </LectureTerminalLayout>
               ) : (
-                <VideoPlayer ctx={ctx} variant="devops" />
-              )}
-              <ProblemSection ctx={ctx} variant="noncoding" />
-              {topic.domainId?.slug === 'devops' && (
-                <section className="space-y-5 rounded-2xl border border-[var(--border)] bg-[var(--bg-main)] p-5" aria-label="DevOps lesson resources">
-                  {topic.challenge && (
-                    <div>
-                      <h3 className="flex items-center gap-2 font-black text-[var(--text-main)]"><FiCheckCircle className="text-[var(--primary)]" /> Hands-on lab</h3>
-                      <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[var(--text-muted)]">{topic.challenge}</p>
-                    </div>
-                  )}
-                  {topic.theoryNotes && (
-                    <div>
-                      <h3 className="flex items-center gap-2 font-black text-[var(--text-main)]"><FiBookOpen className="text-[var(--primary)]" /> Knowledge check</h3>
-                      <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[var(--text-muted)]">{topic.theoryNotes}</p>
-                    </div>
-                  )}
-                  <div className="flex flex-wrap gap-2">
-                    {[
-                      ['Theory', topic.theoryLink],
-                      ['Documentation', topic.documentationLink],
-                      ['Practice lab', topic.practiceLink],
-                      ['Notes', topic.notesLink],
-                      ['More reading', topic.gfgLink]
-                    ].filter(([, url]) => url).map(([label, url]) => (
-                      <a key={label} href={url} target="_blank" rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2 text-xs font-extrabold text-[var(--primary)] hover:border-[var(--primary)]">
-                        {label} <FiExternalLink />
-                      </a>
-                    ))}
-                  </div>
-                </section>
+                <>
+                  <VideoPlayer ctx={ctx} variant="devops" />
+                  <ProblemSection ctx={ctx} variant="noncoding" />
+                </>
               )}
             </div>
           ) : (

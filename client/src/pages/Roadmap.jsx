@@ -36,6 +36,7 @@ const SHEET_QUESTIONS = [
 ];
 import toast from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
+import LinuxTerminal from '../components/LinuxTerminal';
 import { analyzeDsaProfile, DSA_LEVELS, DSA_LANGUAGE_LABELS, getDsaBadgeForLevel, getStreakRank, normalizeDsaLanguage } from '../utils/dsaPersonalization';
 import { STRIVER_A2Z_SHEET } from '../utils/striverA2ZContent';
 import { DSAWorkspacePage } from '../features/dsa/components/DSAWorkspacePage';
@@ -74,6 +75,9 @@ const Roadmap = () => {
   const [sheetCompany, setSheetCompany] = useState('All');
   const [sheetTopic, setSheetTopic] = useState('All');
   const [sheetCompletions, setSheetCompletions] = useState([]);
+  const [devopsPhaseFilter, setDevopsPhaseFilter] = useState('all');
+  const [devopsStatusFilter, setDevopsStatusFilter] = useState('All Levels');
+  const [terminalOpen, setTerminalOpen] = useState(true);
 
   // Striver A2Z Sheet state
   const [a2zSearch, setA2zSearch] = useState('');
@@ -297,15 +301,28 @@ const Roadmap = () => {
     <div className={'pb-20 max-w-6xl mx-auto px-6 pt-10 transition-colors duration-300' + (domain.slug === 'devops' ? ' roadmap-devops' : '')}>
       {domain.slug === 'devops' && (
         <header className="roadmap-devops__summary">
-          <div>
-            <p className="roadmap-devops__eyebrow">Learning roadmap</p>
+          <div className="roadmap-devops__header-copy">
+            <p className="roadmap-devops__eyebrow">Learning Roadmap</p>
             <h1>{domain.name}</h1>
-            <p className="roadmap-devops__description">{domain.shortDescription}</p>
+            <p className="roadmap-devops__description">Automate, deploy, and scale software with CI/CD.</p>
           </div>
-          <div className="roadmap-devops__stats" aria-label="Roadmap details">
-            <span>Beginner to Advanced</span>
-            <span>{phases.length} Core Modules</span>
-            <span>CareerForge Completion Badge</span>
+          <div className="roadmap-devops__header-actions">
+            <div className="roadmap-devops__stats" aria-label="Roadmap progress">
+              <span>{activeDomainProgress.currentPhase ?? 0} / {phases.length} Levels Completed</span>
+              <span>{currentXP.toLocaleString()} XP</span>
+            </div>
+            <div className="roadmap-devops__jump-actions">
+              <button
+                type="button"
+                onClick={() => {
+                  select('level', activeDomainProgress.currentPhase ?? phases[0]?.phaseNumber);
+                  document.querySelector('.roadmap-devops__stage')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+              >
+                Jump to Active Level
+              </button>
+              <button type="button" onClick={() => setTerminalOpen(true)}>Open Linux Terminal</button>
+            </div>
           </div>
         </header>
       )}
@@ -356,8 +373,50 @@ const Roadmap = () => {
           </div>
         ) : (
         <>
+          <nav className="roadmap-devops__filters" aria-label="Roadmap filters">
+            <div className="roadmap-devops__phase-tabs">
+              {[
+                ['all', 'All Phases'],
+                ['foundations', 'Phase 1: Foundations'],
+                ['containers', 'Phase 2: Containers & Orchestration'],
+                ['automation', 'Phase 3: Automation & Cloud']
+              ].map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  className={devopsPhaseFilter === value ? 'active' : ''}
+                  onClick={() => setDevopsPhaseFilter(value)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="roadmap-devops__status-pills" aria-label="Level status filters">
+              {['All Levels', 'Completed', 'Active', 'Locked'].map((status) => (
+                <button
+                  key={status}
+                  type="button"
+                  className={devopsStatusFilter === status ? 'active' : ''}
+                  onClick={() => setDevopsStatusFilter(status)}
+                >
+                  {status}
+                </button>
+              ))}
+            </div>
+          </nav>
+
           {/* Connected Progression Level Path */}
-          <div className="relative py-6 overflow-x-auto no-scrollbar scroll-smooth">
+          <section className="roadmap-devops__stage relative py-6 overflow-x-auto no-scrollbar scroll-smooth" aria-labelledby="devops-stage-title">
+            <div className="roadmap-devops__active-phase">
+              <span id="devops-stage-title">Active Phase</span>
+              <strong>{devopsPhaseFilter === 'all'
+                ? 'Phase 1: Foundations'
+                : devopsPhaseFilter === 'containers'
+                  ? 'Phase 2: Containers & Orchestration'
+                  : devopsPhaseFilter === 'automation'
+                    ? 'Phase 3: Automation & Cloud'
+                    : 'Phase 1: Foundations'}</strong>
+            </div>
             <div className="flex items-start gap-12 min-w-max px-10 pb-10 relative">
               
               {phases.map((phase, index) => {
@@ -365,6 +424,10 @@ const Roadmap = () => {
                 const isUnlocked = !canSave || phaseNum <= (activeDomainProgress.currentPhase ?? 0);
                 const isCompleted = phaseNum < (activeDomainProgress.currentPhase ?? 0);
                 const isCurrent = phaseNum === (activeDomainProgress.currentPhase ?? 0);
+                const phaseGroup = index < 3 ? 'foundations' : index < 6 ? 'containers' : 'automation';
+                const statusName = isCompleted ? 'Completed' : isCurrent ? 'Active' : 'Locked';
+                if (devopsPhaseFilter !== 'all' && phaseGroup !== devopsPhaseFilter) return null;
+                if (devopsStatusFilter !== 'All Levels' && devopsStatusFilter !== statusName) return null;
                 
                 // Override title if domain is DSA
                 const levelName = isDSA ? (dsaLevelNames[phaseNum] || phase.name) : phase.name;
@@ -392,7 +455,7 @@ const Roadmap = () => {
                       
                       {isCurrent && (
                         <div className="roadmap-devops__active-pill absolute -top-3 -right-3 text-[8px] px-2 py-0.5 rounded-full font-black shadow-md">
-                          ACTIVE
+                          CURRENT ACTIVE
                         </div>
                       )}
                       {!isUnlocked && (
@@ -425,14 +488,14 @@ const Roadmap = () => {
                 );
               })}
             </div>
-          </div>
+          </section>
 
           {/* Level Details Expedition Panel */}
           {activeLevel !== null && phases.length > 0 && (
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-12 card p-8 md:p-10 relative overflow-hidden border-2 border-[var(--border)]"
+              className="roadmap-devops__workspace mt-8 card p-6 md:p-8 relative overflow-hidden"
             >
               <div className="absolute top-[-20%] left-[-20%] w-64 h-64 bg-[var(--primary)]/5 rounded-full blur-[100px] pointer-events-none"></div>
 
@@ -454,22 +517,34 @@ const Roadmap = () => {
                     <p className="text-[var(--text-muted)] leading-relaxed max-w-2xl font-semibold text-sm">
                       {activePhase?.description || "Complete these challenges to master this level and earn massive XP rewards."}
                     </p>
+                    <div className="roadmap-devops__meta mt-4">
+                      <span><FiClock /> {activePhase?.estimatedDuration || '2-3 hours'}</span>
+                      <span><FiZap /> +500 XP</span>
+                    </div>
                   </div>
                   
                   {/* Rewards Pill & Skip Level Actions */}
                   <div className="flex flex-col gap-4 w-full">
                     <div className="roadmap-devops__rewards p-5 rounded-2xl w-full">
                       <div className="text-[9px] font-black text-[var(--primary)] uppercase tracking-widest mb-3">Completion Rewards</div>
-                      <div className="space-y-2.5">
-                        <div className="flex items-center gap-3 text-[var(--text-main)] font-black text-sm">
-                          <div className="w-7 h-7 bg-amber-500/10 text-amber-500 rounded-lg flex items-center justify-center"><FiZap /></div>
-                          +500 XP
-                        </div>
-                        <div className="flex items-center gap-3 text-[var(--text-main)] font-black text-sm">
-                          <div className="w-7 h-7 bg-indigo-500/10 text-[var(--primary)] rounded-lg flex items-center justify-center"><FiAward /></div>
-                          Master Badge
-                        </div>
+                      <div className="roadmap-devops__reward-pills">
+                        <span><FiZap /> +500 XP</span>
+                        <span><FiAward /> Master Badge</span>
+                        <span><FiCheckCircle /> Completion Certificate</span>
                       </div>
+                    </div>
+                    <div className="roadmap-devops__lesson-actions">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          document.querySelector('.roadmap-devops__lesson-card')?.click();
+                        }}
+                      >
+                        Continue Lesson
+                      </button>
+                      <button type="button" onClick={() => setTerminalOpen(true)}>
+                        Practice in Terminal
+                      </button>
                     </div>
 
                     {canSave && activeLevel === (activeDomainProgress.currentPhase ?? 0) && (
@@ -491,9 +566,51 @@ const Roadmap = () => {
                     activeLevel={activeLevel}
                     isDSA={isDSA}
                   />
+                  <nav className="roadmap-devops__level-navigation" aria-label="Level navigation">
+                    <button
+                      type="button"
+                      disabled={activeLevel <= (phases[0]?.phaseNumber ?? 0)}
+                      onClick={() => select('level', Math.max(phases[0]?.phaseNumber ?? 0, activeLevel - 1))}
+                    >
+                      ← Previous
+                    </button>
+                    <button
+                      type="button"
+                      disabled={activeLevel >= (phases.at(-1)?.phaseNumber ?? activeLevel)}
+                      onClick={() => {
+                        const next = phases.find((phase) => phase.phaseNumber > activeLevel);
+                        if (next && (!canSave || next.phaseNumber <= (activeDomainProgress.currentPhase ?? 0))) {
+                          select('level', next.phaseNumber);
+                        }
+                      }}
+                    >
+                      Next →
+                    </button>
+                  </nav>
                 </div>
               </div>
             </motion.div>
+          )}
+          {terminalOpen && (
+            <section className="roadmap-devops__terminal-drawer" aria-label="Linux terminal drawer">
+              <div className="roadmap-devops__terminal-bar">
+                <div className="roadmap-devops__terminal-status">
+                  <span className="status-dot" />
+                  <div>
+                    <strong>Linux Terminal</strong>
+                    <small>VM READY</small>
+                  </div>
+                </div>
+                <button type="button" onClick={() => setTerminalOpen(false)}>Collapse</button>
+              </div>
+              <LinuxTerminal
+                levelKey={`devops-level-${activeLevel}`}
+                title={`Linux practice • Level ${activeLevel}`}
+                tasks={[]}
+                storageKey={`devops-terminal-${activeLevel}`}
+                className="roadmap-devops__terminal"
+              />
+            </section>
           )}
         </>
         )
@@ -1013,6 +1130,7 @@ const TopicsList = ({ phaseId, isTopicCompleted, activeLevel, isDSA }) => {
             }`}
           >
             <div className="flex items-center gap-4">
+              <span className="roadmap-devops__module-number">{String(i + 1).padStart(2, '0')}</span>
               <div className={`w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all duration-500 shrink-0 ${
                 completed 
                   ? 'bg-green-100 text-[var(--brand-green)] shadow-[var(--shadow-soft)]' 
@@ -1031,9 +1149,9 @@ const TopicsList = ({ phaseId, isTopicCompleted, activeLevel, isDSA }) => {
               </div>
             </div>
             
-            <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all shrink-0 ${completed ? 'bg-emerald-500/10 text-emerald-500' : 'bg-[var(--bg-sub)] text-[var(--text-light)] group-hover:bg-[var(--primary-light)] group-hover:text-[var(--primary)] group-hover:translate-x-0.5'}`}>
-              <FiZap className="text-base" />
-            </div>
+            <span className={`roadmap-devops__module-action ${completed ? 'completed' : ''}`}>
+              {completed ? <><FiCheckCircle /> Completed</> : i === 0 ? <><FiPlayCircle /> Start Lab</> : <><FiLock /> Locked</>}
+            </span>
           </Link>
         );
       })}

@@ -4,48 +4,39 @@ import toast from 'react-hot-toast';
 import { useState } from 'react';
 import { DSA_TUTOR_OPTIONS, writeStoredDsaTutor } from '../utils/dsaPersonalization';
 import { Link, useNavigate } from 'react-router-dom';
+import { FiCheck, FiLock } from 'react-icons/fi';
 import {
-  FiActivity, FiBarChart2, FiBox, FiCheck, FiCheckCircle, FiCloud,
-  FiCpu, FiDatabase, FiGitBranch, FiGrid, FiLayers, FiLink, FiLock,
-  FiMonitor, FiPenTool, FiShield, FiSmartphone,
-} from 'react-icons/fi';
+  GiArtificialIntelligence, GiCircuitry, GiCloudRing, GiCyberEye, GiDatabase,
+  GiHistogram, GiLightningTree, GiLinkedRings, GiMaterialsScience, GiMeshNetwork,
+  GiMicroscope, GiPaintBrush, GiRadarSweep, GiRocketFlight, GiSpiderWeb, GiVibratingSmartphone,
+} from 'react-icons/gi';
 import { roadmapPath } from '../utils/guestNavigation';
 
-const domainCovers = {
-  dsa: '/images/domain_dsa.png',
-  'web-development': '/images/domain_webdev.png',
-  devops: '/images/devops-profile.png',
+const posters = {
+  dsa: [GiLightningTree, '#ffb447', '#90222f', 'rings'],
+  'web-development': [GiSpiderWeb, '#78ffef', '#404699', 'grid'],
+  devops: [GiRocketFlight, '#ffcf74', '#a22d67', 'streaks'],
+  'data-science': [GiMaterialsScience, '#a5ff75', '#235e67', 'rings'],
+  'data-analytics': [GiHistogram, '#ff94dc', '#5d308d', 'grid'],
+  'cloud-computing': [GiCloudRing, '#8debff', '#3055ae', 'streaks'],
+  cybersecurity: [GiCyberEye, '#ccff64', '#42654e', 'grid'],
+  'app-development': [GiVibratingSmartphone, '#ffad80', '#833768', 'streaks'],
+  'ai-ml': [GiArtificialIntelligence, '#c4a8ff', '#50469f', 'rings'],
+  blockchain: [GiLinkedRings, '#79ffb9', '#186b80', 'grid'],
+  'ui-ux': [GiPaintBrush, '#ffcf5e', '#af376d', 'streaks'],
+  'database-administration': [GiDatabase, '#8fbdff', '#364898', 'rings'],
+  'qa-testing': [GiMicroscope, '#ffabaf', '#883c43', 'grid'],
+  'system-design': [GiMeshNetwork, '#a6e9ff', '#415587', 'grid'],
+  'open-source': [GiRadarSweep, '#9dffd5', '#236a65', 'rings'],
 };
 
-const domainSymbols = {
-  dsa: FiGitBranch,
-  'web-development': FiMonitor,
-  'data-science': FiActivity,
-  'data-analytics': FiBarChart2,
-  'cloud-computing': FiCloud,
-  devops: FiLayers,
-  'system-design': FiGrid,
-  cybersecurity: FiShield,
-  'app-development': FiSmartphone,
-  'ai-ml': FiCpu,
-  blockchain: FiLink,
-  'ui-ux': FiPenTool,
-  'database-administration': FiDatabase,
-  'qa-testing': FiCheckCircle,
-};
-
-function DomainArt({ domain, compact }) {
-  const cover = compact ? null : domainCovers[domain.slug];
-  const Symbol = domainSymbols[domain.slug];
-  return (
-    <div className="pathway-card__stage" aria-hidden="true">
-      <div className="pathway-scroll-art">
-        {cover
-          ? <img className="pathway-card__illustration" src={cover} width="1024" height="1024" alt="" decoding="async" />
-          : <span className="pathway-card__emblem">{Symbol ? <Symbol /> : domain.icon || <FiBox />}</span>}
-      </div>
-    </div>
-  );
+function DomainArt({ domain }) {
+  const [Icon, ink, glow, pattern] = posters[domain.slug] || [GiCircuitry, '#ffba82', '#794766', 'grid'];
+  return <div aria-hidden="true" className={'domain-poster domain-poster--' + pattern}
+    style={{ '--poster-ink': ink, '--poster-glow': glow }}>
+    <Icon className="domain-poster__echo" />
+    <Icon className="domain-poster__mark" />
+  </div>;
 }
 
 export default function PathwayCard({ domain, selected, progress, selection, onSelect, comingSoon = false }) {
@@ -76,7 +67,7 @@ export default function PathwayCard({ domain, selected, progress, selection, onS
   }
   return (
     <article className={'pathway-card' + (comingSoon ? ' pathway-card--upcoming' : '') + (isDevops ? ' pathway-card--devops' : '')}>
-      <DomainArt domain={domain} compact={comingSoon} />
+      <DomainArt domain={domain} />
       {comingSoon && <span className="pathway-card__status"><FiLock aria-hidden="true" />Coming soon</span>}
       <div className="pathway-card__body">
         {!comingSoon && selected && <span className="pathway-card__status"><FiCheck aria-hidden="true" />Current path</span>}

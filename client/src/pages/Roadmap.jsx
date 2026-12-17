@@ -1,3 +1,6 @@
+import PathwayCard from '../components/PathwayCard';
+import { partitionDomains } from '../utils/domainAvailability';
+import './dashboardPathways.css';
 import WebDevPlaylist from '../components/WebDevPlaylist';
 import ContentSkeleton from '../components/ContentSkeleton';
 import { useCurriculum } from '../hooks/useCurriculum';
@@ -294,7 +297,7 @@ const Roadmap = () => {
   };
 
   if (domain.slug === 'web-development') {
-    return <div className="mx-auto max-w-6xl px-6 pt-10 pb-20"><WebDevPlaylist /></div>;
+    return <WebDevPlaylist domainId={domainId} />;
   }
 
   return (
@@ -1159,4 +1162,25 @@ const TopicsList = ({ phaseId, isTopicCompleted, activeLevel, isDSA }) => {
   );
 };
 
-export default Roadmap;
+function RoadmapDirectory() {
+  const { data, loading, error } = useCurriculum('/domains?view=directory');
+  if (loading) return <ContentSkeleton title="Loading roadmaps" />;
+  if (error) return <p role="alert" className="p-6">Could not load roadmaps.</p>;
+  const { available, upcoming } = partitionDomains(data?.data || []);
+  return <div className="dashboard-content mx-auto max-w-6xl space-y-6 px-5 py-8">
+    <h1 className="dashboard-title text-3xl font-bold">Roadmaps</h1>
+    {available.length > 0 && <div className="pathway-grid">
+      {available.map(domain => <PathwayCard key={domain._id} domain={domain} />)}
+    </div>}
+    {upcoming.length > 0 && <section>
+      <h2 className="mb-4 text-xl font-semibold">Upcoming roadmaps</h2>
+      <div className="pathway-grid">{upcoming.map(domain => <PathwayCard key={domain._id} domain={domain} comingSoon />)}</div>
+    </section>}
+    {!available.length && !upcoming.length && <p>No roadmaps are available yet.</p>}
+  </div>;
+}
+
+export default function RoadmapsPage() {
+  const location = useLocation();
+  return location.search || location.state?.domainId ? <Roadmap /> : <RoadmapDirectory />;
+}

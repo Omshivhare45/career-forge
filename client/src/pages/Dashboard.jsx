@@ -93,7 +93,7 @@ function DashboardContent({ user, refreshUser }) {
   };
 
   return (
-    <div ref={dashboard} className="dashboard-content mx-auto w-full max-w-6xl space-y-9 px-4 py-7 sm:px-7 lg:py-10">
+    <div ref={dashboard} className="dashboard-home dashboard-content mx-auto w-full max-w-6xl space-y-9 px-4 py-7 sm:px-7 lg:py-10">
       <header className="dash-header">
         <h1 className="dashboard-title">{user ? 'Welcome back, ' + (user.fullName?.split(' ')[0] || 'learner') : 'Learning dashboard'}</h1>
         {user && <Link to="/profile" className="dash-profile">My profile <FiArrowRight /></Link>}
@@ -114,18 +114,18 @@ function DashboardContent({ user, refreshUser }) {
         </section>
         <nav className="dash-tools" aria-label="Learning shortcuts">
           <h2>Quick access</h2>
-          <Link to="/ide"><FiCode /><span>Code editor</span><FiArrowRight /></Link>
-          {activeDomainId && <Link to="/striver-a2z"><FiLayers /><span>A2Z DSA sheet</span><FiArrowRight /></Link>}
-          <a href="#domains"><FiCompass /><span>Learning paths</span><FiArrowRight /></a>
-          {user ? <Link to="/career-guide"><FiBookOpen /><span>Career guide</span><FiArrowRight /></Link> : <Link to="/academics"><FiBookOpen /><span>Academics</span><FiArrowRight /></Link>}
+          <Link data-tone="blue" to="/ide"><FiCode /><span>Code editor</span><FiArrowRight /></Link>
+          {activeDomainId && <Link data-tone="purple" to="/striver-a2z"><FiLayers /><span>A2Z DSA sheet</span><FiArrowRight /></Link>}
+          <a data-tone="mint" href="#domains"><FiCompass /><span>Learning paths</span><FiArrowRight /></a>
+          {user ? <Link data-tone="gold" to="/career-guide"><FiBookOpen /><span>Career guide</span><FiArrowRight /></Link> : <Link data-tone="gold" to="/academics"><FiBookOpen /><span>Academics</span><FiArrowRight /></Link>}
         </nav>
       </div>
 
       {user && <section className="dash-metrics" aria-label="Your progress">
-        <div><FiZap /><dl><dt>Total XP</dt><dd>{account?.totalXP ?? account?.xp ?? 0}</dd></dl></div>
-        <div><FiCalendar /><dl><dt>Day streak</dt><dd>{account?.dailyStreak ?? 0}</dd></dl></div>
-        <div><FiAward /><dl><dt>Badges</dt><dd>{summary?.totalBadges ?? user.earnedBadges?.length ?? 0}</dd></dl></div>
-        <div><dl><dt>Overall progress</dt><dd>{overallProgress}%</dd></dl><ProgressBar value={overallProgress} /></div>
+        <div data-tone="blue"><FiZap /><dl><dt>Total XP</dt><dd>{account?.totalXP ?? account?.xp ?? 0}</dd></dl></div>
+        <div data-tone="gold"><FiCalendar /><dl><dt>Day streak</dt><dd>{account?.dailyStreak ?? 0}</dd></dl></div>
+        <div data-tone="purple"><FiAward /><dl><dt>Badges</dt><dd>{summary?.totalBadges ?? user.earnedBadges?.length ?? 0}</dd></dl></div>
+        <div data-tone="mint"><dl><dt>Overall progress</dt><dd>{overallProgress}%</dd></dl><ProgressBar value={overallProgress} /></div>
       </section>}
 
       <section id="domains" aria-labelledby="learning-domains" className="pathway-section">

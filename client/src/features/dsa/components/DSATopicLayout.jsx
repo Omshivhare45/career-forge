@@ -118,7 +118,6 @@ export const DSATopicLayout = ({ ctx }) => {
                 )}
 
                 {/* CHALLENGE SECTION */}
-                {cpContent && <ProblemSection ctx={ctx} variant="checkpoint" />}
               </div>
             </div>
 
@@ -236,7 +235,6 @@ export const DSATopicLayout = ({ ctx }) => {
                 /* Love Babbar / default course */
                 <div className="flex-1 overflow-y-auto custom-scrollbar bg-[var(--bg-main)]">
                   <VideoPlayer ctx={ctx} variant="lovebabbar" />
-                  <ProblemSection ctx={ctx} variant="lovebabbar" />
                 </div>
               ) : learningStep === 1 ? (
                 <VideoPlayer ctx={ctx} variant="striver-step1" />

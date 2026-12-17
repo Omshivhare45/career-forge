@@ -1,24 +1,27 @@
 import { useYouTubePlayer } from '../hooks/useYouTubePlayer';
 import { useState, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { paths, prefetch } from '../../../api/curriculum';
 import { useCurriculum } from '../../../hooks/useCurriculum';
 import { useDsaSelection } from '../hooks/useDsaSelection';
 import ContentSkeleton from '../../../components/ContentSkeleton';
 import { roadmapPath } from '../../../utils/guestNavigation';
 import { useAuth } from '../../../context/AuthContext';
-import { FiMenu, FiChevronRight, FiCheckCircle } from 'react-icons/fi';
+
 import { getDsaTopicNeighbors, getDsaTopicPath, getDsaTrackSections } from '../utils/dsaVideoCatalog';
-import { DSA_TUTORS, DSA_TUTOR_OPTIONS, readDsaVideoDone, getDsaVideoDoneKey } from '../../../utils/dsaPersonalization';
+import { DSA_TUTOR_OPTIONS, readDsaVideoDone, getDsaVideoDoneKey } from '../../../utils/dsaPersonalization';
 import { rememberLesson, readPosition, savePosition } from '../utils/resume';
 import WorkspaceSidebar from './WorkspaceSidebar';
 
 // Course navigation outlives the active lesson, including cold detail reads.
 export const DSAWorkspacePage = ({ activeTopic, pending, roadmapDomainId, renderLesson }) => {
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+
   const { user } = useAuth();
   const selection = useDsaSelection(activeTopic);
   const { dsaTutor: tutor, selectDsaTutor: selectTutor, activeVideo, activeVideoKey } = selection;
+  const watchOnly = params.get('view') !== 'editor' && Boolean(activeVideo?.embedUrl || !activeTopic);
   const [, progressChanged] = useState(0);
   const [sidebarOpen, setSidebarOpen] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 1024);
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 1024);
@@ -63,16 +66,15 @@ export const DSAWorkspacePage = ({ activeTopic, pending, roadmapDomainId, render
     onProgress: seconds => savePosition(previewUser, previewKey, seconds),
     onBeforeDestroy: player => savePosition(previewUser, previewKey, player.getCurrentTime()),
   });
-  const sectionTopic = sections.flatMap((section) => section.topics).find((item) =>
-    item._id === activeTopicId && item.videos.some((video) => video.key === activeVideoKey));
-  const topicVideos = sectionTopic?.videos || selection.topicVideos;
   const videoDone = (enrolledDomain?._id || enrolledDomain) === domainId ? readDsaVideoDone : () => false;
-  const mappedVideos = topicVideos.filter((video) => video.videoId);
-  const doneVideos = mappedVideos.filter((video) => videoDone(activeTopicId, video)).length;
-  const { previous, next } = getDsaTopicNeighbors(sections, activeTopicId, activeVideo);
+  const { next } = getDsaTopicNeighbors(sections, activeTopicId, activeVideo);
+  const lectures = useMemo(() => sections.flatMap(section => section.topics.flatMap(topic =>
+    topic.videos.filter(video => video.embedUrl).map(video => ({ topic, video })))), [sections]);
+  const lectureIndex = lectures.findIndex(({ topic, video }) => topic._id === (activeTopicId || firstTopic?._id) && video.key === (activeVideoKey || firstLecture?.key));
 
-  const handleSelectTopic = (topic) => {
-    navigate(getDsaTopicPath(topic));
+  const handleSelectTopic = (topic, video) => {
+    const path = getDsaTopicPath(topic, video);
+    navigate(watchOnly ? path : path + (path.includes('?') ? '&' : '?') + 'view=editor');
     if (isMobile) setSidebarOpen(false);
   };
 
@@ -84,7 +86,7 @@ export const DSAWorkspacePage = ({ activeTopic, pending, roadmapDomainId, render
   }, [activeTopicId, nextId]);
 
   return (
-    <div className="flex h-full min-h-0 w-full overflow-hidden bg-[var(--bg-main)] relative">
+    <div data-video-view={activeTopic ? true : undefined} className="dsa-player flex h-full min-h-0 w-full overflow-hidden bg-[var(--bg-main)] relative">
       {/* Mobile backdrop */}
       {isMobile && sidebarOpen && (
         <div
@@ -94,6 +96,14 @@ export const DSAWorkspacePage = ({ activeTopic, pending, roadmapDomainId, render
       )}
 
       <WorkspaceSidebar
+        controls={<><Link className="text-sm text-[var(--text-muted)]" to={activeTopic ? roadmapPath(domainId) : '/domains'}>← Back to {activeTopic ? 'roadmap' : 'paths'}</Link>
+          <label className="flex flex-wrap items-center gap-2 text-xs">
+          Learning track
+          <select value={tutor} onChange={(event) => selectTutor(event.target.value)}
+            className="rounded-lg px-2 py-1 border border-[var(--border)] bg-[var(--bg-sub)] text-[var(--text-main)]">
+            {DSA_TUTOR_OPTIONS.map(({ key, label }) => <option key={key} value={key}>{label}</option>)}
+          </select>
+          </label></>}
         sections={sections}
         loading={course.loading || index.loading}
         activeVideoKey={activeVideoKey || firstLecture?.key}
@@ -101,10 +111,7 @@ export const DSAWorkspacePage = ({ activeTopic, pending, roadmapDomainId, render
         activeTopicId={activeTopicId || firstTopic?._id}
         completedTopicIds={completedTopicIds}
         onSelectTopic={handleSelectTopic}
-        onSelectLesson={(topic, video) => {
-          navigate(getDsaTopicPath(topic, video));
-          if (isMobile) setSidebarOpen(false);
-        }}
+        onSelectLesson={handleSelectTopic}
         isMobile={isMobile}
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -112,106 +119,40 @@ export const DSAWorkspacePage = ({ activeTopic, pending, roadmapDomainId, render
 
       {/* MAIN AREA */}
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
-        {/* Sidebar toggle (shown when collapsed) */}
-        {!sidebarOpen && (
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(true)}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-30 bg-[var(--bg-card)] border border-[var(--border)] rounded-r-xl p-2 text-[var(--text-muted)] hover:text-[var(--primary)] transition-colors cursor-pointer"
-            aria-label="Open roadmap sidebar"
-          >
-            <FiChevronRight size={18} />
-          </button>
-        )}
-
         {(course.error || index.error) && <p role="alert" className="p-3">Could not load the course navigation.</p>}
-        <label className="flex items-center justify-end gap-2 px-4 py-2 shrink-0 bg-[var(--bg-card)] border-b border-[var(--border)] text-xs font-bold text-[var(--text-main)]">
-          Learning track
-          <select value={tutor} onChange={(event) => selectTutor(event.target.value)}
-            className="rounded-lg px-2 py-1 border border-[var(--border)] bg-[var(--bg-sub)] text-[var(--text-main)]">
-            {DSA_TUTOR_OPTIONS.map(({ key, label }) => <option key={key} value={key}>{label}</option>)}
-          </select>
-        </label>
+        <div className="flex flex-wrap items-center gap-3 px-4 py-2 shrink-0 bg-[var(--bg-card)] border-b border-[var(--border)] text-xs font-bold text-[var(--text-main)]">
+          {!sidebarOpen && <button onClick={() => setSidebarOpen(true)} className="px-2 py-2">Course outline</button>}
+          {(activeTopic || firstLecture) && <nav aria-label="Video navigation" className="mr-auto flex gap-3">
+            {[-1, 1].map(offset => {
+              const neighbor = lectureIndex >= 0 && lectures[lectureIndex + offset];
+              return <button key={offset} disabled={!neighbor} className="px-2 py-2 disabled:opacity-40"
+                onClick={() => handleSelectTopic(neighbor.topic, neighbor.video)}>{offset < 0 ? 'Previous' : 'Next'}</button>;
+            })}
+          </nav>}
+          {!activeTopic && firstLecture && <button className="px-3 py-2" onClick={() => navigate(getDsaTopicPath(firstTopic, firstLecture) + "&view=editor")}>Open code editor</button>}
+          {activeTopic && activeVideo?.embedUrl && <button type="button" aria-expanded={!watchOnly}
+            className="rounded-lg border border-[var(--border)] px-3 py-2 aria-pressed:bg-[var(--primary-light)]"
+            onClick={() => setParams(previous => {
+              const query = new URLSearchParams(previous);
+              if (watchOnly) query.set('view', 'editor');
+              else query.set('view', 'watch');
+              return query;
+            })}>{watchOnly ? 'Open code editor' : 'Close code editor'}</button>}
+
+        </div>
         {(pending || ((course.loading || index.loading) && !activeTopic)) ? (
           <ContentSkeleton title="Loading lesson" />
         ) : !activeTopic ? (
           firstLecture ? (
-            <section className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-5">
-              <iframe className="aspect-video w-full rounded-xl bg-black"
+            <section className="min-h-0 flex-1 bg-black">
+              <iframe className="h-full w-full bg-black"
                 id="roadmap-preview-video" key={previewSrc} src={previewSrc} title={firstLecture.title}
                 allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
-              <h1 className="mt-4 text-lg font-bold">{firstLecture.title}</h1>
-              <button type="button" className="mt-2 text-sm font-bold text-[var(--primary)]"
-                onClick={() => navigate(getDsaTopicPath(firstTopic, firstLecture))}>Open lesson workspace</button>
             </section>
           ) : !(course.error || index.error) && <p role="status" className="p-5">No videos are available for this track yet.</p>
         ) : (
           <>
-            {/* ─── STABLE HEADER ─── */}
-            <div className="bg-[var(--bg-card)] border-b border-[var(--border)] px-4 lg:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
-              {isMobile && (
-                <button
-                  type="button"
-                  onClick={() => setSidebarOpen(true)}
-                  className="p-2 rounded-lg bg-[var(--bg-sub)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--primary)] transition-colors cursor-pointer"
-                  aria-label="Open menu"
-                >
-                  <FiMenu size={16} />
-                </button>
-              )}
-
-              <div className="min-w-0">
-                <div className="text-[8px] font-black text-[var(--primary)] uppercase tracking-widest">
-                  Level {typeof activeTopic.phaseId === 'object' ? (activeTopic.phaseId?.phaseNumber ?? 0) : '0'} · {activeTopic.isCheckpointModule ? 'Checkpoint Module' : activeTopic.difficulty || 'DSA'}
-                </div>
-                <h1 className="text-sm lg:text-base font-black text-[var(--text-main)] leading-tight truncate">{activeTopic.title}</h1>
-              </div>
-
-              <div className="flex items-center gap-2 shrink-0">
-                <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--bg-sub)] border border-[var(--border)]">
-                  <span className="text-[9px] font-black text-[var(--text-light)] uppercase tracking-wider">
-                    {doneVideos}/{mappedVideos.length} videos
-                  </span>
-                  {doneVideos === mappedVideos.length && mappedVideos.length > 0 && (
-                    <FiCheckCircle className="text-emerald-500" size={11} />
-                  )}
-                </div>
-
-                {completedTopicIds.includes(activeTopicId) && (
-                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 text-[9px] font-black uppercase tracking-wider">
-                    <FiCheckCircle size={11} /> Completed
-                  </div>
-                )}
-
-                {previous && (
-                  <button type="button" onClick={() => handleSelectTopic(previous)}
-                    className="rounded-lg px-2 py-2 text-[10px] font-bold border border-[var(--border)]"
-                    aria-label="Previous topic" title={previous.title}>Previous</button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => next ? handleSelectTopic(next) : navigate(roadmapPath(domainId))}
-                  title={next ? next.title : 'Back to roadmap'}
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl text-[9px] font-black uppercase tracking-wider transition-all bg-gradient-to-r from-[var(--primary)] to-amber-500 text-[var(--text-main)] shadow-md cursor-pointer hover:scale-[1.02]"
-                >
-                  {next ? 'Next Topic' : 'Roadmap'} <FiChevronRight size={12} />
-                </button>
-              </div>
-            </div>
-
-            {tutor === DSA_TUTORS.BABBAR && activeTopic.checkpoints?.length > 0 && (
-              <label className="flex items-center gap-2 px-4 py-2 text-xs font-semibold border-b border-[var(--border)]">
-                Practice checkpoint
-                <select value={activeVideo?.checkpointId || ""}
-                  onChange={(event) => selection.setActiveVideoKey(event.target.value
-                    ? "cp:" + event.target.value : topicVideos[0]?.key || "")}
-                  className="min-w-0 rounded-lg px-2 py-1 border border-[var(--border)] bg-[var(--bg-sub)]">
-                  <option value="">Choose a checkpoint</option>
-                  {activeTopic.checkpoints.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-                </select>
-              </label>
-            )}
-            {renderLesson?.({ selection: { ...selection, onProgressChange: () => progressChanged(n => n + 1) }, next })}
+            {renderLesson?.({ selection: { ...selection, onProgressChange: () => progressChanged(n => n + 1) }, next, watchOnly })}
           </>
         )}
       </div>

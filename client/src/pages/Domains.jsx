@@ -257,7 +257,9 @@ const Domains = () => {
                       className="w-10 h-10 rounded-xl flex items-center justify-center text-xl shadow-sm"
                       style={{ backgroundColor: `${domain.color}15`, color: domain.color }}
                     >
-                      {domain.icon}
+                      {domain.profilePicture || domain.slug === 'devops'
+                        ? <img src={domain.profilePicture || '/images/devops-profile.png'} alt="" className="h-full w-full rounded-xl object-cover" />
+                        : domain.icon}
                     </div>
                     <h4 className="text-sm font-black text-[var(--text-main)] tracking-tight">{domain.name}</h4>
                   </div>

@@ -38,7 +38,11 @@ const GuestExploreRoadmap = () => {
       </Link>
       <header className="mb-10 mt-7 guest-roadmap-cover rounded-2xl p-7 sm:p-10">
         <div className="flex items-center gap-4">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-3xl shadow-sm">{domain.icon}</span>
+          <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-slate-950 text-3xl shadow-sm">
+            {domain.profilePicture || domain.slug === 'devops'
+              ? <img src={domain.profilePicture || '/images/devops-profile.png'} alt={`${domain.name} profile`} className="h-full w-full object-cover" />
+              : domain.icon}
+          </span>
           <div>
             <p className="text-xs font-black uppercase tracking-[0.2em] text-[var(--brand-green)]">Guest roadmap</p>
             <h1 className="text-3xl font-black text-slate-900 sm:text-4xl">{domain.name}</h1>

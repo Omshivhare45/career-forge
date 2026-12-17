@@ -52,6 +52,7 @@ const PlatformAnalytics = () => {
   const [versions, setVersions] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [range, setRange] = useState('30d');
 
   // Filters for Device Management
   const [searchQuery, setSearchQuery] = useState('');
@@ -70,17 +71,25 @@ const PlatformAnalytics = () => {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    if (!loading) fetchData();
+  }, [range]);
+
   const fetchData = async () => {
     setLoading(true);
     try {
-      const [statsRes, chartsRes, versionsRes] = await Promise.all([
-        api.get('/admin/analytics/active-users'),
-        api.get('/admin/analytics/installations'),
+      const [analyticsRes, versionsRes] = await Promise.all([
+        api.get('/admin/analytics', { params: { range } }),
         api.get('/admin/analytics/versions')
       ]);
 
-      setStats(statsRes.data.data);
-      setCharts(chartsRes.data.data);
+      const analytics = analyticsRes.data.data;
+      setStats(analytics);
+      setCharts({ ...analytics, dailyActiveTrend: analytics.history || [] });
+      setRealtime({
+        currentOnlineUsers: analytics.currentOnline,
+        currentActiveDevices: analytics.totalInstalls
+      });
       setVersions(versionsRes.data.data);
       await fetchRealtimeAndDevices(false);
     } catch (err) {
@@ -203,6 +212,26 @@ const PlatformAnalytics = () => {
           </p>
         </div>
         <div className="flex items-center gap-2">
+          <div className="flex items-center rounded-xl border border-slate-200 dark:border-white/5 bg-white dark:bg-slate-950 p-1">
+            {[
+              ['7d', '7D'],
+              ['30d', '30D'],
+              ['90d', '90D'],
+              ['all', 'All']
+            ].map(([value, label]) => (
+              <button
+                key={value}
+                onClick={() => setRange(value)}
+                className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                  range === value
+                    ? 'bg-indigo-600 text-white'
+                    : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           <button
             onClick={() => fetchRealtimeAndDevices(true)}
             disabled={refreshing}
@@ -240,7 +269,7 @@ const PlatformAnalytics = () => {
         <div className="bg-white dark:bg-slate-900/40 border border-slate-150 dark:border-white/5 p-4 rounded-2xl shadow-sm space-y-1">
           <span className="text-[10px] font-bold text-slate-550 uppercase tracking-wider block">Total Installs</span>
           <div className="text-xl font-black text-slate-800 dark:text-white flex items-center gap-1.5">
-            <FiSmartphone className="text-indigo-500" /> {realtime?.currentActiveDevices || 0}
+            <FiSmartphone className="text-indigo-500" /> {stats?.totalInstalls ?? realtime?.currentActiveDevices ?? 0}
           </div>
         </div>
         {/* Online Users */}
@@ -249,28 +278,28 @@ const PlatformAnalytics = () => {
           <div className="text-xl font-black text-slate-800 dark:text-white flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping absolute top-4 right-4"></span>
             <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full absolute top-4 right-4"></span>
-            <FiActivity className="text-emerald-500" /> {realtime?.currentOnlineUsers || 0}
+            <FiActivity className="text-emerald-500" /> {stats?.currentOnline ?? realtime?.currentOnlineUsers ?? 0}
           </div>
         </div>
         {/* New Installs Today */}
         <div className="bg-white dark:bg-slate-900/40 border border-slate-150 dark:border-white/5 p-4 rounded-2xl shadow-sm space-y-1">
           <span className="text-[10px] font-bold text-slate-550 uppercase tracking-wider block">Installs Today</span>
           <div className="text-xl font-black text-slate-800 dark:text-white flex items-center gap-1.5">
-            <FiTrendingUp className="text-emerald-500" /> {stats?.newInstallsToday || 0}
+            <FiTrendingUp className="text-emerald-500" /> {stats?.installsToday || 0}
           </div>
         </div>
         {/* Installs This Week */}
         <div className="bg-white dark:bg-slate-900/40 border border-slate-150 dark:border-white/5 p-4 rounded-2xl shadow-sm space-y-1">
           <span className="text-[10px] font-bold text-slate-550 uppercase tracking-wider block">Installs Week</span>
           <div className="text-xl font-black text-slate-800 dark:text-white flex items-center gap-1.5">
-            <FiTrendingUp className="text-indigo-500" /> {stats?.newInstallsThisWeek || 0}
+            <FiTrendingUp className="text-indigo-500" /> {stats?.installsThisWeek || 0}
           </div>
         </div>
         {/* Installs This Month */}
         <div className="bg-white dark:bg-slate-900/40 border border-slate-150 dark:border-white/5 p-4 rounded-2xl shadow-sm space-y-1">
           <span className="text-[10px] font-bold text-slate-550 uppercase tracking-wider block">Installs Month</span>
           <div className="text-xl font-black text-slate-800 dark:text-white flex items-center gap-1.5">
-            <FiTrendingUp className="text-purple-500" /> {stats?.newInstallsThisMonth || 0}
+            <FiTrendingUp className="text-purple-500" /> {stats?.installsThisMonth || 0}
           </div>
         </div>
         {/* DAU */}

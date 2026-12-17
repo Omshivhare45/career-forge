@@ -6,6 +6,7 @@ const domainSchema = new mongoose.Schema({
   shortDescription: { type: String, required: true },
   longDescription: { type: String, default: '' },
   icon: { type: String, default: '🚀' },
+  profilePicture: { type: String, default: '' },
   color: { type: String, default: '#6366f1' },
   difficultyLevel: { type: String, enum: ['beginner', 'intermediate', 'advanced'], default: 'beginner' },
   estimatedDuration: { type: String, default: '3-6 months' },

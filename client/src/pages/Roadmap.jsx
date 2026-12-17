@@ -391,7 +391,7 @@ const Roadmap = () => {
                       )}
                       
                       {isCurrent && (
-                        <div className="absolute -top-3 -right-3 bg-rose-500 text-white text-[8px] px-2 py-0.5 rounded-full font-black animate-bounce shadow-md">
+                        <div className="roadmap-devops__active-pill absolute -top-3 -right-3 text-[8px] px-2 py-0.5 rounded-full font-black shadow-md">
                           ACTIVE
                         </div>
                       )}
@@ -414,10 +414,10 @@ const Roadmap = () => {
                     {/* Connection Line */}
                     {index < phases.length - 1 && (
                       <div 
-                        className={`absolute top-[48px] left-[106px] w-[50px] h-1 rounded-full transition-colors duration-1000 ${
+                        className={`roadmap-devops__connector absolute top-[48px] left-[106px] w-[50px] h-1 rounded-full transition-colors duration-1000 ${
                           isUnlocked && (phases[index + 1]?.phaseNumber <= (activeDomainProgress.currentPhase ?? 0)) 
-                            ? 'bg-gradient-to-r from-emerald-500 to-[var(--primary)]' 
-                            : 'bg-[var(--border)]'
+                            ? 'completed' 
+                            : 'locked'
                         }`}
                       ></div>
                     )}
@@ -441,14 +441,14 @@ const Roadmap = () => {
                 <div className="flex flex-col gap-6 lg:border-r border-[var(--border)] lg:pr-8">
                   <div className="flex-1">
                     <div className="flex items-center gap-4 mb-4">
-                      <span className="text-5xl bg-[var(--bg-sub)] border border-[var(--border)] w-16 h-16 flex items-center justify-center rounded-2xl shadow-inner shrink-0">
+                      <span className="roadmap-devops__module-icon text-5xl w-16 h-16 flex items-center justify-center rounded-2xl shrink-0">
                         {getLevelIcon(activePhase ? phases.indexOf(activePhase) : 0, domain.slug)}
                       </span>
                       <div>
                         <h2 className="text-3xl font-black text-[var(--text-main)] tracking-tight">
                           {isDSA ? (dsaLevelNames[activeLevel] || activePhase?.name || 'Level') : (activePhase?.name || 'Level')}
                         </h2>
-                        <div className="text-[var(--primary)] font-black text-xs tracking-widest uppercase mt-0.5">Level {activeLevel} Expedition</div>
+                        <div className="roadmap-devops__level-label font-black text-xs tracking-widest uppercase mt-0.5">Level {activeLevel} Expedition</div>
                       </div>
                     </div>
                     <p className="text-[var(--text-muted)] leading-relaxed max-w-2xl font-semibold text-sm">
@@ -458,7 +458,7 @@ const Roadmap = () => {
                   
                   {/* Rewards Pill & Skip Level Actions */}
                   <div className="flex flex-col gap-4 w-full">
-                    <div className="bg-[var(--bg-sub)] border border-[var(--border)] p-5 rounded-2xl shadow-sm w-full">
+                    <div className="roadmap-devops__rewards p-5 rounded-2xl w-full">
                       <div className="text-[9px] font-black text-[var(--primary)] uppercase tracking-widest mb-3">Completion Rewards</div>
                       <div className="space-y-2.5">
                         <div className="flex items-center gap-3 text-[var(--text-main)] font-black text-sm">
@@ -1006,10 +1006,10 @@ const TopicsList = ({ phaseId, isTopicCompleted, activeLevel, isDSA }) => {
             onPointerEnter={() => prefetch(paths.topic(topic._id))}
             onFocus={() => prefetch(paths.topic(topic._id))}
             to={`/topic/${topic._id}`}
-            className={`group p-5 rounded-2xl border-2 transition-all flex items-center justify-between ${
+            className={`roadmap-devops__lesson-card group p-5 rounded-2xl transition-all flex items-center justify-between ${
               completed 
-                ? 'bg-emerald-500/5 border-emerald-500/20 shadow-emerald-500/5' 
-                : 'bg-[var(--bg-card)] border-[var(--border)] hover:border-[var(--primary)] hover:shadow-md hover:-translate-y-0.5'
+                ? 'completed' 
+                : 'hover:-translate-y-0.5'
             }`}
           >
             <div className="flex items-center gap-4">

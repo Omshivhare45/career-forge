@@ -21,7 +21,21 @@ export default function LectureTerminalLayout({
   const [mobileTab, setMobileTab] = useState('lecture');
   const [split, setSplit] = useState(58);
   const [dragging, setDragging] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 1024 : false
+  );
   const storageKey = useMemo(() => `careerforge-terminal:${levelKey}`, [levelKey]);
+
+  useEffect(() => {
+    const updateViewport = () => setIsMobile(window.innerWidth < 1024);
+    updateViewport();
+    window.addEventListener('resize', updateViewport);
+    window.addEventListener('orientationchange', updateViewport);
+    return () => {
+      window.removeEventListener('resize', updateViewport);
+      window.removeEventListener('orientationchange', updateViewport);
+    };
+  }, []);
 
   useEffect(() => {
     if (!dragging) return;
@@ -40,7 +54,7 @@ export default function LectureTerminalLayout({
   }, [dragging]);
 
   return (
-    <section className={`lecture-terminal-layout h-full ${className}`}>
+    <section className={`lecture-terminal-layout h-full w-full max-w-full overflow-x-hidden ${className}`}>
       <div className="lg:hidden mb-2 flex gap-2">
         <button type="button" onClick={() => setMobileTab('lecture')} className={`flex-1 rounded-lg px-3 py-2 text-xs font-black ${mobileTab === 'lecture' ? 'bg-[var(--primary)] text-white' : 'border border-[var(--border)] text-[var(--text-muted)]'}`}>
           <FiMonitor className="mr-1 inline" /> Lecture
@@ -49,10 +63,10 @@ export default function LectureTerminalLayout({
           <FiTerminal className="mr-1 inline" /> Terminal
         </button>
       </div>
-      <div ref={layoutRef} className="flex h-full min-h-0 flex-col lg:flex-row">
+      <div ref={layoutRef} className="flex h-full min-h-0 w-full max-w-full flex-col overflow-x-hidden lg:flex-row">
         <div
           className={`${mobileTab !== 'lecture' ? 'hidden lg:block' : 'block'} min-h-0 min-w-0 shrink-0`}
-          style={{ width: collapsed ? '100%' : `calc(${split}% - 2px)` }}
+          style={{ width: isMobile ? '100%' : (collapsed ? '100%' : `calc(${split}% - 2px)`) }}
         >
           {children}
         </div>
@@ -66,7 +80,7 @@ export default function LectureTerminalLayout({
             />
             <div
               className={`${mobileTab !== 'terminal' ? 'hidden lg:block' : 'block'} min-h-0 min-w-0 shrink-0`}
-              style={{ width: `calc(${100 - split}% - 2px)` }}
+              style={{ width: isMobile ? '100%' : `calc(${100 - split}% - 2px)` }}
             >
               <LinuxTerminal
                 levelKey={levelKey}

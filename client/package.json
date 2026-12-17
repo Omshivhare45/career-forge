@@ -25,7 +25,8 @@
     "react-is": "^19.2.8",
     "react-markdown": "^10.1.0",
     "react-router-dom": "^7.15.1",
-    "recharts": "^3.8.1"
+    "recharts": "^3.8.1",
+    "v86": "^0.5.494"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

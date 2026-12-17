@@ -11,8 +11,10 @@ const appInstallationSchema = new mongoose.Schema({
   browser: { type: String, default: 'Unknown Browser', index: true },
   appVersion: { type: String, default: '1.0.0', index: true },
   installationDate: { type: Date, default: Date.now, index: true },
+  installedAt: { type: Date, default: Date.now, index: true },
   firstLaunchDate: { type: Date, default: Date.now },
   lastActiveDate: { type: Date, default: Date.now, index: true },
+  lastActiveAt: { type: Date, default: Date.now, index: true },
   installSource: { type: String, default: 'web', index: true }, // e.g. pwa, web, google-play, apple-store
   country: { type: String, default: 'Unknown', index: true },
   state: { type: String, default: 'Unknown' },

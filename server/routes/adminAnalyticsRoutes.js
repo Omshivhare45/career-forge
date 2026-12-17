@@ -7,6 +7,8 @@ const { protect, authorize } = require('../middleware/auth');
 router.use(protect);
 router.use(authorize('admin'));
 
+router.get('/', controller.getAnalytics);
+router.post('/backfill', controller.backfillAnalytics);
 router.get('/installations', controller.getInstallationStats);
 router.get('/active-users', controller.getActiveUsersStats);
 router.get('/devices', controller.getDevicesList);

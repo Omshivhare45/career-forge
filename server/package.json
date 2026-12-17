@@ -24,6 +24,7 @@
     "test:progression": "node scripts/testPhaseProgression.js",
     "check:xp": "node scripts/checkXP.js",
     "report:invalid-emails": "node scripts/reportInvalidEmails.js"
+    ,"backfill:analytics": "node scripts/backfillAnalytics.js"
   },
   "keywords": [
     "careerforge",

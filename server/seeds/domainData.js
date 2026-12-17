@@ -34,6 +34,7 @@ const domains = [
     slug: 'devops',
     shortDescription: 'Master Linux, networking, Docker, Kubernetes, CI/CD, Terraform, cloud infrastructure, and observability.',
     icon: '⚙️',
+    profilePicture: '/images/devops-profile.png',
     color: '#1B8A7A',
     difficultyLevel: 'beginner',
     estimatedDuration: '6 core modules',

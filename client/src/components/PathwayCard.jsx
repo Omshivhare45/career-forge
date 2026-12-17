@@ -14,6 +14,7 @@ import { roadmapPath } from '../utils/guestNavigation';
 const domainCovers = {
   dsa: '/images/domain_dsa.png',
   'web-development': '/images/domain_webdev.png',
+  devops: '/images/devops-profile.png',
 };
 
 const domainSymbols = {

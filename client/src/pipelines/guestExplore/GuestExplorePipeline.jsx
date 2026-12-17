@@ -100,7 +100,11 @@ const GuestExplorePipeline = ({ onClose }) => {
                 onClick={() => handleSelectDomain(domain.slug)}
                 className="group rounded-2xl border-2 border-slate-100 p-5 text-left transition hover:-translate-y-1 hover:border-[var(--brand-green)] hover:shadow-lg"
               >
-                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-50 text-2xl">{domain.icon}</span>
+                <span className="mb-4 flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-slate-950 text-2xl">
+                  {domain.profilePicture || domain.slug === 'devops'
+                    ? <img src={domain.profilePicture || '/images/devops-profile.png'} alt="" className="h-full w-full object-cover" />
+                    : domain.icon}
+                </span>
                 <span className="block font-black text-slate-900">{domain.name}</span>
                 <span className="mt-2 block min-h-10 text-xs font-semibold leading-relaxed text-slate-500">{domain.shortDescription}</span>
                 <span className="mt-4 inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[var(--brand-green)]">

@@ -2,6 +2,8 @@ const AppInstallation = require('../models/AppInstallation');
 const DeviceSession = require('../models/DeviceSession');
 const UserSession = require('../models/UserSession');
 const User = require('../models/User');
+const AnalyticsEvent = require('../models/AnalyticsEvent');
+const analyticsService = require('../services/analyticsService');
 
 /**
  * Helper to resolve country, state, city from request headers or fallbacks
@@ -57,6 +59,8 @@ exports.registerDevice = async (req, res) => {
     if (installation) {
       // Update existing record
       installation.lastActiveDate = new Date();
+      installation.lastActiveAt = new Date();
+      if (!installation.installedAt) installation.installedAt = installation.installationDate || new Date();
       if (userId) installation.userId = userId;
       if (deviceId) installation.deviceId = deviceId;
       if (deviceName) installation.deviceName = deviceName;
@@ -85,10 +89,27 @@ exports.registerDevice = async (req, res) => {
         city,
         timezone: resolvedTimezone,
         installationDate: new Date(),
+        installedAt: new Date(),
         firstLaunchDate: new Date(),
-        lastActiveDate: new Date()
+        lastActiveDate: new Date(),
+        lastActiveAt: new Date()
       });
     }
+
+    await AnalyticsEvent.updateOne(
+      { eventType: 'install', deviceId: installation.deviceId || installation.installationId },
+      {
+        $setOnInsert: {
+          eventType: 'install',
+          userId: installation.userId,
+          deviceId: installation.deviceId || installation.installationId,
+          installationId: installation.installationId,
+          date: analyticsService.istDateKey(installation.installedAt || installation.installationDate || new Date()),
+          timestamp: installation.installedAt || installation.installationDate || new Date()
+        }
+      },
+      { upsert: true }
+    );
 
     res.json({ success: true, data: installation });
   } catch (error) {
@@ -144,6 +165,22 @@ exports.startSession = async (req, res) => {
       isActive: true,
       onlineStatus: 'online'
     });
+
+    await AnalyticsEvent.updateOne(
+      { eventType: 'session_start', sessionId },
+      {
+        $setOnInsert: {
+          eventType: 'session_start',
+          userId: req.user ? req.user._id : undefined,
+          deviceId: installation.deviceId || installationId,
+          installationId,
+          sessionId,
+          date: analyticsService.istDateKey(),
+          timestamp: new Date()
+        }
+      },
+      { upsert: true }
+    );
 
     // Create user session if authenticated
     if (req.user) {
@@ -211,29 +248,32 @@ exports.endSession = async (req, res) => {
  */
 exports.sendHeartbeat = async (req, res) => {
   try {
-    const { sessionId, installationId } = req.body;
-
-    if (!sessionId || !installationId) {
-      return res.status(400).json({ success: false, message: 'sessionId and installationId are required' });
+    const { sessionId, installationId, userId, deviceId } = req.body;
+    const resolvedDeviceId = deviceId || installationId || req.headers['x-device-id'];
+    const resolvedUserId = req.user ? req.user._id : (userId || undefined);
+    if (!resolvedDeviceId) {
+      return res.status(400).json({ success: false, message: 'deviceId or installationId is required' });
     }
 
     // Find device session
-    const deviceSession = await DeviceSession.findOne({ sessionId });
+    const deviceSession = sessionId ? await DeviceSession.findOne({ sessionId }) : null;
     
     // If session is deactivated (e.g. force logout by admin), signal logout
-    if (!deviceSession || !deviceSession.isActive) {
+    if (sessionId && (!deviceSession || !deviceSession.isActive)) {
       return res.json({ success: true, logoutRequired: true });
     }
 
     const now = new Date();
 
     // Update DeviceSession
-    deviceSession.lastSeen = now;
-    deviceSession.duration = Math.max(0, Math.round((now - deviceSession.startTime) / 1000));
-    await deviceSession.save();
+    if (deviceSession) {
+      deviceSession.lastSeen = now;
+      deviceSession.duration = Math.max(0, Math.round((now - deviceSession.startTime) / 1000));
+      await deviceSession.save();
+    }
 
     // Update UserSession
-    const userSession = await UserSession.findOne({ sessionId });
+    const userSession = sessionId ? await UserSession.findOne({ sessionId }) : null;
     if (userSession) {
       userSession.lastActive = now;
       userSession.duration = Math.max(0, Math.round((now - userSession.startTime) / 1000));
@@ -242,15 +282,33 @@ exports.sendHeartbeat = async (req, res) => {
 
     // Update AppInstallation last active date
     await AppInstallation.findOneAndUpdate(
-      { installationId },
-      { lastActiveDate: now, userId: req.user ? req.user._id : deviceSession.userId }
+      { $or: [{ installationId: resolvedDeviceId }, { deviceId: resolvedDeviceId }] },
+      {
+        $set: {
+          lastActiveDate: now,
+          lastActiveAt: now,
+          ...(resolvedUserId ? { userId: resolvedUserId } : {})
+        }
+      }
     );
 
     // If authenticated, update User's last active date
     if (req.user) {
       req.user.lastActiveDate = now;
+      req.user.lastActiveAt = now;
+      if (!req.user.installedAt) req.user.installedAt = req.user.createdAt;
       await req.user.save();
     }
+
+    await AnalyticsEvent.create({
+      eventType: 'heartbeat',
+      userId: resolvedUserId,
+      deviceId: resolvedDeviceId,
+      installationId: resolvedDeviceId,
+      sessionId,
+      date: analyticsService.istDateKey(now),
+      timestamp: now
+    });
 
     res.json({ success: true, logoutRequired: false });
   } catch (error) {

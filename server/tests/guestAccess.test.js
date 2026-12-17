@@ -52,6 +52,11 @@ function bootFixture() {
           },
           domainId: { _id: 'domain', isActive: true, slug: 'dsa' },
           youtubeLink: 'https://youtu.be/fixture',
+          checkpoints: [
+            { label: 'Intro', youtubeLink: 'https://youtu.be/fixture' },
+            { label: 'Loops', youtubeLink: 'https://www.youtube.com/watch?v=tNm_NNSB3_w' },
+            { label: 'Invalid', youtubeLink: 'https://example.com/video' },
+          ],
         });
       },
     },
@@ -155,7 +160,10 @@ test('guest, Google-authenticated student, logout and admin boundaries over HTTP
   }
   const preview = await request('/guest-explore/topics/' + chapterId);
   assert.equal(preview.status, 200);
-  assert.equal(preview.body.data.hasVideo, true);
+  assert.deepEqual(preview.body.data.videos, [
+    { label: 'Intro', url: 'https://youtu.be/fixture' },
+    { label: 'Loops', url: 'https://www.youtube.com/watch?v=tNm_NNSB3_w' },
+  ]);
   assert.equal(preview.body.data.youtubeLink, undefined);
   assert.equal((await request('/guest-explore/topics/' + subjectId)).status, 403);
   for (const token of [undefined, 'invalid-token']) {
@@ -175,6 +183,8 @@ test('guest, Google-authenticated student, logout and admin boundaries over HTTP
     ['/progress/complete-topic', 'POST'], ['/progress/video-progress', 'POST'],
     ['/progress/submit-code', 'POST'], ['/submissions/my', 'GET'],
     ['/certificates/my', 'GET'], ['/code/execute', 'POST'], ['/code/judge', 'POST'],
+    ['/code/executions/123', 'GET'], ['/code/sheet-history', 'GET'], ['/code/sheet-preview', 'POST'],
+    ['/progress/sheet-attempt', 'POST'], ['/code/submit', 'POST'], ['/submissions', 'POST'],
     ['/academics/progress?subjectId=' + subjectId, 'GET'], ['/academics/progress', 'POST'],
     ['/ai/history', 'GET'], ['/auth/me', 'GET'], ['/admin/users', 'GET'],
     ['/admin/academics/video', 'POST'],

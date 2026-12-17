@@ -241,7 +241,7 @@ const updateAfterSubmission = async ({ userId, problem, status }) => {
     }
   }
 
-  progressDoc.streak = updateStreakState(progressDoc.streak, now);
+  if (status === 'Accepted') progressDoc.streak = updateStreakState(progressDoc.streak, now);
   progressDoc.recentActivity = [
     {
       problem: problem._id,
@@ -256,10 +256,11 @@ const updateAfterSubmission = async ({ userId, problem, status }) => {
 
   await recomputeAggregates(progressDoc, user);
 
-  user.lastActiveDate = progressDoc.streak.lastActiveDate;
-  user.dailyStreak = progressDoc.streak.currentStreak;
-
-  await syncProgressBadges(user, progressDoc);
+  if (status === 'Accepted') {
+    user.lastActiveDate = progressDoc.streak.lastActiveDate;
+    user.dailyStreak = progressDoc.streak.currentStreak;
+    await syncProgressBadges(user, progressDoc);
+  }
 
   await Promise.all([progressDoc.save(), user.save()]);
 

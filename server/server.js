@@ -13,6 +13,19 @@ dotenv.config();
 
 const app = express();
 
+// Stamp only complete requests, before authentication and queue admission.
+const executionPaths = ['/api/code', '/api/progress/sheet-attempt', '/api/submissions'];
+app.use(executionPaths, express.json({ limit: '1mb' }), (req, res, next) => {
+  if (req.method === 'POST' && !req.is('application/json')) {
+    return res.status(415).json({ success: false, message: 'Send execution requests as JSON.' });
+  }
+  req.executionReceived = new Date();
+  next();
+});
+app.use(executionPaths, (err, req, res, next) => {
+  return res.status(err.status === 413 ? 413 : 400).json({ success: false, message: 'Invalid execution body.' });
+});
+
 // Body parser
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
@@ -88,7 +101,8 @@ app.use(errorHandler);
 // Connect to database and then start server
 const startServer = async () => {
   try {
-    await connectDB();
+    const { conn } = await connectDB();
+    await require('./services/execution/queue').startQueue(conn.connection.db);
     
     const PORT = process.env.PORT || 5000;
     app.listen(PORT, () => {

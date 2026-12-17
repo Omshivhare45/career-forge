@@ -7,6 +7,26 @@
     {
       "input": "14",
       "expected": "2"
+    },
+    {
+      "input": "0",
+      "expected": "1"
+    },
+    {
+      "input": "10",
+      "expected": "2"
+    },
+    {
+      "input": "101",
+      "expected": "3"
+    },
+    {
+      "input": "4999",
+      "expected": "4"
+    },
+    {
+      "input": "5000",
+      "expected": "4"
     }
   ],
   "a2z-368": [
@@ -16,6 +36,26 @@
     },
     {
       "input": "25",
+      "expected": "1"
+    },
+    {
+      "input": "0",
+      "expected": "0"
+    },
+    {
+      "input": "10",
+      "expected": "1"
+    },
+    {
+      "input": "101",
+      "expected": "2"
+    },
+    {
+      "input": "4999",
+      "expected": "3"
+    },
+    {
+      "input": "5000",
       "expected": "1"
     }
   ],
@@ -27,6 +67,26 @@
     {
       "input": "123",
       "expected": "321"
+    },
+    {
+      "input": "0",
+      "expected": "0"
+    },
+    {
+      "input": "10",
+      "expected": "1"
+    },
+    {
+      "input": "101",
+      "expected": "101"
+    },
+    {
+      "input": "4999",
+      "expected": "9994"
+    },
+    {
+      "input": "5000",
+      "expected": "5"
     }
   ],
   "a2z-374": [
@@ -36,6 +96,26 @@
     },
     {
       "input": "123",
+      "expected": "false"
+    },
+    {
+      "input": "0",
+      "expected": "true"
+    },
+    {
+      "input": "10",
+      "expected": "false"
+    },
+    {
+      "input": "101",
+      "expected": "true"
+    },
+    {
+      "input": "4999",
+      "expected": "false"
+    },
+    {
+      "input": "5000",
       "expected": "false"
     }
   ],
@@ -47,6 +127,26 @@
     {
       "input": "99",
       "expected": "9"
+    },
+    {
+      "input": "0",
+      "expected": "0"
+    },
+    {
+      "input": "10",
+      "expected": "1"
+    },
+    {
+      "input": "101",
+      "expected": "1"
+    },
+    {
+      "input": "4999",
+      "expected": "9"
+    },
+    {
+      "input": "5000",
+      "expected": "5"
     }
   ],
   "a2z-371": [
@@ -57,6 +157,18 @@
     {
       "input": "0",
       "expected": "1"
+    },
+    {
+      "input": "1",
+      "expected": "1"
+    },
+    {
+      "input": "5",
+      "expected": "120"
+    },
+    {
+      "input": "10",
+      "expected": "3628800"
     }
   ],
   "a2z-366": [
@@ -66,6 +178,26 @@
     },
     {
       "input": "12",
+      "expected": "false"
+    },
+    {
+      "input": "1",
+      "expected": "true"
+    },
+    {
+      "input": "10",
+      "expected": "false"
+    },
+    {
+      "input": "370",
+      "expected": "true"
+    },
+    {
+      "input": "9474",
+      "expected": "true"
+    },
+    {
+      "input": "100",
       "expected": "false"
     }
   ],
@@ -77,6 +209,26 @@
     {
       "input": "4",
       "expected": "false"
+    },
+    {
+      "input": "1",
+      "expected": "false"
+    },
+    {
+      "input": "28",
+      "expected": "true"
+    },
+    {
+      "input": "12",
+      "expected": "false"
+    },
+    {
+      "input": "13",
+      "expected": "false"
+    },
+    {
+      "input": "496",
+      "expected": "true"
     }
   ],
   "a2z-365": [
@@ -86,6 +238,26 @@
     },
     {
       "input": "8",
+      "expected": "false"
+    },
+    {
+      "input": "2",
+      "expected": "true"
+    },
+    {
+      "input": "4",
+      "expected": "false"
+    },
+    {
+      "input": "49",
+      "expected": "false"
+    },
+    {
+      "input": "97",
+      "expected": "true"
+    },
+    {
+      "input": "100",
       "expected": "false"
     }
   ],
@@ -97,6 +269,22 @@
     {
       "input": "10",
       "expected": "4"
+    },
+    {
+      "input": "2",
+      "expected": "1"
+    },
+    {
+      "input": "3",
+      "expected": "2"
+    },
+    {
+      "input": "25",
+      "expected": "9"
+    },
+    {
+      "input": "1000",
+      "expected": "168"
     }
   ],
   "a2z-372": [
@@ -107,6 +295,26 @@
     {
       "input": "9\n8",
       "expected": "1"
+    },
+    {
+      "input": "1\n7",
+      "expected": "1"
+    },
+    {
+      "input": "8\n8",
+      "expected": "8"
+    },
+    {
+      "input": "18\n12",
+      "expected": "6"
+    },
+    {
+      "input": "17\n13",
+      "expected": "1"
+    },
+    {
+      "input": "12\n3",
+      "expected": "3"
     }
   ],
   "a2z-373": [
@@ -117,6 +325,26 @@
     {
       "input": "3\n5",
       "expected": "15"
+    },
+    {
+      "input": "1\n7",
+      "expected": "7"
+    },
+    {
+      "input": "8\n8",
+      "expected": "8"
+    },
+    {
+      "input": "18\n12",
+      "expected": "36"
+    },
+    {
+      "input": "17\n13",
+      "expected": "221"
+    },
+    {
+      "input": "12\n3",
+      "expected": "12"
     }
   ],
   "a2z-370": [
@@ -127,6 +355,22 @@
     {
       "input": "8",
       "expected": "[1,2,4,8]"
+    },
+    {
+      "input": "1",
+      "expected": "[1]"
+    },
+    {
+      "input": "13",
+      "expected": "[1,13]"
+    },
+    {
+      "input": "16",
+      "expected": "[1,2,4,8,16]"
+    },
+    {
+      "input": "12",
+      "expected": "[1,2,3,4,6,12]"
     }
   ],
   "a2z-343": [
@@ -137,6 +381,26 @@
     {
       "input": "6\n[1,2,1,1,5,1]",
       "expected": "11"
+    },
+    {
+      "input": "1\n[1]",
+      "expected": "1"
+    },
+    {
+      "input": "3\n[2,2,2]",
+      "expected": "6"
+    },
+    {
+      "input": "4\n[9,6,3,1]",
+      "expected": "19"
+    },
+    {
+      "input": "4\n[1,3,2,4]",
+      "expected": "10"
+    },
+    {
+      "input": "4\n[1,2,2,10000]",
+      "expected": "10005"
     }
   ],
   "a2z-341": [
@@ -147,6 +411,26 @@
     {
       "input": "6\n[1,2,1,1,5,1]",
       "expected": "5"
+    },
+    {
+      "input": "1\n[1]",
+      "expected": "1"
+    },
+    {
+      "input": "3\n[2,2,2]",
+      "expected": "0"
+    },
+    {
+      "input": "4\n[9,6,3,1]",
+      "expected": "3"
+    },
+    {
+      "input": "4\n[1,3,2,4]",
+      "expected": "2"
+    },
+    {
+      "input": "4\n[1,2,2,10000]",
+      "expected": "1"
     }
   ],
   "a2z-340": [
@@ -157,6 +441,26 @@
     {
       "input": "5\n[5,4,6,7,8]",
       "expected": "false"
+    },
+    {
+      "input": "1\n[1]",
+      "expected": "true"
+    },
+    {
+      "input": "3\n[2,2,2]",
+      "expected": "true"
+    },
+    {
+      "input": "4\n[9,6,3,1]",
+      "expected": "false"
+    },
+    {
+      "input": "4\n[1,3,2,4]",
+      "expected": "false"
+    },
+    {
+      "input": "4\n[1,2,2,10000]",
+      "expected": "true"
     }
   ],
   "a2z-342": [
@@ -167,6 +471,26 @@
     {
       "input": "6\n[1,2,1,1,5,1]",
       "expected": "[1,5,1,1,2,1]"
+    },
+    {
+      "input": "1\n[1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "3\n[2,2,2]",
+      "expected": "[2,2,2]"
+    },
+    {
+      "input": "4\n[9,6,3,1]",
+      "expected": "[1,3,6,9]"
+    },
+    {
+      "input": "4\n[1,3,2,4]",
+      "expected": "[4,2,3,1]"
+    },
+    {
+      "input": "4\n[1,2,2,10000]",
+      "expected": "[10000,2,2,1]"
     }
   ],
   "a2z-344": [
@@ -177,6 +501,26 @@
     {
       "input": "[4,4,5,5,6]",
       "expected": "4"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,2,2]",
+      "expected": "2"
+    },
+    {
+      "input": "[9,6,3,1]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,3,2,4]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2,2,10000]",
+      "expected": "2"
     }
   ],
   "a2z-345": [
@@ -187,6 +531,26 @@
     {
       "input": "[4,4,5,5,6,7]",
       "expected": "6"
+    },
+    {
+      "input": "[1]",
+      "expected": "-1"
+    },
+    {
+      "input": "[2,2,2]",
+      "expected": "-1"
+    },
+    {
+      "input": "[9,6,3,1]",
+      "expected": "-1"
+    },
+    {
+      "input": "[1,3,2,4]",
+      "expected": "-1"
+    },
+    {
+      "input": "[1,2,2,10000]",
+      "expected": "1"
     }
   ],
   "a2z-346": [
@@ -196,6 +560,26 @@
     },
     {
       "input": "[4,4,5,5,6]",
+      "expected": "3"
+    },
+    {
+      "input": "[1]",
+      "expected": "2"
+    },
+    {
+      "input": "[2,2,2]",
+      "expected": "6"
+    },
+    {
+      "input": "[9,6,3,1]",
+      "expected": "2"
+    },
+    {
+      "input": "[1,3,2,4]",
+      "expected": "2"
+    },
+    {
+      "input": "[1,2,2,10000]",
       "expected": "3"
     }
   ],
@@ -207,6 +591,30 @@
     {
       "input": "[\"b\",\"y\",\"e\"]",
       "expected": "[\"e\",\"y\",\"b\"]"
+    },
+    {
+      "input": "[\"a\"]",
+      "expected": "[\"a\"]"
+    },
+    {
+      "input": "[\"a\",\"a\"]",
+      "expected": "[\"a\",\"a\"]"
+    },
+    {
+      "input": "[\"a\",\"b\",\"b\",\"a\"]",
+      "expected": "[\"a\",\"b\",\"b\",\"a\"]"
+    },
+    {
+      "input": "[\"a\",\"b\",\"c\"]",
+      "expected": "[\"c\",\"b\",\"a\"]"
+    },
+    {
+      "input": "[\"a\",\"b\",\"c\",\"a\"]",
+      "expected": "[\"a\",\"c\",\"b\",\"a\"]"
+    },
+    {
+      "input": "[\"b\",\"a\",\"n\",\"a\",\"n\",\"a\"]",
+      "expected": "[\"a\",\"n\",\"a\",\"n\",\"a\",\"b\"]"
     }
   ],
   "a2z-396": [
@@ -216,6 +624,30 @@
     },
     {
       "input": "\"aabbaaa\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"a\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"aa\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"abba\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"abc\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"abca\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"banana\"",
       "expected": "false"
     }
   ],
@@ -227,6 +659,26 @@
     {
       "input": "\"0214638\"",
       "expected": "\"21463\""
+    },
+    {
+      "input": "\"2\"",
+      "expected": "\"\""
+    },
+    {
+      "input": "\"0007\"",
+      "expected": "\"7\""
+    },
+    {
+      "input": "\"1200\"",
+      "expected": "\"1\""
+    },
+    {
+      "input": "\"9\"",
+      "expected": "\"9\""
+    },
+    {
+      "input": "\"2468\"",
+      "expected": "\"\""
     }
   ],
   "a2z-395": [
@@ -237,6 +689,22 @@
     {
       "input": "[\"dog\",\"cat\",\"animal\",\"monkey\"]",
       "expected": "\"\""
+    },
+    {
+      "input": "[\"a\"]",
+      "expected": "\"a\""
+    },
+    {
+      "input": "[\"aa\",\"ab\"]",
+      "expected": "\"a\""
+    },
+    {
+      "input": "[\"dog\",\"cat\"]",
+      "expected": "\"\""
+    },
+    {
+      "input": "[\"a\",\"a\",\"abc\"]",
+      "expected": "\"a\""
     }
   ],
   "a2z-393": [
@@ -247,6 +715,22 @@
     {
       "input": "\"apple\"\n\"bbnbm\"",
       "expected": "false"
+    },
+    {
+      "input": "\"a\"\n\"z\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"aa\"\n\"ab\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"ab\"\n\"aa\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"abab\"\n\"xyxy\"",
+      "expected": "true"
     }
   ],
   "a2z-398": [
@@ -256,6 +740,22 @@
     },
     {
       "input": "\"abcde\"\n\"adeac\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"a\"\n\"a\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"ab\"\n\"ba\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"abab\"\n\"baba\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"abc\"\n\"acb\"",
       "expected": "false"
     }
   ],
@@ -267,6 +767,22 @@
     {
       "input": "\"dog\"\n\"cat\"",
       "expected": "false"
+    },
+    {
+      "input": "\"a\"\n\"b\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"a\"\n\"a\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"aab\"\n\"abb\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"aab\"\n\"aba\"",
+      "expected": "true"
     }
   ],
   "a2z-386": [
@@ -277,6 +793,18 @@
     {
       "input": "2",
       "expected": "3"
+    },
+    {
+      "input": "1",
+      "expected": "1"
+    },
+    {
+      "input": "10",
+      "expected": "55"
+    },
+    {
+      "input": "100",
+      "expected": "5050"
     }
   ],
   "a2z-380": [
@@ -287,6 +815,18 @@
     {
       "input": "5",
       "expected": "120"
+    },
+    {
+      "input": "1",
+      "expected": "1"
+    },
+    {
+      "input": "2",
+      "expected": "2"
+    },
+    {
+      "input": "10",
+      "expected": "3628800"
     }
   ],
   "a2z-384": [
@@ -297,6 +837,22 @@
     {
       "input": "[5,8,1]",
       "expected": "14"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,2,2]",
+      "expected": "6"
+    },
+    {
+      "input": "[9,6,3,1]",
+      "expected": "19"
+    },
+    {
+      "input": "[1,3,2,4]",
+      "expected": "10"
     }
   ],
   "a2z-383": [
@@ -307,6 +863,30 @@
     {
       "input": "[\"b\",\"y\",\"e\"]",
       "expected": "[\"e\",\"y\",\"b\"]"
+    },
+    {
+      "input": "[\"a\"]",
+      "expected": "[\"a\"]"
+    },
+    {
+      "input": "[\"a\",\"a\"]",
+      "expected": "[\"a\",\"a\"]"
+    },
+    {
+      "input": "[\"a\",\"b\",\"b\",\"a\"]",
+      "expected": "[\"a\",\"b\",\"b\",\"a\"]"
+    },
+    {
+      "input": "[\"a\",\"b\",\"c\"]",
+      "expected": "[\"c\",\"b\",\"a\"]"
+    },
+    {
+      "input": "[\"a\",\"b\",\"c\",\"a\"]",
+      "expected": "[\"a\",\"c\",\"b\",\"a\"]"
+    },
+    {
+      "input": "[\"b\",\"a\",\"n\",\"a\",\"n\",\"a\"]",
+      "expected": "[\"a\",\"n\",\"a\",\"n\",\"a\",\"b\"]"
     }
   ],
   "a2z-378": [
@@ -316,6 +896,30 @@
     },
     {
       "input": "\"aabbaA\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"a\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"aa\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"abba\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"abc\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"abca\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"banana\"",
       "expected": "false"
     }
   ],
@@ -327,6 +931,26 @@
     {
       "input": "15",
       "expected": "false"
+    },
+    {
+      "input": "2",
+      "expected": "true"
+    },
+    {
+      "input": "4",
+      "expected": "false"
+    },
+    {
+      "input": "49",
+      "expected": "false"
+    },
+    {
+      "input": "97",
+      "expected": "true"
+    },
+    {
+      "input": "100",
+      "expected": "false"
     }
   ],
   "a2z-382": [
@@ -337,6 +961,22 @@
     {
       "input": "[1,3,3,3,5]",
       "expected": "[5,3,3,3,1]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[2,2,2]",
+      "expected": "[2,2,2]"
+    },
+    {
+      "input": "[9,6,3,1]",
+      "expected": "[1,3,6,9]"
+    },
+    {
+      "input": "[1,3,2,4]",
+      "expected": "[4,2,3,1]"
     }
   ],
   "a2z-379": [
@@ -346,6 +986,22 @@
     },
     {
       "input": "[1,2,1,4,5]",
+      "expected": "false"
+    },
+    {
+      "input": "[1]",
+      "expected": "true"
+    },
+    {
+      "input": "[2,2,2]",
+      "expected": "true"
+    },
+    {
+      "input": "[9,6,3,1]",
+      "expected": "false"
+    },
+    {
+      "input": "[1,3,2,4]",
       "expected": "false"
     }
   ],
@@ -357,6 +1013,26 @@
     {
       "input": "101",
       "expected": "2"
+    },
+    {
+      "input": "0",
+      "expected": "0"
+    },
+    {
+      "input": "9",
+      "expected": "9"
+    },
+    {
+      "input": "99",
+      "expected": "9"
+    },
+    {
+      "input": "1000",
+      "expected": "1"
+    },
+    {
+      "input": "2147483647",
+      "expected": "1"
     }
   ],
   "a2z-381": [
@@ -367,6 +1043,26 @@
     {
       "input": "3",
       "expected": "2"
+    },
+    {
+      "input": "0",
+      "expected": "0"
+    },
+    {
+      "input": "1",
+      "expected": "1"
+    },
+    {
+      "input": "5",
+      "expected": "5"
+    },
+    {
+      "input": "10",
+      "expected": "55"
+    },
+    {
+      "input": "20",
+      "expected": "6765"
     }
   ],
   "a2z-947": [
@@ -377,6 +1073,30 @@
     {
       "input": "[5,4,4,1,1]",
       "expected": "[1,1,4,4,5]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[3,3,3]",
+      "expected": "[3,3,3]"
+    },
+    {
+      "input": "[-3,-2,0,4]",
+      "expected": "[-3,-2,0,4]"
+    },
+    {
+      "input": "[5,4,3,2,1]",
+      "expected": "[1,2,3,4,5]"
+    },
+    {
+      "input": "[10000,0,-10000,0,5,-5]",
+      "expected": "[-10000,-5,0,0,5,10000]"
     }
   ],
   "a2z-943": [
@@ -387,6 +1107,30 @@
     {
       "input": "[5,4,4,1,1]",
       "expected": "[1,1,4,4,5]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[3,3,3]",
+      "expected": "[3,3,3]"
+    },
+    {
+      "input": "[-3,-2,0,4]",
+      "expected": "[-3,-2,0,4]"
+    },
+    {
+      "input": "[5,4,3,2,1]",
+      "expected": "[1,2,3,4,5]"
+    },
+    {
+      "input": "[10000,0,-10000,0,5,-5]",
+      "expected": "[-10000,-5,0,0,5,10000]"
     }
   ],
   "a2z-944": [
@@ -397,6 +1141,30 @@
     {
       "input": "[5,4,4,1,1]",
       "expected": "[1,1,4,4,5]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[3,3,3]",
+      "expected": "[3,3,3]"
+    },
+    {
+      "input": "[-3,-2,0,4]",
+      "expected": "[-3,-2,0,4]"
+    },
+    {
+      "input": "[5,4,3,2,1]",
+      "expected": "[1,2,3,4,5]"
+    },
+    {
+      "input": "[10000,0,-10000,0,5,-5]",
+      "expected": "[-10000,-5,0,0,5,10000]"
     }
   ],
   "a2z-945": [
@@ -407,6 +1175,30 @@
     {
       "input": "[5,4,4,1,1]",
       "expected": "[1,1,4,4,5]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[3,3,3]",
+      "expected": "[3,3,3]"
+    },
+    {
+      "input": "[-3,-2,0,4]",
+      "expected": "[-3,-2,0,4]"
+    },
+    {
+      "input": "[5,4,3,2,1]",
+      "expected": "[1,2,3,4,5]"
+    },
+    {
+      "input": "[10000,0,-10000,0,5,-5]",
+      "expected": "[-10000,-5,0,0,5,10000]"
     }
   ],
   "a2z-946": [
@@ -417,6 +1209,30 @@
     {
       "input": "[5,4,4,1,1]",
       "expected": "[1,1,4,4,5]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[3,3,3]",
+      "expected": "[3,3,3]"
+    },
+    {
+      "input": "[-3,-2,0,4]",
+      "expected": "[-3,-2,0,4]"
+    },
+    {
+      "input": "[5,4,3,2,1]",
+      "expected": "[1,2,3,4,5]"
+    },
+    {
+      "input": "[10000,0,-10000,0,5,-5]",
+      "expected": "[-10000,-5,0,0,5,10000]"
     }
   ],
   "a2z-41": [
@@ -427,6 +1243,22 @@
     {
       "input": "[2,-4,4,0,10]\n6",
       "expected": "-1"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[2]\n1",
+      "expected": "-1"
+    },
+    {
+      "input": "[0,1,0]\n0",
+      "expected": "0"
+    },
+    {
+      "input": "[-5,1,7]\n7",
+      "expected": "2"
     }
   ],
   "a2z-38": [
@@ -437,6 +1269,22 @@
     {
       "input": "[3,3,0,99,-40]",
       "expected": "99"
+    },
+    {
+      "input": "[-9]",
+      "expected": "-9"
+    },
+    {
+      "input": "[-5,-1,-3]",
+      "expected": "-1"
+    },
+    {
+      "input": "[4,4]",
+      "expected": "4"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "3"
     }
   ],
   "a2z-43": [
@@ -447,6 +1295,22 @@
     {
       "input": "[10,10,10,10,10]",
       "expected": "-1"
+    },
+    {
+      "input": "[1]",
+      "expected": "-1"
+    },
+    {
+      "input": "[7,7]",
+      "expected": "-1"
+    },
+    {
+      "input": "[-8,-4,-4]",
+      "expected": "-8"
+    },
+    {
+      "input": "[5,1,4]",
+      "expected": "4"
     }
   ],
   "a2z-42": [
@@ -457,6 +1321,22 @@
     {
       "input": "[0,0,0,0,0,0,0,0]",
       "expected": "0"
+    },
+    {
+      "input": "[0]",
+      "expected": "0"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "3"
+    },
+    {
+      "input": "[0,1,0,1,1]",
+      "expected": "2"
     }
   ],
   "a2z-40": [
@@ -467,6 +1347,22 @@
     {
       "input": "[-1,0,3,6]",
       "expected": "[0,3,6,-1]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[3,3,3]",
+      "expected": "[3,3,3]"
+    },
+    {
+      "input": "[-2,0,4]",
+      "expected": "[0,4,-2]"
     }
   ],
   "a2z-46": [
@@ -477,6 +1373,22 @@
     {
       "input": "[0,0,0,1,3,-2]",
       "expected": "[1,3,-2,0,0,0]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[3,1]",
+      "expected": "[3,1]"
+    },
+    {
+      "input": "[0,0,0]",
+      "expected": "[0,0,0]"
+    },
+    {
+      "input": "[0,-1,0,2]",
+      "expected": "[-1,2,0,0]"
     }
   ],
   "a2z-47": [
@@ -487,6 +1399,22 @@
     {
       "input": "[-2,2,4,4,4,4,5,5]",
       "expected": "4"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,2,2]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "3"
+    },
+    {
+      "input": "[-1,-1,0,1,1]",
+      "expected": "3"
     }
   ],
   "a2z-44": [
@@ -497,6 +1425,22 @@
     {
       "input": "[0,1,2,4,5,6]",
       "expected": "3"
+    },
+    {
+      "input": "[0]",
+      "expected": "1"
+    },
+    {
+      "input": "[1]",
+      "expected": "0"
+    },
+    {
+      "input": "[3,1,0]",
+      "expected": "2"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "0"
     }
   ],
   "a2z-48": [
@@ -507,6 +1451,22 @@
     {
       "input": "[3,4,6,7,9,9]\n[1,5,7,8,8]",
       "expected": "[1,3,4,5,6,7,8,9]"
+    },
+    {
+      "input": "[1]\n[1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1,1]\n[2,2]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[-2,1]\n[0,1]",
+      "expected": "[-2,0,1]"
+    },
+    {
+      "input": "[3,4]\n[1,2]",
+      "expected": "[1,2,3,4]"
     }
   ],
   "a2z-45": [
@@ -517,6 +1477,26 @@
     {
       "input": "[1,2,2,3,3,3]\n[2,3,3,4,5,7]",
       "expected": "[2,3,3]"
+    },
+    {
+      "input": "[1]\n[1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1]\n[2]",
+      "expected": "[]"
+    },
+    {
+      "input": "[-2,1]\n[0,1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1,2,3]\n[1,2,3]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[1,1,1,2]\n[1,1,3]",
+      "expected": "[1,1]"
     }
   ],
   "a2z-22": [
@@ -526,6 +1506,22 @@
     },
     {
       "input": "[1,1,1,2,1,2]",
+      "expected": "1"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,2]",
+      "expected": "2"
+    },
+    {
+      "input": "[-1,2,-1]",
+      "expected": "-1"
+    },
+    {
+      "input": "[0,0,1,1,1]",
       "expected": "1"
     }
   ],
@@ -537,6 +1533,22 @@
     {
       "input": "[-3,4,5,1,-4,-5]",
       "expected": "[5,1,-4,-5]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[2,2]",
+      "expected": "[2]"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "[3]"
+    },
+    {
+      "input": "[-1,-2,-3]",
+      "expected": "[-1,-2,-3]"
     }
   ],
   "a2z-34": [
@@ -547,6 +1559,22 @@
     {
       "input": "[1,-1,-3,-4,2,3]",
       "expected": "[1,-1,2,-3,3,-4]"
+    },
+    {
+      "input": "[-1,1]",
+      "expected": "[1,-1]"
+    },
+    {
+      "input": "[2,-3]",
+      "expected": "[2,-3]"
+    },
+    {
+      "input": "[-3,-4,2,1]",
+      "expected": "[2,-3,1,-4]"
+    },
+    {
+      "input": "[1,-1,-2,2]",
+      "expected": "[1,-1,2,-2]"
     }
   ],
   "a2z-33": [
@@ -557,6 +1585,22 @@
     {
       "input": "[[1,2,3,4],[5,6,7,8]]",
       "expected": "[1,2,3,4,8,7,6,5]"
+    },
+    {
+      "input": "[[1]]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[[1,2,3]]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[[1],[2],[3]]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[[1,2,3],[4,5,6]]",
+      "expected": "[1,2,3,6,5,4]"
     }
   ],
   "a2z-813": [
@@ -567,6 +1611,22 @@
     {
       "input": "5\n3",
       "expected": "6"
+    },
+    {
+      "input": "1\n1",
+      "expected": "1"
+    },
+    {
+      "input": "5\n5",
+      "expected": "1"
+    },
+    {
+      "input": "6\n3",
+      "expected": "10"
+    },
+    {
+      "input": "30\n15",
+      "expected": "77558760"
     }
   ],
   "a2z-812": [
@@ -577,6 +1637,22 @@
     {
       "input": "5",
       "expected": "[1,4,6,4,1]"
+    },
+    {
+      "input": "1",
+      "expected": "[1]"
+    },
+    {
+      "input": "2",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "3",
+      "expected": "[1,2,1]"
+    },
+    {
+      "input": "6",
+      "expected": "[1,5,10,10,5,1]"
     }
   ],
   "a2z-32": [
@@ -587,6 +1663,18 @@
     {
       "input": "5",
       "expected": "[[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]]"
+    },
+    {
+      "input": "1",
+      "expected": "[[1]]"
+    },
+    {
+      "input": "2",
+      "expected": "[[1],[1,1]]"
+    },
+    {
+      "input": "3",
+      "expected": "[[1],[1,1],[1,2,1]]"
     }
   ],
   "a2z-911": [
@@ -597,6 +1685,22 @@
     {
       "input": "[[0,1,2,0],[3,4,5,2],[1,3,1,5]]",
       "expected": "[[0,0,0,0],[0,4,5,0],[0,3,1,0]]"
+    },
+    {
+      "input": "[[0]]",
+      "expected": "[[0]]"
+    },
+    {
+      "input": "[[1,2]]",
+      "expected": "[[1,2]]"
+    },
+    {
+      "input": "[[1],[0]]",
+      "expected": "[[0],[0]]"
+    },
+    {
+      "input": "[[0,1,2],[4,5,0]]",
+      "expected": "[[0,0,0],[0,0,0]]"
     }
   ],
   "a2z-37": [
@@ -607,6 +1711,22 @@
     {
       "input": "[1,3,5,-7,6,-3]\n0",
       "expected": "[1,5]"
+    },
+    {
+      "input": "[3,3]\n6",
+      "expected": "[0,1]"
+    },
+    {
+      "input": "[-1,2,3]\n2",
+      "expected": "[0,2]"
+    },
+    {
+      "input": "[0,4,0]\n0",
+      "expected": "[0,2]"
+    },
+    {
+      "input": "[1,3,5,7]\n12",
+      "expected": "[2,3]"
     }
   ],
   "a2z-27": [
@@ -617,6 +1737,22 @@
     {
       "input": "[2,-1,-1,3,-1]",
       "expected": "[[-1,-1,2]]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[]"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "[]"
+    },
+    {
+      "input": "[0,0,0,0]",
+      "expected": "[[0,0,0]]"
+    },
+    {
+      "input": "[-2,1,1]",
+      "expected": "[[-2,1,1]]"
     }
   ],
   "a2z-28": [
@@ -627,6 +1763,22 @@
     {
       "input": "[7,-7,1,2,14,3]\n9",
       "expected": "[]"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "[]"
+    },
+    {
+      "input": "[1,2,3,4]\n11",
+      "expected": "[]"
+    },
+    {
+      "input": "[2,2,2,2,2]\n8",
+      "expected": "[[2,2,2,2]]"
+    },
+    {
+      "input": "[-2,-1,1,2]\n0",
+      "expected": "[[-2,-1,1,2]]"
     }
   ],
   "a2z-36": [
@@ -637,6 +1789,22 @@
     {
       "input": "[0,0,1,1,1]",
       "expected": "[0,0,1,1,1]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[1,1]",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[2,1,0]",
+      "expected": "[0,1,2]"
+    },
+    {
+      "input": "[2,0,2,0]",
+      "expected": "[0,0,2,2]"
     }
   ],
   "a2z-29": [
@@ -647,6 +1815,22 @@
     {
       "input": "[-2,-3,-7,-2,-10,-4]",
       "expected": "-2"
+    },
+    {
+      "input": "[-5]",
+      "expected": "-5"
+    },
+    {
+      "input": "[-5,-1,-7]",
+      "expected": "-1"
+    },
+    {
+      "input": "[0,0]",
+      "expected": "0"
+    },
+    {
+      "input": "[-1,4,-2,5,-10]",
+      "expected": "7"
     }
   ],
   "a2z-31": [
@@ -657,6 +1841,18 @@
     {
       "input": "[3,2,1]",
       "expected": "[1,2,3]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1,1,5]",
+      "expected": "[1,5,1]"
+    },
+    {
+      "input": "[1,3,2]",
+      "expected": "[2,1,3]"
     }
   ],
   "a2z-23": [
@@ -667,6 +1863,22 @@
     {
       "input": "[1,2,1,1,3,2,2]",
       "expected": "[1,2]"
+    },
+    {
+      "input": "[1,1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "[]"
+    },
+    {
+      "input": "[1,1,2,2]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[3,1,3,2]",
+      "expected": "[3]"
     }
   ],
   "a2z-21": [
@@ -677,6 +1889,22 @@
     {
       "input": "[1,2,3,6,7,5,7]",
       "expected": "[7,4]"
+    },
+    {
+      "input": "[1,1]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[2,2]",
+      "expected": "[2,1]"
+    },
+    {
+      "input": "[4,2,3,4]",
+      "expected": "[4,1]"
+    },
+    {
+      "input": "[2,3,3,1]",
+      "expected": "[3,4]"
     }
   ],
   "a2z-20": [
@@ -687,6 +1915,22 @@
     {
       "input": "[-10,-5,6,11,15,17]",
       "expected": "0"
+    },
+    {
+      "input": "[1]",
+      "expected": "0"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "0"
+    },
+    {
+      "input": "[4,3,2,1]",
+      "expected": "6"
+    },
+    {
+      "input": "[2,2,1]",
+      "expected": "2"
     }
   ],
   "a2z-26": [
@@ -697,6 +1941,34 @@
     {
       "input": "[5,4,4,3,3]",
       "expected": "0"
+    },
+    {
+      "input": "[1]",
+      "expected": "0"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "0"
+    },
+    {
+      "input": "[3,1]",
+      "expected": "1"
+    },
+    {
+      "input": "[-5,-5]",
+      "expected": "1"
+    },
+    {
+      "input": "[8,3,1]",
+      "expected": "3"
+    },
+    {
+      "input": "[2147483647,1073741824]",
+      "expected": "0"
+    },
+    {
+      "input": "[-2147483648,-2147483648]",
+      "expected": "1"
     }
   ],
   "a2z-24": [
@@ -706,6 +1978,22 @@
     },
     {
       "input": "[-5,0,-2]",
+      "expected": "0"
+    },
+    {
+      "input": "[-2]",
+      "expected": "-2"
+    },
+    {
+      "input": "[-2,0,-1]",
+      "expected": "0"
+    },
+    {
+      "input": "[-2,3,-4]",
+      "expected": "24"
+    },
+    {
+      "input": "[0,0]",
       "expected": "0"
     }
   ],
@@ -717,6 +2005,22 @@
     {
       "input": "[0,2,7,8,0,0,0]\n[-7,-3,-1]",
       "expected": "[-7,-3,-1,0,2,7,8]"
+    },
+    {
+      "input": "[0]\n[1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1]\n[]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1,2,0,0]\n[2,3]",
+      "expected": "[1,2,2,3]"
+    },
+    {
+      "input": "[5,6,0,0]\n[1,2]",
+      "expected": "[1,2,5,6]"
     }
   ],
   "a2z-563": [
@@ -727,6 +2031,22 @@
     {
       "input": "[0,3,7,2,5,8,4,6,0,1]",
       "expected": "9"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[3,3,3]",
+      "expected": "1"
+    },
+    {
+      "input": "[0,-1,1,1]",
+      "expected": "3"
+    },
+    {
+      "input": "[1,3,5]",
+      "expected": "1"
     }
   ],
   "a2z-564": [
@@ -737,6 +2057,22 @@
     {
       "input": "[-3,2,1]\n6",
       "expected": "0"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2]\n7",
+      "expected": "0"
+    },
+    {
+      "input": "[0,0,0]\n0",
+      "expected": "3"
+    },
+    {
+      "input": "[1,-1,2,-2]\n0",
+      "expected": "4"
     }
   ],
   "a2z-605": [
@@ -747,6 +2083,22 @@
     {
       "input": "[2,10,4]",
       "expected": "0"
+    },
+    {
+      "input": "[0]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2]",
+      "expected": "0"
+    },
+    {
+      "input": "[0,0,0]",
+      "expected": "3"
+    },
+    {
+      "input": "[2,1,-1,4]",
+      "expected": "2"
     }
   ],
   "a2z-561": [
@@ -757,6 +2109,22 @@
     {
       "input": "[1,2,3]\n3",
       "expected": "2"
+    },
+    {
+      "input": "[1]\n2",
+      "expected": "0"
+    },
+    {
+      "input": "[0,0,0]\n0",
+      "expected": "6"
+    },
+    {
+      "input": "[1,-1,1]\n1",
+      "expected": "3"
+    },
+    {
+      "input": "[-2,-1]\n-3",
+      "expected": "1"
     }
   ],
   "a2z-562": [
@@ -766,6 +2134,22 @@
     },
     {
       "input": "[5,6,7,8,9]\n5",
+      "expected": "2"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "[1,1]\n2",
+      "expected": "0"
+    },
+    {
+      "input": "[1,1,1]\n1",
+      "expected": "4"
+    },
+    {
+      "input": "[1,2,3]\n3",
       "expected": "2"
     }
   ],
@@ -777,6 +2161,38 @@
     {
       "input": "[-1,0,3,5,9,12]\n2",
       "expected": "-1"
+    },
+    {
+      "input": "[1]\n0",
+      "expected": "-1"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[1]\n2",
+      "expected": "-1"
+    },
+    {
+      "input": "[1,3,5]\n0",
+      "expected": "-1"
+    },
+    {
+      "input": "[1,3,5]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[1,3,5]\n5",
+      "expected": "2"
+    },
+    {
+      "input": "[1,3,5]\n6",
+      "expected": "-1"
+    },
+    {
+      "input": "[1,3,5]\n2",
+      "expected": "-1"
     }
   ],
   "a2z-80": [
@@ -787,6 +2203,38 @@
     {
       "input": "[3,5,8,15,19]\n9",
       "expected": "3"
+    },
+    {
+      "input": "[1]\n0",
+      "expected": "0"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[1]\n2",
+      "expected": "1"
+    },
+    {
+      "input": "[1,3,5]\n0",
+      "expected": "0"
+    },
+    {
+      "input": "[1,3,5]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[1,3,5]\n5",
+      "expected": "2"
+    },
+    {
+      "input": "[1,3,5]\n6",
+      "expected": "3"
+    },
+    {
+      "input": "[1,3,5]\n2",
+      "expected": "1"
     }
   ],
   "a2z-82": [
@@ -797,6 +2245,38 @@
     {
       "input": "5\n[3,5,8,15,19]\n9",
       "expected": "3"
+    },
+    {
+      "input": "1\n[1]\n0",
+      "expected": "0"
+    },
+    {
+      "input": "1\n[1]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "1\n[1]\n2",
+      "expected": "1"
+    },
+    {
+      "input": "3\n[1,3,5]\n0",
+      "expected": "0"
+    },
+    {
+      "input": "3\n[1,3,5]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "3\n[1,3,5]\n5",
+      "expected": "3"
+    },
+    {
+      "input": "3\n[1,3,5]\n6",
+      "expected": "3"
+    },
+    {
+      "input": "3\n[1,3,5]\n2",
+      "expected": "1"
     }
   ],
   "a2z-89": [
@@ -806,6 +2286,38 @@
     },
     {
       "input": "[1,3,5,6]\n2",
+      "expected": "1"
+    },
+    {
+      "input": "[1]\n0",
+      "expected": "0"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[1]\n2",
+      "expected": "1"
+    },
+    {
+      "input": "[1,3,5]\n0",
+      "expected": "0"
+    },
+    {
+      "input": "[1,3,5]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[1,3,5]\n5",
+      "expected": "2"
+    },
+    {
+      "input": "[1,3,5]\n6",
+      "expected": "3"
+    },
+    {
+      "input": "[1,3,5]\n2",
       "expected": "1"
     }
   ],
@@ -817,6 +2329,42 @@
     {
       "input": "[1,2,3]\n4",
       "expected": "[-1,-1]"
+    },
+    {
+      "input": "[1]\n0",
+      "expected": "[-1,-1]"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "[0,0]"
+    },
+    {
+      "input": "[1]\n2",
+      "expected": "[-1,-1]"
+    },
+    {
+      "input": "[1,3,5]\n0",
+      "expected": "[-1,-1]"
+    },
+    {
+      "input": "[1,3,5]\n1",
+      "expected": "[0,0]"
+    },
+    {
+      "input": "[1,3,5]\n5",
+      "expected": "[2,2]"
+    },
+    {
+      "input": "[1,3,5]\n6",
+      "expected": "[-1,-1]"
+    },
+    {
+      "input": "[1,3,5]\n2",
+      "expected": "[-1,-1]"
+    },
+    {
+      "input": "[1,1,1]\n1",
+      "expected": "[0,2]"
     }
   ],
   "a2z-87": [
@@ -826,6 +2374,38 @@
     },
     {
       "input": "[4,5,6,7,0,1,2]\n3",
+      "expected": "-1"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[1]\n4",
+      "expected": "-1"
+    },
+    {
+      "input": "[1,2,3]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[1,2,3]\n4",
+      "expected": "-1"
+    },
+    {
+      "input": "[3,1,2]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "[3,1,2]\n4",
+      "expected": "-1"
+    },
+    {
+      "input": "[2,3,1]\n1",
+      "expected": "2"
+    },
+    {
+      "input": "[2,3,1]\n4",
       "expected": "-1"
     }
   ],
@@ -837,6 +2417,46 @@
     {
       "input": "[7,8,1,2,3,3,3,4,5,6]\n10",
       "expected": "false"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "true"
+    },
+    {
+      "input": "[1]\n4",
+      "expected": "false"
+    },
+    {
+      "input": "[1,2,3]\n1",
+      "expected": "true"
+    },
+    {
+      "input": "[1,2,3]\n4",
+      "expected": "false"
+    },
+    {
+      "input": "[3,1,2]\n1",
+      "expected": "true"
+    },
+    {
+      "input": "[3,1,2]\n4",
+      "expected": "false"
+    },
+    {
+      "input": "[2,3,1]\n1",
+      "expected": "true"
+    },
+    {
+      "input": "[2,3,1]\n4",
+      "expected": "false"
+    },
+    {
+      "input": "[2,2,2]\n1",
+      "expected": "false"
+    },
+    {
+      "input": "[1,1,2,1]\n2",
+      "expected": "true"
     }
   ],
   "a2z-83": [
@@ -846,6 +2466,26 @@
     },
     {
       "input": "[3,4,5,1,2]",
+      "expected": "1"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "1"
+    },
+    {
+      "input": "[3,1,2]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,3,1]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,1]",
       "expected": "1"
     }
   ],
@@ -857,6 +2497,26 @@
     {
       "input": "[3,4,5,1,2]",
       "expected": "3"
+    },
+    {
+      "input": "[1]",
+      "expected": "0"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "0"
+    },
+    {
+      "input": "[3,1,2]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,3,1]",
+      "expected": "2"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "1"
     }
   ],
   "a2z-90": [
@@ -867,6 +2527,22 @@
     {
       "input": "[1,1,3,5,5]",
       "expected": "3"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2,2]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,1,2]",
+      "expected": "2"
+    },
+    {
+      "input": "[-2,-2,0,3,3]",
+      "expected": "0"
     }
   ],
   "a2z-92": [
@@ -877,6 +2553,26 @@
     {
       "input": "28",
       "expected": "5"
+    },
+    {
+      "input": "0",
+      "expected": "0"
+    },
+    {
+      "input": "1",
+      "expected": "1"
+    },
+    {
+      "input": "2",
+      "expected": "1"
+    },
+    {
+      "input": "15",
+      "expected": "3"
+    },
+    {
+      "input": "2147483647",
+      "expected": "46340"
     }
   ],
   "a2z-91": [
@@ -887,6 +2583,22 @@
     {
       "input": "4\n69",
       "expected": "-1"
+    },
+    {
+      "input": "1\n7",
+      "expected": "7"
+    },
+    {
+      "input": "5\n1",
+      "expected": "1"
+    },
+    {
+      "input": "2\n15",
+      "expected": "-1"
+    },
+    {
+      "input": "10\n1024",
+      "expected": "2"
     }
   ],
   "a2z-93": [
@@ -897,6 +2609,22 @@
     {
       "input": "[8,4,2,3]\n10",
       "expected": "2"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "[3,7]\n2",
+      "expected": "7"
+    },
+    {
+      "input": "[3,7]\n10",
+      "expected": "1"
+    },
+    {
+      "input": "[5,5,5]\n6",
+      "expected": "3"
     }
   ],
   "a2z-94": [
@@ -907,6 +2635,26 @@
     {
       "input": "5\n[25,12,8,14,19]\n5",
       "expected": "25"
+    },
+    {
+      "input": "1\n[5]\n5",
+      "expected": "1"
+    },
+    {
+      "input": "2\n[3,7]\n2",
+      "expected": "7"
+    },
+    {
+      "input": "3\n[5,5,5]\n6",
+      "expected": "3"
+    },
+    {
+      "input": "2\n[1,9]\n4",
+      "expected": "3"
+    },
+    {
+      "input": "1\n[1000000000]\n1",
+      "expected": "1000000000"
     }
   ],
   "a2z-95": [
@@ -916,6 +2664,26 @@
     },
     {
       "input": "5\n[1,10,3,10,2]\n3\n2",
+      "expected": "-1"
+    },
+    {
+      "input": "1\n[5]\n1\n1",
+      "expected": "5"
+    },
+    {
+      "input": "3\n[1,2,3]\n2\n2",
+      "expected": "-1"
+    },
+    {
+      "input": "4\n[1,5,1,5]\n1\n2",
+      "expected": "5"
+    },
+    {
+      "input": "4\n[2,2,2,2]\n2\n2",
+      "expected": "2"
+    },
+    {
+      "input": "3\n[1,2,3]\n1000000\n3",
       "expected": "-1"
     }
   ],
@@ -927,6 +2695,22 @@
     {
       "input": "[3,2,2,4,1,4]\n3",
       "expected": "6"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2,3]\n1",
+      "expected": "6"
+    },
+    {
+      "input": "[1,2,3]\n3",
+      "expected": "3"
+    },
+    {
+      "input": "[5,1,1,5]\n2",
+      "expected": "6"
     }
   ],
   "a2z-600": [
@@ -937,6 +2721,22 @@
     {
       "input": "[1,4,6,8,9]\n3",
       "expected": "5"
+    },
+    {
+      "input": "[2]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "2"
+    },
+    {
+      "input": "[1,2,3]\n3",
+      "expected": "6"
+    },
+    {
+      "input": "[2,4,6]\n2",
+      "expected": "3"
     }
   ],
   "a2z-805": [
@@ -947,6 +2747,22 @@
     {
       "input": "10\n1\n[1,8,11,3]",
       "expected": "11"
+    },
+    {
+      "input": "1\n2\n[3,4]",
+      "expected": "14"
+    },
+    {
+      "input": "3\n1\n[4,9]",
+      "expected": "9"
+    },
+    {
+      "input": "2\n2\n[2,2,2]",
+      "expected": "8"
+    },
+    {
+      "input": "1\n1\n[1]",
+      "expected": "1"
     }
   ],
   "a2z-73": [
@@ -957,6 +2773,26 @@
     {
       "input": "5\n2\n[4,2,1,3,6]",
       "expected": "5"
+    },
+    {
+      "input": "2\n2\n[1,10]",
+      "expected": "9"
+    },
+    {
+      "input": "4\n4\n[1,2,5,8]",
+      "expected": "1"
+    },
+    {
+      "input": "4\n2\n[3,8,1,4]",
+      "expected": "7"
+    },
+    {
+      "input": "5\n3\n[1,2,4,8,9]",
+      "expected": "3"
+    },
+    {
+      "input": "4\n3\n[1,1,1,1]",
+      "expected": "0"
     }
   ],
   "a2z-74": [
@@ -967,6 +2803,22 @@
     {
       "input": "[25,46,28,49,24]\n4",
       "expected": "71"
+    },
+    {
+      "input": "[5]\n1",
+      "expected": "5"
+    },
+    {
+      "input": "[1,2]\n3",
+      "expected": "-1"
+    },
+    {
+      "input": "[1,2,3]\n1",
+      "expected": "6"
+    },
+    {
+      "input": "[1,2,3]\n3",
+      "expected": "3"
     }
   ],
   "a2z-75": [
@@ -976,6 +2828,22 @@
     },
     {
       "input": "[1,2,1,3,5,6,4]",
+      "expected": "1"
+    },
+    {
+      "input": "[1]",
+      "expected": "0"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "2"
+    },
+    {
+      "input": "[3,2,1]",
+      "expected": "0"
+    },
+    {
+      "input": "[0,4,0]",
       "expected": "1"
     }
   ],
@@ -987,6 +2855,30 @@
     {
       "input": "[2,4,6]\n[1,3]",
       "expected": "3"
+    },
+    {
+      "input": "[1]\n[2]",
+      "expected": "1.5"
+    },
+    {
+      "input": "[1,3]\n[2]",
+      "expected": "2"
+    },
+    {
+      "input": "[1,1]\n[1,1]",
+      "expected": "1"
+    },
+    {
+      "input": "[-4,-2]\n[0,2]",
+      "expected": "-1"
+    },
+    {
+      "input": "[]\n[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,3]\n[]",
+      "expected": "2"
     }
   ],
   "a2z-76": [
@@ -997,6 +2889,22 @@
     {
       "input": "[100,112,256,349,770]\n[72,86,113,119,265,445,892]\n7",
       "expected": "256"
+    },
+    {
+      "input": "[1]\n[2]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "[2]\n[1]\n2",
+      "expected": "2"
+    },
+    {
+      "input": "[1,1]\n[1,2]\n3",
+      "expected": "1"
+    },
+    {
+      "input": "[1,3]\n[2,4]\n4",
+      "expected": "4"
     }
   ],
   "a2z-78": [
@@ -1007,6 +2915,22 @@
     {
       "input": "10\n[1,2,3,4,5,6,7,8,9,10]\n1",
       "expected": "1"
+    },
+    {
+      "input": "10\n[1,2,3,4,5,6,7,8,9,10]\n0",
+      "expected": "1"
+    },
+    {
+      "input": "10\n[4,8,12,16,20,24,28,32,36,40]\n9",
+      "expected": "2"
+    },
+    {
+      "input": "10\n[0,1,2,3,4,5,6,7,8,20]\n2",
+      "expected": "4"
+    },
+    {
+      "input": "10\n[0,1,2,3,4,5,6,7,8,11]\n1",
+      "expected": "1.5"
     }
   ],
   "a2z-79": [
@@ -1017,6 +2941,22 @@
     {
       "input": "[3,5,1]\n3",
       "expected": "5"
+    },
+    {
+      "input": "[5]\n1",
+      "expected": "5"
+    },
+    {
+      "input": "[1,2,3]\n1",
+      "expected": "6"
+    },
+    {
+      "input": "[1,2,3]\n3",
+      "expected": "3"
+    },
+    {
+      "input": "[1,1,1,1]\n2",
+      "expected": "2"
     }
   ],
   "a2z-66": [
@@ -1027,6 +2967,22 @@
     {
       "input": "[[0,0],[0,0]]",
       "expected": "-1"
+    },
+    {
+      "input": "[[1]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[0,1],[1,1]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[1,1],[1,1]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[0],[1],[1]]",
+      "expected": "1"
     }
   ],
   "a2z-69": [
@@ -1037,6 +2993,22 @@
     {
       "input": "[[1,2,4],[6,7,8],[9,10,34]]\n78",
       "expected": "false"
+    },
+    {
+      "input": "[[1]]\n1",
+      "expected": "true"
+    },
+    {
+      "input": "[[1]]\n2",
+      "expected": "false"
+    },
+    {
+      "input": "[[1,3],[5,7]]\n4",
+      "expected": "false"
+    },
+    {
+      "input": "[[1],[3],[7]]\n7",
+      "expected": "true"
     }
   ],
   "a2z-68": [
@@ -1047,6 +3019,22 @@
     {
       "input": "[[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]]\n20",
       "expected": "false"
+    },
+    {
+      "input": "[[1]]\n1",
+      "expected": "true"
+    },
+    {
+      "input": "[[1]]\n2",
+      "expected": "false"
+    },
+    {
+      "input": "[[1,4],[2,5]]\n3",
+      "expected": "false"
+    },
+    {
+      "input": "[[1,4],[2,5]]\n2",
+      "expected": "true"
     }
   ],
   "a2z-65": [
@@ -1056,6 +3044,22 @@
     },
     {
       "input": "[[10,7],[11,17]]",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[[1]]",
+      "expected": "[0,0]"
+    },
+    {
+      "input": "[[1,2,3]]",
+      "expected": "[0,2]"
+    },
+    {
+      "input": "[[4],[3],[2]]",
+      "expected": "[0,0]"
+    },
+    {
+      "input": "[[1,3],[2,4]]",
       "expected": "[1,1]"
     }
   ],
@@ -1067,6 +3071,22 @@
     {
       "input": "[[1,3,8],[2,3,4],[1,2,5]]",
       "expected": "3"
+    },
+    {
+      "input": "[[1]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[1,3,5]]",
+      "expected": "3"
+    },
+    {
+      "input": "[[3],[1],[2]]",
+      "expected": "2"
+    },
+    {
+      "input": "[[1,1,2],[1,2,2],[2,2,3]]",
+      "expected": "2"
     }
   ],
   "a2z-877": [
@@ -1077,6 +3097,30 @@
     {
       "input": "2\n-2",
       "expected": "0.25"
+    },
+    {
+      "input": "2\n0",
+      "expected": "1"
+    },
+    {
+      "input": "-2\n3",
+      "expected": "-8"
+    },
+    {
+      "input": "-2\n-2",
+      "expected": "0.25"
+    },
+    {
+      "input": "0\n3",
+      "expected": "0"
+    },
+    {
+      "input": "0.5\n3",
+      "expected": "0.125"
+    },
+    {
+      "input": "1\n-2147483648",
+      "expected": "1"
     }
   ],
   "a2z-876": [
@@ -1087,6 +3131,18 @@
     {
       "input": "2",
       "expected": "[\"(())\",\"()()\"]"
+    },
+    {
+      "input": "1",
+      "expected": "[\"()\"]"
+    },
+    {
+      "input": "4",
+      "expected": "[\"(((())))\",\"((()()))\",\"((())())\",\"((()))()\",\"(()(()))\",\"(()()())\",\"(()())()\",\"(())(())\",\"(())()()\",\"()((()))\",\"()(()())\",\"()(())()\",\"()()(())\",\"()()()()\"]"
+    },
+    {
+      "input": "5",
+      "expected": "[\"((((()))))\",\"(((()())))\",\"(((())()))\",\"(((()))())\",\"(((())))()\",\"((()(())))\",\"((()()()))\",\"((()())())\",\"((()()))()\",\"((())(()))\",\"((())()())\",\"((())())()\",\"((()))(())\",\"((()))()()\",\"(()((())))\",\"(()(()()))\",\"(()(())())\",\"(()(()))()\",\"(()()(()))\",\"(()()()())\",\"(()()())()\",\"(()())(())\",\"(()())()()\",\"(())((()))\",\"(())(()())\",\"(())(())()\",\"(())()(())\",\"(())()()()\",\"()(((())))\",\"()((()()))\",\"()((())())\",\"()((()))()\",\"()(()(()))\",\"()(()()())\",\"()(()())()\",\"()(())(())\",\"()(())()()\",\"()()((()))\",\"()()(()())\",\"()()(())()\",\"()()()(())\",\"()()()()()\"]"
     }
   ],
   "a2z-878": [
@@ -1097,6 +3153,18 @@
     {
       "input": "[1,2]",
       "expected": "[[],[1],[2],[1,2]]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[[],[1]]"
+    },
+    {
+      "input": "[2,4]",
+      "expected": "[[],[2],[4],[2,4]]"
+    },
+    {
+      "input": "[1,2,3,4]",
+      "expected": "[[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3],[4],[1,4],[2,4],[1,2,4],[3,4],[1,3,4],[2,3,4],[1,2,3,4]]"
     }
   ],
   "a2z-880": [
@@ -1107,6 +3175,22 @@
     {
       "input": "[4,2,10,5,1,3]\n5",
       "expected": "3"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "[2]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[1,1,1]\n2",
+      "expected": "3"
+    },
+    {
+      "input": "[1,2,3]\n3",
+      "expected": "2"
     }
   ],
   "a2z-864": [
@@ -1117,6 +3201,18 @@
     {
       "input": "[2]\n1",
       "expected": "[]"
+    },
+    {
+      "input": "[2]\n6",
+      "expected": "[[2,2,2]]"
+    },
+    {
+      "input": "[3,4]\n4",
+      "expected": "[[4]]"
+    },
+    {
+      "input": "[2,3]\n6",
+      "expected": "[[2,2,2],[3,3]]"
     }
   ],
   "a2z-865": [
@@ -1127,6 +3223,22 @@
     {
       "input": "[2,5,2,1,2]\n5",
       "expected": "[[1,2,2],[5]]"
+    },
+    {
+      "input": "[2]\n1",
+      "expected": "[]"
+    },
+    {
+      "input": "[2]\n6",
+      "expected": "[]"
+    },
+    {
+      "input": "[2,2,2]\n4",
+      "expected": "[[2,2]]"
+    },
+    {
+      "input": "[1,2,3]\n3",
+      "expected": "[[1,2],[3]]"
     }
   ],
   "a2z-867": [
@@ -1137,6 +3249,22 @@
     {
       "input": "[5,2,1]",
       "expected": "[0,1,2,3,5,6,7,8]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[0,1]"
+    },
+    {
+      "input": "[2,2]",
+      "expected": "[0,2,2,4]"
+    },
+    {
+      "input": "[0,1]",
+      "expected": "[0,0,1,1]"
+    },
+    {
+      "input": "[3,1]",
+      "expected": "[0,1,3,4]"
     }
   ],
   "a2z-868": [
@@ -1147,6 +3275,18 @@
     {
       "input": "[1,2]",
       "expected": "[[],[1],[2],[1,2]]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[[],[1]]"
+    },
+    {
+      "input": "[2,2]",
+      "expected": "[[],[2],[2,2]]"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "[[],[1],[1,1],[1,1,1]]"
     }
   ],
   "a2z-866": [
@@ -1157,6 +3297,22 @@
     {
       "input": "3\n9",
       "expected": "[[1,2,6],[1,3,5],[2,3,4]]"
+    },
+    {
+      "input": "2\n3",
+      "expected": "[[1,2]]"
+    },
+    {
+      "input": "2\n2",
+      "expected": "[]"
+    },
+    {
+      "input": "9\n45",
+      "expected": "[[1,2,3,4,5,6,7,8,9]]"
+    },
+    {
+      "input": "2\n5",
+      "expected": "[[1,4],[2,3]]"
     }
   ],
   "a2z-875": [
@@ -1167,6 +3323,18 @@
     {
       "input": "\"3\"",
       "expected": "[\"d\",\"e\",\"f\"]"
+    },
+    {
+      "input": "\"2\"",
+      "expected": "[\"a\",\"b\",\"c\"]"
+    },
+    {
+      "input": "\"9\"",
+      "expected": "[\"w\",\"x\",\"y\",\"z\"]"
+    },
+    {
+      "input": "\"22\"",
+      "expected": "[\"aa\",\"ab\",\"ac\",\"ba\",\"bb\",\"bc\",\"ca\",\"cb\",\"cc\"]"
     }
   ],
   "a2z-871": [
@@ -1177,6 +3345,22 @@
     {
       "input": "\"baa\"",
       "expected": "[[\"b\",\"a\",\"a\"],[\"b\",\"aa\"]]"
+    },
+    {
+      "input": "\"a\"",
+      "expected": "[[\"a\"]]"
+    },
+    {
+      "input": "\"ab\"",
+      "expected": "[[\"a\",\"b\"]]"
+    },
+    {
+      "input": "\"aa\"",
+      "expected": "[[\"a\",\"a\"],[\"aa\"]]"
+    },
+    {
+      "input": "\"aba\"",
+      "expected": "[[\"a\",\"b\",\"a\"],[\"aba\"]]"
     }
   ],
   "a2z-874": [
@@ -1187,6 +3371,22 @@
     {
       "input": "[[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]]\n\"SEE\"",
       "expected": "true"
+    },
+    {
+      "input": "[[\"A\"]]\n\"A\"",
+      "expected": "true"
+    },
+    {
+      "input": "[[\"A\"]]\n\"B\"",
+      "expected": "false"
+    },
+    {
+      "input": "[[\"A\",\"B\"]]\n\"ABA\"",
+      "expected": "false"
+    },
+    {
+      "input": "[[\"A\",\"B\"],[\"D\",\"C\"]]\n\"ABCD\"",
+      "expected": "true"
     }
   ],
   "a2z-870": [
@@ -1196,7 +3396,23 @@
     },
     {
       "input": "2",
-      "expected": "[[]]"
+      "expected": "[]"
+    },
+    {
+      "input": "1",
+      "expected": "[[\"Q\"]]"
+    },
+    {
+      "input": "3",
+      "expected": "[]"
+    },
+    {
+      "input": "5",
+      "expected": "[[\"Q....\",\"..Q..\",\"....Q\",\".Q...\",\"...Q.\"],[\"Q....\",\"...Q.\",\".Q...\",\"....Q\",\"..Q..\"],[\".Q...\",\"...Q.\",\"Q....\",\"..Q..\",\"....Q\"],[\".Q...\",\"....Q\",\"..Q..\",\"Q....\",\"...Q.\"],[\"..Q..\",\"Q....\",\"...Q.\",\".Q...\",\"....Q\"],[\"..Q..\",\"....Q\",\".Q...\",\"...Q.\",\"Q....\"],[\"...Q.\",\"Q....\",\"..Q..\",\"....Q\",\".Q...\"],[\"...Q.\",\".Q...\",\"....Q\",\"..Q..\",\"Q....\"],[\"....Q\",\".Q...\",\"...Q.\",\"Q....\",\"..Q..\"],[\"....Q\",\"..Q..\",\"Q....\",\"...Q.\",\".Q...\"]]"
+    },
+    {
+      "input": "6",
+      "expected": "[[\".Q....\",\"...Q..\",\".....Q\",\"Q.....\",\"..Q...\",\"....Q.\"],[\"..Q...\",\".....Q\",\".Q....\",\"....Q.\",\"Q.....\",\"...Q..\"],[\"...Q..\",\"Q.....\",\"....Q.\",\".Q....\",\".....Q\",\"..Q...\"],[\"....Q.\",\"..Q...\",\"Q.....\",\".....Q\",\"...Q..\",\".Q....\"]]"
     }
   ],
   "a2z-872": [
@@ -1206,6 +3422,22 @@
     },
     {
       "input": "2\n[[1,0],[1,0]]",
+      "expected": "[]"
+    },
+    {
+      "input": "2\n[[1,1],[1,1]]",
+      "expected": "[\"DR\",\"RD\"]"
+    },
+    {
+      "input": "2\n[[0,1],[1,1]]",
+      "expected": "[]"
+    },
+    {
+      "input": "2\n[[1,0],[1,1]]",
+      "expected": "[\"DR\"]"
+    },
+    {
+      "input": "3\n[[1,0,1],[0,1,1],[1,1,1]]",
       "expected": "[]"
     }
   ],
@@ -1217,6 +3449,26 @@
     {
       "input": "[[\".\",\"3\",\"4\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"2\",\"1\",\"9\",\"5\",\"3\",\"4\",\"8\"],[\"1\",\"9\",\"8\",\"3\",\"4\",\"2\",\"5\",\"6\",\"7\"],[\"8\",\"5\",\"9\",\"7\",\"6\",\"1\",\"4\",\"2\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\"5\",\"3\",\"7\",\"9\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\"4\",\"8\",\"5\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\"2\",\"8\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\"3\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\"7\",\"9\"]]",
       "expected": "[[\"5\",\"3\",\"4\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"2\",\"1\",\"9\",\"5\",\"3\",\"4\",\"8\"],[\"1\",\"9\",\"8\",\"3\",\"4\",\"2\",\"5\",\"6\",\"7\"],[\"8\",\"5\",\"9\",\"7\",\"6\",\"1\",\"4\",\"2\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\"5\",\"3\",\"7\",\"9\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\"4\",\"8\",\"5\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\"2\",\"8\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\"3\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\"7\",\"9\"]]"
+    },
+    {
+      "input": "[[\"5\",\"3\",\"4\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"2\",\"1\",\"9\",\"5\",\"3\",\"4\",\"8\"],[\"1\",\"9\",\"8\",\"3\",\"4\",\"2\",\"5\",\"6\",\"7\"],[\"8\",\"5\",\"9\",\"7\",\"6\",\"1\",\"4\",\"2\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\"5\",\"3\",\"7\",\"9\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\"4\",\"8\",\"5\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\"2\",\"8\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\"3\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\"7\",\"9\"]]",
+      "expected": "[[\"5\",\"3\",\"4\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"2\",\"1\",\"9\",\"5\",\"3\",\"4\",\"8\"],[\"1\",\"9\",\"8\",\"3\",\"4\",\"2\",\"5\",\"6\",\"7\"],[\"8\",\"5\",\"9\",\"7\",\"6\",\"1\",\"4\",\"2\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\"5\",\"3\",\"7\",\"9\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\"4\",\"8\",\"5\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\"2\",\"8\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\"3\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\"7\",\"9\"]]"
+    },
+    {
+      "input": "[[\".\",\"3\",\"4\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\".\",\"2\",\"1\",\"9\",\"5\",\"3\",\"4\",\"8\"],[\"1\",\"9\",\".\",\"3\",\"4\",\"2\",\"5\",\"6\",\"7\"],[\"8\",\"5\",\"9\",\".\",\"6\",\"1\",\"4\",\"2\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\".\",\"3\",\"7\",\"9\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\".\",\"8\",\"5\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\".\",\"8\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\".\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\"7\",\".\"]]",
+      "expected": "[[\"5\",\"3\",\"4\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"2\",\"1\",\"9\",\"5\",\"3\",\"4\",\"8\"],[\"1\",\"9\",\"8\",\"3\",\"4\",\"2\",\"5\",\"6\",\"7\"],[\"8\",\"5\",\"9\",\"7\",\"6\",\"1\",\"4\",\"2\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\"5\",\"3\",\"7\",\"9\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\"4\",\"8\",\"5\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\"2\",\"8\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\"3\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\"7\",\"9\"]]"
+    },
+    {
+      "input": "[[\"5\",\"3\",\"4\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"2\",\"1\",\"9\",\"5\",\"3\",\"4\",\"8\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\"8\",\"5\",\"9\",\"7\",\"6\",\"1\",\"4\",\"2\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\"5\",\"3\",\"7\",\"9\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\"4\",\"8\",\"5\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\"2\",\"8\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\"3\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\"7\",\"9\"]]",
+      "expected": "[[\"5\",\"3\",\"4\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"2\",\"1\",\"9\",\"5\",\"3\",\"4\",\"8\"],[\"1\",\"9\",\"8\",\"3\",\"4\",\"2\",\"5\",\"6\",\"7\"],[\"8\",\"5\",\"9\",\"7\",\"6\",\"1\",\"4\",\"2\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\"5\",\"3\",\"7\",\"9\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\"4\",\"8\",\"5\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\"2\",\"8\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\"3\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\"7\",\"9\"]]"
+    },
+    {
+      "input": "[[\"5\",\"3\",\"4\",\"6\",\"7\",\"8\",\"9\",\".\",\"2\"],[\"6\",\"7\",\"2\",\"1\",\"9\",\"5\",\"3\",\".\",\"8\"],[\"1\",\"9\",\"8\",\"3\",\"4\",\"2\",\"5\",\".\",\"7\"],[\"8\",\"5\",\"9\",\"7\",\"6\",\"1\",\"4\",\".\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\"5\",\"3\",\"7\",\".\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\"4\",\"8\",\".\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\"2\",\".\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\".\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\".\",\"9\"]]",
+      "expected": "[[\"5\",\"3\",\"4\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"2\",\"1\",\"9\",\"5\",\"3\",\"4\",\"8\"],[\"1\",\"9\",\"8\",\"3\",\"4\",\"2\",\"5\",\"6\",\"7\"],[\"8\",\"5\",\"9\",\"7\",\"6\",\"1\",\"4\",\"2\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\"5\",\"3\",\"7\",\"9\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\"4\",\"8\",\"5\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\"2\",\"8\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\"3\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\"7\",\"9\"]]"
+    },
+    {
+      "input": "[[\".\",\".\",\".\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\".\",\".\",\".\",\"1\",\"9\",\"5\",\"3\",\"4\",\"8\"],[\".\",\".\",\".\",\"3\",\"4\",\"2\",\"5\",\"6\",\"7\"],[\"8\",\"5\",\"9\",\"7\",\"6\",\"1\",\"4\",\"2\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\"5\",\"3\",\"7\",\"9\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\"4\",\"8\",\"5\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\"2\",\"8\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\"3\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\"7\",\"9\"]]",
+      "expected": "[[\"5\",\"3\",\"4\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"2\",\"1\",\"9\",\"5\",\"3\",\"4\",\"8\"],[\"1\",\"9\",\"8\",\"3\",\"4\",\"2\",\"5\",\"6\",\"7\"],[\"8\",\"5\",\"9\",\"7\",\"6\",\"1\",\"4\",\"2\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\"5\",\"3\",\"7\",\"9\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\"4\",\"8\",\"5\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\"2\",\"8\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\"3\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\"7\",\"9\"]]"
     }
   ],
   "a2z-624": [
@@ -1227,6 +3479,30 @@
     {
       "input": "[1]",
       "expected": "[1]"
+    },
+    {
+      "input": "[]",
+      "expected": "[]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[100,0]",
+      "expected": "[100,0]"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "[1,1,1]"
+    },
+    {
+      "input": "[4,1,3,1,0]",
+      "expected": "[4,1,3,1,0]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]",
+      "expected": "[0,1,2,3,4,5]"
     }
   ],
   "a2z-352": [
@@ -1237,6 +3513,26 @@
     {
       "input": "[1]",
       "expected": "[]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[]"
+    },
+    {
+      "input": "[100,0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[4,1,3,1,0]",
+      "expected": "[1,3,1,0]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]",
+      "expected": "[1,2,3,4,5]"
     }
   ],
   "a2z-354": [
@@ -1247,6 +3543,26 @@
     {
       "input": "[1]",
       "expected": "[]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[]"
+    },
+    {
+      "input": "[100,0]",
+      "expected": "[100]"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[4,1,3,1,0]",
+      "expected": "[4,1,3,1]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]",
+      "expected": "[0,1,2,3,4]"
     }
   ],
   "a2z-353": [
@@ -1257,6 +3573,34 @@
     {
       "input": "[4,5]\n2",
       "expected": "[4]"
+    },
+    {
+      "input": "[0]\n1",
+      "expected": "[]"
+    },
+    {
+      "input": "[100,0]\n1",
+      "expected": "[0]"
+    },
+    {
+      "input": "[100,0]\n2",
+      "expected": "[100]"
+    },
+    {
+      "input": "[1,1,1]\n1",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[1,1,1]\n3",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[1,1,1]\n2",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]\n3",
+      "expected": "[0,1,3,4,5]"
     }
   ],
   "a2z-351": [
@@ -1267,6 +3611,30 @@
     {
       "input": "[3,4,5]\n7",
       "expected": "[3,4,5]"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "[]"
+    },
+    {
+      "input": "[1]\n9",
+      "expected": "[1]"
+    },
+    {
+      "input": "[0,100]\n0",
+      "expected": "[100]"
+    },
+    {
+      "input": "[0,100]\n100",
+      "expected": "[0]"
+    },
+    {
+      "input": "[0,100]\n9",
+      "expected": "[0,100]"
+    },
+    {
+      "input": "[1,2,3,4]\n2",
+      "expected": "[1,3,4]"
     }
   ],
   "a2z-356": [
@@ -1277,6 +3645,30 @@
     {
       "input": "[]\n7",
       "expected": "[7]"
+    },
+    {
+      "input": "[]\n0",
+      "expected": "[0]"
+    },
+    {
+      "input": "[0]\n0",
+      "expected": "[0,0]"
+    },
+    {
+      "input": "[100,0]\n0",
+      "expected": "[0,100,0]"
+    },
+    {
+      "input": "[1,1,1]\n0",
+      "expected": "[0,1,1,1]"
+    },
+    {
+      "input": "[4,1,3,1,0]\n0",
+      "expected": "[0,4,1,3,1,0]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]\n0",
+      "expected": "[0,0,1,2,3,4,5]"
     }
   ],
   "a2z-358": [
@@ -1287,6 +3679,30 @@
     {
       "input": "[]\n0",
       "expected": "[0]"
+    },
+    {
+      "input": "[]\n100",
+      "expected": "[100]"
+    },
+    {
+      "input": "[0]\n100",
+      "expected": "[0,100]"
+    },
+    {
+      "input": "[100,0]\n100",
+      "expected": "[100,0,100]"
+    },
+    {
+      "input": "[1,1,1]\n100",
+      "expected": "[1,1,1,100]"
+    },
+    {
+      "input": "[4,1,3,1,0]\n100",
+      "expected": "[4,1,3,1,0,100]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]\n100",
+      "expected": "[0,1,2,3,4,5,100]"
     }
   ],
   "a2z-357": [
@@ -1297,6 +3713,42 @@
     {
       "input": "[]\n7\n1",
       "expected": "[7]"
+    },
+    {
+      "input": "[0]\n7\n1",
+      "expected": "[7,0]"
+    },
+    {
+      "input": "[0]\n7\n2",
+      "expected": "[0,7]"
+    },
+    {
+      "input": "[100,0]\n7\n1",
+      "expected": "[7,100,0]"
+    },
+    {
+      "input": "[100,0]\n7\n3",
+      "expected": "[100,0,7]"
+    },
+    {
+      "input": "[100,0]\n7\n2",
+      "expected": "[100,7,0]"
+    },
+    {
+      "input": "[1,1,1]\n7\n1",
+      "expected": "[7,1,1,1]"
+    },
+    {
+      "input": "[1,1,1]\n7\n4",
+      "expected": "[1,1,1,7]"
+    },
+    {
+      "input": "[1,1,1]\n7\n2",
+      "expected": "[1,7,1,1]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]\n7\n4",
+      "expected": "[0,1,2,7,3,4,5]"
     }
   ],
   "a2z-359": [
@@ -1307,6 +3759,30 @@
     {
       "input": "[1,2,3]\n7\n5",
       "expected": "[1,2,3]"
+    },
+    {
+      "input": "[1]\n1\n8",
+      "expected": "[8,1]"
+    },
+    {
+      "input": "[1]\n9\n8",
+      "expected": "[1]"
+    },
+    {
+      "input": "[0,100]\n0\n8",
+      "expected": "[8,0,100]"
+    },
+    {
+      "input": "[0,100]\n100\n8",
+      "expected": "[0,8,100]"
+    },
+    {
+      "input": "[0,100]\n9\n8",
+      "expected": "[0,100]"
+    },
+    {
+      "input": "[1,2,3,4]\n2\n8",
+      "expected": "[1,8,2,3,4]"
     }
   ],
   "a2z-347": [
@@ -1317,6 +3793,30 @@
     {
       "input": "[7,7]",
       "expected": "[7,7]"
+    },
+    {
+      "input": "[]",
+      "expected": "[]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[100,0]",
+      "expected": "[100,0]"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "[1,1,1]"
+    },
+    {
+      "input": "[4,1,3,1,0]",
+      "expected": "[4,1,3,1,0]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]",
+      "expected": "[0,1,2,3,4,5]"
     }
   ],
   "a2z-363": [
@@ -1327,6 +3827,18 @@
     {
       "input": "[2,4,6]\n4",
       "expected": "[2,6]"
+    },
+    {
+      "input": "[0,100]\n100",
+      "expected": "[0]"
+    },
+    {
+      "input": "[1,2,3,4]\n4",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[1,2,3,4]\n2",
+      "expected": "[1,3,4]"
     }
   ],
   "a2z-625": [
@@ -1337,6 +3849,30 @@
     {
       "input": "[4,5,6]\n[1,2,3]",
       "expected": "[5,7,9]"
+    },
+    {
+      "input": "[0]\n[0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[9]\n[1]",
+      "expected": "[0,1]"
+    },
+    {
+      "input": "[9,9]\n[1]",
+      "expected": "[0,0,1]"
+    },
+    {
+      "input": "[1]\n[2,3,4]",
+      "expected": "[3,3,4]"
+    },
+    {
+      "input": "[5,4,3]\n[5,5,6]",
+      "expected": "[0,0,0,1]"
+    },
+    {
+      "input": "[9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9]\n[1]",
+      "expected": "[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]"
     }
   ],
   "a2z-628": [
@@ -1347,6 +3883,30 @@
     {
       "input": "[4,3,2,1]",
       "expected": "[4,2,3,1]"
+    },
+    {
+      "input": "[]",
+      "expected": "[]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[100,0]",
+      "expected": "[100,0]"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "[1,1,1]"
+    },
+    {
+      "input": "[4,1,3,1,0]",
+      "expected": "[4,3,0,1,1]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]",
+      "expected": "[0,2,4,1,3,5]"
     }
   ],
   "a2z-629": [
@@ -1357,6 +3917,30 @@
     {
       "input": "[1,1,1,0]",
       "expected": "[0,1,1,1]"
+    },
+    {
+      "input": "[]",
+      "expected": "[]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "[1,1,1]"
+    },
+    {
+      "input": "[2,2,0]",
+      "expected": "[0,2,2]"
+    },
+    {
+      "input": "[2,1,0]",
+      "expected": "[0,1,2]"
+    },
+    {
+      "input": "[0,1,2]",
+      "expected": "[0,1,2]"
     }
   ],
   "a2z-627": [
@@ -1367,6 +3951,30 @@
     {
       "input": "[6,8]",
       "expected": "[8,6]"
+    },
+    {
+      "input": "[]",
+      "expected": "[]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[100,0]",
+      "expected": "[0,100]"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "[1,1,1]"
+    },
+    {
+      "input": "[4,1,3,1,0]",
+      "expected": "[0,1,3,1,4]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]",
+      "expected": "[5,4,3,2,1,0]"
     }
   ],
   "a2z-452": [
@@ -1377,6 +3985,26 @@
     {
       "input": "[1,5,6]\n6",
       "expected": "[[1,5]]"
+    },
+    {
+      "input": "[]\n1",
+      "expected": "[]"
+    },
+    {
+      "input": "[1]\n2",
+      "expected": "[]"
+    },
+    {
+      "input": "[1,2]\n3",
+      "expected": "[[1,2]]"
+    },
+    {
+      "input": "[1,2,3]\n7",
+      "expected": "[]"
+    },
+    {
+      "input": "[1,2,3,4]\n5",
+      "expected": "[[1,4],[2,3]]"
     }
   ],
   "a2z-141": [
@@ -1387,6 +4015,26 @@
     {
       "input": "3\n4",
       "expected": "3"
+    },
+    {
+      "input": "7\n8",
+      "expected": "4"
+    },
+    {
+      "input": "15\n15",
+      "expected": "0"
+    },
+    {
+      "input": "1\n2",
+      "expected": "2"
+    },
+    {
+      "input": "8\n9",
+      "expected": "1"
+    },
+    {
+      "input": "255\n256",
+      "expected": "9"
     }
   ],
   "a2z-143": [
@@ -1397,6 +4045,22 @@
     {
       "input": "[5]",
       "expected": "5"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2,1]",
+      "expected": "2"
+    },
+    {
+      "input": "[-1,0,0]",
+      "expected": "-1"
+    },
+    {
+      "input": "[0,2,2]",
+      "expected": "0"
     }
   ],
   "a2z-144": [
@@ -1407,6 +4071,22 @@
     {
       "input": "[1,0,3,0,1,1,3,3,10,0]",
       "expected": "10"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[0,0,0,1]",
+      "expected": "1"
+    },
+    {
+      "input": "[-1,2,2,2]",
+      "expected": "-1"
+    },
+    {
+      "input": "[3,3,0,3]",
+      "expected": "0"
     }
   ],
   "a2z-145": [
@@ -1417,6 +4097,22 @@
     {
       "input": "[-1,0]",
       "expected": "[-1,0]"
+    },
+    {
+      "input": "[1,2]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[1,1,2,3]",
+      "expected": "[2,3]"
+    },
+    {
+      "input": "[-1,0,1,1]",
+      "expected": "[-1,0]"
+    },
+    {
+      "input": "[3,4,1,4]",
+      "expected": "[1,3]"
     }
   ],
   "a2z-140": [
@@ -1427,6 +4123,30 @@
     {
       "input": "7\n-3",
       "expected": "-2"
+    },
+    {
+      "input": "0\n2",
+      "expected": "0"
+    },
+    {
+      "input": "1\n3",
+      "expected": "0"
+    },
+    {
+      "input": "-7\n2",
+      "expected": "-3"
+    },
+    {
+      "input": "-8\n-2",
+      "expected": "4"
+    },
+    {
+      "input": "10\n-3",
+      "expected": "-3"
+    },
+    {
+      "input": "-2147483648\n-1",
+      "expected": "2147483647"
     }
   ],
   "a2z-142": [
@@ -1437,6 +4157,22 @@
     {
       "input": "[1,2]",
       "expected": "[[],[1],[2],[1,2]]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[[],[1]]"
+    },
+    {
+      "input": "[2,4]",
+      "expected": "[[],[2],[4],[2,4]]"
+    },
+    {
+      "input": "[1,2,3,4]",
+      "expected": "[[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3],[4],[1,4],[2,4],[1,2,4],[3,4],[1,3,4],[2,3,4],[1,2,3,4]]"
+    },
+    {
+      "input": "[5]",
+      "expected": "[[],[5]]"
     }
   ],
   "a2z-146": [
@@ -1447,6 +4183,22 @@
     {
       "input": "1\n3",
       "expected": "0"
+    },
+    {
+      "input": "1\n1",
+      "expected": "1"
+    },
+    {
+      "input": "1\n4",
+      "expected": "4"
+    },
+    {
+      "input": "4\n7",
+      "expected": "0"
+    },
+    {
+      "input": "8\n10",
+      "expected": "11"
     }
   ],
   "a2z-541": [
@@ -1457,6 +4209,26 @@
     {
       "input": "[1,2]\n[1,2,3]",
       "expected": "2"
+    },
+    {
+      "input": "[1]\n[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[3]\n[2]",
+      "expected": "0"
+    },
+    {
+      "input": "[1,1,1]\n[1,1]",
+      "expected": "2"
+    },
+    {
+      "input": "[4,2]\n[3,5]",
+      "expected": "2"
+    },
+    {
+      "input": "[1,2]\n[]",
+      "expected": "0"
     }
   ],
   "a2z-543": [
@@ -1467,6 +4239,18 @@
     {
       "input": "[5,5,10,10,20]",
       "expected": "false"
+    },
+    {
+      "input": "[5]",
+      "expected": "true"
+    },
+    {
+      "input": "[10]",
+      "expected": "false"
+    },
+    {
+      "input": "[5,5,10,20]",
+      "expected": "true"
     }
   ],
   "a2z-489": [
@@ -1477,6 +4261,26 @@
     {
       "input": "[60,100]\n[10,20]\n50",
       "expected": "160"
+    },
+    {
+      "input": "[10]\n[5]\n5",
+      "expected": "10"
+    },
+    {
+      "input": "[10]\n[5]\n2",
+      "expected": "4"
+    },
+    {
+      "input": "[10,20]\n[2,4]\n10",
+      "expected": "30"
+    },
+    {
+      "input": "[1,8]\n[1,2]\n2",
+      "expected": "8"
+    },
+    {
+      "input": "[5]\n[2]\n1",
+      "expected": "2.5"
     }
   ],
   "a2z-542": [
@@ -1486,6 +4290,26 @@
     },
     {
       "input": "[3,2,1,0,4]",
+      "expected": "false"
+    },
+    {
+      "input": "[0]",
+      "expected": "true"
+    },
+    {
+      "input": "[0,1]",
+      "expected": "false"
+    },
+    {
+      "input": "[1,0]",
+      "expected": "true"
+    },
+    {
+      "input": "[2,0,0]",
+      "expected": "true"
+    },
+    {
+      "input": "[1,0,2]",
       "expected": "false"
     }
   ],
@@ -1497,6 +4321,22 @@
     {
       "input": "[1,2,3,4]",
       "expected": "2"
+    },
+    {
+      "input": "[1]",
+      "expected": "0"
+    },
+    {
+      "input": "[2,2,2]",
+      "expected": "2"
+    },
+    {
+      "input": "[4,1]",
+      "expected": "0"
+    },
+    {
+      "input": "[3,2,1]",
+      "expected": "1"
     }
   ],
   "a2z-549": [
@@ -1506,6 +4346,22 @@
     },
     {
       "input": "[10,12,20]\n[20,25,30]",
+      "expected": "1"
+    },
+    {
+      "input": "[1]\n[2]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2]\n[2,3]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,3]\n[2,4]",
+      "expected": "2"
+    },
+    {
+      "input": "[1,1,1]\n[4,3,2]",
       "expected": "1"
     }
   ],
@@ -1517,6 +4373,22 @@
     {
       "input": "[[1,3],[1,4],[3,5],[3,4],[4,5]]",
       "expected": "2"
+    },
+    {
+      "input": "[[1,2]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[1,2],[2,3]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[1,3],[1,3]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[1,5],[2,3],[3,4]]",
+      "expected": "1"
     }
   ],
   "a2z-546": [
@@ -1527,6 +4399,22 @@
     {
       "input": "[[1,2],[3,5],[6,7],[8,10]]\n[4,8]",
       "expected": "[[1,2],[3,10]]"
+    },
+    {
+      "input": "[[1,2]]\n[3,4]",
+      "expected": "[[1,2],[3,4]]"
+    },
+    {
+      "input": "[[3,4]]\n[1,2]",
+      "expected": "[[1,2],[3,4]]"
+    },
+    {
+      "input": "[[1,5]]\n[2,3]",
+      "expected": "[[1,5]]"
+    },
+    {
+      "input": "[[1,2],[4,5]]\n[2,4]",
+      "expected": "[[1,5]]"
     }
   ],
   "a2z-712": [
@@ -1537,6 +4425,22 @@
     {
       "input": "[[1,4],[4,5]]",
       "expected": "[[1,5]]"
+    },
+    {
+      "input": "[[1,2]]",
+      "expected": "[[1,2]]"
+    },
+    {
+      "input": "[[1,2],[2,3]]",
+      "expected": "[[1,3]]"
+    },
+    {
+      "input": "[[1,5],[2,3]]",
+      "expected": "[[1,5]]"
+    },
+    {
+      "input": "[[5,6],[1,2]]",
+      "expected": "[[1,2],[5,6]]"
     }
   ],
   "a2z-548": [
@@ -1547,6 +4451,22 @@
     {
       "input": "[900,1100,1235]\n[1000,1200,1240]",
       "expected": "1"
+    },
+    {
+      "input": "[900]\n[930]",
+      "expected": "1"
+    },
+    {
+      "input": "[900,1000]\n[930,1100]",
+      "expected": "1"
+    },
+    {
+      "input": "[900,900]\n[930,1000]",
+      "expected": "2"
+    },
+    {
+      "input": "[900,930]\n[930,1000]",
+      "expected": "2"
     }
   ],
   "a2z-544": [
@@ -1557,6 +4477,22 @@
     {
       "input": "[1,2,2]",
       "expected": "4"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "3"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "6"
+    },
+    {
+      "input": "[3,2,1]",
+      "expected": "6"
     }
   ],
   "a2z-595": [
@@ -1567,6 +4503,22 @@
     {
       "input": "[2,3,0,1,4]",
       "expected": "2"
+    },
+    {
+      "input": "[0]",
+      "expected": "0"
+    },
+    {
+      "input": "[1,0]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,0,0]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,1,1,1]",
+      "expected": "3"
     }
   ],
   "a2z-922": [
@@ -1577,6 +4529,22 @@
     {
       "input": "[5,4,1,8,7,1,3]\n3",
       "expected": "12"
+    },
+    {
+      "input": "[5]\n1",
+      "expected": "5"
+    },
+    {
+      "input": "[1,2,3]\n3",
+      "expected": "6"
+    },
+    {
+      "input": "[4,1,5]\n2",
+      "expected": "9"
+    },
+    {
+      "input": "[9,1,1]\n1",
+      "expected": "9"
     }
   ],
   "a2z-929": [
@@ -1587,6 +4555,26 @@
     {
       "input": "\"aaabbbccc\"",
       "expected": "2"
+    },
+    {
+      "input": "\"a\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"aaaa\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"abcd\"",
+      "expected": "4"
+    },
+    {
+      "input": "\"abba\"",
+      "expected": "2"
+    },
+    {
+      "input": "\"dvdf\"",
+      "expected": "3"
     }
   ],
   "a2z-930": [
@@ -1597,6 +4585,22 @@
     {
       "input": "[0,0,1,1,1,0,1,1,1,0,0,0,0,1,1,1,1]\n3",
       "expected": "9"
+    },
+    {
+      "input": "[0]\n0",
+      "expected": "0"
+    },
+    {
+      "input": "[1]\n0",
+      "expected": "1"
+    },
+    {
+      "input": "[0,0,0]\n2",
+      "expected": "2"
+    },
+    {
+      "input": "[1,0,1,0]\n1",
+      "expected": "3"
     }
   ],
   "a2z-926": [
@@ -1606,6 +4610,22 @@
     },
     {
       "input": "[1,2,3,2,2]",
+      "expected": "4"
+    },
+    {
+      "input": "[0]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "3"
+    },
+    {
+      "input": "[0,1,2]",
+      "expected": "2"
+    },
+    {
+      "input": "[0,1,2,2,1]",
       "expected": "4"
     }
   ],
@@ -1617,6 +4637,26 @@
     {
       "input": "\"abcddefg\"\n3",
       "expected": "4"
+    },
+    {
+      "input": "\"a\"\n1",
+      "expected": "1"
+    },
+    {
+      "input": "\"aaaa\"\n2",
+      "expected": "4"
+    },
+    {
+      "input": "\"abc\"\n1",
+      "expected": "1"
+    },
+    {
+      "input": "\"abaccc\"\n2",
+      "expected": "4"
+    },
+    {
+      "input": "\"abcd\"\n26",
+      "expected": "4"
     }
   ],
   "a2z-927": [
@@ -1627,6 +4667,22 @@
     {
       "input": "\"AABABBA\"\n1",
       "expected": "4"
+    },
+    {
+      "input": "\"A\"\n0",
+      "expected": "1"
+    },
+    {
+      "input": "\"AAAA\"\n1",
+      "expected": "4"
+    },
+    {
+      "input": "\"ABAB\"\n2",
+      "expected": "4"
+    },
+    {
+      "input": "\"ABBC\"\n0",
+      "expected": "2"
     }
   ],
   "a2z-931": [
@@ -1637,6 +4693,18 @@
     {
       "input": "\"a\"\n\"a\"",
       "expected": "\"a\""
+    },
+    {
+      "input": "\"a\"\n\"b\"",
+      "expected": "\"\""
+    },
+    {
+      "input": "\"aa\"\n\"aa\"",
+      "expected": "\"aa\""
+    },
+    {
+      "input": "\"baac\"\n\"ac\"",
+      "expected": "\"ac\""
     }
   ],
   "a2z-925": [
@@ -1647,6 +4715,26 @@
     {
       "input": "\"ccabcc\"",
       "expected": "8"
+    },
+    {
+      "input": "\"a\"",
+      "expected": "0"
+    },
+    {
+      "input": "\"abab\"",
+      "expected": "0"
+    },
+    {
+      "input": "\"abc\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"aabc\"",
+      "expected": "2"
+    },
+    {
+      "input": "\"abcabc\"",
+      "expected": "10"
     }
   ],
   "a2z-923": [
@@ -1657,6 +4745,22 @@
     {
       "input": "[0,0,0,0,1]\n0",
       "expected": "10"
+    },
+    {
+      "input": "[0]\n0",
+      "expected": "1"
+    },
+    {
+      "input": "[0,0,0]\n0",
+      "expected": "6"
+    },
+    {
+      "input": "[1,1,1]\n2",
+      "expected": "2"
+    },
+    {
+      "input": "[1,0,1]\n1",
+      "expected": "4"
     }
   ],
   "a2z-924": [
@@ -1667,6 +4771,22 @@
     {
       "input": "[4,8,2]\n1",
       "expected": "0"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "[2,4]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[1,1,1]\n2",
+      "expected": "2"
+    },
+    {
+      "input": "[2,1,2]\n1",
+      "expected": "4"
     }
   ],
   "a2z-988": [
@@ -1677,6 +4797,26 @@
     {
       "input": "[1,2,1,3,4]\n3",
       "expected": "3"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "[1,1,1]\n1",
+      "expected": "6"
+    },
+    {
+      "input": "[1,1]\n2",
+      "expected": "0"
+    },
+    {
+      "input": "[1,2,1]\n2",
+      "expected": "3"
+    },
+    {
+      "input": "[1,2,3,4]\n4",
+      "expected": "1"
     }
   ],
   "a2z-390": [
@@ -1687,6 +4827,22 @@
     {
       "input": "[\"ArrayStack\",\"isEmpty\",\"push\",\"pop\",\"isEmpty\"]\n[[],[],[1],[],[]]",
       "expected": "[null,true,null,1,true]"
+    },
+    {
+      "input": "[\"ArrayStack\",\"push\",\"top\",\"top\"]\n[[],[1],[],[]]",
+      "expected": "[null,null,1,1]"
+    },
+    {
+      "input": "[\"ArrayStack\",\"push\",\"pop\",\"push\",\"pop\",\"isEmpty\"]\n[[],[1],[],[2],[],[]]",
+      "expected": "[null,null,1,null,2,true]"
+    },
+    {
+      "input": "[\"ArrayStack\",\"push\",\"push\",\"pop\",\"top\"]\n[[],[3],[3],[],[]]",
+      "expected": "[null,null,null,3,3]"
+    },
+    {
+      "input": "[\"ArrayStack\",\"push\",\"push\",\"pop\",\"push\",\"top\",\"pop\",\"pop\",\"isEmpty\"]\n[[],[1],[2],[],[3],[],[],[],[]]",
+      "expected": "[null,null,null,2,null,3,3,1,true]"
     }
   ],
   "a2z-966": [
@@ -1696,6 +4852,26 @@
     },
     {
       "input": "\"[()\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"()\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"(\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"([)]\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"{[()]}\"",
+      "expected": "true"
+    },
+    {
+      "input": "\")(\"",
       "expected": "false"
     }
   ],
@@ -1707,6 +4883,22 @@
     {
       "input": "[6,8,0,1,3]",
       "expected": "[8,-1,1,3,-1]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[-1]"
+    },
+    {
+      "input": "[2,2]",
+      "expected": "[-1,-1]"
+    },
+    {
+      "input": "[3,2,1]",
+      "expected": "[-1,-1,-1]"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "[2,3,-1]"
     }
   ],
   "a2z-969": [
@@ -1717,6 +4909,22 @@
     {
       "input": "[5,7,1,7,6,0]",
       "expected": "[7,-1,7,-1,7,5]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[-1]"
+    },
+    {
+      "input": "[2,2]",
+      "expected": "[-1,-1]"
+    },
+    {
+      "input": "[3,2,1]",
+      "expected": "[-1,3,3]"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "[2,3,-1]"
     }
   ],
   "a2z-967": [
@@ -1727,6 +4935,22 @@
     {
       "input": "[5,10,-5,-10,8,-8,-3,12]",
       "expected": "[5,12]"
+    },
+    {
+      "input": "[1,-1]",
+      "expected": "[]"
+    },
+    {
+      "input": "[-1,1]",
+      "expected": "[-1,1]"
+    },
+    {
+      "input": "[5,-2]",
+      "expected": "[5]"
+    },
+    {
+      "input": "[1,2,-4]",
+      "expected": "[-4]"
     }
   ],
   "a2z-971": [
@@ -1737,6 +4961,22 @@
     {
       "input": "[2,3,1]",
       "expected": "10"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,2]",
+      "expected": "6"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "10"
+    },
+    {
+      "input": "[3,1,3]",
+      "expected": "8"
     }
   ],
   "a2z-972": [
@@ -1747,6 +4987,22 @@
     {
       "input": "[1,3,3]",
       "expected": "4"
+    },
+    {
+      "input": "[1]",
+      "expected": "0"
+    },
+    {
+      "input": "[2,2]",
+      "expected": "0"
+    },
+    {
+      "input": "[3,2,1]",
+      "expected": "4"
+    },
+    {
+      "input": "[-1,1]",
+      "expected": "2"
     }
   ],
   "a2z-970": [
@@ -1757,6 +5013,26 @@
     {
       "input": "\"1002991\"\n3",
       "expected": "\"21\""
+    },
+    {
+      "input": "\"9\"\n1",
+      "expected": "\"0\""
+    },
+    {
+      "input": "\"1234\"\n2",
+      "expected": "\"12\""
+    },
+    {
+      "input": "\"4321\"\n2",
+      "expected": "\"21\""
+    },
+    {
+      "input": "\"10200\"\n1",
+      "expected": "\"200\""
+    },
+    {
+      "input": "\"111\"\n2",
+      "expected": "\"11\""
     }
   ],
   "a2z-963": [
@@ -1767,6 +5043,22 @@
     {
       "input": "[20,25]\n2",
       "expected": "[25]"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1,2,3]\n1",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[3,2,1]\n3",
+      "expected": "[3]"
+    },
+    {
+      "input": "[-3,-2,-2,-4]\n2",
+      "expected": "[-2,-2,-2]"
     }
   ],
   "a2z-965": [
@@ -1777,6 +5069,22 @@
     {
       "input": "[1,2,3]",
       "expected": "0"
+    },
+    {
+      "input": "[1]",
+      "expected": "0"
+    },
+    {
+      "input": "[2,0,2]",
+      "expected": "2"
+    },
+    {
+      "input": "[3,0,1,0,2]",
+      "expected": "5"
+    },
+    {
+      "input": "[4,2,0,3,2,5]",
+      "expected": "9"
     }
   ],
   "a2z-959": [
@@ -1787,6 +5095,22 @@
     {
       "input": "[3,5,1,7,5,9]",
       "expected": "15"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,2,2]",
+      "expected": "6"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "4"
+    },
+    {
+      "input": "[2,0,2]",
+      "expected": "2"
     }
   ],
   "a2z-962": [
@@ -1797,6 +5121,18 @@
     {
       "input": "[[1]]",
       "expected": "1"
+    },
+    {
+      "input": "[[0]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[1,1],[1,1]]",
+      "expected": "4"
+    },
+    {
+      "input": "[[1,0,1],[1,1,1]]",
+      "expected": "3"
     }
   ],
   "a2z-964": [
@@ -1807,6 +5143,22 @@
     {
       "input": "6\n[15,13,12,14,16,20]",
       "expected": "[1,1,1,3,5,6]"
+    },
+    {
+      "input": "1\n[1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "3\n[3,2,1]",
+      "expected": "[1,1,1]"
+    },
+    {
+      "input": "3\n[2,2,2]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "4\n[3,1,2,4]",
+      "expected": "[1,1,2,4]"
     }
   ],
   "a2z-957": [
@@ -1817,6 +5169,22 @@
     {
       "input": "[[0,1],[1,0]]",
       "expected": "-1"
+    },
+    {
+      "input": "[[0]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[0,0],[0,0]]",
+      "expected": "-1"
+    },
+    {
+      "input": "[[0,1],[0,0]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[0,0],[1,0]]",
+      "expected": "0"
     }
   ],
   "a2z-961": [
@@ -1827,6 +5195,18 @@
     {
       "input": "1\n[[1,1,1],[1,2,2],[2,1],[1,3,3],[2,2],[1,4,4],[2,3]]",
       "expected": "[null,null,-1,null,-1,null,-1]"
+    },
+    {
+      "input": "1\n[[2,1]]",
+      "expected": "[-1]"
+    },
+    {
+      "input": "1\n[[1,1,2],[1,1,3],[2,1]]",
+      "expected": "[null,null,3]"
+    },
+    {
+      "input": "1\n[[1,1,2],[1,2,3],[2,1],[2,2]]",
+      "expected": "[null,null,-1,3]"
     }
   ],
   "a2z-133": [
@@ -1837,6 +5217,26 @@
     {
       "input": "[1,null,2,3]",
       "expected": "[1,3,2]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[7]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[1,2,3,4,5,6,7]"
     }
   ],
   "a2z-137": [
@@ -1847,6 +5247,22 @@
     {
       "input": "[1,2,3]",
       "expected": "[1,2,3]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[7]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[2,1]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[2,1,3]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[4,2,1,3,6,5,7]"
     }
   ],
   "a2z-135": [
@@ -1857,6 +5273,26 @@
     {
       "input": "[1,null,2,3]",
       "expected": "[3,2,1]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[7]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "[3,2,1]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[1,3,2]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[1,3,2,5,7,6,4]"
     }
   ],
   "a2z-134": [
@@ -1867,6 +5303,22 @@
     {
       "input": "[7]",
       "expected": "[[7]]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[[2],[1]]"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "[[1],[2],[3]]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[[2],[1,3]]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[[4],[2,6],[1,3,5,7]]"
     }
   ],
   "a2z-136": [
@@ -1877,6 +5329,26 @@
     {
       "input": "[1,2,3,null,null,null,6]",
       "expected": "[[2,1,3,6],[1,2,3,6],[2,6,3,1]]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[[7],[7],[7]]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[[1,2],[2,1],[1,2]]"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "[[1,2,3],[1,2,3],[3,2,1]]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[[1,2,3],[2,1,3],[1,3,2]]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[[1,2,3,4,5,6,7],[4,2,1,3,6,5,7],[1,3,2,5,7,6,4]]"
     }
   ],
   "a2z-131": [
@@ -1886,6 +5358,26 @@
     },
     {
       "input": "[3,9,20,null,null,15,7]",
+      "expected": "3"
+    },
+    {
+      "input": "[7]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "2"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "3"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "2"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
       "expected": "3"
     }
   ],
@@ -1897,6 +5389,26 @@
     {
       "input": "[1,2,1]\n[1,1,2]",
       "expected": "false"
+    },
+    {
+      "input": "[1]\n[1]",
+      "expected": "true"
+    },
+    {
+      "input": "[1]\n[2]",
+      "expected": "false"
+    },
+    {
+      "input": "[1]\n[1,2]",
+      "expected": "false"
+    },
+    {
+      "input": "[2,1,3]\n[2,1,4]",
+      "expected": "false"
+    },
+    {
+      "input": "[1,2,3]\n[1,2]",
+      "expected": "false"
     }
   ],
   "a2z-130": [
@@ -1906,6 +5418,26 @@
     },
     {
       "input": "[1,2,3,null,4,null,5]",
+      "expected": "4"
+    },
+    {
+      "input": "[7]",
+      "expected": "0"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "2"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "2"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
       "expected": "4"
     }
   ],
@@ -1917,6 +5449,22 @@
     {
       "input": "[-10,9,20,null,null,15,7]",
       "expected": "42"
+    },
+    {
+      "input": "[-5]",
+      "expected": "-5"
+    },
+    {
+      "input": "[-3,-1,-2]",
+      "expected": "-1"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "6"
+    },
+    {
+      "input": "[2,-1,3]",
+      "expected": "5"
     }
   ],
   "a2z-128": [
@@ -1926,6 +5474,34 @@
     },
     {
       "input": "[1,2,2,null,3,null,3]",
+      "expected": "false"
+    },
+    {
+      "input": "[7]",
+      "expected": "true"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "false"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "false"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "false"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "false"
+    },
+    {
+      "input": "[1,2,2]",
+      "expected": "true"
+    },
+    {
+      "input": "[1,2,2,3,null,3]",
       "expected": "false"
     }
   ],
@@ -1937,6 +5513,22 @@
     {
       "input": "[10,4,6,1,3,2,4]",
       "expected": "true"
+    },
+    {
+      "input": "[1]",
+      "expected": "true"
+    },
+    {
+      "input": "[3,1,2]",
+      "expected": "true"
+    },
+    {
+      "input": "[3,3]",
+      "expected": "true"
+    },
+    {
+      "input": "[5,1,2]",
+      "expected": "false"
     }
   ],
   "a2z-126": [
@@ -1947,6 +5539,26 @@
     {
       "input": "[3,9,20,null,null,15,7]",
       "expected": "[[3],[20,9],[15,7]]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[[7]]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[[2],[1]]"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "[[1],[2],[3]]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[[2],[3,1]]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[[4],[6,2],[1,3,5,7]]"
     }
   ],
   "a2z-116": [
@@ -1957,6 +5569,26 @@
     {
       "input": "[1,2,null,4,9,6,5,3,null,null,null,null,null,7,8]",
       "expected": "[1,2,4,6,5,7,8]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[7]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[2,1]"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "[1,3,2]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[2,1,3]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[4,2,1,3,5,7,6]"
     }
   ],
   "a2z-125": [
@@ -1967,6 +5599,26 @@
     {
       "input": "[1,2,3,4,5,6,7]",
       "expected": "[[4],[2],[1,5,6],[3],[7]]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[[7]]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[[1],[2]]"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "[[1],[2],[3]]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[[1],[2],[3]]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[[1],[2],[4,3,5],[6],[7]]"
     }
   ],
   "a2z-124": [
@@ -1977,6 +5629,22 @@
     {
       "input": "[10,20,30,40,60,90,100]",
       "expected": "[40,20,10,30,100]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[7]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[1,2,4,6,7]"
     }
   ],
   "a2z-115": [
@@ -1987,6 +5655,26 @@
     {
       "input": "[20,8,22,5,3,4,25,null,null,10,14]",
       "expected": "[5,10,4,14,25]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[7]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[1,2,5,6,7]"
     }
   ],
   "a2z-123": [
@@ -1997,6 +5685,26 @@
     {
       "input": "[1,2,3,6,5,8,4]",
       "expected": "[1,3,4]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[7]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[2,1]"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[2,3]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[4,6,7]"
     }
   ],
   "a2z-122": [
@@ -2007,6 +5715,26 @@
     {
       "input": "[1,2,3,4,5]",
       "expected": "[[1,2,4],[1,2,5],[1,3]]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[[7]]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[[2,1]]"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "[[1,2,3]]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[[2,1],[2,3]]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[[4,2,1],[4,2,3],[4,6,5],[4,6,7]]"
     }
   ],
   "a2z-118": [
@@ -2017,6 +5745,18 @@
     {
       "input": "[3,5,1,6,2,0,8,null,null,7,4]\n5\n4",
       "expected": "5"
+    },
+    {
+      "input": "[1,2,3]\n2\n3",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2,3]\n1\n3",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2,3,4,5]\n4\n5",
+      "expected": "2"
     }
   ],
   "a2z-119": [
@@ -2027,6 +5767,26 @@
     {
       "input": "[1,3,2,5,null,null,9,6,null,7]",
       "expected": "7"
+    },
+    {
+      "input": "[7]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "2"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "4"
     }
   ],
   "a2z-120": [
@@ -2037,6 +5797,22 @@
     {
       "input": "[5]\n5",
       "expected": "0"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[1,2,3]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2,3]\n2",
+      "expected": "2"
+    },
+    {
+      "input": "[1,2,3,4]\n4",
+      "expected": "3"
     }
   ],
   "a2z-117": [
@@ -2047,6 +5823,22 @@
     {
       "input": "[1,2,3,4,5,6,7,8,9]",
       "expected": "9"
+    },
+    {
+      "input": "[7]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "2"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "3"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "7"
     }
   ],
   "a2z-486": [
@@ -2057,6 +5849,26 @@
     {
       "input": "[]",
       "expected": "[]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[7]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[2,null,1]"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "[1,null,2,null,3]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[2,null,1,null,3]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[4,null,2,null,1,null,3,null,6,null,5,null,7]"
     }
   ],
   "a2z-110": [
@@ -2067,6 +5879,26 @@
     {
       "input": "[3,4,5,6,2,9]\n[5,4,6,3,2,9]",
       "expected": "[3,4,2,5,6,null,9]"
+    },
+    {
+      "input": "[7]\n[7]",
+      "expected": "[7]"
+    },
+    {
+      "input": "[2,1]\n[1,2]",
+      "expected": "[2,1]"
+    },
+    {
+      "input": "[1,2,3]\n[1,2,3]",
+      "expected": "[1,null,2,null,3]"
+    },
+    {
+      "input": "[2,1,3]\n[1,2,3]",
+      "expected": "[2,1,3]"
+    },
+    {
+      "input": "[4,2,1,3,6,5,7]\n[1,2,3,4,5,6,7]",
+      "expected": "[4,2,6,1,3,5,7]"
     }
   ],
   "a2z-109": [
@@ -2077,6 +5909,26 @@
     {
       "input": "[5,6,4,9,2,3]\n[5,4,6,3,2,9]",
       "expected": "[3,4,2,5,6,null,9]"
+    },
+    {
+      "input": "[7]\n[7]",
+      "expected": "[7]"
+    },
+    {
+      "input": "[1,2]\n[1,2]",
+      "expected": "[2,1]"
+    },
+    {
+      "input": "[3,2,1]\n[1,2,3]",
+      "expected": "[1,null,2,null,3]"
+    },
+    {
+      "input": "[1,3,2]\n[1,2,3]",
+      "expected": "[2,1,3]"
+    },
+    {
+      "input": "[1,3,2,5,7,6,4]\n[1,2,3,4,5,6,7]",
+      "expected": "[4,2,6,1,3,5,7]"
     }
   ],
   "a2z-112": [
@@ -2087,6 +5939,22 @@
     {
       "input": "[7,3,15,null,null,9,20]",
       "expected": "[7,3,15,null,null,9,20]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[7]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[2,1]"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "[1,null,2,null,3]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[4,2,6,1,3,5,7]"
     }
   ],
   "a2z-139": [
@@ -2097,6 +5965,26 @@
     {
       "input": "[1,null,2,3]",
       "expected": "[1,3,2]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[7]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[1,2,3,4,5,6,7]"
     }
   ],
   "a2z-138": [
@@ -2107,6 +5995,22 @@
     {
       "input": "[1,2,3]",
       "expected": "[1,2,3]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[7]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[2,1]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[2,1,3]"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "[4,2,1,3,6,5,7]"
     }
   ],
   "a2z-108": [
@@ -2117,6 +6021,22 @@
     {
       "input": "[4,2,7,1,3]\n5",
       "expected": "[]"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1]\n2",
+      "expected": "[]"
+    },
+    {
+      "input": "[2,1,3]\n3",
+      "expected": "[3]"
+    },
+    {
+      "input": "[2,1,3]\n2",
+      "expected": "[2,1,3]"
     }
   ],
   "a2z-107": [
@@ -2127,6 +6047,22 @@
     {
       "input": "[8,4,12,2,6,10,14]\n15",
       "expected": "[14,-1]"
+    },
+    {
+      "input": "[2]\n2",
+      "expected": "[2,2]"
+    },
+    {
+      "input": "[2]\n1",
+      "expected": "[-1,2]"
+    },
+    {
+      "input": "[2]\n3",
+      "expected": "[2,-1]"
+    },
+    {
+      "input": "[4,2,6]\n3",
+      "expected": "[2,4]"
     }
   ],
   "a2z-104": [
@@ -2137,6 +6073,18 @@
     {
       "input": "[40,20,60,10,30,50,70]\n25",
       "expected": "[40,20,60,10,30,50,70,null,null,25]"
+    },
+    {
+      "input": "[2]\n1",
+      "expected": "[2,1]"
+    },
+    {
+      "input": "[2]\n3",
+      "expected": "[2,null,3]"
+    },
+    {
+      "input": "[2,1,4]\n3",
+      "expected": "[2,1,4,null,null,3]"
     }
   ],
   "a2z-102": [
@@ -2147,6 +6095,22 @@
     {
       "input": "[5,3,6,2,4,null,7]\n0",
       "expected": "[5,3,6,2,4,null,7]"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "[]"
+    },
+    {
+      "input": "[1]\n2",
+      "expected": "[1]"
+    },
+    {
+      "input": "[2,1]\n2",
+      "expected": "[1]"
+    },
+    {
+      "input": "[2,1,3]\n3",
+      "expected": "[2,1]"
     }
   ],
   "a2z-105": [
@@ -2157,6 +6121,22 @@
     {
       "input": "[5,3,6,2,null,null,null,1]\n3",
       "expected": "[3,3]"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[2,1,3]\n1",
+      "expected": "[1,3]"
+    },
+    {
+      "input": "[2,1,3]\n2",
+      "expected": "[2,2]"
+    },
+    {
+      "input": "[2,1,3]\n3",
+      "expected": "[3,1]"
     }
   ],
   "a2z-100": [
@@ -2166,6 +6146,38 @@
     },
     {
       "input": "[5,3,6,4,2,null,7]",
+      "expected": "false"
+    },
+    {
+      "input": "[7]",
+      "expected": "true"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "true"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "true"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "true"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "true"
+    },
+    {
+      "input": "[1,1]",
+      "expected": "false"
+    },
+    {
+      "input": "[3,4,5]",
+      "expected": "false"
+    },
+    {
+      "input": "[5,3,8,null,6]",
       "expected": "false"
     }
   ],
@@ -2177,6 +6189,18 @@
     {
       "input": "[5,3,6,2,4,null,7]\n2\n7",
       "expected": "[5]"
+    },
+    {
+      "input": "[2,1,3]\n1\n3",
+      "expected": "[2]"
+    },
+    {
+      "input": "[2,1,3]\n2\n3",
+      "expected": "[2]"
+    },
+    {
+      "input": "[4,2,6,1,3]\n1\n3",
+      "expected": "[2]"
     }
   ],
   "a2z-101": [
@@ -2187,6 +6211,26 @@
     {
       "input": "[1,3]",
       "expected": "[1,null,3]"
+    },
+    {
+      "input": "[7]",
+      "expected": "[7]"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "[2,1]"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "[1,null,2,null,3]"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "[2,1,3]"
+    },
+    {
+      "input": "[4,2,1,3,6,5,7]",
+      "expected": "[4,2,6,1,3,5,7]"
     }
   ],
   "a2z-103": [
@@ -2197,6 +6241,22 @@
     {
       "input": "[5,2,10,1,4,7,12]\n12",
       "expected": "[10,-1]"
+    },
+    {
+      "input": "[2]\n2",
+      "expected": "[-1,-1]"
+    },
+    {
+      "input": "[2,1,3]\n1",
+      "expected": "[-1,2]"
+    },
+    {
+      "input": "[2,1,3]\n2",
+      "expected": "[1,3]"
+    },
+    {
+      "input": "[2,1,3]\n3",
+      "expected": "[2,-1]"
     }
   ],
   "a2z-96": [
@@ -2207,6 +6267,18 @@
     {
       "input": "[\"BSTIterator\",\"next\",\"next\",\"next\",\"hasNext\",\"next\",\"hasNext\"]\n[7,3,15,null,null,9,20]",
       "expected": "[3,7,9,true,15,true]"
+    },
+    {
+      "input": "[\"BSTIterator\",\"next\",\"hasNext\"]\n[1]",
+      "expected": "[1,false]"
+    },
+    {
+      "input": "[\"BSTIterator\",\"hasNext\",\"next\",\"next\"]\n[2,1]",
+      "expected": "[true,1,2]"
+    },
+    {
+      "input": "[\"BSTIterator\",\"next\",\"hasNext\",\"next\"]\n[1,null,2]",
+      "expected": "[1,true,2]"
     }
   ],
   "a2z-99": [
@@ -2217,6 +6289,22 @@
     {
       "input": "[5,3,6,2,4,null,7]\n14",
       "expected": "false"
+    },
+    {
+      "input": "[1]\n2",
+      "expected": "false"
+    },
+    {
+      "input": "[2,1,3]\n4",
+      "expected": "true"
+    },
+    {
+      "input": "[2,1,3]\n7",
+      "expected": "false"
+    },
+    {
+      "input": "[2,1,3]\n3",
+      "expected": "true"
     }
   ],
   "a2z-97": [
@@ -2227,6 +6315,18 @@
     {
       "input": "[3,1,4,null,null,2]",
       "expected": "[2,1,4,null,null,3]"
+    },
+    {
+      "input": "[1,2]",
+      "expected": "[2,1]"
+    },
+    {
+      "input": "[2,3,1]",
+      "expected": "[2,1,3]"
+    },
+    {
+      "input": "[3,1,2]",
+      "expected": "[2,1,3]"
     }
   ],
   "a2z-98": [
@@ -2237,6 +6337,34 @@
     {
       "input": "[10,null,20,null,30,null,40,null,50]",
       "expected": "5"
+    },
+    {
+      "input": "[7]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "2"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "3"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "7"
+    },
+    {
+      "input": "[2,3,1]",
+      "expected": "1"
+    },
+    {
+      "input": "[4,2,6,1,5]",
+      "expected": "3"
+    },
+    {
+      "input": "[1,1]",
+      "expected": "1"
     }
   ],
   "a2z-573": [
@@ -2247,6 +6375,22 @@
     {
       "input": "[2,4,3,6,5,7,8,7]\n0\n7",
       "expected": "[3,4,7,6,5,7,8,7]"
+    },
+    {
+      "input": "[1]\n0\n3",
+      "expected": "[3]"
+    },
+    {
+      "input": "[1,2,3]\n0\n5",
+      "expected": "[2,5,3]"
+    },
+    {
+      "input": "[1,3,4]\n2\n0",
+      "expected": "[0,3,1]"
+    },
+    {
+      "input": "[1,2,3]\n1\n2",
+      "expected": "[1,2,3]"
     }
   ],
   "a2z-570": [
@@ -2257,6 +6401,22 @@
     {
       "input": "[2,3,4,1,7,3,9,4,6]",
       "expected": "[1,2,3,3,7,4,9,4,6]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[3,2,1]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[2,2,2]",
+      "expected": "[2,2,2]"
     }
   ],
   "a2z-576": [
@@ -2267,6 +6427,18 @@
     {
       "input": "[\"initializeheap\",\"heapSize\"]\n[[4],[]]",
       "expected": "[null,0]"
+    },
+    {
+      "input": "[\"initializeheap\",\"insert\",\"getMin\",\"heapSize\"]\n[[5]]",
+      "expected": "[null,null,5,1]"
+    },
+    {
+      "input": "[\"initializeheap\",\"insert\",\"extractMin\",\"isEmpty\"]\n[[1]]",
+      "expected": "[null,null,null,1]"
+    },
+    {
+      "input": "[\"initializeheap\",\"insert\",\"insert\",\"insert\",\"extractMin\",\"getMin\"]\n[[2],[1],[3]]",
+      "expected": "[null,null,null,null,null,2]"
     }
   ],
   "a2z-575": [
@@ -2277,6 +6449,18 @@
     {
       "input": "[\"initializeHeap\",\"insert\",\"insert\",\"exctractMax\",\"getMax\",\"insert\",\"heapSize\",\"isEmpty\",\"exctractMax\",\"changeKey\",\"getMax\"]\n[[4],[1],[4],[0,2]]",
       "expected": "[null,null,null,null,1,null,2,0,null,null,2]"
+    },
+    {
+      "input": "[\"initializeHeap\",\"insert\",\"getMax\",\"heapSize\"]\n[[5]]",
+      "expected": "[null,null,5,1]"
+    },
+    {
+      "input": "[\"initializeHeap\",\"insert\",\"exctractMax\",\"isEmpty\"]\n[[1]]",
+      "expected": "[null,null,null,1]"
+    },
+    {
+      "input": "[\"initializeHeap\",\"insert\",\"insert\",\"insert\",\"exctractMax\",\"getMax\"]\n[[2],[1],[3]]",
+      "expected": "[null,null,null,null,null,2]"
     }
   ],
   "a2z-571": [
@@ -2286,6 +6470,22 @@
     },
     {
       "input": "[10,20,30,25,15]",
+      "expected": "false"
+    },
+    {
+      "input": "[1]",
+      "expected": "true"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "false"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "true"
+    },
+    {
+      "input": "[1,3,4,2]",
       "expected": "false"
     }
   ],
@@ -2297,6 +6497,22 @@
     {
       "input": "[-5,-4,-3,-2,-1]",
       "expected": "[-1,-2,-3,-4,-5]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1,2]",
+      "expected": "[2,1]"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "[3,2,1]"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "[1,1,1]"
     }
   ],
   "a2z-574": [
@@ -2307,6 +6523,22 @@
     {
       "input": "[5,4,4,1,1]",
       "expected": "[1,1,4,4,5]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[3,2,1]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[-1,2,-1,0]",
+      "expected": "[-1,-1,0,2]"
     }
   ],
   "a2z-578": [
@@ -2317,6 +6549,22 @@
     {
       "input": "[-5,4,1,2,-3]\n5",
       "expected": "-5"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "[3,2,1]\n3",
+      "expected": "1"
+    },
+    {
+      "input": "[1,1,2]\n2",
+      "expected": "1"
+    },
+    {
+      "input": "[-1,-3]\n1",
+      "expected": "-1"
     }
   ],
   "a2z-528": [
@@ -2327,6 +6575,22 @@
     {
       "input": "7\n[[0,1],[1,2],[2,3],[4,5]]",
       "expected": "3"
+    },
+    {
+      "input": "2\n[[0,1]]",
+      "expected": "1"
+    },
+    {
+      "input": "4\n[[0,1],[2,3]]",
+      "expected": "2"
+    },
+    {
+      "input": "3\n[[0,1],[1,2],[2,0]]",
+      "expected": "1"
+    },
+    {
+      "input": "5\n[[0,1]]",
+      "expected": "4"
     }
   ],
   "a2z-535": [
@@ -2337,6 +6601,22 @@
     {
       "input": "[[1,0,1],[0,1,0],[1,0,1]]",
       "expected": "2"
+    },
+    {
+      "input": "[[1]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[1,0],[0,1]]",
+      "expected": "2"
+    },
+    {
+      "input": "[[1,1],[1,1]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[1,1,0],[1,1,1],[0,1,1]]",
+      "expected": "1"
     }
   ],
   "a2z-534": [
@@ -2347,6 +6627,22 @@
     {
       "input": "[[\"1\",\"0\",\"0\",\"0\",\"1\"],[\"0\",\"1\",\"0\",\"1\",\"0\"],[\"0\",\"0\",\"1\",\"0\",\"0\"],[\"0\",\"1\",\"0\",\"1\",\" 0\"]]",
       "expected": "1"
+    },
+    {
+      "input": "[[\"0\"]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[\"1\"]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[\"1\",\"0\"],[\"0\",\"1\"]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[\"1\",\"0\",\"1\"]]",
+      "expected": "2"
     }
   ],
   "a2z-531": [
@@ -2357,6 +6653,22 @@
     {
       "input": "[[0,1,0],[1,1,0],[0,0,1]]\n2\n2\n3",
       "expected": "[[0,1,0],[1,1,0],[0,0,3]]"
+    },
+    {
+      "input": "[[1]]\n0\n0\n2",
+      "expected": "[[2]]"
+    },
+    {
+      "input": "[[1,1]]\n0\n0\n1",
+      "expected": "[[1,1]]"
+    },
+    {
+      "input": "[[1,0],[0,1]]\n0\n0\n3",
+      "expected": "[[3,0],[0,1]]"
+    },
+    {
+      "input": "[[1,1,1]]\n0\n1\n2",
+      "expected": "[[2,2,2]]"
     }
   ],
   "a2z-533": [
@@ -2366,6 +6678,26 @@
     },
     {
       "input": "[[0,0,0,1],[0,0,0,1],[0,1,1,0],[0,0,1,0],[0,0,0,0]]",
+      "expected": "3"
+    },
+    {
+      "input": "[[1]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[0,0],[0,0]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[0,0,0],[0,1,0],[0,0,0]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[0,1,0],[0,1,0],[0,0,0]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[0,0,0,0],[0,1,1,0],[0,1,0,0],[0,0,0,1]]",
       "expected": "3"
     }
   ],
@@ -2377,6 +6709,26 @@
     {
       "input": "[[2,1,1],[1,1,0],[0,1,1]]",
       "expected": "4"
+    },
+    {
+      "input": "[[0]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[1]]",
+      "expected": "-1"
+    },
+    {
+      "input": "[[2,1,1]]",
+      "expected": "2"
+    },
+    {
+      "input": "[[2,1,2]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[2,0,1]]",
+      "expected": "-1"
     }
   ],
   "a2z-530": [
@@ -2387,6 +6739,22 @@
     {
       "input": "[[1,0,1],[1,1,0],[1,0,0]]",
       "expected": "[[0,1,0],[0,0,1],[0,1,2]]"
+    },
+    {
+      "input": "[[1]]",
+      "expected": "[[0]]"
+    },
+    {
+      "input": "[[1,1]]",
+      "expected": "[[0,0]]"
+    },
+    {
+      "input": "[[0,1,0]]",
+      "expected": "[[1,0,1]]"
+    },
+    {
+      "input": "[[1,0],[0,0]]",
+      "expected": "[[0,1],[1,2]]"
     }
   ],
   "a2z-537": [
@@ -2397,6 +6765,22 @@
     {
       "input": "[[\"X\",\"X\",\"X\"],[\"X\",\"O\",\"X\"],[\"X\",\"X\",\"X\"]]",
       "expected": "[[\"X\",\"X\",\"X\"],[\"X\",\"X\",\"X\"],[\"X\",\"X\",\"X\"]]"
+    },
+    {
+      "input": "[[\"O\"]]",
+      "expected": "[[\"O\"]]"
+    },
+    {
+      "input": "[[\"X\"]]",
+      "expected": "[[\"X\"]]"
+    },
+    {
+      "input": "[[\"O\",\"X\"],[\"O\",\"O\"]]",
+      "expected": "[[\"O\",\"X\"],[\"O\",\"O\"]]"
+    },
+    {
+      "input": "[[\"X\",\"O\",\"X\"],[\"X\",\"O\",\"X\"],[\"X\",\"X\",\"X\"]]",
+      "expected": "[[\"X\",\"O\",\"X\"],[\"X\",\"O\",\"X\"],[\"X\",\"X\",\"X\"]]"
     }
   ],
   "a2z-532": [
@@ -2407,6 +6791,22 @@
     {
       "input": "[[1,1,0,1,1],[1,0,0,0,0],[0,0,0,0,1],[1,1,0,1,1]]",
       "expected": "3"
+    },
+    {
+      "input": "[[0]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[1]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[1,0,1]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[1,1,0,1]]",
+      "expected": "2"
     }
   ],
   "a2z-501": [
@@ -2416,6 +6816,18 @@
     },
     {
       "input": "4\n[[1,2],[0],[0,3],[2]]",
+      "expected": "false"
+    },
+    {
+      "input": "2\n[[1],[0]]",
+      "expected": "false"
+    },
+    {
+      "input": "3\n[[1,2],[0,2],[0,1]]",
+      "expected": "true"
+    },
+    {
+      "input": "4\n[[1],[0],[3],[2]]",
       "expected": "false"
     }
   ],
@@ -2427,6 +6839,18 @@
     {
       "input": "4\n[[0,1],[0,2],[0,3],[2,1],[3,2]]",
       "expected": "false"
+    },
+    {
+      "input": "2\n[[0,1]]",
+      "expected": "true"
+    },
+    {
+      "input": "3\n[[0,1],[1,2],[2,0]]",
+      "expected": "false"
+    },
+    {
+      "input": "4\n[[0,1],[2,3]]",
+      "expected": "true"
     }
   ],
   "a2z-502": [
@@ -2437,6 +6861,18 @@
     {
       "input": "4\n[[1,0],[2,0],[3,0]]",
       "expected": "[3,2,1,0]"
+    },
+    {
+      "input": "2\n[[0,1]]",
+      "expected": "[0,1]"
+    },
+    {
+      "input": "2\n[[1,0]]",
+      "expected": "[1,0]"
+    },
+    {
+      "input": "3\n[[2,1],[1,0],[2,0]]",
+      "expected": "[2,1,0]"
     }
   ],
   "a2z-500": [
@@ -2447,6 +6883,22 @@
     {
       "input": "4\n[[1,2],[2],[],[0,2]]",
       "expected": "false"
+    },
+    {
+      "input": "2\n[[1],[]]",
+      "expected": "false"
+    },
+    {
+      "input": "2\n[[1],[0]]",
+      "expected": "true"
+    },
+    {
+      "input": "3\n[[1,2],[2],[]]",
+      "expected": "false"
+    },
+    {
+      "input": "4\n[[],[2],[3],[1]]",
+      "expected": "true"
     }
   ],
   "a2z-506": [
@@ -2457,6 +6909,22 @@
     {
       "input": "4\n[[1],[2],[0,3],[]]",
       "expected": "[3]"
+    },
+    {
+      "input": "2\n[[1],[]]",
+      "expected": "[0,1]"
+    },
+    {
+      "input": "2\n[[1],[0]]",
+      "expected": "[]"
+    },
+    {
+      "input": "3\n[[1],[0],[]]",
+      "expected": "[2]"
+    },
+    {
+      "input": "4\n[[1,2],[0],[],[2]]",
+      "expected": "[2,3]"
     }
   ],
   "a2z-504": [
@@ -2466,6 +6934,22 @@
     },
     {
       "input": "4\n[[0,1],[3,2],[1,3],[3,0]]",
+      "expected": "false"
+    },
+    {
+      "input": "2\n[[1,0]]",
+      "expected": "true"
+    },
+    {
+      "input": "2\n[[1,0],[0,1]]",
+      "expected": "false"
+    },
+    {
+      "input": "3\n[[0,1],[0,2]]",
+      "expected": "true"
+    },
+    {
+      "input": "3\n[[0,1],[1,2],[2,0]]",
       "expected": "false"
     }
   ],
@@ -2477,6 +6961,18 @@
     {
       "input": "4\n[[0,1],[3,2],[1,3],[3,0]]",
       "expected": "[]"
+    },
+    {
+      "input": "2\n[[1,0]]",
+      "expected": "[0,1]"
+    },
+    {
+      "input": "2\n[[0,1],[1,0]]",
+      "expected": "[]"
+    },
+    {
+      "input": "3\n[[0,1],[1,2]]",
+      "expected": "[2,1,0]"
     }
   ],
   "a2z-509": [
@@ -2487,6 +6983,22 @@
     {
       "input": "[\"geek\",\"gefk\"]\n\"gedk\"\n\"geek\"",
       "expected": "2"
+    },
+    {
+      "input": "[\"hot\"]\n\"hit\"\n\"hot\"",
+      "expected": "2"
+    },
+    {
+      "input": "[\"cog\"]\n\"hit\"\n\"cog\"",
+      "expected": "0"
+    },
+    {
+      "input": "[\"hot\",\"dot\",\"dog\"]\n\"hit\"\n\"dog\"",
+      "expected": "4"
+    },
+    {
+      "input": "[\"hot\"]\n\"hit\"\n\"dog\"",
+      "expected": "0"
     }
   ],
   "a2z-510": [
@@ -2497,6 +7009,18 @@
     {
       "input": "\"gedk\"\n\"geek\"\n[\"geek\",\"gefk\"]",
       "expected": "[[\"gedk\",\"geek\"]]"
+    },
+    {
+      "input": "\"hit\"\n\"hot\"\n[\"hot\"]",
+      "expected": "[[\"hit\",\"hot\"]]"
+    },
+    {
+      "input": "\"hit\"\n\"cog\"\n[\"cog\"]",
+      "expected": "[]"
+    },
+    {
+      "input": "\"hit\"\n\"dog\"\n[\"hot\",\"dot\",\"dog\"]",
+      "expected": "[[\"hit\",\"hot\",\"dot\",\"dog\"]]"
     }
   ],
   "a2z-520": [
@@ -2507,6 +7031,18 @@
     {
       "input": "3\n[[0,1,1],[0,2,6],[1,2,3]]\n2",
       "expected": "[4,3,0]"
+    },
+    {
+      "input": "2\n[[0,1,4]]\n1",
+      "expected": "[4,0]"
+    },
+    {
+      "input": "3\n[[0,1,2],[1,2,1],[0,2,9]]\n0",
+      "expected": "[0,2,3]"
+    },
+    {
+      "input": "3\n[[0,1,1],[1,2,2]]\n1",
+      "expected": "[1,0,2]"
     }
   ],
   "a2z-527": [
@@ -2516,6 +7052,18 @@
     },
     {
       "input": "[[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,0],[1,0,1,0,1]]\n[0,0]\n[3,4]",
+      "expected": "-1"
+    },
+    {
+      "input": "[[1]]\n[0,0]\n[0,0]",
+      "expected": "0"
+    },
+    {
+      "input": "[[1,1]]\n[0,0]\n[0,1]",
+      "expected": "1"
+    },
+    {
+      "input": "[[1,0],[0,1]]\n[0,0]\n[1,1]",
       "expected": "-1"
     }
   ],
@@ -2527,6 +7075,22 @@
     {
       "input": "[[1,2,3],[3,8,4],[5,3,5]]",
       "expected": "1"
+    },
+    {
+      "input": "[[1]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[1,1],[1,1]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[1,5,6]]",
+      "expected": "4"
+    },
+    {
+      "input": "[[1,9],[2,3]]",
+      "expected": "1"
     }
   ],
   "a2z-519": [
@@ -2537,6 +7101,18 @@
     {
       "input": "3\n[[0,1,100],[1,2,100],[0,2,500]]\n0\n2\n1",
       "expected": "200"
+    },
+    {
+      "input": "2\n[[0,1,7]]\n0\n1\n0",
+      "expected": "7"
+    },
+    {
+      "input": "3\n[[0,1,1],[1,2,1]]\n0\n2\n0",
+      "expected": "-1"
+    },
+    {
+      "input": "3\n[[0,1,1],[1,2,1],[0,2,9]]\n0\n2\n0",
+      "expected": "9"
     }
   ],
   "a2z-523": [
@@ -2547,6 +7123,22 @@
     {
       "input": "[3,4,65]\n7\n66175",
       "expected": "4"
+    },
+    {
+      "input": "[2]\n3\n3",
+      "expected": "0"
+    },
+    {
+      "input": "[2]\n1\n8",
+      "expected": "3"
+    },
+    {
+      "input": "[2]\n2\n3",
+      "expected": "-1"
+    },
+    {
+      "input": "[2,3]\n4\n12",
+      "expected": "1"
     }
   ],
   "a2z-524": [
@@ -2557,6 +7149,18 @@
     {
       "input": "6\n8\n[[0,5,8],[0,2,2],[0,1,1],[1,3,3],[1,2,3],[2,5,6],[3,4,2],[4,5,2]]",
       "expected": "3"
+    },
+    {
+      "input": "2\n1\n[[0,1,2]]",
+      "expected": "1"
+    },
+    {
+      "input": "3\n3\n[[0,1,1],[1,2,1],[0,2,2]]",
+      "expected": "2"
+    },
+    {
+      "input": "4\n4\n[[0,1,1],[1,3,1],[0,2,1],[2,3,1]]",
+      "expected": "2"
     }
   ],
   "a2z-522": [
@@ -2567,6 +7171,18 @@
     {
       "input": "[[0,25],[-1,0]]",
       "expected": "[[0,25],[-1,0]]"
+    },
+    {
+      "input": "[[0]]",
+      "expected": "[[0]]"
+    },
+    {
+      "input": "[[0,-1],[4,0]]",
+      "expected": "[[0,-1],[4,0]]"
+    },
+    {
+      "input": "[[0,3,8],[-1,0,2],[-1,-1,0]]",
+      "expected": "[[0,3,5],[-1,0,2],[-1,-1,0]]"
     }
   ],
   "a2z-521": [
@@ -2577,6 +7193,18 @@
     {
       "input": "3\n2\n[[0,1,1],[0,2,3]]\n2",
       "expected": "2"
+    },
+    {
+      "input": "2\n1\n[[0,1,5]]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "3\n2\n[[0,1,1],[1,2,2]]\n1",
+      "expected": "2"
+    },
+    {
+      "input": "3\n2\n[[0,1,4],[1,2,1]]\n1",
+      "expected": "0"
     }
   ],
   "a2z-517": [
@@ -2587,6 +7215,18 @@
     {
       "input": "2\n[[[1,7]],[[0,7]]]",
       "expected": "7"
+    },
+    {
+      "input": "2\n[[[1,4]],[[0,4]]]",
+      "expected": "4"
+    },
+    {
+      "input": "3\n[[[1,1]],[[0,1],[2,2]],[[1,2]]]",
+      "expected": "3"
+    },
+    {
+      "input": "3\n[[[1,2],[2,2]],[[0,2],[2,2]],[[0,2],[1,2]]]",
+      "expected": "4"
     }
   ],
   "a2z-515": [
@@ -2597,6 +7237,22 @@
     {
       "input": "9\n[[0,1],[0,2],[0,3],[1,2],[2,3],[4,5],[5,6],[7,8]]",
       "expected": "2"
+    },
+    {
+      "input": "2\n[[0,1]]",
+      "expected": "0"
+    },
+    {
+      "input": "3\n[[0,1]]",
+      "expected": "-1"
+    },
+    {
+      "input": "4\n[[0,1],[1,2],[2,3]]",
+      "expected": "0"
+    },
+    {
+      "input": "5\n[[0,1],[1,2],[2,0]]",
+      "expected": "-1"
     }
   ],
   "a2z-511": [
@@ -2607,6 +7263,22 @@
     {
       "input": "6\n[[\"John\",\"j1@com\",\"j2@com\",\"j3@com\"],[\"John\",\"j4@com\"],[\"Raj\",\"r1@com\",\"r2@com\"],[\"John\",\"j1@com\",\"j5@com\"],[\"Raj\",\"r2@com\",\"r3@com\"],[\"Mary\",\"m1@com\"]]",
       "expected": "[[\"John\",\"j1@com\",\"j2@com\",\"j3@com\",\"j5@com\"],[\"John\",\"j4@com\"],[\"Raj\",\"r1@com\",\"r2@com\",\"r3@com\"],[\"Mary\",\"m1@com\"]]"
+    },
+    {
+      "input": "1\n[[\"A\",\"a@b.com\"]]",
+      "expected": "[[\"A\",\"a@b.com\"]]"
+    },
+    {
+      "input": "2\n[[\"A\",\"a@b.com\"],[\"A\",\"a@b.com\"]]",
+      "expected": "[[\"A\",\"a@b.com\"]]"
+    },
+    {
+      "input": "2\n[[\"A\",\"c@b.com\",\"a@b.com\"],[\"A\",\"a@b.com\",\"d@b.com\"]]",
+      "expected": "[[\"A\",\"a@b.com\",\"c@b.com\",\"d@b.com\"]]"
+    },
+    {
+      "input": "3\n[[\"A\",\"m@a.com\"],[\"A\",\"z@a.com\"],[\"A\",\"m@a.com\",\"z@a.com\"]]",
+      "expected": "[[\"A\",\"m@a.com\",\"z@a.com\"]]"
     }
   ],
   "a2z-514": [
@@ -2617,6 +7289,18 @@
     {
       "input": "4\n5\n12\n[[0,0],[0,0],[1,1],[1,0],[0,1],[0,3],[1,3],[0,4],[3,2],[2,2],[1,2],[0,2]]",
       "expected": "[1,1,2,1,1,2,2,2,3,3,1,1]"
+    },
+    {
+      "input": "1\n1\n1\n[[0,0]]",
+      "expected": "[1]"
+    },
+    {
+      "input": "2\n2\n2\n[[0,0],[0,0]]",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "2\n2\n3\n[[0,0],[1,1],[0,1]]",
+      "expected": "[1,2,1]"
     }
   ],
   "a2z-512": [
@@ -2626,6 +7310,22 @@
     },
     {
       "input": "[[1,1],[1,1]]",
+      "expected": "4"
+    },
+    {
+      "input": "[[0]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[1]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[0,0],[0,0]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[1,1],[1,0]]",
       "expected": "4"
     }
   ],
@@ -2637,6 +7337,22 @@
     {
       "input": "6\n[[0,0],[0,2],[1,3],[3,1],[3,2],[4,3]]",
       "expected": "4"
+    },
+    {
+      "input": "1\n[[0,0]]",
+      "expected": "0"
+    },
+    {
+      "input": "2\n[[0,0],[1,1]]",
+      "expected": "0"
+    },
+    {
+      "input": "3\n[[0,0],[0,1],[1,1]]",
+      "expected": "2"
+    },
+    {
+      "input": "3\n[[0,0],[0,2],[0,4]]",
+      "expected": "2"
     }
   ],
   "a2z-498": [
@@ -2647,6 +7363,22 @@
     {
       "input": "8\n[[1],[2],[0,3],[4],[5,7],[6],[4,7],[]]",
       "expected": "4"
+    },
+    {
+      "input": "2\n[[1],[]]",
+      "expected": "2"
+    },
+    {
+      "input": "2\n[[1],[0]]",
+      "expected": "1"
+    },
+    {
+      "input": "3\n[[1],[0,2],[]]",
+      "expected": "2"
+    },
+    {
+      "input": "4\n[[1],[0],[3],[2]]",
+      "expected": "2"
     }
   ],
   "a2z-497": [
@@ -2656,6 +7388,18 @@
     },
     {
       "input": "3\n[[0,1],[1,2],[2,0]]",
+      "expected": "[]"
+    },
+    {
+      "input": "3\n[[0,1],[0,2]]",
+      "expected": "[[0,1],[0,2]]"
+    },
+    {
+      "input": "4\n[[0,1],[1,2],[2,3]]",
+      "expected": "[[0,1],[1,2],[2,3]]"
+    },
+    {
+      "input": "4\n[[0,1],[1,2],[2,3],[3,0]]",
       "expected": "[]"
     }
   ],
@@ -2667,6 +7411,22 @@
     {
       "input": "5\n[[1],[0,4],[3,4],[2,4],[1,2,3]]",
       "expected": "[1,4]"
+    },
+    {
+      "input": "2\n[[1],[0]]",
+      "expected": "[-1]"
+    },
+    {
+      "input": "3\n[[1],[0,2],[1]]",
+      "expected": "[1]"
+    },
+    {
+      "input": "3\n[[1,2],[0,2],[0,1]]",
+      "expected": "[-1]"
+    },
+    {
+      "input": "4\n[[1,2,3],[0],[0],[0]]",
+      "expected": "[0]"
     }
   ],
   "a2z-287": [
@@ -2677,6 +7437,26 @@
     {
       "input": "3",
       "expected": "3"
+    },
+    {
+      "input": "1",
+      "expected": "1"
+    },
+    {
+      "input": "5",
+      "expected": "8"
+    },
+    {
+      "input": "10",
+      "expected": "89"
+    },
+    {
+      "input": "45",
+      "expected": "1836311903"
+    },
+    {
+      "input": "44",
+      "expected": "1134903170"
     }
   ],
   "a2z-288": [
@@ -2687,6 +7467,22 @@
     {
       "input": "[7,5,1,2,6]",
       "expected": "9"
+    },
+    {
+      "input": "[3]",
+      "expected": "0"
+    },
+    {
+      "input": "[1,9]",
+      "expected": "8"
+    },
+    {
+      "input": "[1,9,1]",
+      "expected": "0"
+    },
+    {
+      "input": "[1,2,3,4]",
+      "expected": "3"
     }
   ],
   "a2z-289": [
@@ -2697,6 +7493,22 @@
     {
       "input": "[15,4,1,14,15]\n3",
       "expected": "2"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[1,9,1]\n1",
+      "expected": "16"
+    },
+    {
+      "input": "[1,9,1]\n2",
+      "expected": "0"
+    },
+    {
+      "input": "[2,8,7,3]\n3",
+      "expected": "1"
     }
   ],
   "a2z-291": [
@@ -2707,6 +7519,22 @@
     {
       "input": "[2,1,4,9]",
       "expected": "11"
+    },
+    {
+      "input": "[0]",
+      "expected": "0"
+    },
+    {
+      "input": "[2,3]",
+      "expected": "3"
+    },
+    {
+      "input": "[2,1,2]",
+      "expected": "4"
+    },
+    {
+      "input": "[5,5,5,5]",
+      "expected": "10"
     }
   ],
   "a2z-290": [
@@ -2716,6 +7544,26 @@
     },
     {
       "input": "[1,5,2,1,6]",
+      "expected": "11"
+    },
+    {
+      "input": "[0]",
+      "expected": "0"
+    },
+    {
+      "input": "[2,3]",
+      "expected": "3"
+    },
+    {
+      "input": "[2,1,2]",
+      "expected": "2"
+    },
+    {
+      "input": "[5,5,5,5]",
+      "expected": "10"
+    },
+    {
+      "input": "[10,1,1,10]",
       "expected": "11"
     }
   ],
@@ -2727,6 +7575,22 @@
     {
       "input": "[[70,40,10],[180,20,5],[200,60,30]]",
       "expected": "290"
+    },
+    {
+      "input": "[[1,2,3]]",
+      "expected": "3"
+    },
+    {
+      "input": "[[0,0,0],[0,0,0]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[5,1,1],[5,1,1]]",
+      "expected": "6"
+    },
+    {
+      "input": "[[1,2,3],[3,2,1]]",
+      "expected": "6"
     }
   ],
   "a2z-297": [
@@ -2737,6 +7601,26 @@
     {
       "input": "2\n4",
       "expected": "4"
+    },
+    {
+      "input": "1\n1",
+      "expected": "1"
+    },
+    {
+      "input": "1\n5",
+      "expected": "1"
+    },
+    {
+      "input": "4\n1",
+      "expected": "1"
+    },
+    {
+      "input": "3\n3",
+      "expected": "6"
+    },
+    {
+      "input": "5\n5",
+      "expected": "70"
     }
   ],
   "a2z-300": [
@@ -2746,6 +7630,26 @@
     },
     {
       "input": "[[0,0,0],[0,0,1],[0,1,0]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[0]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[1]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[0,1],[0,0]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[0,1],[1,0]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[0,0],[0,1]]",
       "expected": "0"
     }
   ],
@@ -2757,6 +7661,26 @@
     {
       "input": "[[1,4,3,1],[2,3,-1,-1],[1,1,-1,8]]",
       "expected": "-1"
+    },
+    {
+      "input": "[[-3]]",
+      "expected": "-3"
+    },
+    {
+      "input": "[[3,2,1]]",
+      "expected": "1"
+    },
+    {
+      "input": "[[3],[2],[1]]",
+      "expected": "6"
+    },
+    {
+      "input": "[[1,2],[-3,4]]",
+      "expected": "-2"
+    },
+    {
+      "input": "[[1,99,99],[99,1,99],[99,99,1]]",
+      "expected": "3"
     }
   ],
   "a2z-299": [
@@ -2767,6 +7691,22 @@
     {
       "input": "[[1],[4,7],[4,10,50],[-50,5,6,-100]]",
       "expected": "-42"
+    },
+    {
+      "input": "[[3]]",
+      "expected": "3"
+    },
+    {
+      "input": "[[1],[2,3]]",
+      "expected": "3"
+    },
+    {
+      "input": "[[-1],[2,1],[1,-3,1]]",
+      "expected": "-3"
+    },
+    {
+      "input": "[[0],[0,0]]",
+      "expected": "0"
     }
   ],
   "a2z-296": [
@@ -2777,6 +7717,22 @@
     {
       "input": "[[1,4,4,1],[1,2,2,1],[5,6,10,11],[8,1,1,1]]",
       "expected": "32"
+    },
+    {
+      "input": "[[0,0],[0,0]]",
+      "expected": "0"
+    },
+    {
+      "input": "[[1,2],[3,4]]",
+      "expected": "10"
+    },
+    {
+      "input": "[[1,0,1],[0,9,0]]",
+      "expected": "11"
+    },
+    {
+      "input": "[[1,1,1],[1,1,1],[1,1,1]]",
+      "expected": "6"
     }
   ],
   "a2z-301": [
@@ -2787,6 +7743,26 @@
     {
       "input": "[5,4,3,2,1]",
       "expected": "0"
+    },
+    {
+      "input": "[1]",
+      "expected": "0"
+    },
+    {
+      "input": "[5,4,3]",
+      "expected": "0"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "2"
+    },
+    {
+      "input": "[3,3,3]",
+      "expected": "0"
+    },
+    {
+      "input": "[2,6,1,4]",
+      "expected": "4"
     }
   ],
   "a2z-302": [
@@ -2797,6 +7773,26 @@
     {
       "input": "[2,3,4,5,6]",
       "expected": "4"
+    },
+    {
+      "input": "[1]",
+      "expected": "0"
+    },
+    {
+      "input": "[5,4,3]",
+      "expected": "0"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "2"
+    },
+    {
+      "input": "[3,3,3]",
+      "expected": "0"
+    },
+    {
+      "input": "[2,6,1,4]",
+      "expected": "7"
     }
   ],
   "a2z-303": [
@@ -2807,6 +7803,22 @@
     {
       "input": "[1,3,2,8,4,9]",
       "expected": "12"
+    },
+    {
+      "input": "[1]",
+      "expected": "0"
+    },
+    {
+      "input": "[5,4,3]",
+      "expected": "0"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "2"
+    },
+    {
+      "input": "[1,4,1,4,1,4]",
+      "expected": "6"
     }
   ],
   "a2z-304": [
@@ -2817,6 +7829,26 @@
     {
       "input": "[1,2,4,2,5,7,2,4,9,0]\n3",
       "expected": "15"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[3,2,1]\n2",
+      "expected": "0"
+    },
+    {
+      "input": "[1,4,1,4]\n1",
+      "expected": "3"
+    },
+    {
+      "input": "[1,4,1,4]\n3",
+      "expected": "6"
+    },
+    {
+      "input": "[1,2,3]\n0",
+      "expected": "0"
     }
   ],
   "a2z-305": [
@@ -2827,6 +7859,26 @@
     {
       "input": "[1,3,2,8,4,9]\n2",
       "expected": "8"
+    },
+    {
+      "input": "[1,2]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[1,5,2,8]\n2",
+      "expected": "6"
+    },
+    {
+      "input": "[4,3,2]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[1,4,2,6]\n3",
+      "expected": "2"
+    },
+    {
+      "input": "[1,8,1,8]\n1",
+      "expected": "12"
     }
   ],
   "a2z-323": [
@@ -2837,6 +7889,22 @@
     {
       "input": "[2,3,5]\n6",
       "expected": "false"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "true"
+    },
+    {
+      "input": "[2]\n1",
+      "expected": "false"
+    },
+    {
+      "input": "[1,2]\n0",
+      "expected": "true"
+    },
+    {
+      "input": "[2,2,2]\n4",
+      "expected": "true"
     }
   ],
   "a2z-321": [
@@ -2847,6 +7915,26 @@
     {
       "input": "[1,2,3,5]",
       "expected": "false"
+    },
+    {
+      "input": "[1]",
+      "expected": "false"
+    },
+    {
+      "input": "[1,1]",
+      "expected": "true"
+    },
+    {
+      "input": "[1,2]",
+      "expected": "false"
+    },
+    {
+      "input": "[1,2,5]",
+      "expected": "false"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "true"
     }
   ],
   "a2z-320": [
@@ -2857,6 +7945,22 @@
     {
       "input": "[3,1,6,2,2]",
       "expected": "0"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,1]",
+      "expected": "0"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "0"
+    },
+    {
+      "input": "[1,1,7]",
+      "expected": "5"
     }
   ],
   "a2z-318": [
@@ -2867,6 +7971,22 @@
     {
       "input": "[1,2,3,4,5]\n5",
       "expected": "3"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "[2]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[1,1,1]\n2",
+      "expected": "3"
+    },
+    {
+      "input": "[1,2,3]\n3",
+      "expected": "2"
     }
   ],
   "a2z-317": [
@@ -2877,6 +7997,22 @@
     {
       "input": "[1,2,3,4]\n2",
       "expected": "2"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "[1,1]\n0",
+      "expected": "2"
+    },
+    {
+      "input": "[1,2]\n2",
+      "expected": "0"
+    },
+    {
+      "input": "[0,0,1]\n1",
+      "expected": "4"
     }
   ],
   "a2z-315": [
@@ -2887,6 +8023,22 @@
     {
       "input": "[10,40,30,50]\n[5,4,6,3]\n10",
       "expected": "90"
+    },
+    {
+      "input": "[5]\n[2]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[5]\n[2]\n4",
+      "expected": "5"
+    },
+    {
+      "input": "[2,4]\n[1,2]\n3",
+      "expected": "6"
+    },
+    {
+      "input": "[6,10,12]\n[1,2,3]\n5",
+      "expected": "22"
     }
   ],
   "a2z-319": [
@@ -2897,6 +8049,26 @@
     {
       "input": "[2,5]\n3",
       "expected": "-1"
+    },
+    {
+      "input": "[2]\n3",
+      "expected": "-1"
+    },
+    {
+      "input": "[1]\n5",
+      "expected": "5"
+    },
+    {
+      "input": "[3,4]\n3",
+      "expected": "1"
+    },
+    {
+      "input": "[1,3,4]\n6",
+      "expected": "2"
+    },
+    {
+      "input": "[1,7,10]\n14",
+      "expected": "2"
     }
   ],
   "a2z-324": [
@@ -2907,6 +8079,22 @@
     {
       "input": "[1]\n1",
       "expected": "1"
+    },
+    {
+      "input": "[1]\n-1",
+      "expected": "1"
+    },
+    {
+      "input": "[1]\n2",
+      "expected": "0"
+    },
+    {
+      "input": "[0,0,1]\n1",
+      "expected": "4"
+    },
+    {
+      "input": "[1,1,1]\n1",
+      "expected": "3"
     }
   ],
   "a2z-316": [
@@ -2917,6 +8105,22 @@
     {
       "input": "[5]\n5",
       "expected": "1"
+    },
+    {
+      "input": "[2]\n3",
+      "expected": "0"
+    },
+    {
+      "input": "[1]\n5",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2]\n4",
+      "expected": "3"
+    },
+    {
+      "input": "[2,3,5]\n5",
+      "expected": "2"
     }
   ],
   "a2z-325": [
@@ -2927,6 +8131,22 @@
     {
       "input": "[10,40,50,70]\n[1,3,4,5]\n8",
       "expected": "110"
+    },
+    {
+      "input": "[5]\n[2]\n1",
+      "expected": "0"
+    },
+    {
+      "input": "[5]\n[2]\n4",
+      "expected": "10"
+    },
+    {
+      "input": "[2,4]\n[1,2]\n3",
+      "expected": "6"
+    },
+    {
+      "input": "[5,8]\n[2,3]\n6",
+      "expected": "16"
     }
   ],
   "a2z-322": [
@@ -2936,6 +8156,22 @@
     },
     {
       "input": "[1,5,8,9]\n4",
+      "expected": "10"
+    },
+    {
+      "input": "[5]\n1",
+      "expected": "5"
+    },
+    {
+      "input": "[2,3]\n2",
+      "expected": "4"
+    },
+    {
+      "input": "[1,5]\n2",
+      "expected": "5"
+    },
+    {
+      "input": "[1,5,7,8]\n4",
       "expected": "10"
     }
   ],
@@ -2947,6 +8183,26 @@
     {
       "input": "[0,1,0,3,2,3]",
       "expected": "4"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "1"
+    },
+    {
+      "input": "[3,2,1]",
+      "expected": "1"
+    },
+    {
+      "input": "[-1,0,1]",
+      "expected": "3"
+    },
+    {
+      "input": "[1,3,2,4]",
+      "expected": "3"
     }
   ],
   "a2z-851": [
@@ -2957,6 +8213,22 @@
     {
       "input": "[1,3,2,4,6,5]",
       "expected": "[1,3,4,6]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[3,1,2]",
+      "expected": "[1,2]"
+    },
+    {
+      "input": "[1,1,2]",
+      "expected": "[1,2]"
     }
   ],
   "a2z-603": [
@@ -2967,6 +8239,22 @@
     {
       "input": "[16,8,2,4,32]",
       "expected": "[2,4,8,16,32]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1,2,4]",
+      "expected": "[1,2,4]"
+    },
+    {
+      "input": "[3,4,8]",
+      "expected": "[4,8]"
+    },
+    {
+      "input": "[2,4,8,3]",
+      "expected": "[2,4,8]"
     }
   ],
   "a2z-640": [
@@ -2977,6 +8265,22 @@
     {
       "input": "[\"dog\",\"dogs\",\"dots\",\"dot\",\"d\",\"do\"]",
       "expected": "4"
+    },
+    {
+      "input": "[\"a\"]",
+      "expected": "1"
+    },
+    {
+      "input": "[\"a\",\"b\",\"c\"]",
+      "expected": "1"
+    },
+    {
+      "input": "[\"a\",\"abc\"]",
+      "expected": "1"
+    },
+    {
+      "input": "[\"abc\",\"a\",\"ac\"]",
+      "expected": "3"
     }
   ],
   "a2z-633": [
@@ -2987,6 +8291,26 @@
     {
       "input": "[10,20,30,40,50,40,30,20]",
       "expected": "8"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,2,2]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "3"
+    },
+    {
+      "input": "[3,2,1]",
+      "expected": "3"
+    },
+    {
+      "input": "[1,3,2]",
+      "expected": "3"
     }
   ],
   "a2z-780": [
@@ -2997,6 +8321,26 @@
     {
       "input": "[2,2,2,2,2]",
       "expected": "5"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "3"
+    },
+    {
+      "input": "[3,2,1]",
+      "expected": "3"
+    },
+    {
+      "input": "[1,2,3]",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2,2,3]",
+      "expected": "2"
     }
   ],
   "a2z-308": [
@@ -3007,6 +8351,26 @@
     {
       "input": "\"mnop\"\n\"mnq\"",
       "expected": "2"
+    },
+    {
+      "input": "\"a\"\n\"a\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"a\"\n\"b\"",
+      "expected": "0"
+    },
+    {
+      "input": "\"abc\"\n\"ac\"",
+      "expected": "2"
+    },
+    {
+      "input": "\"aaaa\"\n\"aa\"",
+      "expected": "2"
+    },
+    {
+      "input": "\"abc\"\n\"cba\"",
+      "expected": "1"
     }
   ],
   "a2z-309": [
@@ -3017,6 +8381,22 @@
     {
       "input": "\"abcdxyz\"\n\"xyzabcd\"",
       "expected": "4"
+    },
+    {
+      "input": "\"a\"\n\"a\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"a\"\n\"b\"",
+      "expected": "0"
+    },
+    {
+      "input": "\"abc\"\n\"ac\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"aaaa\"\n\"aa\"",
+      "expected": "2"
     }
   ],
   "a2z-310": [
@@ -3027,6 +8407,26 @@
     {
       "input": "\"annb\"",
       "expected": "2"
+    },
+    {
+      "input": "\"a\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"aaaa\"",
+      "expected": "4"
+    },
+    {
+      "input": "\"abcd\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"aba\"",
+      "expected": "3"
+    },
+    {
+      "input": "\"abca\"",
+      "expected": "3"
     }
   ],
   "a2z-312": [
@@ -3036,6 +8436,26 @@
     },
     {
       "input": "\"ba\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"a\"",
+      "expected": "0"
+    },
+    {
+      "input": "\"aaaa\"",
+      "expected": "0"
+    },
+    {
+      "input": "\"abcd\"",
+      "expected": "3"
+    },
+    {
+      "input": "\"aba\"",
+      "expected": "0"
+    },
+    {
+      "input": "\"abca\"",
       "expected": "1"
     }
   ],
@@ -3047,6 +8467,22 @@
     {
       "input": "\"flaw\"\n\"lawn\"",
       "expected": "2"
+    },
+    {
+      "input": "\"a\"\n\"a\"",
+      "expected": "0"
+    },
+    {
+      "input": "\"a\"\n\"b\"",
+      "expected": "2"
+    },
+    {
+      "input": "\"abc\"\n\"ac\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"aa\"\n\"aaaa\"",
+      "expected": "2"
     }
   ],
   "a2z-313": [
@@ -3057,6 +8493,22 @@
     {
       "input": "\"dynamic\"\n\"program\"",
       "expected": "\"dynprogramic\""
+    },
+    {
+      "input": "\"a\"\n\"a\"",
+      "expected": "\"a\""
+    },
+    {
+      "input": "\"ab\"\n\"b\"",
+      "expected": "\"ab\""
+    },
+    {
+      "input": "\"ab\"\n\"bc\"",
+      "expected": "\"abc\""
+    },
+    {
+      "input": "\"aa\"\n\"aaa\"",
+      "expected": "\"aaa\""
     }
   ],
   "a2z-306": [
@@ -3067,6 +8519,22 @@
     {
       "input": "\"babgbag\"\n\"bag\"",
       "expected": "5"
+    },
+    {
+      "input": "\"a\"\n\"a\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"a\"\n\"b\"",
+      "expected": "0"
+    },
+    {
+      "input": "\"abc\"\n\"ac\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"aaaa\"\n\"aa\"",
+      "expected": "6"
     }
   ],
   "a2z-307": [
@@ -3077,6 +8545,26 @@
     {
       "input": "\"abcdefg\"\n\"azced\"",
       "expected": "4"
+    },
+    {
+      "input": "\"a\"\n\"a\"",
+      "expected": "0"
+    },
+    {
+      "input": "\"a\"\n\"b\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"abc\"\n\"ac\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"aa\"\n\"aaaa\"",
+      "expected": "2"
+    },
+    {
+      "input": "\"abc\"\n\"xyz\"",
+      "expected": "3"
     }
   ],
   "a2z-314": [
@@ -3087,6 +8575,30 @@
     {
       "input": "\"xyza\"\n\"x*z\"",
       "expected": "false"
+    },
+    {
+      "input": "\"a\"\n\"?\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"abc\"\n\"*\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"abc\"\n\"a?d\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"abc\"\n\"a*c\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"a\"\n\"??\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"abc\"\n\"**a**b?*\"",
+      "expected": "true"
     }
   ],
   "a2z-327": [
@@ -3097,6 +8609,22 @@
     {
       "input": "[4,2,3]",
       "expected": "24"
+    },
+    {
+      "input": "[2,3]",
+      "expected": "0"
+    },
+    {
+      "input": "[2,3,4]",
+      "expected": "24"
+    },
+    {
+      "input": "[10,1,10,1]",
+      "expected": "20"
+    },
+    {
+      "input": "[2,2,2,2]",
+      "expected": "16"
     }
   ],
   "a2z-326": [
@@ -3107,6 +8635,22 @@
     {
       "input": "[1,2,3,4]",
       "expected": "40"
+    },
+    {
+      "input": "[1]",
+      "expected": "1"
+    },
+    {
+      "input": "[2,3]",
+      "expected": "9"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "3"
+    },
+    {
+      "input": "[2,2,2]",
+      "expected": "14"
     }
   ],
   "a2z-329": [
@@ -3117,6 +8661,26 @@
     {
       "input": "\"abaaba\"",
       "expected": "0"
+    },
+    {
+      "input": "\"a\"",
+      "expected": "0"
+    },
+    {
+      "input": "\"aa\"",
+      "expected": "0"
+    },
+    {
+      "input": "\"abc\"",
+      "expected": "2"
+    },
+    {
+      "input": "\"aba\"",
+      "expected": "0"
+    },
+    {
+      "input": "\"abbae\"",
+      "expected": "1"
     }
   ],
   "a2z-810": [
@@ -3127,6 +8691,22 @@
     {
       "input": "[2,2,2,2]\n2",
       "expected": "8"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2,3]\n1",
+      "expected": "6"
+    },
+    {
+      "input": "[1,2,3]\n3",
+      "expected": "9"
+    },
+    {
+      "input": "[1,5,1]\n2",
+      "expected": "11"
     }
   ],
   "a2z-276": [
@@ -3136,6 +8716,26 @@
     },
     {
       "input": "\"T^F|F\"",
+      "expected": "2"
+    },
+    {
+      "input": "\"T\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"F\"",
+      "expected": "0"
+    },
+    {
+      "input": "\"T&F\"",
+      "expected": "0"
+    },
+    {
+      "input": "\"T^F\"",
+      "expected": "1"
+    },
+    {
+      "input": "\"T&F^T\"",
       "expected": "2"
     }
   ],
@@ -3147,6 +8747,22 @@
     {
       "input": "\"abc\"",
       "expected": "7"
+    },
+    {
+      "input": "\"a\"",
+      "expected": "2"
+    },
+    {
+      "input": "\"aa\"",
+      "expected": "3"
+    },
+    {
+      "input": "\"aaaa\"",
+      "expected": "5"
+    },
+    {
+      "input": "\"abab\"",
+      "expected": "8"
     }
   ],
   "a2z-1024": [
@@ -3157,6 +8773,22 @@
     {
       "input": "[26,49,30,15,69]",
       "expected": "116"
+    },
+    {
+      "input": "[0]",
+      "expected": "0"
+    },
+    {
+      "input": "[1,1]",
+      "expected": "0"
+    },
+    {
+      "input": "[1,2]",
+      "expected": "3"
+    },
+    {
+      "input": "[0,2147483647]",
+      "expected": "2147483647"
     }
   ],
   "a2z-1025": [
@@ -3167,6 +8799,22 @@
     {
       "input": "[0,1,2,3,4]\n[[3,1],[1,3],[5,6]]",
       "expected": "[3,3,7]"
+    },
+    {
+      "input": "[1]\n[[1,0]]",
+      "expected": "[-1]"
+    },
+    {
+      "input": "[0]\n[[1,0]]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1,2,3]\n[[2,1],[2,3]]",
+      "expected": "[3,3]"
+    },
+    {
+      "input": "[2,2]\n[[2,2]]",
+      "expected": "[0]"
     }
   ],
   "a2z-984": [
@@ -3177,6 +8825,26 @@
     {
       "input": "\" amazing coding skills \"",
       "expected": "\"skills coding amazing\""
+    },
+    {
+      "input": "\"a\"",
+      "expected": "\"a\""
+    },
+    {
+      "input": "\"a b\"",
+      "expected": "\"b a\""
+    },
+    {
+      "input": "\"one two three\"",
+      "expected": "\"three two one\""
+    },
+    {
+      "input": "\"ab ab\"",
+      "expected": "\"ab ab\""
+    },
+    {
+      "input": "\"  hello   world  \"",
+      "expected": "\"world hello\""
     }
   ],
   "a2z-983": [
@@ -3187,6 +8855,26 @@
     {
       "input": "\"(()((()(())((\"",
       "expected": "-1"
+    },
+    {
+      "input": "\"()\"",
+      "expected": "0"
+    },
+    {
+      "input": "\")(\"",
+      "expected": "2"
+    },
+    {
+      "input": "\"(((\"",
+      "expected": "-1"
+    },
+    {
+      "input": "\"((((\"",
+      "expected": "2"
+    },
+    {
+      "input": "\"()()\"",
+      "expected": "0"
     }
   ],
   "a2z-982": [
@@ -3197,6 +8885,22 @@
     {
       "input": "1",
       "expected": "\"1\""
+    },
+    {
+      "input": "2",
+      "expected": "\"11\""
+    },
+    {
+      "input": "3",
+      "expected": "\"21\""
+    },
+    {
+      "input": "5",
+      "expected": "\"111221\""
+    },
+    {
+      "input": "6",
+      "expected": "\"312211\""
     }
   ],
   "a2z-979": [
@@ -3207,6 +8911,22 @@
     {
       "input": "\"aaaa\"\n\"aa\"",
       "expected": "[0,1,2]"
+    },
+    {
+      "input": "\"a\"\n\"a\"",
+      "expected": "[0]"
+    },
+    {
+      "input": "\"abc\"\n\"d\"",
+      "expected": "[]"
+    },
+    {
+      "input": "\"abcabc\"\n\"abc\"",
+      "expected": "[0,3]"
+    },
+    {
+      "input": "\"banana\"\n\"ana\"",
+      "expected": "[1,3]"
     }
   ],
   "a2z-978": [
@@ -3217,6 +8937,18 @@
     {
       "input": "\"aaaa\"",
       "expected": "\"aaa\""
+    },
+    {
+      "input": "\"a\"",
+      "expected": "\"\""
+    },
+    {
+      "input": "\"abc\"",
+      "expected": "\"\""
+    },
+    {
+      "input": "\"ababa\"",
+      "expected": "\"aba\""
     }
   ],
   "a2z-653": [
@@ -3227,6 +8959,18 @@
     {
       "input": "2",
       "expected": "[2]"
+    },
+    {
+      "input": "3",
+      "expected": "[2,3]"
+    },
+    {
+      "input": "4",
+      "expected": "[2,3]"
+    },
+    {
+      "input": "20",
+      "expected": "[2,3,5,7,11,13,17,19]"
     }
   ],
   "a2z-652": [
@@ -3237,6 +8981,22 @@
     {
       "input": "[7,12,18]",
       "expected": "[[7],[2,2,3],[2,3,3]]"
+    },
+    {
+      "input": "[2]",
+      "expected": "[[2]]"
+    },
+    {
+      "input": "[16]",
+      "expected": "[[2,2,2,2]]"
+    },
+    {
+      "input": "[13,15]",
+      "expected": "[[13],[3,5]]"
+    },
+    {
+      "input": "[12,12]",
+      "expected": "[[2,2,3],[2,2,3]]"
     }
   ],
   "a2z-651": [
@@ -3247,6 +9007,26 @@
     {
       "input": "[[1,7],[3,7]]",
       "expected": "[4,3]"
+    },
+    {
+      "input": "[[1,1]]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[[2,2]]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[[4,4]]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[[1,10],[10,20]]",
+      "expected": "[4,4]"
+    },
+    {
+      "input": "[[99999,100000]]",
+      "expected": "[0]"
     }
   ],
   "a2z-401": [
@@ -3257,6 +9037,18 @@
     {
       "input": "1",
       "expected": "*"
+    },
+    {
+      "input": "3",
+      "expected": "***\n***\n***"
+    },
+    {
+      "input": "4",
+      "expected": "****\n****\n****\n****"
+    },
+    {
+      "input": "7",
+      "expected": "*******\n*******\n*******\n*******\n*******\n*******\n*******"
     }
   ],
   "a2z-412": [
@@ -3267,6 +9059,18 @@
     {
       "input": "1",
       "expected": "*"
+    },
+    {
+      "input": "3",
+      "expected": "*\n**\n***"
+    },
+    {
+      "input": "4",
+      "expected": "*\n**\n***\n****"
+    },
+    {
+      "input": "7",
+      "expected": "*\n**\n***\n****\n*****\n******\n*******"
     }
   ],
   "a2z-416": [
@@ -3277,6 +9081,18 @@
     {
       "input": "1",
       "expected": "1"
+    },
+    {
+      "input": "3",
+      "expected": "1\n12\n123"
+    },
+    {
+      "input": "4",
+      "expected": "1\n12\n123\n1234"
+    },
+    {
+      "input": "7",
+      "expected": "1\n12\n123\n1234\n12345\n123456\n1234567"
     }
   ],
   "a2z-417": [
@@ -3287,6 +9103,18 @@
     {
       "input": "1",
       "expected": "1"
+    },
+    {
+      "input": "3",
+      "expected": "1\n22\n333"
+    },
+    {
+      "input": "4",
+      "expected": "1\n22\n333\n4444"
+    },
+    {
+      "input": "7",
+      "expected": "1\n22\n333\n4444\n55555\n666666\n7777777"
     }
   ],
   "a2z-418": [
@@ -3297,6 +9125,18 @@
     {
       "input": "1",
       "expected": "*"
+    },
+    {
+      "input": "3",
+      "expected": "***\n**\n*"
+    },
+    {
+      "input": "4",
+      "expected": "****\n***\n**\n*"
+    },
+    {
+      "input": "7",
+      "expected": "*******\n******\n*****\n****\n***\n**\n*"
     }
   ],
   "a2z-419": [
@@ -3307,6 +9147,18 @@
     {
       "input": "1",
       "expected": "1"
+    },
+    {
+      "input": "3",
+      "expected": "123\n12\n1"
+    },
+    {
+      "input": "4",
+      "expected": "1234\n123\n12\n1"
+    },
+    {
+      "input": "7",
+      "expected": "1234567\n123456\n12345\n1234\n123\n12\n1"
     }
   ],
   "a2z-420": [
@@ -3317,6 +9169,18 @@
     {
       "input": "1",
       "expected": "*"
+    },
+    {
+      "input": "3",
+      "expected": "  *\n ***\n*****"
+    },
+    {
+      "input": "4",
+      "expected": "   *\n  ***\n *****\n*******"
+    },
+    {
+      "input": "7",
+      "expected": "      *\n     ***\n    *****\n   *******\n  *********\n ***********\n*************"
     }
   ],
   "a2z-421": [
@@ -3327,6 +9191,18 @@
     {
       "input": "1",
       "expected": "*"
+    },
+    {
+      "input": "3",
+      "expected": "*****\n ***\n  *"
+    },
+    {
+      "input": "4",
+      "expected": "*******\n *****\n  ***\n   *"
+    },
+    {
+      "input": "7",
+      "expected": "*************\n ***********\n  *********\n   *******\n    *****\n     ***\n      *"
     }
   ],
   "a2z-422": [
@@ -3337,6 +9213,18 @@
     {
       "input": "1",
       "expected": "*\n*"
+    },
+    {
+      "input": "3",
+      "expected": "  *\n ***\n*****\n*****\n ***\n  *"
+    },
+    {
+      "input": "4",
+      "expected": "   *\n  ***\n *****\n*******\n*******\n *****\n  ***\n   *"
+    },
+    {
+      "input": "7",
+      "expected": "      *\n     ***\n    *****\n   *******\n  *********\n ***********\n*************\n*************\n ***********\n  *********\n   *******\n    *****\n     ***\n      *"
     }
   ],
   "a2z-402": [
@@ -3347,6 +9235,18 @@
     {
       "input": "1",
       "expected": "*"
+    },
+    {
+      "input": "3",
+      "expected": "*\n**\n***\n**\n*"
+    },
+    {
+      "input": "4",
+      "expected": "*\n**\n***\n****\n***\n**\n*"
+    },
+    {
+      "input": "7",
+      "expected": "*\n**\n***\n****\n*****\n******\n*******\n******\n*****\n****\n***\n**\n*"
     }
   ],
   "a2z-403": [
@@ -3357,6 +9257,18 @@
     {
       "input": "1",
       "expected": "1"
+    },
+    {
+      "input": "3",
+      "expected": "1\n0 1\n1 0 1"
+    },
+    {
+      "input": "4",
+      "expected": "1\n0 1\n1 0 1\n0 1 0 1"
+    },
+    {
+      "input": "7",
+      "expected": "1\n0 1\n1 0 1\n0 1 0 1\n1 0 1 0 1\n0 1 0 1 0 1\n1 0 1 0 1 0 1"
     }
   ],
   "a2z-404": [
@@ -3367,6 +9279,18 @@
     {
       "input": "1",
       "expected": "11"
+    },
+    {
+      "input": "3",
+      "expected": "1    1\n12  21\n123321"
+    },
+    {
+      "input": "4",
+      "expected": "1      1\n12    21\n123  321\n12344321"
+    },
+    {
+      "input": "7",
+      "expected": "1            1\n12          21\n123        321\n1234      4321\n12345    54321\n123456  654321\n12345677654321"
     }
   ],
   "a2z-405": [
@@ -3377,6 +9301,18 @@
     {
       "input": "1",
       "expected": "1"
+    },
+    {
+      "input": "3",
+      "expected": "1\n2 3\n4 5 6"
+    },
+    {
+      "input": "4",
+      "expected": "1\n2 3\n4 5 6\n7 8 9 10"
+    },
+    {
+      "input": "7",
+      "expected": "1\n2 3\n4 5 6\n7 8 9 10\n11 12 13 14 15\n16 17 18 19 20 21\n22 23 24 25 26 27 28"
     }
   ],
   "a2z-406": [
@@ -3387,6 +9323,18 @@
     {
       "input": "1",
       "expected": "A"
+    },
+    {
+      "input": "3",
+      "expected": "A\nAB\nABC"
+    },
+    {
+      "input": "4",
+      "expected": "A\nAB\nABC\nABCD"
+    },
+    {
+      "input": "7",
+      "expected": "A\nAB\nABC\nABCD\nABCDE\nABCDEF\nABCDEFG"
     }
   ],
   "a2z-407": [
@@ -3397,6 +9345,18 @@
     {
       "input": "1",
       "expected": "A"
+    },
+    {
+      "input": "3",
+      "expected": "ABC\nAB\nA"
+    },
+    {
+      "input": "4",
+      "expected": "ABCD\nABC\nAB\nA"
+    },
+    {
+      "input": "7",
+      "expected": "ABCDEFG\nABCDEF\nABCDE\nABCD\nABC\nAB\nA"
     }
   ],
   "a2z-408": [
@@ -3407,6 +9367,18 @@
     {
       "input": "1",
       "expected": "A"
+    },
+    {
+      "input": "3",
+      "expected": "A\nBB\nCCC"
+    },
+    {
+      "input": "4",
+      "expected": "A\nBB\nCCC\nDDDD"
+    },
+    {
+      "input": "7",
+      "expected": "A\nBB\nCCC\nDDDD\nEEEEE\nFFFFFF\nGGGGGGG"
     }
   ],
   "a2z-409": [
@@ -3417,6 +9389,18 @@
     {
       "input": "1",
       "expected": "A"
+    },
+    {
+      "input": "3",
+      "expected": "  A\n ABA\nABCBA"
+    },
+    {
+      "input": "4",
+      "expected": "   A\n  ABA\n ABCBA\nABCDCBA"
+    },
+    {
+      "input": "7",
+      "expected": "      A\n     ABA\n    ABCBA\n   ABCDCBA\n  ABCDEDCBA\n ABCDEFEDCBA\nABCDEFGFEDCBA"
     }
   ],
   "a2z-410": [
@@ -3427,6 +9411,18 @@
     {
       "input": "1",
       "expected": "A"
+    },
+    {
+      "input": "3",
+      "expected": "C\nB C\nA B C"
+    },
+    {
+      "input": "4",
+      "expected": "D\nC D\nB C D\nA B C D"
+    },
+    {
+      "input": "7",
+      "expected": "G\nF G\nE F G\nD E F G\nC D E F G\nB C D E F G\nA B C D E F G"
     }
   ],
   "a2z-411": [
@@ -3437,6 +9433,18 @@
     {
       "input": "1",
       "expected": "**\n**"
+    },
+    {
+      "input": "3",
+      "expected": "******\n**  **\n*    *\n*    *\n**  **\n******"
+    },
+    {
+      "input": "4",
+      "expected": "********\n***  ***\n**    **\n*      *\n*      *\n**    **\n***  ***\n********"
+    },
+    {
+      "input": "7",
+      "expected": "**************\n******  ******\n*****    *****\n****      ****\n***        ***\n**          **\n*            *\n*            *\n**          **\n***        ***\n****      ****\n*****    *****\n******  ******\n**************"
     }
   ],
   "a2z-413": [
@@ -3447,6 +9455,18 @@
     {
       "input": "1",
       "expected": "**"
+    },
+    {
+      "input": "3",
+      "expected": "*    *\n**  **\n******\n**  **\n*    *"
+    },
+    {
+      "input": "4",
+      "expected": "*      *\n**    **\n***  ***\n********\n***  ***\n**    **\n*      *"
+    },
+    {
+      "input": "7",
+      "expected": "*            *\n**          **\n***        ***\n****      ****\n*****    *****\n******  ******\n**************\n******  ******\n*****    *****\n****      ****\n***        ***\n**          **\n*            *"
     }
   ],
   "a2z-414": [
@@ -3457,6 +9477,18 @@
     {
       "input": "1",
       "expected": "*"
+    },
+    {
+      "input": "3",
+      "expected": "***\n* *\n***"
+    },
+    {
+      "input": "4",
+      "expected": "****\n*  *\n*  *\n****"
+    },
+    {
+      "input": "7",
+      "expected": "*******\n*     *\n*     *\n*     *\n*     *\n*     *\n*******"
     }
   ],
   "a2z-415": [
@@ -3467,6 +9499,18 @@
     {
       "input": "1",
       "expected": "1"
+    },
+    {
+      "input": "3",
+      "expected": "3 3 3 3 3\n3 2 2 2 3\n3 2 1 2 3\n3 2 2 2 3\n3 3 3 3 3"
+    },
+    {
+      "input": "4",
+      "expected": "4 4 4 4 4 4 4\n4 3 3 3 3 3 4\n4 3 2 2 2 3 4\n4 3 2 1 2 3 4\n4 3 2 2 2 3 4\n4 3 3 3 3 3 4\n4 4 4 4 4 4 4"
+    },
+    {
+      "input": "7",
+      "expected": "7 7 7 7 7 7 7 7 7 7 7 7 7\n7 6 6 6 6 6 6 6 6 6 6 6 7\n7 6 5 5 5 5 5 5 5 5 5 6 7\n7 6 5 4 4 4 4 4 4 4 5 6 7\n7 6 5 4 3 3 3 3 3 4 5 6 7\n7 6 5 4 3 2 2 2 3 4 5 6 7\n7 6 5 4 3 2 1 2 3 4 5 6 7\n7 6 5 4 3 2 2 2 3 4 5 6 7\n7 6 5 4 3 3 3 3 3 4 5 6 7\n7 6 5 4 4 4 4 4 4 4 5 6 7\n7 6 5 5 5 5 5 5 5 5 5 6 7\n7 6 6 6 6 6 6 6 6 6 6 6 7\n7 7 7 7 7 7 7 7 7 7 7 7 7"
     }
   ],
   "a2z-35": [
@@ -3477,6 +9521,18 @@
     {
       "input": "[[7]]",
       "expected": "[[7]]"
+    },
+    {
+      "input": "[[1]]",
+      "expected": "[[1]]"
+    },
+    {
+      "input": "[[1,2,3],[4,5,6],[7,8,9]]",
+      "expected": "[[7,4,1],[8,5,2],[9,6,3]]"
+    },
+    {
+      "input": "[[0,-1],[1,0]]",
+      "expected": "[[1,0],[0,-1]]"
     }
   ],
   "a2z-39": [
@@ -3487,6 +9543,18 @@
     {
       "input": "[1,2,3]\n3",
       "expected": "[1,2,3]"
+    },
+    {
+      "input": "[1]\n100000",
+      "expected": "[1]"
+    },
+    {
+      "input": "[2,3]\n0",
+      "expected": "[2,3]"
+    },
+    {
+      "input": "[1,2,3]\n7",
+      "expected": "[2,3,1]"
     }
   ],
   "a2z-86": [
@@ -3497,6 +9565,22 @@
     {
       "input": "[2,4,8]\n4",
       "expected": "[4,4]"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[2,4]\n1",
+      "expected": "[-1,2]"
+    },
+    {
+      "input": "[2,4]\n5",
+      "expected": "[4,-1]"
+    },
+    {
+      "input": "[1,1,3]\n1",
+      "expected": "[1,1]"
     }
   ],
   "a2z-111": [
@@ -3506,6 +9590,34 @@
     },
     {
       "input": "1\n3",
+      "expected": "false"
+    },
+    {
+      "input": "2\n3",
+      "expected": "true"
+    },
+    {
+      "input": "3\n2",
+      "expected": "true"
+    },
+    {
+      "input": "2\n1",
+      "expected": "true"
+    },
+    {
+      "input": "3\n1",
+      "expected": "false"
+    },
+    {
+      "input": "2\n2",
+      "expected": "false"
+    },
+    {
+      "input": "1\n1",
+      "expected": "false"
+    },
+    {
+      "input": "3\n3",
       "expected": "false"
     }
   ],
@@ -3517,6 +9629,22 @@
     {
       "input": "[3,2,4]\n2\n0",
       "expected": "[2]"
+    },
+    {
+      "input": "[1]\n1\n0",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1,2,3]\n1\n1",
+      "expected": "[2,3]"
+    },
+    {
+      "input": "[1,2,3]\n2\n2",
+      "expected": "[3]"
+    },
+    {
+      "input": "[1,2]\n1\n3",
+      "expected": "[]"
     }
   ],
   "a2z-127": [
@@ -3527,6 +9655,26 @@
     {
       "input": "[1,2,null,3]",
       "expected": "false"
+    },
+    {
+      "input": "[7]",
+      "expected": "true"
+    },
+    {
+      "input": "[2,1]",
+      "expected": "true"
+    },
+    {
+      "input": "[1,null,2,null,3]",
+      "expected": "false"
+    },
+    {
+      "input": "[2,1,3]",
+      "expected": "true"
+    },
+    {
+      "input": "[4,2,6,1,3,5,7]",
+      "expected": "true"
     }
   ],
   "a2z-349": [
@@ -3537,6 +9685,34 @@
     {
       "input": "[3,4]\n1",
       "expected": "[4]"
+    },
+    {
+      "input": "[0]\n1",
+      "expected": "[]"
+    },
+    {
+      "input": "[100,0]\n1",
+      "expected": "[0]"
+    },
+    {
+      "input": "[100,0]\n2",
+      "expected": "[100]"
+    },
+    {
+      "input": "[1,1,1]\n1",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[1,1,1]\n3",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[1,1,1]\n2",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]\n3",
+      "expected": "[0,1,3,4,5]"
     }
   ],
   "a2z-350": [
@@ -3547,6 +9723,26 @@
     {
       "input": "[4,5]",
       "expected": "[4]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[]"
+    },
+    {
+      "input": "[100,0]",
+      "expected": "[100]"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[4,1,3,1,0]",
+      "expected": "[4,1,3,1]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]",
+      "expected": "[0,1,2,3,4]"
     }
   ],
   "a2z-355": [
@@ -3557,6 +9753,18 @@
     {
       "input": "[4,5,6]\n5\n3",
       "expected": "[4,3,5,6]"
+    },
+    {
+      "input": "[0,100]\n100\n7",
+      "expected": "[0,7,100]"
+    },
+    {
+      "input": "[1,2,3,4]\n4\n7",
+      "expected": "[1,2,3,7,4]"
+    },
+    {
+      "input": "[1,2,3,4]\n2\n7",
+      "expected": "[1,7,2,3,4]"
     }
   ],
   "a2z-360": [
@@ -3567,6 +9775,34 @@
     {
       "input": "[4,5]\n2\n1",
       "expected": "[2,4,5]"
+    },
+    {
+      "input": "[0]\n8\n1",
+      "expected": "[8,0]"
+    },
+    {
+      "input": "[100,0]\n8\n1",
+      "expected": "[8,100,0]"
+    },
+    {
+      "input": "[100,0]\n8\n2",
+      "expected": "[100,8,0]"
+    },
+    {
+      "input": "[1,1,1]\n8\n1",
+      "expected": "[8,1,1,1]"
+    },
+    {
+      "input": "[1,1,1]\n8\n3",
+      "expected": "[1,1,8,1]"
+    },
+    {
+      "input": "[1,1,1]\n8\n2",
+      "expected": "[1,8,1,1]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]\n8\n3",
+      "expected": "[0,1,8,2,3,4,5]"
     }
   ],
   "a2z-361": [
@@ -3577,6 +9813,26 @@
     {
       "input": "[5]\n2",
       "expected": "[2,5]"
+    },
+    {
+      "input": "[0]\n7",
+      "expected": "[7,0]"
+    },
+    {
+      "input": "[100,0]\n7",
+      "expected": "[7,100,0]"
+    },
+    {
+      "input": "[1,1,1]\n7",
+      "expected": "[7,1,1,1]"
+    },
+    {
+      "input": "[4,1,3,1,0]\n7",
+      "expected": "[7,4,1,3,1,0]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]\n7",
+      "expected": "[7,0,1,2,3,4,5]"
     }
   ],
   "a2z-362": [
@@ -3587,6 +9843,26 @@
     {
       "input": "[5,6]\n2",
       "expected": "[5,2,6]"
+    },
+    {
+      "input": "[0]\n7",
+      "expected": "[7,0]"
+    },
+    {
+      "input": "[100,0]\n7",
+      "expected": "[100,7,0]"
+    },
+    {
+      "input": "[1,1,1]\n7",
+      "expected": "[1,1,7,1]"
+    },
+    {
+      "input": "[4,1,3,1,0]\n7",
+      "expected": "[4,1,3,1,7,0]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]\n7",
+      "expected": "[0,1,2,3,4,7,5]"
     }
   ],
   "a2z-399": [
@@ -3597,6 +9873,30 @@
     {
       "input": "\"aaa\"",
       "expected": "[\"a\"]"
+    },
+    {
+      "input": "\"a\"",
+      "expected": "[\"a\"]"
+    },
+    {
+      "input": "\"aa\"",
+      "expected": "[\"a\"]"
+    },
+    {
+      "input": "\"abba\"",
+      "expected": "[\"a\",\"b\"]"
+    },
+    {
+      "input": "\"abc\"",
+      "expected": "[\"a\",\"b\",\"c\"]"
+    },
+    {
+      "input": "\"abca\"",
+      "expected": "[\"a\",\"b\",\"c\"]"
+    },
+    {
+      "input": "\"banana\"",
+      "expected": "[\"a\",\"n\",\"b\"]"
     }
   ],
   "a2z-448": [
@@ -3607,6 +9907,30 @@
     {
       "input": "[1,2,3,4]",
       "expected": "3"
+    },
+    {
+      "input": "[0]",
+      "expected": "0"
+    },
+    {
+      "input": "[100,0]",
+      "expected": "0"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "1"
+    },
+    {
+      "input": "[4,1,3,1,0]",
+      "expected": "3"
+    },
+    {
+      "input": "[0,1,2,3,4,5]",
+      "expected": "3"
+    },
+    {
+      "input": "[5,5,5,5]",
+      "expected": "5"
     }
   ],
   "a2z-503": [
@@ -3617,6 +9941,22 @@
     {
       "input": "2\n2\n[\"b\",\"a\"]",
       "expected": "\"ba\""
+    },
+    {
+      "input": "3\n2\n[\"aa\",\"ab\",\"b\"]",
+      "expected": "\"ab\""
+    },
+    {
+      "input": "3\n3\n[\"c\",\"b\",\"a\"]",
+      "expected": "\"cba\""
+    },
+    {
+      "input": "3\n2\n[\"bb\",\"ba\",\"aa\"]",
+      "expected": "\"ba\""
+    },
+    {
+      "input": "4\n3\n[\"ba\",\"bb\",\"bc\",\"ca\"]",
+      "expected": "\"abc\""
     }
   ],
   "a2z-507": [
@@ -3627,6 +9967,18 @@
     {
       "input": "3\n2\n[[0,1,4],[1,2,2]]",
       "expected": "[0,4,6]"
+    },
+    {
+      "input": "2\n1\n[[0,1,5]]",
+      "expected": "[0,5]"
+    },
+    {
+      "input": "3\n3\n[[0,1,2],[0,2,9],[1,2,1]]",
+      "expected": "[0,2,3]"
+    },
+    {
+      "input": "3\n1\n[[1,2,1]]",
+      "expected": "[0,-1,-1]"
     }
   ],
   "a2z-508": [
@@ -3637,6 +9989,18 @@
     {
       "input": "3\n1\n[[0,2]]",
       "expected": "[0,-1,1]"
+    },
+    {
+      "input": "2\n1\n[[0,1]]",
+      "expected": "[0,1]"
+    },
+    {
+      "input": "3\n3\n[[0,1],[1,2],[0,2]]",
+      "expected": "[0,1,1]"
+    },
+    {
+      "input": "3\n1\n[[1,2]]",
+      "expected": "[0,-1,-1]"
     }
   ],
   "a2z-518": [
@@ -3646,6 +10010,18 @@
     },
     {
       "input": "3\n[[0,1,1],[1,2,-3],[2,1,1]]\n0",
+      "expected": "[-1]"
+    },
+    {
+      "input": "2\n[[0,1,1]]\n0",
+      "expected": "[0,1]"
+    },
+    {
+      "input": "3\n[[0,1,2],[1,2,-1],[0,2,5]]\n0",
+      "expected": "[0,2,1]"
+    },
+    {
+      "input": "2\n[[0,1,-2],[1,0,1]]\n0",
       "expected": "[-1]"
     }
   ],
@@ -3657,6 +10033,18 @@
     {
       "input": "3\n1\n[[1,2,5]]",
       "expected": "[-1]"
+    },
+    {
+      "input": "2\n1\n[[1,2,7]]",
+      "expected": "[7,1,2]"
+    },
+    {
+      "input": "3\n1\n[[1,2,1]]",
+      "expected": "[-1]"
+    },
+    {
+      "input": "3\n3\n[[1,2,2],[2,3,3],[1,3,1]]",
+      "expected": "[1,1,3]"
     }
   ],
   "a2z-529": [
@@ -3667,6 +10055,22 @@
     {
       "input": "2\n[[0,1]]",
       "expected": "[[0,1],[0,1]]"
+    },
+    {
+      "input": "3\n[[0,1],[0,2]]",
+      "expected": "[[0,1,2],[0,1,2]]"
+    },
+    {
+      "input": "3\n[[0,1],[1,2],[0,2]]",
+      "expected": "[[0,1,2],[0,1,2]]"
+    },
+    {
+      "input": "4\n[[0,2],[2,1],[1,3]]",
+      "expected": "[[0,2,1,3],[0,2,1,3]]"
+    },
+    {
+      "input": "4\n[[0,1],[0,2],[1,3]]",
+      "expected": "[[0,1,3,2],[0,1,2,3]]"
     }
   ],
   "a2z-545": [
@@ -3677,6 +10081,26 @@
     {
       "input": "\")(\"",
       "expected": "false"
+    },
+    {
+      "input": "\"*\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"(\"",
+      "expected": "false"
+    },
+    {
+      "input": "\")*\"",
+      "expected": "false"
+    },
+    {
+      "input": "\"(*)\"",
+      "expected": "true"
+    },
+    {
+      "input": "\"**\"",
+      "expected": "true"
     }
   ],
   "a2z-547": [
@@ -3687,6 +10111,18 @@
     {
       "input": "[[1,1,8],[2,1,12]]",
       "expected": "[1,12]"
+    },
+    {
+      "input": "[[1,1,3]]",
+      "expected": "[1,3]"
+    },
+    {
+      "input": "[[1,1,5],[2,1,9]]",
+      "expected": "[1,9]"
+    },
+    {
+      "input": "[[1,2,3],[2,2,4]]",
+      "expected": "[2,7]"
     }
   ],
   "a2z-567": [
@@ -3697,6 +10133,18 @@
     {
       "input": "[\"KthLargest\",\"add\"]\n[[1,[2]],[5]]",
       "expected": "[null,5]"
+    },
+    {
+      "input": "[\"KthLargest\",\"add\"]\n[[1,[3]],[1]]",
+      "expected": "[null,3]"
+    },
+    {
+      "input": "[\"KthLargest\",\"add\",\"add\"]\n[[2,[3]],[1],[5]]",
+      "expected": "[null,1,3]"
+    },
+    {
+      "input": "[\"KthLargest\",\"add\",\"add\"]\n[[2,[2,2]],[2],[3]]",
+      "expected": "[null,2,2]"
     }
   ],
   "a2z-609": [
@@ -3707,6 +10155,26 @@
     {
       "input": "[2,2]\n2",
       "expected": "[]"
+    },
+    {
+      "input": "[]\n1",
+      "expected": "[]"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "[]"
+    },
+    {
+      "input": "[2,2,2]\n2",
+      "expected": "[]"
+    },
+    {
+      "input": "[1,2,3]\n4",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[1,1,2,1]\n1",
+      "expected": "[2]"
     }
   ],
   "a2z-610": [
@@ -3717,6 +10185,22 @@
     {
       "input": "[3,3,3]",
       "expected": "[3]"
+    },
+    {
+      "input": "[1]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[2,2,2]",
+      "expected": "[2]"
+    },
+    {
+      "input": "[-1,0,1]",
+      "expected": "[-1,0,1]"
+    },
+    {
+      "input": "[-2,-2,1,1,3,3]",
+      "expected": "[-2,1,3]"
     }
   ],
   "a2z-611": [
@@ -3727,6 +10211,22 @@
     {
       "input": "[[5,0]]",
       "expected": "[[5,0]]"
+    },
+    {
+      "input": "[[1,-1]]",
+      "expected": "[[1,-1]]"
+    },
+    {
+      "input": "[[1,1],[1,0]]",
+      "expected": "[[1,1],[1,0]]"
+    },
+    {
+      "input": "[[-1,2],[0,2],[1,2]]",
+      "expected": "[[-1,2],[0,2],[1,2]]"
+    },
+    {
+      "input": "[[0,-1],[2,-1]]",
+      "expected": "[[0,-1],[2,-1]]"
     }
   ],
   "a2z-612": [
@@ -3737,6 +10237,22 @@
     {
       "input": "[[1,3,5]]",
       "expected": "[1,3,5]"
+    },
+    {
+      "input": "[[0]]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[[1],[2],[3]]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[[1,2,4],[1],[2,3]]",
+      "expected": "[1,1,2,2,3,4]"
+    },
+    {
+      "input": "[[1,5],[2,3,7]]",
+      "expected": "[1,2,3,5,7]"
     }
   ],
   "a2z-613": [
@@ -3747,6 +10263,26 @@
     {
       "input": "[1,3]\n[1,2]",
       "expected": "[1,1,2,3]"
+    },
+    {
+      "input": "[]\n[]",
+      "expected": "[]"
+    },
+    {
+      "input": "[]\n[2]",
+      "expected": "[2]"
+    },
+    {
+      "input": "[1]\n[]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[-1,2]\n[0,2]",
+      "expected": "[-1,0,2,2]"
+    },
+    {
+      "input": "[3,4]\n[1,2]",
+      "expected": "[1,2,3,4]"
     }
   ],
   "a2z-614": [
@@ -3757,6 +10293,22 @@
     {
       "input": "[1,2,3]\n1",
       "expected": "[1,2,3]"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1,2,3]\n3",
+      "expected": "[3,2,1]"
+    },
+    {
+      "input": "[1,2,3,4]\n2",
+      "expected": "[2,1,4,3]"
+    },
+    {
+      "input": "[-1,0,1,2]\n3",
+      "expected": "[1,0,-1,2]"
     }
   ],
   "a2z-615": [
@@ -3767,6 +10319,22 @@
     {
       "input": "[1,2,3]\n3",
       "expected": "[1,2,3]"
+    },
+    {
+      "input": "[]\n1",
+      "expected": "[]"
+    },
+    {
+      "input": "[1]\n500000",
+      "expected": "[1]"
+    },
+    {
+      "input": "[1,2,3]\n0",
+      "expected": "[1,2,3]"
+    },
+    {
+      "input": "[1,2,3]\n7",
+      "expected": "[3,1,2]"
     }
   ],
   "a2z-616": [
@@ -3777,6 +10345,38 @@
     {
       "input": "[4,4]",
       "expected": "[4,4]"
+    },
+    {
+      "input": "[]",
+      "expected": "[]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[0]"
+    },
+    {
+      "input": "[100,0]",
+      "expected": "[0,100]"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "[1,1,1]"
+    },
+    {
+      "input": "[4,1,3,1,0]",
+      "expected": "[0,1,1,3,4]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]",
+      "expected": "[0,1,2,3,4,5]"
+    },
+    {
+      "input": "[-2,1,-5,0]",
+      "expected": "[-5,-2,0,1]"
+    },
+    {
+      "input": "[10000,-10000]",
+      "expected": "[-10000,10000]"
     }
   ],
   "a2z-617": [
@@ -3787,6 +10387,30 @@
     {
       "input": "[9,9]",
       "expected": "[1,0,0]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[1]"
+    },
+    {
+      "input": "[9]",
+      "expected": "[1,0]"
+    },
+    {
+      "input": "[9,9,9]",
+      "expected": "[1,0,0,0]"
+    },
+    {
+      "input": "[1,9,9]",
+      "expected": "[2,0,0]"
+    },
+    {
+      "input": "[1,0]",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9]",
+      "expected": "[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]"
     }
   ],
   "a2z-618": [
@@ -3796,6 +10420,22 @@
     },
     {
       "input": "[1,2]",
+      "expected": "false"
+    },
+    {
+      "input": "[1]",
+      "expected": "true"
+    },
+    {
+      "input": "[1,1]",
+      "expected": "true"
+    },
+    {
+      "input": "[1,2,2,1]",
+      "expected": "true"
+    },
+    {
+      "input": "[1,2,3,1]",
       "expected": "false"
     }
   ],
@@ -3807,6 +10447,30 @@
     {
       "input": "[2,4]",
       "expected": "[2]"
+    },
+    {
+      "input": "[0]",
+      "expected": "[]"
+    },
+    {
+      "input": "[100,0]",
+      "expected": "[100]"
+    },
+    {
+      "input": "[1,1,1]",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[4,1,3,1,0]",
+      "expected": "[4,1,1,0]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]",
+      "expected": "[0,1,2,4,5]"
+    },
+    {
+      "input": "[5,5,5,5]",
+      "expected": "[5,5,5]"
     }
   ],
   "a2z-620": [
@@ -3817,6 +10481,34 @@
     {
       "input": "[3,4]\n-1",
       "expected": "false"
+    },
+    {
+      "input": "[]\n-1",
+      "expected": "false"
+    },
+    {
+      "input": "[1]\n-1",
+      "expected": "false"
+    },
+    {
+      "input": "[7]\n0",
+      "expected": "true"
+    },
+    {
+      "input": "[2,2,2]\n-1",
+      "expected": "false"
+    },
+    {
+      "input": "[2,2,2]\n1",
+      "expected": "true"
+    },
+    {
+      "input": "[0,1,2]\n2",
+      "expected": "true"
+    },
+    {
+      "input": "[1,2,3,4]\n0",
+      "expected": "true"
     }
   ],
   "a2z-621": [
@@ -3827,6 +10519,26 @@
     {
       "input": "[1,4]\n[2,4]\n1\n1",
       "expected": "4"
+    },
+    {
+      "input": "[1]\n[1]\n0\n0",
+      "expected": "1"
+    },
+    {
+      "input": "[1]\n[1]\n1\n1",
+      "expected": "null"
+    },
+    {
+      "input": "[1,2]\n[2]\n1\n0",
+      "expected": "2"
+    },
+    {
+      "input": "[2,2,2]\n[2,2]\n2\n1",
+      "expected": "2"
+    },
+    {
+      "input": "[3]\n[4]\n1\n1",
+      "expected": "null"
     }
   ],
   "a2z-622": [
@@ -3837,6 +10549,34 @@
     {
       "input": "[8,9]\n0",
       "expected": "8"
+    },
+    {
+      "input": "[]\n-1",
+      "expected": "null"
+    },
+    {
+      "input": "[1]\n-1",
+      "expected": "null"
+    },
+    {
+      "input": "[7]\n0",
+      "expected": "7"
+    },
+    {
+      "input": "[2,2,2]\n-1",
+      "expected": "null"
+    },
+    {
+      "input": "[2,2,2]\n1",
+      "expected": "2"
+    },
+    {
+      "input": "[0,1,2]\n2",
+      "expected": "2"
+    },
+    {
+      "input": "[1,2,3,4]\n0",
+      "expected": "1"
     }
   ],
   "a2z-623": [
@@ -3847,6 +10587,34 @@
     {
       "input": "[8,9]\n0",
       "expected": "2"
+    },
+    {
+      "input": "[]\n-1",
+      "expected": "0"
+    },
+    {
+      "input": "[1]\n-1",
+      "expected": "0"
+    },
+    {
+      "input": "[7]\n0",
+      "expected": "1"
+    },
+    {
+      "input": "[2,2,2]\n-1",
+      "expected": "0"
+    },
+    {
+      "input": "[2,2,2]\n1",
+      "expected": "2"
+    },
+    {
+      "input": "[0,1,2]\n2",
+      "expected": "1"
+    },
+    {
+      "input": "[1,2,3,4]\n0",
+      "expected": "4"
     }
   ],
   "a2z-626": [
@@ -3857,6 +10625,34 @@
     {
       "input": "[1,2]\n2",
       "expected": "[2]"
+    },
+    {
+      "input": "[0]\n1",
+      "expected": "[]"
+    },
+    {
+      "input": "[100,0]\n1",
+      "expected": "[100]"
+    },
+    {
+      "input": "[100,0]\n2",
+      "expected": "[0]"
+    },
+    {
+      "input": "[1,1,1]\n1",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[1,1,1]\n3",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[1,1,1]\n2",
+      "expected": "[1,1]"
+    },
+    {
+      "input": "[0,1,2,3,4,5]\n3",
+      "expected": "[0,1,2,4,5]"
     }
   ],
   "a2z-869": [
@@ -3866,6 +10662,22 @@
     },
     {
       "input": "3\n2\n[[0,1],[1,2]]",
+      "expected": "true"
+    },
+    {
+      "input": "2\n1\n[[0,1]]",
+      "expected": "false"
+    },
+    {
+      "input": "2\n2\n[[0,1]]",
+      "expected": "true"
+    },
+    {
+      "input": "3\n3\n[[0,1],[1,2],[2,0]]",
+      "expected": "true"
+    },
+    {
+      "input": "4\n2\n[[0,1],[1,2],[2,3],[3,0]]",
       "expected": "true"
     }
   ],
@@ -3877,6 +10689,22 @@
     {
       "input": "[2,4]\n3",
       "expected": "false"
+    },
+    {
+      "input": "[1]\n1",
+      "expected": "true"
+    },
+    {
+      "input": "[2]\n1",
+      "expected": "false"
+    },
+    {
+      "input": "[1,1,1]\n2",
+      "expected": "true"
+    },
+    {
+      "input": "[2,4,6]\n7",
+      "expected": "false"
     }
   ],
   "a2z-977": [
@@ -3887,6 +10715,22 @@
     {
       "input": "\"aaaa\"\n\"aa\"",
       "expected": "[0,1,2]"
+    },
+    {
+      "input": "\"a\"\n\"a\"",
+      "expected": "[0]"
+    },
+    {
+      "input": "\"abc\"\n\"d\"",
+      "expected": "[]"
+    },
+    {
+      "input": "\"abcabc\"\n\"abc\"",
+      "expected": "[0,3]"
+    },
+    {
+      "input": "\"banana\"\n\"ana\"",
+      "expected": "[1,3]"
     }
   ],
   "a2z-980": [
@@ -3897,6 +10741,18 @@
     {
       "input": "\"aba\"",
       "expected": "\"aba\""
+    },
+    {
+      "input": "\"a\"",
+      "expected": "\"a\""
+    },
+    {
+      "input": "\"abcd\"",
+      "expected": "\"dcbabcd\""
+    },
+    {
+      "input": "\"aab\"",
+      "expected": "\"baab\""
     }
   ],
   "a2z-981": [
@@ -3907,6 +10763,22 @@
     {
       "input": "\"aaaa\"\n\"aa\"",
       "expected": "[0,1,2]"
+    },
+    {
+      "input": "\"a\"\n\"a\"",
+      "expected": "[0]"
+    },
+    {
+      "input": "\"abc\"\n\"d\"",
+      "expected": "[]"
+    },
+    {
+      "input": "\"abcabc\"\n\"abc\"",
+      "expected": "[0,3]"
+    },
+    {
+      "input": "\"banana\"\n\"ana\"",
+      "expected": "[1,3]"
     }
   ],
   "a2z-1023": [
@@ -3917,6 +10789,26 @@
     {
       "input": "[\"a\",\"ab\",\"abc\"]",
       "expected": "\"abc\""
+    },
+    {
+      "input": "[\"a\"]",
+      "expected": "\"a\""
+    },
+    {
+      "input": "[\"ab\",\"abc\"]",
+      "expected": "\"None\""
+    },
+    {
+      "input": "[\"a\",\"b\",\"ba\",\"ab\"]",
+      "expected": "\"ab\""
+    },
+    {
+      "input": "[\"a\",\"abc\"]",
+      "expected": "\"a\""
+    },
+    {
+      "input": "[\"a\",\"ab\",\"abc\",\"abcd\",\"abcde\",\"b\",\"bc\"]",
+      "expected": "\"abcde\""
     }
   ],
   "a2z-387": [
@@ -3927,6 +10819,22 @@
     {
       "input": "[\"ArrayQueue\",\"isEmpty\"]\n[[],[]]",
       "expected": "[null,true]"
+    },
+    {
+      "input": "[\"ArrayQueue\",\"push\",\"peek\",\"peek\"]\n[[],[1],[],[]]",
+      "expected": "[null,null,1,1]"
+    },
+    {
+      "input": "[\"ArrayQueue\",\"push\",\"pop\",\"push\",\"pop\",\"isEmpty\"]\n[[],[1],[],[2],[],[]]",
+      "expected": "[null,null,1,null,2,true]"
+    },
+    {
+      "input": "[\"ArrayQueue\",\"push\",\"push\",\"pop\",\"peek\"]\n[[],[3],[3],[],[]]",
+      "expected": "[null,null,null,3,3]"
+    },
+    {
+      "input": "[\"ArrayQueue\",\"push\",\"push\",\"pop\",\"push\",\"peek\",\"pop\",\"pop\",\"isEmpty\"]\n[[],[1],[2],[],[3],[],[],[],[]]",
+      "expected": "[null,null,null,1,null,2,2,3,true]"
     }
   ],
   "a2z-392": [
@@ -3937,6 +10845,22 @@
     {
       "input": "[\"QueueStack\",\"isEmpty\"]\n[[],[]]",
       "expected": "[null,true]"
+    },
+    {
+      "input": "[\"QueueStack\",\"push\",\"top\",\"top\"]\n[[],[1],[],[]]",
+      "expected": "[null,null,1,1]"
+    },
+    {
+      "input": "[\"QueueStack\",\"push\",\"pop\",\"push\",\"pop\",\"isEmpty\"]\n[[],[1],[],[2],[],[]]",
+      "expected": "[null,null,1,null,2,true]"
+    },
+    {
+      "input": "[\"QueueStack\",\"push\",\"push\",\"pop\",\"top\"]\n[[],[3],[3],[],[]]",
+      "expected": "[null,null,null,3,3]"
+    },
+    {
+      "input": "[\"QueueStack\",\"push\",\"push\",\"pop\",\"push\",\"top\",\"pop\",\"pop\",\"isEmpty\"]\n[[],[1],[2],[],[3],[],[],[],[]]",
+      "expected": "[null,null,null,2,null,3,3,1,true]"
     }
   ],
   "a2z-389": [
@@ -3947,6 +10871,22 @@
     {
       "input": "[\"StackQueue\",\"isEmpty\"]\n[[],[]]",
       "expected": "[null,true]"
+    },
+    {
+      "input": "[\"StackQueue\",\"push\",\"peek\",\"peek\"]\n[[],[1],[],[]]",
+      "expected": "[null,null,1,1]"
+    },
+    {
+      "input": "[\"StackQueue\",\"push\",\"pop\",\"push\",\"pop\",\"isEmpty\"]\n[[],[1],[],[2],[],[]]",
+      "expected": "[null,null,1,null,2,true]"
+    },
+    {
+      "input": "[\"StackQueue\",\"push\",\"push\",\"pop\",\"peek\"]\n[[],[3],[3],[],[]]",
+      "expected": "[null,null,null,3,3]"
+    },
+    {
+      "input": "[\"StackQueue\",\"push\",\"push\",\"pop\",\"push\",\"peek\",\"pop\",\"pop\",\"isEmpty\"]\n[[],[1],[2],[],[3],[],[],[],[]]",
+      "expected": "[null,null,null,1,null,2,2,3,true]"
     }
   ],
   "a2z-391": [
@@ -3957,6 +10897,22 @@
     {
       "input": "[\"LinkedListStack\",\"isEmpty\"]\n[[],[]]",
       "expected": "[null,true]"
+    },
+    {
+      "input": "[\"LinkedListStack\",\"push\",\"top\",\"top\"]\n[[],[1],[],[]]",
+      "expected": "[null,null,1,1]"
+    },
+    {
+      "input": "[\"LinkedListStack\",\"push\",\"pop\",\"push\",\"pop\",\"isEmpty\"]\n[[],[1],[],[2],[],[]]",
+      "expected": "[null,null,1,null,2,true]"
+    },
+    {
+      "input": "[\"LinkedListStack\",\"push\",\"push\",\"pop\",\"top\"]\n[[],[3],[3],[],[]]",
+      "expected": "[null,null,null,3,3]"
+    },
+    {
+      "input": "[\"LinkedListStack\",\"push\",\"push\",\"pop\",\"push\",\"top\",\"pop\",\"pop\",\"isEmpty\"]\n[[],[1],[2],[],[3],[],[],[],[]]",
+      "expected": "[null,null,null,2,null,3,3,1,true]"
     }
   ],
   "a2z-388": [
@@ -3967,6 +10923,22 @@
     {
       "input": "[\"LinkedListQueue\",\"isEmpty\"]\n[[],[]]",
       "expected": "[null,true]"
+    },
+    {
+      "input": "[\"LinkedListQueue\",\"push\",\"peek\",\"peek\"]\n[[],[1],[],[]]",
+      "expected": "[null,null,1,1]"
+    },
+    {
+      "input": "[\"LinkedListQueue\",\"push\",\"pop\",\"push\",\"pop\",\"isEmpty\"]\n[[],[1],[],[2],[],[]]",
+      "expected": "[null,null,1,null,2,true]"
+    },
+    {
+      "input": "[\"LinkedListQueue\",\"push\",\"push\",\"pop\",\"peek\"]\n[[],[3],[3],[],[]]",
+      "expected": "[null,null,null,3,3]"
+    },
+    {
+      "input": "[\"LinkedListQueue\",\"push\",\"push\",\"pop\",\"push\",\"peek\",\"pop\",\"pop\",\"isEmpty\"]\n[[],[1],[2],[],[3],[],[],[],[]]",
+      "expected": "[null,null,null,1,null,2,2,3,true]"
     }
   ],
   "a2z-958": [
@@ -3977,6 +10949,18 @@
     {
       "input": "[\"MinStack\",\"push\",\"getMin\"]\n[[],[1],[]]",
       "expected": "[null,null,1]"
+    },
+    {
+      "input": "[\"MinStack\",\"push\",\"top\"]\n[[],[3],[]]",
+      "expected": "[null,null,3]"
+    },
+    {
+      "input": "[\"MinStack\",\"push\",\"push\",\"pop\",\"getMin\"]\n[[],[2],[2],[],[]]",
+      "expected": "[null,null,null,null,2]"
+    },
+    {
+      "input": "[\"MinStack\",\"push\",\"push\",\"getMin\",\"top\"]\n[[],[-1],[3],[],[]]",
+      "expected": "[null,null,null,-1,3]"
     }
   ],
   "a2z-960": [
@@ -3987,6 +10971,18 @@
     {
       "input": "[\"LFUCache\",\"get\"]\n[[2],[9]]",
       "expected": "[null,-1]"
+    },
+    {
+      "input": "[\"LFUCache\",\"put\",\"get\"]\n[[1],[1,2],[1]]",
+      "expected": "[null,null,2]"
+    },
+    {
+      "input": "[\"LFUCache\",\"put\",\"put\",\"get\"]\n[[1],[1,2],[2,3],[1]]",
+      "expected": "[null,null,null,-1]"
+    },
+    {
+      "input": "[\"LFUCache\",\"put\",\"put\",\"get\"]\n[[1],[1,2],[1,3],[1]]",
+      "expected": "[null,null,null,3]"
     }
   ],
   "a2z-516": [
@@ -3997,6 +10993,18 @@
     {
       "input": "[\"DisjointSet\",\"find\"]\n[[3],[1,1]]",
       "expected": "[null,true]"
+    },
+    {
+      "input": "[\"DisjointSet\",\"find\"]\n[[2],[0,1]]",
+      "expected": "[null,false]"
+    },
+    {
+      "input": "[\"DisjointSet\",\"unionByRank\",\"find\"]\n[[2],[0,1],[1,0]]",
+      "expected": "[null,null,true]"
+    },
+    {
+      "input": "[\"DisjointSet\",\"unionBySize\",\"unionByRank\",\"find\"]\n[[3],[0,1],[1,2],[0,2]]",
+      "expected": "[null,null,null,true]"
     }
   ],
   "a2z-1028": [
@@ -4007,6 +11015,18 @@
     {
       "input": "[\"Trie\",\"search\"]\n[[],\"a\"]",
       "expected": "[null,false]"
+    },
+    {
+      "input": "[\"Trie\",\"insert\",\"search\"]\n[[],\"a\",\"a\"]",
+      "expected": "[null,null,true]"
+    },
+    {
+      "input": "[\"Trie\",\"insert\",\"startsWith\",\"search\"]\n[[],\"abc\",\"ab\",\"ab\"]",
+      "expected": "[null,null,true,false]"
+    },
+    {
+      "input": "[\"Trie\",\"insert\",\"startsWith\"]\n[[],\"a\",\"b\"]",
+      "expected": "[null,null,false]"
     }
   ],
   "a2z-1027": [
@@ -4017,6 +11037,18 @@
     {
       "input": "[\"Trie\",\"countWordsEqualTo\"]\n[[],\"a\"]",
       "expected": "[null,0]"
+    },
+    {
+      "input": "[\"Trie\",\"insert\",\"insert\",\"countWordsEqualTo\"]\n[[],\"a\",\"a\",\"a\"]",
+      "expected": "[null,null,null,2]"
+    },
+    {
+      "input": "[\"Trie\",\"insert\",\"erase\",\"countWordsStartingWith\"]\n[[],\"ab\",\"ab\",\"a\"]",
+      "expected": "[null,null,null,0]"
+    },
+    {
+      "input": "[\"Trie\",\"insert\",\"countWordsStartingWith\",\"countWordsEqualTo\"]\n[[],\"abc\",\"a\",\"a\"]",
+      "expected": "[null,null,1,0]"
     }
   ]
 }

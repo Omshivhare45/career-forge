@@ -1,12 +1,14 @@
 ﻿import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Trophy } from 'lucide-react';
+import './Contest.css';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
 import { loginPath } from '../utils/guestNavigation';
 import contest from '../../../server/shared/striver/contest.json';
 import sheet from '../../../server/shared/striver/striverA2z.json';
 
-export const contestQuestions = contest.problems.map(id => sheet.problems.find(p => p.id === id));
+const contestQuestions = contest.problems.map(id => sheet.problems.find(p => p.id === id));
 
 export default function Contest({ children }) {
   const { user } = useAuth();
@@ -52,6 +54,8 @@ export default function Contest({ children }) {
   }
   const active = clock >= begins && clock < ends;
   const closed = clock >= ends;
+  const board = details?.leaderboard;
+  const mine = board?.find(row => row.publicId === details.publicId);
   const accessible = details?.registered && active;
   const seconds = Math.max(0, Math.ceil(((clock < begins ? begins : ends) - clock) / 1000));
   const countdown = Math.floor(seconds / 3600) + ':' + String(Math.floor(seconds / 60) % 60).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
@@ -92,17 +96,37 @@ export default function Contest({ children }) {
     <div className="min-h-0 flex-1">{children}</div>
   </div>;
   return <main className="mx-auto w-full max-w-4xl px-4 py-10 text-[var(--text-main)]">
-    <h1 className="text-3xl font-bold">{contest.title}</h1>
-    <p className="mt-2 text-[var(--text-muted)]">5 questions · 2 Easy · 3 Medium</p>
-    <section className="my-5 space-y-3 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-4">
-      {!userId ? <Link className="underline" to={loginPath({ pathname: '/contest' })}>Sign in to register</Link> : <>
+    <section className="contest-ticket">
+      <div className="contest-medal" aria-hidden="true"><Trophy size={66} strokeWidth={1.6} /></div>
+      <p className="mb-3 text-xs font-bold uppercase tracking-[.22em] text-orange-300">Coding challenge</p>
+      <h1 className="text-3xl font-black sm:text-4xl">{contest.title}</h1>
+    <p className="mt-2 text-slate-300">5 questions · 2 Easy · 3 Medium</p>
+    <div className="mt-6 space-y-3">
+      {!userId ? <Link className="contest-register" to={loginPath({ pathname: '/contest' })}>Register for contest</Link> : <>
         <p>{!details ? 'Loading contest…' : !details.startsAt ? 'The start time has not been announced.' : closed ? 'Contest ended' : (active ? 'Time remaining ' : 'Starts in ') + countdown}</p>
         {details?.startsAt && <p className="text-sm">Starts {new Date(begins).toLocaleString()} · Ends {new Date(ends).toLocaleString()}</p>}
-        {details?.registered ? <p className="font-semibold">Registered</p> : details && !closed &&
-          <button type="button" disabled={busy} className="rounded-lg bg-green-700 px-4 py-2 text-white" onClick={() => update('register')}>Register for contest</button>}
+        {details && <p className="font-mono text-xs text-slate-300">User ID · {details.publicId}</p>}
+        {details?.registered ? <p className="font-semibold">{closed ? 'Contest complete' : 'Registered'}</p> : details && !closed &&
+          <button type="button" disabled={busy} className="contest-register" onClick={() => update('register')}>{busy ? 'Registering...' : 'Register for contest'}</button>}
       </>}
       {error && <p role="alert">{error}</p>}
+      </div>
     </section>
+    {closed && details?.registered && <section className="my-8" aria-live="polite">
+      <h2 className="text-2xl font-bold">Leaderboard</h2>
+      {mine ? <>
+        <p className="my-3">Your rank <strong>#{mine.rank}</strong> of {board.length} · {mine.solved} of {contestQuestions.length} solved</p>
+        <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-[var(--bg-sub)]"><tr><th className="p-3">Rank</th><th>User ID</th><th className="p-3 text-right">Solved</th></tr></thead>
+            <tbody>{board.map(row => <tr key={row.publicId} className={row === mine ? 'bg-orange-500/15 font-bold' : 'border-t border-[var(--border)]'}>
+              <td className="p-3">#{row.rank}</td><td className="font-mono text-xs">{row.publicId}{row === mine && ' (you)'}</td>
+              <td className="p-3 text-right">{row.solved}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+      </> : <p>Loading results...</p>}
+    </section>}
     {user?.role === 'admin' && <form onSubmit={e => { e.preventDefault(); update('schedule'); }}
       className="my-5 flex flex-wrap items-end gap-3 rounded-xl border border-[var(--border)] p-4">
       <h2 className="w-full font-bold">Contest schedule</h2>
@@ -112,7 +136,7 @@ export default function Contest({ children }) {
       <button disabled={busy || !details} className="rounded-lg bg-green-700 px-4 py-2 text-white">Save schedule</button>
       {scheduleSaved && <p role="status" className="w-full">Contest schedule saved.</p>}
     </form>}
-    {userId && <p className="mt-4 text-sm" role="status">{current?.error ? 'Could not load contest progress.' : statuses ? solved + ' of 5 solved' : 'Loading progress…'}</p>}
+    {userId && !closed && <p className="mt-4 text-sm" role="status">{current?.error ? 'Could not load contest progress.' : statuses ? solved + ' of 5 solved' : 'Loading progress…'}</p>}
     {accessible && <ol className="mt-6 divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-card)]">
       {contestQuestions.map((p,i) => <li key={p.id}><Link to={'/contest/' + p.id}
         className="flex items-center gap-4 px-4 py-5 hover:bg-[var(--bg-sub)]">

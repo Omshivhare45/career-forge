@@ -1,9 +1,12 @@
 const express = require('express');
-const { run, submit, execute, judge, status } = require('../controllers/codeController');
+const { run, submit, execute, judge, status, result, preview, history } = require('../controllers/codeController');
 const { protect } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
+router.get('/executions/:id', protect, result);
+router.get('/sheet-history', protect, history);
+router.post('/sheet-preview', protect, preview);
 router.get('/status', protect, status);
 router.post('/run', protect, run);
 router.post('/execute', protect, execute);

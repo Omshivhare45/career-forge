@@ -1,6 +1,6 @@
 import { paths, prefetch } from '../../../api/curriculum';
 import { useState } from 'react';
-import { FiChevronDown, FiCheckCircle, FiCircle, FiFolder } from 'react-icons/fi';
+import { FiChevronDown, FiCheckCircle, FiCircle, FiFolder, FiX } from 'react-icons/fi';
 
 export const WorkspaceSidebar = ({
   sections,
@@ -12,6 +12,7 @@ export const WorkspaceSidebar = ({
   onSelectTopic,
   onSelectLesson,
   isMobile,
+  onClose,
   open
 }) => {
   const [expandedPhases, setExpandedPhases] = useState({});
@@ -45,6 +46,15 @@ export const WorkspaceSidebar = ({
                 <div className="font-black text-[var(--text-main)] text-sm leading-tight">DSA Workspace</div>
                 <div className="text-[9px] font-bold text-[var(--text-muted)] uppercase tracking-widest mt-0.5">Learning Roadmap</div>
               </div>
+              <button
+                type="button"
+                aria-label="Close roadmap sidebar"
+                title="Close roadmap sidebar"
+                onClick={onClose}
+                className="ml-auto shrink-0 rounded-lg p-2 text-[var(--text-muted)] hover:bg-[var(--bg-sub)] hover:text-[var(--primary)] cursor-pointer"
+              >
+                <FiX size={18} />
+              </button>
             </div>
             <div className="flex items-center gap-2">
               <div className="flex-1 h-1.5 bg-[var(--bg-sub)] rounded-full overflow-hidden border border-[var(--border)]">

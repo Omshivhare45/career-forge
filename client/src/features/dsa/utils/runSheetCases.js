@@ -1,7 +1,7 @@
 import { matchesSample } from '../../../../../server/shared/striver/matchesSample.mjs';
 export { matchesSample };
 
-export async function runSheetCases(execute, program, cases) {
+export async function runSheetCases(execute, program, cases, problemId) {
   const results = [];
   for (const sample of cases) {
     const response = await execute({ ...program, stdin: sample.input });
@@ -10,7 +10,7 @@ export async function runSheetCases(execute, program, cases) {
     results.push({
       actual: data.stdout || '',
       error,
-      passed: !error && matchesSample(data.stdout || '', sample.expected)
+      passed: !error && matchesSample(data.stdout || '', sample.expected, problemId)
     });
     if (data.compile_output || data.executionStatus === 'Compilation Error') break;
   }

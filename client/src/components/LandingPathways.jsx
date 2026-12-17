@@ -1,92 +1,56 @@
-import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiActivity, FiBox, FiCloud, FiCode, FiCpu, FiGitBranch, FiLayers, FiShield } from 'react-icons/fi';
-import logoImg from '../assets/logo-sidebar.png';
+import { FiArrowUpRight } from 'react-icons/fi';
+import PathArtwork from './PathArtwork';
 import './LandingPathways.css';
 
 const pathways = [
-  { title: 'Data Structures & Algorithms', description: 'Master problem solving and ace top tech interviews.', icon: FiGitBranch, detail: FiLayers, accent: '#a8b1ff' },
-  { title: 'Full Stack Web Development', description: 'Build scalable web apps from frontend to backend.', icon: FiCode, detail: FiBox, accent: '#f8ae87' },
-  { title: 'Data Science & Machine Learning', description: 'Dive into analytics, pandas, and neural networks.', icon: FiActivity, detail: FiCpu, accent: '#88d8e3' },
-  { title: 'Cloud Computing & DevOps', description: 'Master Linux, networking, containers, Kubernetes, CI/CD, Terraform, and cloud operations.', icon: FiCloud, detail: FiLayers, accent: '#1B8A7A' },
-  { title: 'System Design', description: 'Architect highly scalable and distributed systems.', icon: FiLayers, detail: FiCpu, accent: '#bfb0f4' },
-  { title: 'Cybersecurity', description: 'Ethical hacking, network security, and cryptography.', icon: FiShield, detail: FiCode, accent: '#9edcc5' },
+  {
+    title: 'Data Structures & Algorithms', slug: 'dsa', art: 'Tree', accent: '#aaa2ff',
+    description: 'Solve problems with arrays, trees, graphs, and dynamic programming.',
+  },
+  {
+    title: 'Full Stack Web Development', slug: 'web-development', art: 'Browser', accent: '#ff9d68',
+    description: 'Build a web app from the first HTML page to a working API.',
+  },
+  {
+    title: 'Data Science & ML', art: 'Chart', accent: '#69d5ff',
+    description: 'Explore datasets, visualize patterns, and train your first model.',
+  },
+  {
+    title: 'Cloud & DevOps', slug: 'devops', art: 'Cloud', accent: '#65dfb9',
+    description: 'Deploy services with Linux, Docker, Kubernetes, and CI/CD pipelines.',
+  },
+  {
+    title: 'System Design', art: 'Layers', accent: '#efa3e1',
+    description: 'Design distributed systems with caches, queues, and load balancers.',
+  },
+  {
+    title: 'Cybersecurity', art: 'Security', accent: '#f5c56f',
+    description: 'Learn how encryption, authentication, and network security protect data.',
+  },
 ];
-
-const footerCards = {
-  'About Us': 'CareerForge provides technology roadmaps, learning materials, coding practice, and optional AI-assisted study tools.',
-  'Terms of Service': 'These terms explain account responsibilities, acceptable use, user content, code execution, and the limits of the learning service.',
-  'Privacy Policy': 'The privacy policy explains what account, learning, code, and usage data the platform processes and how to contact us about it.',
-  Contact: 'For support, privacy, and account requests, email omshivhare666@gmail.com or whorhythm@gmail.com.',
-};
-const footerRoutes = {
-  'About Us': '/about',
-  'Terms of Service': '/terms',
-  'Privacy Policy': '/privacy-policy',
-  Contact: '/contact',
-};
 
 export default function LandingPathways() {
   return (
-      <section className="cf-paths" id="roadmaps" aria-labelledby="cf-paths-title">
-        <div className="cf-paths__wrap">
-          <p className="cf-paths__eyebrow">Learning paths</p>
-          <div className="cf-paths__intro">
-            <h2 id="cf-paths-title">Choose your <em>pathway.</em></h2>
-            <p>Comprehensive, step-by-step guides to master your favorite tech stack.</p>
-          </div>
-          <div className="cf-paths__grid">
-            {pathways.map(({ title, description, icon: Icon, detail: Detail, accent }) => (
-              <Link key={title} to="/dashboard#domains" className="cf-path" style={{ '--path-accent': accent }}>
-                <div className="cf-path__art" aria-hidden="true">
-                  <div className="cf-path__orbit" />
-                  <div className="cf-path__assembly">
-                    <span className="cf-path__base" />
-                    <span className="cf-path__middle" />
-                    <span className="cf-path__tile"><Icon /></span>
-                    <span className="cf-path__satellite"><Detail /></span>
-                  </div>
-                </div>
-                <div className="cf-path__body">
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                  <span className="cf-path__action">Explore track</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-  );
-}
-
-export function LandingFooter() {
-  const dialog = useRef(null);
-  const [section, setSection] = useState(null);
-  return (
-      <footer className="cf-landing-footer">
-        <div className="cf-landing-footer__inner">
-          <div className="cf-landing-footer__brand">
-            <img src={logoImg} alt="" width="36" height="36" />
-            <span>CareerForge</span>
-          </div>
-          <nav aria-label="Footer" className="cf-landing-footer__links">
-            {Object.keys(footerCards).map(label => <button key={label} type="button" aria-haspopup="dialog"
-              onClick={() => { setSection(label); dialog.current.showModal(); }}>{label}</button>)}
-          </nav>
-          <small>© 2026 All rights reserved.</small>
-        </div>
-        <dialog ref={dialog} className="cf-footer-dialog" aria-labelledby="cf-footer-dialog-title"
-          onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
-          <article>
-            <h2 id="cf-footer-dialog-title">{section}</h2>
-            <p>{footerCards[section]}</p>
-            <Link className="cf-footer-dialog__link" to={footerRoutes[section]} onClick={() => dialog.current.close()}>
-              Read full details
+    <section className="cf-paths" id="roadmaps" aria-labelledby="cf-paths-title">
+      <div className="forge-wrap">
+        <p className="cf-paths__eyebrow">Learning paths</p>
+        <h2 id="cf-paths-title">Choose your <em>path.</em></h2>
+        <div className="cf-paths__grid">
+          {pathways.map(({ title, slug, description, art, accent }) => (
+            <Link key={title} to={slug ? '/explore/roadmap/' + slug : '/dashboard#domains'}
+              className="cf-path" style={{ '--path-accent': accent }}>
+              <div className="cf-path__art"><PathArtwork name={art} /></div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <span className="cf-path__action">
+                {slug ? 'View roadmap' : 'Browse domains'}
+                <FiArrowUpRight aria-hidden="true" />
+              </span>
             </Link>
-            <button type="button" onClick={() => dialog.current.close()}>Close</button>
-          </article>
-        </dialog>
-      </footer>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

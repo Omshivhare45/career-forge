@@ -62,7 +62,7 @@ const RESOURCE_FIELDS = [
 const isVideoUrl = (value) => {
   try {
     const url = new URL(value);
-    return VIDEO_HOSTS.some((host) => url.hostname === host || url.hostname.endsWith(`.${host}`));
+    return ['http:', 'https:'].includes(url.protocol) && VIDEO_HOSTS.some((host) => url.hostname === host || url.hostname.endsWith(`.${host}`));
   } catch {
     return false;
   }
@@ -80,6 +80,19 @@ const getTextResources = (topic) => RESOURCE_FIELDS
     }
   });
 
+const getGuestVideos = (topic) => {
+  const videos = new Map();
+  const add = (url, label) => {
+    if (isVideoUrl(url) && !videos.has(url)) videos.set(url, { url, label });
+  };
+  for (const checkpoint of topic.checkpoints || []) {
+    add(checkpoint.youtubeLink, checkpoint.label || topic.title);
+  }
+  add(topic.youtubeLink, topic.title);
+  for (const [field, label] of RESOURCE_FIELDS) add(topic[field], label);
+  return [...videos.values()];
+};
+
 const toGuestTopic = (topic, domainSlug) => ({
   _id: topic._id,
   title: topic.title,
@@ -87,11 +100,7 @@ const toGuestTopic = (topic, domainSlug) => ({
   estimatedTime: topic.estimatedTime,
   theoryNotes: topic.theoryNotes || GUEST_TEXT_LESSONS[domainSlug]?.[topic.title] || topic.description,
   textResources: getTextResources(topic),
-  hasVideo: Boolean(
-    topic.youtubeLink ||
-    topic.checkpoints?.some((checkpoint) => checkpoint.youtubeLink) ||
-    RESOURCE_FIELDS.some(([field]) => isVideoUrl(topic[field]))
-  )
+  videos: getGuestVideos(topic)
 });
 
 exports.getGuestDomains = async (req, res) => {

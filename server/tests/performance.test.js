@@ -40,6 +40,7 @@ test('dashboard summary batches topic lookups, preserves counts, and performs no
     codeSubmissions: [{ code: 'private draft' }],
   };
   const user = {
+    _id: 'student',
     activeDomain: { slug: 'devops', _id: 'devops' },
     domainsProgress: { devops: progress },
     earnedBadges: [],
@@ -50,6 +51,8 @@ test('dashboard summary batches topic lookups, preserves counts, and performs no
     toObject() { return this; },
   };
   const models = {
+    publicUserId: require('../utils/publicUserId'),
+    careerBadges: { careerBadges: async () => [{ earnedAt: new Date() }, { earnedAt: null }] },
     Topic: {
       find({ _id }) {
         selectedTopicIds.push(Array.from(_id.$in));
@@ -72,6 +75,9 @@ test('dashboard summary batches topic lookups, preserves counts, and performs no
   };
   await module.exports.getDashboard({ user, query: { view: 'summary' } }, res);
   assert.equal(population.length, 1);
+  assert.equal(res.body.data.totalBadges, 1);
+  assert.equal(res.body.data.collection, undefined);
+  assert.match(res.body.data.user.publicId, /^CF-/);
   assert.deepEqual(selectedTopicIds, [['7', '8', '9', '10', '11']]);
   assert.equal(res.body.data.completedTopicsCount, 12);
   assert.equal(res.body.data.recentActivity.length, 5);

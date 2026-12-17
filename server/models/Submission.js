@@ -20,6 +20,8 @@ const submissionSchema = new mongoose.Schema(
         'Runtime Error',
         'Compilation Error',
         'Time Limit Exceeded',
+        'Memory Limit Exceeded',
+        'Internal Error',
         'Judge Error'
       ],
       required: true

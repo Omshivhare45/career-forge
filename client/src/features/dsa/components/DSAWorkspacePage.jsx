@@ -9,7 +9,8 @@ import { roadmapPath } from '../../../utils/guestNavigation';
 import { useAuth } from '../../../context/AuthContext';
 import { FiMenu, FiChevronRight, FiCheckCircle } from 'react-icons/fi';
 import { getDsaTopicNeighbors, getDsaTopicPath, getDsaTrackSections } from '../utils/dsaVideoCatalog';
-import { DSA_TUTORS, DSA_TUTOR_OPTIONS, readDsaVideoDone } from '../../../utils/dsaPersonalization';
+import { DSA_TUTORS, DSA_TUTOR_OPTIONS, readDsaVideoDone, getDsaVideoDoneKey } from '../../../utils/dsaPersonalization';
+import { rememberLesson, readPosition, savePosition } from '../utils/resume';
 import WorkspaceSidebar from './WorkspaceSidebar';
 
 // Course navigation outlives the active lesson, including cold detail reads.
@@ -23,12 +24,13 @@ export const DSAWorkspacePage = ({ activeTopic, pending, roadmapDomainId, render
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 1024);
 
   useEffect(() => {
-    const onResize = () => {
-      setIsMobile(window.innerWidth < 1024);
-      setSidebarOpen((prev) => window.innerWidth >= 1024 ? true : prev);
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onChange = ({ matches }) => {
+      setIsMobile(!matches);
+      setSidebarOpen(matches);
     };
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    desktop.addEventListener('change', onChange);
+    return () => desktop.removeEventListener('change', onChange);
   }, []);
 
   const domainId = roadmapDomainId;
@@ -48,11 +50,22 @@ export const DSAWorkspacePage = ({ activeTopic, pending, roadmapDomainId, render
     .find(topic => topic.videos.some(video => video.embedUrl));
   const firstLecture = firstTopic && firstTopic.videos.find(video => video.embedUrl);
   const previewSrc = firstLecture?.embedUrl && firstLecture.embedUrl + (firstLecture.embedUrl.includes('?') ? '&' : '?') + 'enablejsapi=1';
-  useYouTubePlayer({ iframeId: 'roadmap-preview-video', enabled: Boolean(previewSrc), identity: previewSrc });
+  const enrolledDomain = user?.activeDomain || user?.selectedDomain;
+  const previewUser = (enrolledDomain?._id || enrolledDomain) === domainId ? user?._id : null;
+  const previewKey = getDsaVideoDoneKey(firstTopic?._id, firstLecture);
+  useYouTubePlayer({
+    iframeId: 'roadmap-preview-video', enabled: Boolean(previewSrc), identity: previewSrc,
+    resumeTime: readPosition(previewUser, previewKey),
+    onStateChange: ({ data, target }) => {
+      if (data === 1) rememberLesson(previewUser, domainId, firstTopic._id, tutor, firstLecture.key);
+      if (data === 2) savePosition(previewUser, previewKey, target.getCurrentTime());
+    },
+    onProgress: seconds => savePosition(previewUser, previewKey, seconds),
+    onBeforeDestroy: player => savePosition(previewUser, previewKey, player.getCurrentTime()),
+  });
   const sectionTopic = sections.flatMap((section) => section.topics).find((item) =>
     item._id === activeTopicId && item.videos.some((video) => video.key === activeVideoKey));
   const topicVideos = sectionTopic?.videos || selection.topicVideos;
-  const enrolledDomain = user?.activeDomain || user?.selectedDomain;
   const videoDone = (enrolledDomain?._id || enrolledDomain) === domainId ? readDsaVideoDone : () => false;
   const mappedVideos = topicVideos.filter((video) => video.videoId);
   const doneVideos = mappedVideos.filter((video) => videoDone(activeTopicId, video)).length;
@@ -94,6 +107,7 @@ export const DSAWorkspacePage = ({ activeTopic, pending, roadmapDomainId, render
         }}
         isMobile={isMobile}
         open={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
       />
 
       {/* MAIN AREA */}

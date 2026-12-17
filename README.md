@@ -87,7 +87,7 @@ docker run --name careerforge-mongo -d -p 27017:27017 \
   -v careerforge-mongo-data:/data/db mongo:7
 ```
 
-To use ports or public settings other than the defaults, copy `.env.example` to `.env` and update `FRONTEND_PORT`, `BACKEND_PORT`, `MONGO_PORT`, `VITE_API_URL`, `CLIENT_URL`, `JWT_SECRET`, and the optional AI/Google/Judge0 values before starting Compose.
+To use ports or public settings other than the defaults, copy `.env.example` to `.env` and update `FRONTEND_PORT`, `BACKEND_PORT`, `MONGO_PORT`, `VITE_API_URL`, `CLIENT_URL`, `JWT_SECRET`, and the optional AI/Google and backend-only [OnlineCompiler configuration](EXECUTION.md) before starting Compose.
 
 ### Seed the containerized database
 

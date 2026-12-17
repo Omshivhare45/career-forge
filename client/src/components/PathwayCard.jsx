@@ -12,7 +12,6 @@ import {
 } from 'react-icons/gi';
 import { roadmapPath } from '../utils/guestNavigation';
 
-<<<<<<< HEAD
 const posters = {
   dsa: [GiLightningTree, '#ffb447', '#90222f', 'rings'],
   'web-development': [GiSpiderWeb, '#78ffef', '#404699', 'grid'],
@@ -29,12 +28,6 @@ const posters = {
   'qa-testing': [GiMicroscope, '#ffabaf', '#883c43', 'grid'],
   'system-design': [GiMeshNetwork, '#a6e9ff', '#415587', 'grid'],
   'open-source': [GiRadarSweep, '#9dffd5', '#236a65', 'rings'],
-=======
-const domainCovers = {
-  dsa: '/images/domain_dsa.png',
-  'web-development': '/images/domain_webdev.png',
-  devops: '/images/devops-profile.png',
->>>>>>> 8bf9e7fcf0042c97eb2fd0dde4a200eb94a90c0f
 };
 
 function DomainArt({ domain }) {

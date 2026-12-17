@@ -5,6 +5,44 @@ const User = require('../models/User');
 const VersionAnalytics = require('../models/VersionAnalytics');
 const analyticsService = require('../services/analyticsService');
 
+exports.getAnalytics = async (req, res) => {
+  try {
+    const range = ['7d', '30d', '90d', 'all'].includes(req.query.range)
+      ? req.query.range
+      : '30d';
+    const stats = await analyticsService.getDashboardStats(true);
+    const charts = await analyticsService.getHistoricalCharts(range);
+    res.json({
+      success: true,
+      data: {
+        totalInstalls: stats.totalInstalls,
+        currentOnline: stats.currentOnline,
+        installsToday: stats.installsToday,
+        installsThisWeek: stats.installsThisWeek,
+        installsThisMonth: stats.installsThisMonth,
+        dau: stats.dau,
+        wau: stats.wau,
+        mau: stats.mau,
+        returningUsers: stats.returningUsers,
+        history: charts.history,
+        avgSessionDuration: stats.avgSessionDuration,
+        totalSessions: stats.totalSessions
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+exports.backfillAnalytics = async (req, res) => {
+  try {
+    await analyticsService.backfillAnalytics();
+    res.json({ success: true, message: 'Analytics history backfilled successfully' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 /**
  * GET /api/admin/analytics/installations
  */

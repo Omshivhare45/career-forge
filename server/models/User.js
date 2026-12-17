@@ -104,6 +104,8 @@ const userSchema = new mongoose.Schema({
   // Global details
   dailyStreak: { type: Number, default: 0 },
   lastActiveDate: { type: Date },
+  lastActiveAt: { type: Date },
+  installedAt: { type: Date },
   totalStudyMinutes: { type: Number, default: 0 },
   terminalProgress: { type: mongoose.Schema.Types.Mixed, default: {} },
 

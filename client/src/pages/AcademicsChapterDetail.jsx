@@ -2,21 +2,24 @@ import ContentSkeleton from '../components/ContentSkeleton';
 import { paths } from '../api/curriculum';
 import { useCurriculum } from '../hooks/useCurriculum';
 import { useState, useEffect, useEffectEvent, useRef } from 'react';
-import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useSignInPrompt } from '../hooks/useSignInPrompt';
 import api from '../api/axios';
 import toast from 'react-hot-toast';
-import { FiChevronLeft, FiCheck, FiFileText, FiArrowRight, FiBookOpen, FiArrowLeft } from 'react-icons/fi';
+import { FiCheck, FiFileText } from 'react-icons/fi';
+import CoursePlayer from '../components/CoursePlayer';
 
 const AcademicsChapterWorkspace = ({ user, data }) => {
   const promptSignIn = useSignInPrompt();
-  const navigate = useNavigate();
+
   const [params, setParams] = useSearchParams();
   const { chapter, subject } = data;
+  const chapters = useCurriculum(paths.chapters(subject._id));
   const [videos, setVideos] = useState(data.data || []);
   const activeVideo = videos.find(v => v._id === params.get('video'))
     || videos.find(v => v._id === data.lastOpenedVideoId) || videos[0];
+  const [chapterCompleted, setChapterCompleted] = useState(false);
   const [savingProgress, setSavingProgress] = useState(false);
   const [elapsedTime, setElapsedTime] = useState(activeVideo?.timestamp || 0);
   const clock = useRef(elapsedTime);
@@ -51,7 +54,8 @@ const AcademicsChapterWorkspace = ({ user, data }) => {
     const write = saves.current.then(() => api.post('/academics/progress', {
       subjectId: subject._id, chapterId: chapter._id, videoId, timestamp,
       watchPercentage, timeSpentDelta, completed
-    })).then(() => {
+    })).then(response => {
+      if (response.data.chapterCompleted) setChapterCompleted(true);
       setVideos(previous => previous.map(v => v._id === videoId
         ? { ...v, completed: v.completed || completed, timestamp, watchPercentage } : v));
     });
@@ -84,261 +88,54 @@ const AcademicsChapterWorkspace = ({ user, data }) => {
     if (time === duration) completeVideo();
     else if (time % 10 === 0) saveProgress(time, Math.round(time / duration * 100), 10, false).catch(reportSaveError);
   });
-  const watching = Boolean(user && activeVideo && !activeVideo.completed && !savingProgress);
+  const available = Boolean(activeVideo?.embedLink && !activeVideo.embedLink.includes('TEMP_VIDEO'));
+  const watching = Boolean(user && available && !activeVideo.completed && !savingProgress);
   useEffect(() => {
     if (!watching) return;
     const timer = setInterval(() => tick(), 1000);
     return () => clearInterval(timer);
   }, [watching, activeVideo?._id]);
 
-  const handleNextVideo = () => {
-    const currentIdx = videos.findIndex(v => v._id === activeVideo._id);
-    if (currentIdx !== -1 && currentIdx < videos.length - 1) {
-      setActiveVideo(videos[currentIdx + 1]);
-    }
-  };
-
-  const handlePrevVideo = () => {
-    const currentIdx = videos.findIndex(v => v._id === activeVideo._id);
-    if (currentIdx !== -1 && currentIdx > 0) {
-      setActiveVideo(videos[currentIdx - 1]);
-    }
-  };
-
-
-  if (!chapter || !subject) {
-    return (
-      <div className="text-center py-16">
-        <div className="text-5xl mb-4">⚠️</div>
-        <h3 className="text-xl font-black text-[var(--text-main)] mb-1">Chapter Not Found</h3>
-        <button onClick={() => navigate('/academics')} className="btn-primary mt-4 px-6 py-2">Go Back</button>
-      </div>
-    );
-  }
-
-  const completedVideos = videos.filter(v => v.completed).length;
-  const chapterProgressPercent = videos.length > 0 ? Math.round((completedVideos / videos.length) * 100) : 0;
-
-  // Google Drive url verification bounds
-  const isVideoUnavailable = !activeVideo?.embedLink || activeVideo.embedLink.includes('TEMP_VIDEO');
+  const selected = videos.indexOf(activeVideo);
+  const chapterList = chapters.data?.data || [chapter];
+  const sections = chapterList.map((item, index) => {
+    const current = item._id === chapter._id;
+    const newlyUnlocked = chapterCompleted && chapterList[index - 1]?._id === chapter._id;
+    const locked = item.isLocked && !current && !newlyUnlocked;
+    return {
+      id: item._id, title: item.name, locked,
+      href: !current && !locked ? '/academics/chapter/' + item._id : undefined,
+    };
+  });
+  const duration = activeVideo?.duration || 600;
 
   return (
-    <div className="fade-in max-w-7xl mx-auto py-10 px-6 lg:px-8">
-      {/* Back to subjects */}
-      <button 
-        onClick={() => navigate(`/academics/subject/${subject._id}`)}
-        className="flex items-center gap-2 text-[var(--text-muted)] hover:text-[var(--text-main)] font-black text-xs uppercase tracking-wider mb-8 transition-colors outline-none cursor-pointer"
-      >
-        <FiChevronLeft size={16} strokeWidth={3} /> Back to Chapters
-      </button>
-
-      <div className="grid lg:grid-cols-3 gap-8">
-        
-        {/* LEFT PANEL: Video Player, Title, Notes */}
-        <div className="lg:col-span-2 space-y-6">
-          
-          {/* Navigation Controls */}
-          {activeVideo && (
-            <div className="flex justify-between items-center bg-[var(--bg-card)] border border-[var(--border)] px-4 py-3 rounded-2xl shadow-sm">
-              <button
-                onClick={handlePrevVideo}
-                disabled={videos.findIndex(v => v._id === activeVideo._id) === 0}
-                className="flex items-center gap-2 text-xs font-black uppercase text-[var(--text-muted)] hover:text-[var(--text-main)] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
-              >
-                <FiArrowLeft strokeWidth={3} /> Previous Video
-              </button>
-              <span className="text-[10px] font-black text-[var(--text-light)] uppercase tracking-wider">
-                Video {videos.findIndex(v => v._id === activeVideo._id) + 1} of {videos.length}
-              </span>
-              <button
-                onClick={handleNextVideo}
-                disabled={videos.findIndex(v => v._id === activeVideo._id) === videos.length - 1}
-                className="flex items-center gap-2 text-xs font-black uppercase text-[var(--text-muted)] hover:text-[var(--text-main)] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
-              >
-                Next Video <FiArrowRight strokeWidth={3} />
-              </button>
-            </div>
-          )}
-
-          {/* Video Player */}
-          {activeVideo ? (
-            <div className="aspect-video bg-black rounded-3xl overflow-hidden border border-[var(--border)] shadow-lg relative flex flex-col justify-between">
-              
-              {isVideoUnavailable ? (
-                // Google Drive Unavailable Banner (No crashing)
-                <div className="flex-1 w-full flex flex-col items-center justify-center text-center p-8 bg-slate-900 text-slate-350 select-none">
-                  <div className="w-16 h-16 bg-amber-500/10 border border-amber-500/30 text-amber-500 rounded-2xl flex items-center justify-center text-3xl mb-4">
-                    ⚠️
-                  </div>
-                  <h3 className="text-base font-black text-white uppercase tracking-wider mb-2">Video is currently unavailable.</h3>
-                  <p className="text-xs font-semibold text-slate-400">Please contact your instructor.</p>
-                </div>
-              ) : (
-                // Google Drive Embed Preview iframe
-                <iframe
-                  id="academics-video-iframe"
-                  src={activeVideo.embedLink}
-                  className="flex-1 w-full"
-                  frameBorder="0"
-                  allow="autoplay"
-                  allowFullScreen
-                ></iframe>
-              )}
-
-              {/* Progress Slider (Required for user manual seeking/resuming and timer representation) */}
-              <div className="bg-slate-950 border-t border-slate-800 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="flex-1 w-full">
-                  <div className="flex justify-between items-center text-[9px] font-black text-slate-450 uppercase mb-1.5 tracking-wider">
-                    <span className="text-slate-400">Elapsed Time: {formatTime(elapsedTime)} / {formatTime(activeVideo.duration || 600)}</span>
-                    <span className="text-green-400">{Math.round((elapsedTime / (activeVideo.duration || 600)) * 100) || 0}% Watched</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="0"
-                    max={activeVideo.duration || 600}
-                    value={elapsedTime}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value, 10);
-                      clock.current = val;
-                      setElapsedTime(val);
-                      const percent = Math.min(Math.round((val / (activeVideo.duration || 600)) * 100), 100);
-                      saveProgress(val, percent, 0, percent >= 100).catch(reportSaveError);
-                    }}
-                    className="w-full h-1.5 bg-slate-850 rounded-lg appearance-none cursor-pointer accent-green-500"
-                  />
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="aspect-video bg-slate-900 rounded-3xl flex items-center justify-center border border-[var(--border)] text-slate-400">
-              No videos available in this chapter
-            </div>
-          )}
-
-          {/* Active Lecture Details */}
-          {activeVideo && (
-            <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-3xl p-6 space-y-6 shadow-sm">
-              <div className="flex flex-wrap justify-between items-start gap-4 pb-4 border-b border-[var(--border-light)]">
-                <div>
-                  <span className="text-[10px] font-black text-[var(--primary)] uppercase tracking-widest bg-[var(--primary-light)] px-2.5 py-1 rounded-lg border border-green-200">
-                    Active Video ({activeVideo.videoType || 'Google Drive'})
-                  </span>
-                  <h2 className="text-xl sm:text-2xl font-black text-[var(--text-main)] mt-3 tracking-tight">
-                    {activeVideo.title}
-                  </h2>
-                </div>
-                
-                <div className="flex gap-3">
-                  {activeVideo.notesUrl && (
-                    <a 
-                      href={activeVideo.notesUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-4 py-2.5 bg-[var(--bg-sub)] hover:bg-[var(--border)] text-[var(--text-main)] rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 border border-[var(--border)] transition-all cursor-pointer"
-                    >
-                      <FiFileText /> Download Notes
-                    </a>
-                  )}
-
-                  <button
-                    onClick={completeVideo}
-                    disabled={activeVideo.completed || savingProgress}
-                    className={`px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer ${
-                      activeVideo.completed
-                        ? 'bg-green-100 border border-green-200 text-green-700 cursor-default'
-                        : 'bg-[var(--primary)] text-white hover:bg-[var(--primary-hover)] shadow-md hover:-translate-y-0.5'
-                    }`}
-                  >
-                    {activeVideo.completed ? <><FiCheck /> Completed</> : 'Mark Complete & Next'}
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <h4 className="text-xs font-black text-[var(--text-main)] uppercase tracking-widest mb-2 flex items-center gap-1.5">
-                  <FiBookOpen /> Lecture Description
-                </h4>
-                <p className="text-xs font-semibold text-[var(--text-muted)] leading-relaxed">
-                  {activeVideo.description || 'No description provided for this video. Watch the lecture to cover university syllabus topics and prepare for semester exams.'}
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* RIGHT PANEL: Playlist Sidebar */}
-        <div className="space-y-6">
-          <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-3xl p-6 shadow-sm flex flex-col h-[600px] relative overflow-hidden">
-            
-            {/* Header / Progress */}
-            <div className="pb-6 border-b border-[var(--border-light)]">
-              <span className="text-[9px] font-black text-[var(--text-light)] uppercase tracking-widest">Playlist Progress</span>
-              <h3 className="text-lg font-black text-[var(--text-main)] tracking-tight mt-1 mb-3 truncate">
-                {chapter.name}
-              </h3>
-              
-              <div className="space-y-2">
-                <div className="flex justify-between text-[10px] font-black text-[var(--text-light)] uppercase tracking-widest">
-                  <span>Completed</span>
-                  <span>{completedVideos} / {videos.length} Lectures</span>
-                </div>
-                <div className="w-full bg-[var(--border-light)] h-2 rounded-full overflow-hidden">
-                  <div 
-                    className="h-full bg-green-500 rounded-full transition-all duration-300"
-                    style={{ width: `${chapterProgressPercent}%` }}
-                  ></div>
-                </div>
-              </div>
-            </div>
-
-            {/* Videos Scrollable List */}
-            <div className="flex-1 overflow-y-auto pt-4 space-y-3 pr-2 custom-scrollbar">
-              {videos.map((vid, index) => {
-                const isActive = activeVideo?._id === vid._id;
-                const isDone = vid.completed;
-                return (
-                  <div
-                    key={vid._id}
-                    onClick={() => setActiveVideo(vid)}
-                    className={`p-3.5 rounded-2xl border-2 cursor-pointer transition-all flex items-center gap-3 relative overflow-hidden group ${
-                      isActive
-                        ? 'border-[var(--primary)] bg-[var(--primary-light)]'
-                        : 'border-[var(--border-light)] hover:border-[var(--border)] bg-[var(--bg-sub)]/10 hover:bg-[var(--bg-sub)]/30'
-                    }`}
-                  >
-                    {/* Index or Completed Checkmark */}
-                    <div className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 text-xs font-black ${
-                      isDone
-                        ? 'bg-green-500 text-white shadow-sm'
-                        : isActive
-                          ? 'bg-[var(--primary)] text-white'
-                          : 'bg-[var(--border-light)] text-[var(--text-light)]'
-                    }`}>
-                      {isDone ? <FiCheck /> : (index + 1)}
-                    </div>
-
-                    <div className="flex-1 min-w-0">
-                      <h4 className={`text-xs font-black truncate ${isActive ? 'text-[var(--primary)] font-black' : 'text-[var(--text-main)]'}`}>
-                        {vid.title}
-                      </h4>
-                      <span className="text-[9px] font-bold text-[var(--text-light)] uppercase tracking-wider block mt-0.5">
-                        {Math.floor((vid.duration || 600) / 60)} min • {vid.videoType || 'drive'}
-                      </span>
-                    </div>
-
-                    {isActive && (
-                      <div className="w-1.5 h-6 rounded-full bg-[var(--primary)] shrink-0 absolute right-1"></div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
+    <CoursePlayer course={subject.name} backTo={'/academics/subject/' + subject._id} backLabel="Chapters"
+      progressLabel="Chapter progress" sections={sections}
+      lessons={videos.map(video => ({ id: video._id, group: chapter._id, title: video.title, completed: video.completed }))}
+      selected={selected} onSelect={index => setActiveVideo(videos[index])}
+      player={available ? <iframe key={activeVideo._id} id="academics-video-iframe" src={activeVideo.embedLink}
+        title={activeVideo.title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+        : <p role="status" className="p-5 text-center">{activeVideo ? 'This video is currently unavailable.' : 'No videos are available in this chapter.'}</p>}
+      actions={activeVideo && <>
+        {activeVideo.notesUrl && <a href={activeVideo.notesUrl} target="_blank" rel="noopener noreferrer"><FiFileText />Download notes</a>}
+        <button type="button" onClick={completeVideo} disabled={activeVideo.completed || savingProgress || !available}>
+          <FiCheck />{activeVideo.completed ? 'Completed' : savingProgress ? 'Saving…' : selected < videos.length - 1 ? 'Complete & continue' : 'Mark complete'}
+        </button>
+      </>}>
+      {activeVideo?.description && <p className="course-note">{activeVideo.description}</p>}
+      {available && user && <details className="course-bookmark">
+        <summary>Study progress · {formatTime(elapsedTime)} / {formatTime(duration)}</summary>
+        <input type="range" aria-label="Adjust study progress" min="0" max={duration} value={elapsedTime}
+          disabled={savingProgress || activeVideo.completed}
+          onChange={event => {
+            const time = Number(event.target.value);
+            clock.current = time;
+            setElapsedTime(time);
+            saveProgress(time, Math.round(time / duration * 100), 0, time === duration).catch(reportSaveError);
+          }} />
+      </details>}
+    </CoursePlayer>
   );
 };
 
@@ -347,6 +144,6 @@ export default function AcademicsChapterDetail() {
   const { chapterId } = useParams();
   const { data, loading } = useCurriculum(paths.videos(chapterId));
   if (loading) return <ContentSkeleton title="Loading your chapter" />;
-  if (!data?.chapter || !data.subject) return <p role="alert" className="p-6">Could not load this chapter.</p>;
+  if (!data?.chapter || !data.subject) return <p role="alert" className="p-6">Could not load this chapter. <Link className="underline" to="/academics">Back to academics</Link></p>;
   return <AcademicsChapterWorkspace key={chapterId} user={user} data={data} />;
 }

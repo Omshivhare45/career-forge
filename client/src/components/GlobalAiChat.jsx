@@ -76,7 +76,7 @@ const GlobalAiChat = ({ initiallyOpen = false }) => {
   if (!user || isDedicatedChatPage) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div className="app-floating-chat fixed bottom-6 right-6 z-50 flex flex-col items-end">
       
       {/* Floating Chat Window */}
       <AnimatePresence>

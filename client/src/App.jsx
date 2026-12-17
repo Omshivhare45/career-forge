@@ -69,7 +69,7 @@ function ResumeOnLaunch({ children }) {
   const [initial] = useState(location);
   const { user, loading } = useAuth();
   if (location === initial && !location.search && !location.hash &&
-      ['/', '/dashboard', '/roadmap'].includes(location.pathname)) {
+      ['/', '/dashboard'].includes(location.pathname)) {
     if (loading) return <ContentSkeleton />;
     const path = resumePath(user, location);
     if (path) return <Navigate replace to={path} />;

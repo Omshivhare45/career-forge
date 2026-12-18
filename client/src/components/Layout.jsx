@@ -4,6 +4,7 @@ import { FiMenu, FiMessageSquare, FiSidebar, FiX } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import ApplicationSidebar from './ApplicationSidebar';
 import ContentSkeleton from './ContentSkeleton';
+import SnowfallBackground from './SnowfallBackground';
 import './applicationTheme.css';
 
 const GlobalAiChat = lazy(() => import('./GlobalAiChat'));
@@ -50,9 +51,11 @@ export default function Layout() {
     window.dispatchEvent(new Event('themechange'));
   };
   const chatAvailable = user && !editorRoute && !location.pathname.startsWith('/admin') && location.pathname !== '/code-guru';
+  const weatherRoute = /^(?:\/(?:roadmap|topic|striver-a2z|contest|ide|zero-to-coding|domains|dashboard)(?:\/|$))/i.test(location.pathname);
 
   return (
     <div data-app-theme={theme} className="careerforge-app flex h-[100dvh] min-w-0 bg-[var(--land-bg-alt)] text-[var(--land-text)]">
+      {weatherRoute && <SnowfallBackground mode="snow" />}
       <a className="app-skip-link" href="#main-content">Skip to content</a>
       {!admin && <aside className={'hidden shrink-0 flex-col border-r border-[var(--border)] bg-[var(--land-bg)] lg:flex ' +
         (collapsed ? 'w-16' : 'w-56 xl:w-60')}>

@@ -1,0 +1,196 @@
+import { useEffect, useRef } from 'react';
+
+const MOBILE_BREAKPOINT = 640;
+
+export default function SnowfallBackground({ mode = 'snow' }) {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    if (mode === 'off') return undefined;
+
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+
+    const context = canvas.getContext('2d');
+    if (!context) return undefined;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let particles = [];
+    let animationFrame = 0;
+    let lastTime = 0;
+    const cursor = { x: -1000, y: -1000, active: false };
+
+    const particleCount = () => {
+      if (width < MOBILE_BREAKPOINT) return 20;
+      if (width < 1024) return 36;
+      return 48;
+    };
+
+    const randomParticle = (startAnywhere = true) => {
+      if (mode === 'rain') {
+        return {
+          x: Math.random() * width,
+          y: startAnywhere ? Math.random() * height : -30,
+          speed: 420 + Math.random() * 260,
+          drift: -18 + Math.random() * 36,
+          length: 8 + Math.random() * 12,
+          opacity: 0.25 + Math.random() * 0.25,
+          width: 0.6 + Math.random() * 0.7
+        };
+      }
+
+      return {
+        x: Math.random() * width,
+        y: startAnywhere ? Math.random() * height : -20,
+        speed: 18 + Math.random() * 28,
+        drift: -8 + Math.random() * 16,
+        radius: 1.2 + Math.random() * 2.8,
+        opacity: 0.25 + Math.random() * 0.35,
+        phase: Math.random() * Math.PI * 2
+      };
+    };
+
+    const createParticles = () => {
+      particles = Array.from({ length: particleCount() }, () => randomParticle(true));
+    };
+
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      createParticles();
+      if (reduceMotion.matches) draw();
+    };
+
+    const drawSnow = (particle, time) => {
+      const gradient = context.createRadialGradient(
+        particle.x,
+        particle.y,
+        0,
+        particle.x,
+        particle.y,
+        particle.radius * 2.2
+      );
+      gradient.addColorStop(0, `rgba(255, 255, 255, ${particle.opacity})`);
+      gradient.addColorStop(0.55, `rgba(204, 244, 247, ${particle.opacity * 0.7})`);
+      gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      context.fillStyle = gradient;
+      context.beginPath();
+      context.arc(particle.x + Math.sin(time * 0.0004 + particle.phase) * 3, particle.y, particle.radius * 2.2, 0, Math.PI * 2);
+      context.fill();
+    };
+
+    const drawRain = (particle) => {
+      context.strokeStyle = `rgba(99, 205, 211, ${particle.opacity})`;
+      context.lineWidth = particle.width;
+      context.beginPath();
+      context.moveTo(particle.x, particle.y);
+      context.lineTo(particle.x + particle.drift * 0.035, particle.y + particle.length);
+      context.stroke();
+    };
+
+    const draw = (time = 0) => {
+      context.clearRect(0, 0, width, height);
+      particles.forEach((particle) => {
+        if (mode === 'rain') drawRain(particle);
+        else drawSnow(particle, time);
+      });
+    };
+
+    const animate = (time) => {
+      const deltaSeconds = Math.min((time - (lastTime || time)) / 1000, 0.032);
+      lastTime = time;
+
+      particles.forEach((particle) => {
+        let cursorDrift = 0;
+        if (cursor.active) {
+          const dx = particle.x - cursor.x;
+          const dy = particle.y - cursor.y;
+          const distanceSquared = dx * dx + dy * dy;
+          if (distanceSquared < 140 * 140 && distanceSquared > 1) {
+            const distance = Math.sqrt(distanceSquared);
+            cursorDrift = ((140 - distance) / 140) * 9;
+            particle.x += (dx / distance) * cursorDrift * deltaSeconds * 12;
+          }
+        }
+
+        particle.y += particle.speed * deltaSeconds;
+        particle.x += particle.drift * deltaSeconds;
+
+        if (particle.y > height + 30) {
+          Object.assign(particle, randomParticle(false));
+        }
+        if (particle.x > width + 20) particle.x = -20;
+        if (particle.x < -20) particle.x = width + 20;
+      });
+
+      draw(time);
+      animationFrame = window.requestAnimationFrame(animate);
+    };
+
+    const handleMouseMove = (event) => {
+      cursor.x = event.clientX;
+      cursor.y = event.clientY;
+      cursor.active = true;
+    };
+
+    const handleMouseLeave = () => {
+      cursor.active = false;
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    document.documentElement.addEventListener('mouseleave', handleMouseLeave);
+
+    if (!reduceMotion.matches) {
+      animationFrame = window.requestAnimationFrame(animate);
+    } else {
+      draw();
+    }
+
+    const handleMotionPreference = () => {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+      if (!reduceMotion.matches) {
+        lastTime = 0;
+        animationFrame = window.requestAnimationFrame(animate);
+      } else {
+        draw();
+      }
+    };
+    reduceMotion.addEventListener('change', handleMotionPreference);
+
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('mousemove', handleMouseMove);
+      document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
+      reduceMotion.removeEventListener('change', handleMotionPreference);
+    };
+  }, [mode]);
+
+  if (mode === 'off') return null;
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      style={{
+        position: 'fixed',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        zIndex: 10,
+        pointerEvents: 'none'
+      }}
+    />
+  );
+}

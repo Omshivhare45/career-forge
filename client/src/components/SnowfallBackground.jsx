@@ -2,7 +2,22 @@ import { useEffect, useRef } from 'react';
 
 const MOBILE_BREAKPOINT = 640;
 
-export default function SnowfallBackground({ mode = 'snow', enabled = true }) {
+const SNOW_PALETTES = {
+  theme: ['#00E5FF', '#FF4D8D', '#FFC857', '#14B8A6'],
+  pastel: ['#B8E3F2', '#C9C1F4', '#C4EBD8'],
+  classic: ['#94A3B8', '#FFFFFF']
+};
+
+const toRgba = (hex, opacity) => {
+  const normalized = hex.replace('#', '');
+  if (normalized.length !== 6) return hex;
+  const red = parseInt(normalized.slice(0, 2), 16);
+  const green = parseInt(normalized.slice(2, 4), 16);
+  const blue = parseInt(normalized.slice(4, 6), 16);
+  return `rgba(${red}, ${green}, ${blue}, ${opacity})`;
+};
+
+export default function SnowfallBackground({ mode = 'snow', enabled = true, snowPalette = 'theme' }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -47,7 +62,13 @@ export default function SnowfallBackground({ mode = 'snow', enabled = true }) {
         speed: 18 + Math.random() * 28,
         drift: -8 + Math.random() * 16,
         radius: 1.2 + Math.random() * 2.8,
-        opacity: 0.25 + Math.random() * 0.35,
+        opacity: snowPalette === 'theme'
+          ? 0.35 + Math.random() * 0.30
+          : snowPalette === 'pastel'
+            ? 0.35 + Math.random() * 0.25
+            : 0.45 + Math.random() * 0.15,
+        color: SNOW_PALETTES[snowPalette]?.[Math.floor(Math.random() * SNOW_PALETTES[snowPalette].length)]
+          || SNOW_PALETTES.theme[Math.floor(Math.random() * SNOW_PALETTES.theme.length)],
         phase: Math.random() * Math.PI * 2
       };
     };
@@ -78,9 +99,9 @@ export default function SnowfallBackground({ mode = 'snow', enabled = true }) {
         particle.y,
         particle.radius * 2.2
       );
-      gradient.addColorStop(0, `rgba(255, 255, 255, ${particle.opacity})`);
-      gradient.addColorStop(0.55, `rgba(204, 244, 247, ${particle.opacity * 0.7})`);
-      gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      gradient.addColorStop(0, toRgba(particle.color, particle.opacity));
+      gradient.addColorStop(0.55, toRgba(particle.color, particle.opacity * 0.72));
+      gradient.addColorStop(1, toRgba(particle.color, 0));
       context.fillStyle = gradient;
       context.beginPath();
       context.arc(particle.x + Math.sin(time * 0.0004 + particle.phase) * 3, particle.y, particle.radius * 2.2, 0, Math.PI * 2);
@@ -176,7 +197,7 @@ export default function SnowfallBackground({ mode = 'snow', enabled = true }) {
       document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
       reduceMotion.removeEventListener('change', handleMotionPreference);
     };
-  }, [enabled, mode]);
+  }, [enabled, mode, snowPalette]);
 
   if (!enabled || mode === 'off') return null;
 

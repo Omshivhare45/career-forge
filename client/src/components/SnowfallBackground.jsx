@@ -35,12 +35,38 @@ export default function SnowfallBackground({ mode = 'snow', enabled = true, snow
     let particles = [];
     let animationFrame = 0;
     let lastTime = 0;
+    let sprites = {};
     const cursor = { x: -1000, y: -1000, active: false };
 
+    const createSprites = () => {
+      sprites = {};
+      const colors = SNOW_PALETTES[snowPalette] || SNOW_PALETTES.theme;
+      colors.forEach((color) => {
+        const sprite = document.createElement('canvas');
+        sprite.width = 40;
+        sprite.height = 40;
+        const spriteContext = sprite.getContext('2d');
+        if (!spriteContext) return;
+        const gradient = spriteContext.createRadialGradient(20, 20, 0, 20, 20, 20);
+        gradient.addColorStop(0, toRgba(color, 1));
+        gradient.addColorStop(0.18, toRgba(color, 0.96));
+        gradient.addColorStop(0.48, toRgba(color, 0.38));
+        gradient.addColorStop(1, toRgba(color, 0));
+        spriteContext.fillStyle = gradient;
+        spriteContext.fillRect(0, 0, 40, 40);
+        sprites[color] = sprite;
+      });
+    };
+
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    const hardwareConcurrency = navigator.hardwareConcurrency || 4;
+
     const particleCount = () => {
-      if (width < MOBILE_BREAKPOINT) return 20;
-      if (width < 1024) return 36;
-      return 48;
+      if (width < MOBILE_BREAKPOINT) {
+        return isCoarsePointer || hardwareConcurrency <= 4 ? 14 : 20;
+      }
+      if (width < 1024) return hardwareConcurrency <= 4 ? 28 : 36;
+      return hardwareConcurrency <= 4 ? 38 : 48;
     };
 
     const randomParticle = (startAnywhere = true) => {
@@ -62,14 +88,15 @@ export default function SnowfallBackground({ mode = 'snow', enabled = true, snow
         speed: 18 + Math.random() * 28,
         drift: -8 + Math.random() * 16,
         radius: 1.2 + Math.random() * 2.8,
-        opacity: snowPalette === 'theme'
+        baseAlpha: snowPalette === 'theme'
           ? 0.35 + Math.random() * 0.30
           : snowPalette === 'pastel'
             ? 0.35 + Math.random() * 0.25
             : 0.45 + Math.random() * 0.15,
         color: SNOW_PALETTES[snowPalette]?.[Math.floor(Math.random() * SNOW_PALETTES[snowPalette].length)]
           || SNOW_PALETTES.theme[Math.floor(Math.random() * SNOW_PALETTES.theme.length)],
-        phase: Math.random() * Math.PI * 2
+        phase: Math.random() * Math.PI * 2,
+        pulseSpeed: 0.55 + Math.random() * 0.55
       };
     };
 
@@ -80,7 +107,10 @@ export default function SnowfallBackground({ mode = 'snow', enabled = true, snow
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      const devicePixelRatio = window.devicePixelRatio || 1;
+      const pixelRatio = width < MOBILE_BREAKPOINT
+        ? Math.min(devicePixelRatio, 1.5)
+        : Math.min(devicePixelRatio, isCoarsePointer ? 1.5 : 2);
       canvas.width = Math.round(width * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
       canvas.style.width = `${width}px`;
@@ -91,21 +121,20 @@ export default function SnowfallBackground({ mode = 'snow', enabled = true, snow
     };
 
     const drawSnow = (particle, time) => {
-      const gradient = context.createRadialGradient(
-        particle.x,
-        particle.y,
-        0,
-        particle.x,
-        particle.y,
-        particle.radius * 2.2
+      const sprite = sprites[particle.color];
+      if (!sprite) return;
+      const breathing = Math.sin(time * 0.001 * particle.pulseSpeed + particle.phase);
+      const alpha = Math.max(0.18, particle.baseAlpha * (1 + breathing * 0.18));
+      const drawSize = particle.radius * 6.5;
+      context.globalAlpha = alpha;
+      context.drawImage(
+        sprite,
+        particle.x + Math.sin(time * 0.0004 + particle.phase) * 3 - drawSize / 2,
+        particle.y - drawSize / 2,
+        drawSize,
+        drawSize
       );
-      gradient.addColorStop(0, toRgba(particle.color, particle.opacity));
-      gradient.addColorStop(0.55, toRgba(particle.color, particle.opacity * 0.72));
-      gradient.addColorStop(1, toRgba(particle.color, 0));
-      context.fillStyle = gradient;
-      context.beginPath();
-      context.arc(particle.x + Math.sin(time * 0.0004 + particle.phase) * 3, particle.y, particle.radius * 2.2, 0, Math.PI * 2);
-      context.fill();
+      context.globalAlpha = 1;
     };
 
     const drawRain = (particle) => {
@@ -126,6 +155,10 @@ export default function SnowfallBackground({ mode = 'snow', enabled = true, snow
     };
 
     const animate = (time) => {
+      if (document.visibilityState === 'hidden') {
+        animationFrame = 0;
+        return;
+      }
       const deltaSeconds = Math.min((time - (lastTime || time)) / 1000, 0.032);
       lastTime = time;
 
@@ -166,10 +199,24 @@ export default function SnowfallBackground({ mode = 'snow', enabled = true, snow
       cursor.active = false;
     };
 
+    const handleVisibilityChange = () => {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+      if (document.visibilityState === 'hidden') return;
+      lastTime = 0;
+      if (!reduceMotion.matches) {
+        animationFrame = window.requestAnimationFrame(animate);
+      } else {
+        draw();
+      }
+    };
+
+    createSprites();
     resize();
     window.addEventListener('resize', resize);
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.documentElement.addEventListener('mouseleave', handleMouseLeave);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     if (!reduceMotion.matches) {
       animationFrame = window.requestAnimationFrame(animate);
@@ -195,6 +242,7 @@ export default function SnowfallBackground({ mode = 'snow', enabled = true, snow
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', handleMouseMove);
       document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       reduceMotion.removeEventListener('change', handleMotionPreference);
     };
   }, [enabled, mode, snowPalette]);

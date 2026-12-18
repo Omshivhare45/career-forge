@@ -2,11 +2,11 @@ import { useEffect, useRef } from 'react';
 
 const MOBILE_BREAKPOINT = 640;
 
-export default function SnowfallBackground({ mode = 'snow' }) {
+export default function SnowfallBackground({ mode = 'snow', enabled = true }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
-    if (mode === 'off') return undefined;
+    if (!enabled || mode === 'off') return undefined;
 
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
@@ -170,14 +170,15 @@ export default function SnowfallBackground({ mode = 'snow' }) {
 
     return () => {
       window.cancelAnimationFrame(animationFrame);
+      context.clearRect(0, 0, width, height);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', handleMouseMove);
       document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
       reduceMotion.removeEventListener('change', handleMotionPreference);
     };
-  }, [mode]);
+  }, [enabled, mode]);
 
-  if (mode === 'off') return null;
+  if (!enabled || mode === 'off') return null;
 
   return (
     <canvas

@@ -313,6 +313,7 @@ const ProblemSection = ({ ctx, variant }) => {
 
   // ─── DEVOPS / NON-CODING PATH ─────────────────────────────────────────────
   if (variant === 'noncoding') {
+    const isDevOpsTopic = topic?.domainId?.slug === 'devops';
     return (
       <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar bg-[var(--bg-card)]">
         {/* Topic Info */}
@@ -321,7 +322,8 @@ const ProblemSection = ({ ctx, variant }) => {
             <div>
               <h2 className="text-xl font-black text-[var(--text-main)] tracking-tight">{topic?.title}</h2>
               <div className="text-[10px] font-black text-[var(--text-light)] uppercase tracking-wider mt-1">
-                Difficulty: <span className="text-[var(--primary)]">{topic?.difficulty || 'Beginner'}</span> • Duration: {topic?.estimatedTime || '1 hour'}
+                Difficulty: <span className="text-[var(--primary)]">{topic?.difficulty || 'Beginner'}</span>
+                {!isDevOpsTopic && <> • Duration: {topic?.estimatedTime || '1 hour'}</>}
               </div>
               {isDsaDomain && (
                 <div className="flex items-center gap-2 mt-4">

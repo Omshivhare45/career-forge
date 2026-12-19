@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { academicProgress, memberTopics, publicCurriculum } from './readCache';
+import { memberTopics, publicCurriculum } from './readCache';
 
 const getBaseURL = () => {
   if (import.meta.env.VITE_API_URL) {
@@ -36,7 +36,6 @@ export const hasApiSession = () => Boolean(sessionToken);
 
 export const setApiSessionToken = (token) => {
   if (sessionToken !== token) {
-    academicProgress.clear();
     memberTopics.clear();
   }
   sessionToken = token;
@@ -74,8 +73,7 @@ api.interceptors.response.use(async response => {
         localStorage.setItem(submissionActivityEvent, String(Date.now()));
       } catch { /* Same-tab updates still work when storage is unavailable. */ }
     }
-    if (url === '/academics/progress' || url.startsWith('/admin/academics/')) academicProgress.clear();
-    if (/^\/(admin\/academics|topics|domains|phases|badges|assessments)(\/|$)/.test(url)) {
+    if (/^\/(topics|domains|phases|badges|assessments)(\/|$)/.test(url)) {
       publicCurriculum.clear();
       memberTopics.clear();
     }

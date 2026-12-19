@@ -23,7 +23,7 @@ const ProtectedRoute = ({ allowedRoles }) => {
   const returnQuery = '?' + new URLSearchParams({ next: location.pathname + location.search + location.hash });
 
   // Preserve existing setup prerequisites for account features.
-  if (user.role === 'student' && !user.activeDomain && pathname !== '/domains' && pathname !== '/career-guide') {
+  if (user.role === 'student' && !user.activeDomain && pathname !== '/domains') {
      return <Navigate to={"/domains" + returnQuery} replace />;
   }
 

@@ -4,7 +4,6 @@ import { FiArrowRight, FiBookOpen, FiCode, FiMap } from 'react-icons/fi';
 const destinations = [
   { path: '/roadmap', title: 'DSA Curriculum', detail: 'Watch lectures and explore practice problems.', Icon: FiCode },
   { path: '/domains', title: 'Development Roadmaps', detail: 'Explore Full Stack Development and DevOps.', Icon: FiMap },
-  { path: '/academics', title: 'Academics', detail: 'Browse subjects, chapters, and lectures.', Icon: FiBookOpen },
   { path: '/ide', title: 'Code Editor', detail: 'Write and edit code in the browser.', Icon: FiCode },
 ];
 

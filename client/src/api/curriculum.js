@@ -1,19 +1,13 @@
 import api, { hasApiSession } from './axios';
-import { publicCurriculum, academicProgress, memberTopics } from './readCache';
+import { publicCurriculum, memberTopics } from './readCache';
 
-const privateAcademic = /^\/academics\/(subjects|chapters|videos)\?/;
 const topicDetail = /^\/topics\/[^/]+$/;
 function cacheFor(path) {
   if (topicDetail.test(path)) return memberTopics;
-  return privateAcademic.test(path) ? academicProgress : publicCurriculum;
+  return publicCurriculum;
 }
 
 export const paths = {
-  semesters: '/academics/semesters',
-  branches: '/academics/branches',
-  subjects: (semesterId, branchId) => '/academics/subjects?' + new URLSearchParams({ semesterId, branchId }),
-  chapters: subjectId => '/academics/chapters?' + new URLSearchParams({ subjectId }),
-  videos: chapterId => '/academics/videos?' + new URLSearchParams({ chapterId }),
   guestTopic: id => '/guest-explore/topics/' + encodeURIComponent(id),
   topic: id => '/topics/' + encodeURIComponent(id),
   phase: id => '/topics/phase/' + encodeURIComponent(id),

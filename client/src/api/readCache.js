@@ -40,5 +40,4 @@ export function createReadCache(maxAge = 300_000, limit = 64) {
 }
 
 export const publicCurriculum = createReadCache();
-export const academicProgress = createReadCache(60_000);
 export const memberTopics = createReadCache();

@@ -117,7 +117,6 @@ function DashboardContent({ user, refreshUser }) {
           <Link data-tone="blue" to="/ide"><FiCode /><span>Code editor</span><FiArrowRight /></Link>
           {activeDomainId && <Link data-tone="purple" to="/striver-a2z"><FiLayers /><span>A2Z DSA sheet</span><FiArrowRight /></Link>}
           <a data-tone="mint" href="#domains"><FiCompass /><span>Learning paths</span><FiArrowRight /></a>
-          {user ? <Link data-tone="gold" to="/career-guide"><FiBookOpen /><span>Career guide</span><FiArrowRight /></Link> : <Link data-tone="gold" to="/academics"><FiBookOpen /><span>Academics</span><FiArrowRight /></Link>}
         </nav>
       </div>
 

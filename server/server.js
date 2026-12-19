@@ -71,8 +71,6 @@ app.use('/api/phases', require('./routes/phases'));
 app.use('/api/topics', require('./routes/topics'));
 app.use('/api/guest-explore', require('./routes/guestExplore'));
 app.use('/api/progress', require('./routes/progress'));
-app.use('/api/academics', require('./routes/academics'));
-app.use('/api/admin/academics', require('./routes/adminAcademics'));
 app.use('/api/assessments', require('./routes/assessments'));
 app.use('/api/badges', require('./routes/badges'));
 app.use('/api/resources', require('./routes/resources'));
@@ -87,7 +85,6 @@ app.use('/api/problems', require('./routes/problemRoutes'));
 app.use('/api/code', require('./routes/codeRoutes'));
 app.use('/api/submissions', require('./routes/submissionRoutes'));
 app.use('/api/feedback', require('./routes/feedback'));
-app.use('/api/jobs', require('./routes/jobs'));
 app.use('/api/terminal', require('./routes/terminal'));
 
 // Health check

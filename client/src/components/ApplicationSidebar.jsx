@@ -23,7 +23,6 @@ const adminLinks = [
   ['/admin/topics', 'Manage Topics', FiBookOpen],
   ['/admin/problems', 'Manage Problems', FiCode],
   ['/admin/submissions', 'Submissions', FiFolder],
-  ['/admin/academics', 'Manage Academics', FiBookOpen],
 ];
 
 export default function ApplicationSidebar({ collapse = false, theme, onThemeChange, onNavigate }) {

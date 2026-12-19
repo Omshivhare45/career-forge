@@ -195,36 +195,6 @@ const Domains = () => {
           );
         })}
 
-        {/* Global Career Guide Card (Light Theme) */}
-        <div className="card p-8 flex flex-col relative overflow-hidden bg-[var(--brand-purple)] border-none shadow-lg hover:shadow-2xl transition-all duration-300 group">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-[var(--bg-card)]/20 rounded-full blur-2xl -mr-10 -mt-10"></div>
-          <div className="absolute bottom-0 left-0 w-32 h-32 bg-purple-900/40 rounded-full blur-2xl -ml-10 -mb-10"></div>
-          
-          <div className="flex items-start gap-5 mb-6 relative z-10">
-            <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-3xl text-white border border-white/20 group-hover:scale-110 transition-transform overflow-hidden">
-               <img src="/images/domain_guide.png" alt="Guide" className="w-full h-full object-cover" />
-            </div>
-            <div>
-              <h3 className="text-xl font-black text-white tracking-tight mb-2">Universal Guide</h3>
-              <div className="badge bg-white/20 text-white border-none py-0.5 px-2.5 font-black text-[10px] uppercase tracking-wider inline-block">
-                Must Read
-              </div>
-            </div>
-          </div>
-          
-          <p className="text-purple-100 text-sm font-bold leading-relaxed mb-8 flex-1 relative z-10">
-            Not sure which path to choose? Read our comprehensive guide on Web Dev, DSA, Competitive Programming, and DevOps to build a "T-Shaped" profile.
-          </p>
-          
-          <div className="mt-auto pt-6 border-t border-white/20 relative z-10">
-            <Link 
-              to="/career-guide"
-              className="w-full py-3 rounded-xl font-black bg-[var(--bg-card)] text-[var(--brand-purple)] hover:bg-purple-50 transition-all flex items-center justify-center gap-2 shadow-lg hover:-translate-y-1"
-            >
-              Master Your Path <FiChevronRight strokeWidth={4} />
-            </Link>
-          </div>
-        </div>
       </div>
 
       {/* Coming Soon Domains Section */}

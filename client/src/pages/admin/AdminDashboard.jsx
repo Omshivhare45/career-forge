@@ -19,13 +19,12 @@ import PlatformAnalytics from './PlatformAnalytics';
 const sections = {
   overview: 'Overview', users: 'Users', analytics: 'Analytics', domains: 'Domains',
   topics: 'Video links', curriculum: 'Topics', problems: 'Problems', submissions: 'Submissions',
-  academics: 'Academics', assessments: 'Assessments', feedback: 'Feedback',
+  assessments: 'Assessments', feedback: 'Feedback',
 };
 const tools = {
   curriculum: React.lazy(() => import('./ManageTopics')),
   problems: React.lazy(() => import('./ManageProblems')),
   submissions: React.lazy(() => import('./ManageSubmissions')),
-  academics: React.lazy(() => import('./ManageAcademics')),
 };
 
 const AdminDashboard = () => {

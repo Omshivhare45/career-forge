@@ -210,7 +210,6 @@ async function seedDB(admin) {
   }
 
   await require('./seedProblems')();
-  await require('./academicSeed')();
 }
 
 if (require.main === module) {

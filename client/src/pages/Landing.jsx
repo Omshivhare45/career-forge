@@ -14,7 +14,6 @@ import './landingOrbit.css';
 
 const sections = [
   { label: 'Roadmaps', to: '#roadmaps' },
-  { label: 'Academics', to: '/academics' },
   { label: 'Practice', to: '/striver-a2z' },
   { label: 'Contests', to: '/contest' }
 ];

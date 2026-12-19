@@ -1,12 +1,10 @@
 const browsePaths = [
   /^\/contest(?:\/[\w-]+)?\/?$/,
-  /^\/(?:dashboard|domains|roadmap|ide|academics)\/?$/,
+  /^\/(?:dashboard|domains|roadmap|ide)\/?$/,
   /^\/topic\/[\w-]+\/?$/,
-  /^\/academics\/(?:chapter|subject)\/[\w-]+\/?$/,
-  /^\/academics\/subjects\/[\w-]+\/[\w-]+\/?$/,
 ];
-const accountPaths = /^\/(?:setup-profile|assessments|code-guru|resources|career-guide|jobs|zero-to-coding|profile|feedback)\/?$/;
-const adminPaths = /^\/admin(?:\/(?:users|submissions|topics|academics|problems(?:\/create|\/(?:edit|test-cases)\/[\w-]+)?))?\/?$/;
+const accountPaths = /^\/(?:setup-profile|assessments|code-guru|resources|zero-to-coding|profile|feedback)\/?$/;
+const adminPaths = /^\/admin(?:\/(?:users|submissions|topics|problems(?:\/create|\/(?:edit|test-cases)\/[\w-]+)?))?\/?$/;
 
 export function validatedReturnPath(path, role) {
   if (typeof path !== 'string' || !path.startsWith('/') || /[\\\u0000-\u0020\u007f]/.test(path)) return null;

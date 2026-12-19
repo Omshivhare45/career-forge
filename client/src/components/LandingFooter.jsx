@@ -9,7 +9,6 @@ const groups = [
     ['DSA roadmap', '/explore/roadmap/dsa'],
     ['Web development', '/explore/roadmap/web-development'],
     ['Cloud & DevOps', '/explore/roadmap/devops'],
-    ['Core subjects', '/academics'],
     ['All roadmaps', '#roadmaps'],
   ]],
   ['Practice', [
@@ -21,7 +20,6 @@ const groups = [
   ['Features', [
     ['Dashboard', '/dashboard'],
     ['Code Guru', '/code-guru'],
-    ['Career guide', '/career-guide'],
     ['Badges & streaks', '/profile'],
   ]],
   ['Company & support', [

@@ -1,7 +1,7 @@
 import GuestVisit from './components/GuestVisit';
 import RunSignInProvider from './components/RunSignInProvider';
-import { lazy, Suspense, useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { resumePath } from './features/dsa/utils/resume';
 import { Toaster } from 'react-hot-toast';
@@ -24,7 +24,6 @@ const TopicDetail = lazy(() => import('./pages/TopicDetail'));
 const Assessments = lazy(() => import('./pages/Assessments'));
 const AiChat = lazy(() => import('./pages/AiChat'));
 const Resources = lazy(() => import('./pages/Resources'));
-const CareerGuide = lazy(() => import('./pages/CareerGuide'));
 const ZeroToCoding = lazy(() => import('./pages/ZeroToCoding'));
 const Contest = lazy(() => import('./pages/Contest'));
 const StriverPractice = lazy(() => import('./pages/StriverPractice'));
@@ -34,7 +33,6 @@ const Profile = lazy(() => import('./pages/Profile'));
 const Feedback = lazy(() => import('./pages/Feedback'));
 const About = lazy(() => import('./pages/About'));
 const Careers = lazy(() => import('./pages/Careers'));
-const Jobs = lazy(() => import('./pages/Jobs'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Contact = lazy(() => import('./pages/Contact'));
@@ -48,21 +46,36 @@ const GuestLearningMaterial = lazy(() =>
   import('./pipelines/guestExplore/GuestLearningMaterial')
 );
 
-// Academics
-const AcademicsHome = lazy(() => import('./pages/AcademicsHome'));
-const AcademicsSubjects = lazy(() => import('./pages/AcademicsSubjects'));
-const AcademicsSubjectDetail = lazy(() => import('./pages/AcademicsSubjectDetail'));
-const AcademicsChapterDetail = lazy(() => import('./pages/AcademicsChapterDetail'));
 
 // Admin Pages
-const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard').catch(error => {
+  console.error('Failed to load the admin dashboard', error);
+  return { default: AdminDashboardLoadError };
+}));
 const ManageProblems = lazy(() => import('./pages/admin/ManageProblems'));
 const CreateProblem = lazy(() => import('./pages/admin/CreateProblem'));
 const EditProblem = lazy(() => import('./pages/admin/EditProblem'));
 const ManageSubmissions = lazy(() => import('./pages/admin/ManageSubmissions'));
 const ManageTestCases = lazy(() => import('./pages/admin/ManageTestCases'));
 const ManageTopics = lazy(() => import('./pages/admin/ManageTopics'));
-const ManageAcademics = lazy(() => import('./pages/admin/ManageAcademics'));
+
+function AdminDashboardLoadError() {
+  const navigation = useNavigationType();
+  useEffect(() => {
+    // An open tab may reference a bundle from an older deployment.
+    // A fresh document starts with POP, so a persistent failure cannot loop.
+    if (navigation !== 'POP') window.location.reload();
+  }, [navigation]);
+
+  return (
+    <section role="alert" className="mx-auto max-w-xl space-y-4 px-6 py-10">
+      <h1 className="text-2xl font-bold">Admin dashboard couldn’t load</h1>
+      <button type="button" className="btn-primary" onClick={() => window.location.reload()}>
+        Try again
+      </button>
+    </section>
+  );
+}
 
 function ResumeOnLaunch({ children }) {
   const location = useLocation();
@@ -135,21 +148,6 @@ function App() {
               <Route path="/striver-a2z/:problemId" element={<StriverPractice />} />
               <Route path="/ide" element={<Ide />} />
 
-              {/* Academics */}
-              <Route path="/academics" element={<AcademicsHome />} />
-              <Route
-                path="/academics/subjects/:semesterId/:branchId"
-                element={<AcademicsSubjects />}
-              />
-              <Route
-                path="/academics/subject/:subjectId"
-                element={<AcademicsSubjectDetail />}
-              />
-              <Route
-                path="/academics/chapter/:chapterId"
-                element={<AcademicsChapterDetail />}
-              />
-
               {/* Protected Student Routes */}
               <Route
                 element={<ProtectedRoute allowedRoles={['student', 'admin']} />}
@@ -158,8 +156,6 @@ function App() {
                 <Route path="/assessments" element={<Assessments />} />
                 <Route path="/code-guru" element={<AiChat />} />
                 <Route path="/resources" element={<Resources />} />
-                <Route path="/career-guide" element={<CareerGuide />} />
-                <Route path="/jobs" element={<Jobs />} />
                 <Route path="/zero-to-coding" element={<ZeroToCoding />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/feedback" element={<Feedback />} />
@@ -181,7 +177,6 @@ function App() {
                 />
                 <Route path="/admin/submissions" element={<ManageSubmissions />} />
                 <Route path="/admin/topics" element={<ManageTopics />} />
-                <Route path="/admin/academics" element={<ManageAcademics />} />
               </Route>
             </Route>
 

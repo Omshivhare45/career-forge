@@ -19,8 +19,6 @@ test('guest sign-in and refresh retain the full deep link', () => {
 test('guest browse routes and domain share links are valid return paths', () => {
   for (const path of [
     '/dashboard', '/domains', '/roadmap', roadmapPath('domain-1'), '/ide',
-    '/academics', '/academics/subjects/sem/branch', '/academics/subject/sub',
-    '/academics/chapter/chapter',
   ]) assert.equal(validatedReturnPath(path), path);
   assert.equal(roadmapPath('domain-1'), '/roadmap?domain=domain-1');
 });
@@ -37,6 +35,7 @@ test('role checks apply to post-Google-login destinations', () => {
 
 test('external, encoded-path, unknown and login-loop destinations are rejected', () => {
   for (const path of [
+    '/academics', '/academics/chapter/lesson', '/admin/academics', '/jobs', '/career-guide',
     'https://elsewhere.test', '//elsewhere.test', '/\\elsewhere.test', '/%2felsewhere.test',
     '/topic/%2e%2e', '/topic/../admin', '/login?next=/dashboard', '/signup', '/unknown', '/dashboard\n',
   ]) {

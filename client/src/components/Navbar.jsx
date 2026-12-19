@@ -95,7 +95,6 @@ const Navbar = ({ isAdmin, isScrolled = false, isVisible = true, isCompact = fal
    
     { name: 'Roadmaps', path: '/roadmap', icon: <FiMap /> },
     { name: 'Domains', path: '/domains', icon: <FiList /> },
-    ...(!user ? [{ name: 'Academics', path: '/academics', icon: <FiBookOpen /> }] : []),
     { name: 'Code Guru', path: '/code-guru', icon: <FiMessageSquare /> },
 
     { name: 'Feedback', path: '/feedback', icon: <FiStar /> },
@@ -105,7 +104,7 @@ const Navbar = ({ isAdmin, isScrolled = false, isVisible = true, isCompact = fal
     { name: 'Admin Dashboard', path: '/admin', icon: <MdOutlineDashboard /> },
   ];
 
-  const guestPaths = ['/dashboard', '/ide', '/roadmap', '/domains', '/academics'];
+  const guestPaths = ['/dashboard', '/ide', '/roadmap', '/domains'];
   const links = isAdmin ? [...adminLinks] : studentLinks.filter((link) => user || guestPaths.includes(link.path));
   if (user?.role === 'admin') {
     if (isAdmin) {

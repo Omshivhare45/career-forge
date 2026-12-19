@@ -78,34 +78,14 @@ exports.getMyFeedback = async (req, res) => {
 // @desc    Admin dashboard stats
 exports.getAdminStats = async (req, res) => {
   try {
-    const [totalUsers, guestVisitors, videoViewers] = await Promise.all([
-      User.countDocuments(), AudienceBrowser.countDocuments({ guest: true }), AudienceBrowser.countDocuments({ viewer: true })
+    const startOfDay = new Date();
+    startOfDay.setUTCHours(0, 0, 0, 0);
+    const [totalUsers, guestVisitors, registrationsToday] = await Promise.all([
+      User.countDocuments(),
+      AudienceBrowser.countDocuments({ guest: true }),
+      User.countDocuments({ createdAt: { $gte: startOfDay, $lt: new Date(startOfDay.getTime() + 86400000) } }),
     ]);
-    const totalStudents = await User.countDocuments({ role: 'student' });
-    const totalMentors = await User.countDocuments({ role: 'mentor' });
-    const Domain = require('../models/Domain');
-    const totalDomains = await Domain.countDocuments();
-    const Assessment = require('../models/Assessment');
-    const totalAssessments = await Assessment.countDocuments();
-    const Problem = require('../models/Problem');
-    const Submission = require('../models/Submission');
-    const totalProblems = await Problem.countDocuments();
-    const publishedProblems = await Problem.countDocuments({ isPublished: true });
-    const totalSubmissions = await Submission.countDocuments();
-
-    res.json({
-      success: true,
-      data: {
-        totalUsers, guestVisitors, videoViewers,
-        totalStudents,
-        totalMentors,
-        totalDomains,
-        totalAssessments,
-        totalProblems,
-        publishedProblems,
-        totalSubmissions
-      }
-    });
+    res.json({ success: true, data: { totalUsers, guestVisitors, registrationsToday } });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }

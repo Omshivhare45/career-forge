@@ -37,7 +37,7 @@ export const VideoPlayer = ({ ctx, variant }) => {
     return (
       <div className="p-5 space-y-4 border-b border-[var(--border)]">
         <div className="aspect-video bg-[var(--bg-sub)] rounded-xl overflow-hidden border border-[var(--border)] shadow-sm">
-          <iframe
+          <iframe credentialless={window.crossOriginIsolated ? '' : undefined}
             key={`checkpoint-frame-${activeCheckpoint}-${selectedLang}-${cpSrc}`}
             id={`checkpoint-video-${activeCheckpoint}`}
             className="w-full h-full"
@@ -84,7 +84,7 @@ export const VideoPlayer = ({ ctx, variant }) => {
     return (
       <div className="p-5 space-y-4 border-b border-[var(--border)]">
         <div className="aspect-video bg-[var(--bg-sub)] rounded-xl overflow-hidden border border-[var(--border)] shadow-sm">
-          <iframe
+          <iframe credentialless={window.crossOriginIsolated ? '' : undefined}
             key={`tutorial-frame-${ctx?.activeVideoKey || 'default'}-${selectedLang}-${embedSrc}-${ctx?.learningStep ?? ''}`}
             id="tutorial-video-iframe"
             className="w-full h-full"
@@ -127,7 +127,7 @@ export const VideoPlayer = ({ ctx, variant }) => {
     const devopsSrc = appendYTParams(activeVideoEmbedUrl || DEFAULT_URL);
     return (
       <div className="aspect-video bg-black rounded-xl overflow-hidden border border-[var(--border)] shadow-lg mb-6 max-w-4xl mx-auto w-full">
-        <iframe
+        <iframe credentialless={window.crossOriginIsolated ? '' : undefined}
           key={`tutorial-frame-${ctx?.activeVideoKey || 'default'}-${selectedLang}-${devopsSrc}-${ctx?.learningStep ?? ''}`}
           id="tutorial-video-iframe"
           src={devopsSrc}
@@ -148,7 +148,7 @@ export const VideoPlayer = ({ ctx, variant }) => {
     return (
       <div className="p-5 space-y-4 border-b border-[var(--border)]">
         <div className="aspect-video bg-[var(--bg-sub)] rounded-xl overflow-hidden border border-[var(--border)] shadow-sm">
-          <iframe
+          <iframe credentialless={window.crossOriginIsolated ? '' : undefined}
             key={`tutorial-frame-${ctx?.activeVideoKey || 'default'}-${selectedLang}-${workspaceSrc}-${ctx?.learningStep ?? ''}`}
             id="tutorial-video-iframe"
             className="w-full h-full"
@@ -190,7 +190,7 @@ export const VideoPlayer = ({ ctx, variant }) => {
     return (
       <div className="flex-1 flex flex-col bg-[#18181b] relative w-full h-full">
         <div className="shrink-0 bg-black aspect-video relative border-b border-[#2e2e2e]">
-          <iframe
+          <iframe credentialless={window.crossOriginIsolated ? '' : undefined}
             key={`tutorial-frame-${ctx?.activeVideoKey || 'default'}-${selectedLang}-${step1Src}-${ctx?.learningStep ?? ''}`}
             id="tutorial-video-iframe"
             src={step1Src}
@@ -253,7 +253,7 @@ export const VideoPlayer = ({ ctx, variant }) => {
           <FiYoutube className="text-red-500" /> Dynamic Lecture Video
         </h3>
         <div className="aspect-video bg-[var(--bg-sub)] shadow-sm rounded-xl overflow-hidden border border-[var(--border)]">
-          <iframe
+          <iframe credentialless={window.crossOriginIsolated ? '' : undefined}
             className="w-full h-full"
             src={appendYTParams(embedUrl)}
             title={topic?.title || "Dynamic Lecture Video"}

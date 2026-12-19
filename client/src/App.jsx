@@ -52,12 +52,6 @@ const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard').catch(e
   console.error('Failed to load the admin dashboard', error);
   return { default: AdminDashboardLoadError };
 }));
-const ManageProblems = lazy(() => import('./pages/admin/ManageProblems'));
-const CreateProblem = lazy(() => import('./pages/admin/CreateProblem'));
-const EditProblem = lazy(() => import('./pages/admin/EditProblem'));
-const ManageSubmissions = lazy(() => import('./pages/admin/ManageSubmissions'));
-const ManageTestCases = lazy(() => import('./pages/admin/ManageTestCases'));
-const ManageTopics = lazy(() => import('./pages/admin/ManageTopics'));
 
 function AdminDashboardLoadError() {
   const navigation = useNavigationType();
@@ -77,10 +71,22 @@ function AdminDashboardLoadError() {
   );
 }
 
+function needsEditorIsolation(url) {
+  return url.pathname.startsWith('/topic/') && new URLSearchParams(url.search).get('view') === 'editor';
+}
+
+// Isolation is a document policy. SPA transitions across this boundary need a new document.
+const editorDocument = needsEditorIsolation(window.location);
+
 function ResumeOnLaunch({ children }) {
   const location = useLocation();
   const [initial] = useState(location);
+  const reloadDocument = needsEditorIsolation(location) !== editorDocument;
+  useEffect(() => {
+    if (reloadDocument) window.location.reload();
+  }, [reloadDocument]);
   const { user, loading } = useAuth();
+  if (reloadDocument) return <ContentSkeleton />;
   if (location === initial && !location.search && !location.hash &&
       ['/', '/dashboard'].includes(location.pathname)) {
     if (loading) return <ContentSkeleton />;
@@ -166,17 +172,8 @@ function App() {
                 element={<ProtectedRoute allowedRoles={['admin']} />}
               >
                 <Route path="/admin" element={<AdminDashboard />} />
-                <Route path="/admin/contest" element={<Contest />} />
                 <Route path="/admin/users" element={<AdminDashboard />} />
-                <Route path="/admin/problems" element={<ManageProblems />} />
-                <Route path="/admin/problems/create" element={<CreateProblem />} />
-                <Route path="/admin/problems/edit/:id" element={<EditProblem />} />
-                <Route
-                  path="/admin/problems/test-cases/:id"
-                  element={<ManageTestCases />}
-                />
-                <Route path="/admin/submissions" element={<ManageSubmissions />} />
-                <Route path="/admin/topics" element={<ManageTopics />} />
+                <Route path="/admin/*" element={<Navigate to="/admin/users" replace />} />
               </Route>
             </Route>
 

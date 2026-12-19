@@ -1,6 +1,19 @@
+import { useState } from 'react';
+import BrowserProgramTerminal from './BrowserProgramTerminal';
 import { FiPlay } from 'react-icons/fi';
 
 export default function ProgramOutput({ ctx }) {
+  const [batch, setBatch] = useState(false);
+  if (ctx.currentLangName !== 'C++') return <BatchOutput ctx={ctx} />;
+  return <div className="shrink-0">
+    <label className="flex items-center gap-2 px-3 py-1 text-xs">
+      <input type="checkbox" checked={batch} onChange={event => setBatch(event.target.checked)} /> Use preset input (batch mode)
+    </label>
+    {batch ? <BatchOutput ctx={ctx} /> : <BrowserProgramTerminal key={ctx.modelPath} ctx={ctx} />}
+  </div>;
+}
+
+function BatchOutput({ ctx }) {
   const { customInput, setCustomInput, compilerStatus, terminalOutput, handleRunCode, isPanelCollapsed, setIsPanelCollapsed } = ctx;
   const running = compilerStatus === 'running';
   return (

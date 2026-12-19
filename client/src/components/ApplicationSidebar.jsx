@@ -1,5 +1,5 @@
 import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
-import { FiAward, FiBookOpen, FiCode, FiFolder, FiGrid, FiLogOut, FiMap, FiMoon, FiSettings, FiShield, FiSun, FiUser } from 'react-icons/fi';
+import { FiAward, FiBookOpen, FiCode, FiGrid, FiLogOut, FiMap, FiMoon, FiSettings, FiShield, FiSun, FiUser } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import { loginPath } from '../utils/guestNavigation';
 import logo from '../assets/logo-sidebar.png';
@@ -11,19 +11,7 @@ const browseLinks = [
   ['/contest', 'Contest', FiAward],
   ['/ide', 'Code Editor', FiCode],
 ];
-const adminLinks = [
-  ['/admin', 'Overview', FiGrid],
-  ['/admin/contest', 'Contest timer', FiAward],
-  ['/admin/users', 'Users', FiUser],
-  ['/admin#analytics', 'Analytics', FiShield],
-  ['/admin#domains', 'Domains', FiMap],
-  ['/admin#assessments', 'Assessments', FiBookOpen],
-  ['/admin#feedback', 'Feedback', FiFolder],
-  ['/admin#topics', 'Video links', FiCode],
-  ['/admin/topics', 'Manage Topics', FiBookOpen],
-  ['/admin/problems', 'Manage Problems', FiCode],
-  ['/admin/submissions', 'Submissions', FiFolder],
-];
+const adminLinks = [['/admin/users', 'Users', FiUser]];
 
 export default function ApplicationSidebar({ collapse = false, theme, onThemeChange, onNavigate }) {
   const { user, logout } = useAuth();
@@ -55,7 +43,7 @@ export default function ApplicationSidebar({ collapse = false, theme, onThemeCha
             className={({ isActive }) => item + ' ' +
               (isActive || (path === '/roadmap' && location.pathname.startsWith('/topic/'))
                 || (path === '/dashboard' && location.pathname === '/domains')
-                || (path === '/admin' && location.pathname === '/admin/users')
+                || (path === '/admin/users' && location.pathname === '/admin')
                 ? 'bg-[var(--brand-green-light)] text-[var(--brand-green)]'
                 : 'text-[var(--land-nav)] hover:bg-[var(--brand-green-light)] hover:text-[var(--brand-green)]')}>
             <Icon size={18} className="shrink-0" />{label(name)}

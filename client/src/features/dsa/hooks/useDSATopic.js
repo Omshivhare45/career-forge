@@ -209,6 +209,11 @@ export const useDSATopic = (topic, selection = {}) => {
   const [confidenceLevel, setConfidenceLevel] = useState(completed?.confidenceLevel || 3);
   const [revisionNeeded, setRevisionNeeded] = useState(completed?.revisionNeeded || false);
 
+  useEffect(() => {
+    setNotes(completed?.notes || '');
+    setRevisionNeeded(completed?.revisionNeeded || false);
+  }, [id, completed]);
+
   // Progressive Question Difficulty State
   const [activeDifficulty, setActiveDifficulty] = useState(() => localStorage.getItem(`dsa_difficulty_${id}`) || 'beginner');
   const [lessonAnswers, setLessonAnswers] = useState({});

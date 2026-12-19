@@ -201,8 +201,9 @@ const TopicSidebar = ({ ctx, mode }) => {
   }
 
   // ─── ROADMAP NAVIGATOR MODE ───────────────────────────────────────────────
+  const isDevOps = topic?.domainId?.slug === 'devops';
   return (
-    <div className={`flex-shrink-0 bg-[var(--bg-card)] hidden lg:flex flex-col h-full overflow-y-auto custom-scrollbar transition-all duration-300 ease-in-out ${
+    <div className={`flex-shrink-0 bg-[var(--bg-card)] flex flex-col h-full overflow-y-auto custom-scrollbar transition-all duration-300 ease-in-out ${isDevOps ? 'devops-topic-sidebar' : 'hidden lg:flex'} ${
       isSidebarOpen ? 'w-80 border-r border-[var(--border)] opacity-100' : 'w-0 opacity-0 overflow-hidden'
     }`}>
       <div className="w-80 p-5 flex-1">
@@ -215,7 +216,7 @@ const TopicSidebar = ({ ctx, mode }) => {
             <FiZap />
           </div>
           <div>
-            <div className="text-[9px] font-black text-[var(--text-light)] uppercase tracking-widest leading-none mb-0.5">{isWebDevDomain ? 'Web Dev Expedition' : 'DSA Expedition'}</div>
+            <div className="text-[9px] font-black text-[var(--text-light)] uppercase tracking-widest leading-none mb-0.5">{isDevOps ? 'DevOps Expedition' : isWebDevDomain ? 'Web Dev Expedition' : 'DSA Expedition'}</div>
             <div className="font-black text-[var(--text-main)] text-xs leading-tight">Level {topic.phaseId?.phaseNumber || 0}</div>
           </div>
         </div>
@@ -258,6 +259,15 @@ const TopicSidebar = ({ ctx, mode }) => {
             );
           })}
         </div>
+        {isDevOps && (
+          <div className="devops-pipeline-flow" aria-label="DevOps pipeline flow">
+            <div className="flow-line" />
+            <span className="flow-node coral">◆</span>
+            <span className="flow-node cyan">⚙</span>
+            <span className="flow-node gold">↻</span>
+            <span className="flow-node teal">›_</span>
+          </div>
+        )}
       </div>
     </div>
   );

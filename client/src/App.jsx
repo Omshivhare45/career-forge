@@ -53,6 +53,12 @@ const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard').catch(e
   console.error('Failed to load the admin dashboard', error);
   return { default: AdminDashboardLoadError };
 }));
+const ManageProblems = lazy(() => import('./pages/admin/ManageProblems'));
+const CreateProblem = lazy(() => import('./pages/admin/CreateProblem'));
+const EditProblem = lazy(() => import('./pages/admin/EditProblem'));
+const ManageTestCases = lazy(() => import('./pages/admin/ManageTestCases'));
+const ManageSubmissions = lazy(() => import('./pages/admin/ManageSubmissions'));
+const ManageTopics = lazy(() => import('./pages/admin/ManageTopics'));
 
 function AdminDashboardLoadError() {
   const navigation = useNavigationType();
@@ -175,6 +181,13 @@ function App() {
               >
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/admin/users" element={<AdminDashboard />} />
+                <Route path="/admin/contest" element={<Contest />} />
+                <Route path="/admin/problems" element={<ManageProblems />} />
+                <Route path="/admin/problems/create" element={<CreateProblem />} />
+                <Route path="/admin/problems/edit/:id" element={<EditProblem />} />
+                <Route path="/admin/problems/test-cases/:id" element={<ManageTestCases />} />
+                <Route path="/admin/submissions" element={<ManageSubmissions />} />
+                <Route path="/admin/topics" element={<ManageTopics />} />
                 <Route path="/admin/*" element={<Navigate to="/admin/users" replace />} />
               </Route>
             </Route>

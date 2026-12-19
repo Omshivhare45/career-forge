@@ -1,5 +1,5 @@
 import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
-import { FiAward, FiBookOpen, FiCode, FiGrid, FiLogOut, FiMap, FiMoon, FiSettings, FiShield, FiSun, FiUser } from 'react-icons/fi';
+import { FiAward, FiBarChart2, FiBookOpen, FiCode, FiGrid, FiLogOut, FiMap, FiMoon, FiSettings, FiShield, FiSun, FiUser, FiVideo, FiLayers, FiHelpCircle, FiMessageSquare, FiCheckCircle } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import { loginPath } from '../utils/guestNavigation';
 import logo from '../assets/logo-sidebar.png';
@@ -15,7 +15,6 @@ const browseLinks = [
   ['/contest', 'Contest', FiAward],
   ['/ide', 'Code Editor', FiCode],
 ];
-const adminLinks = [['/admin/users', 'Users', FiUser]];
 
 export default function ApplicationSidebar({ collapse = false, theme, onThemeChange, onNavigate }) {
   const { user, logout } = useAuth();
@@ -85,7 +84,20 @@ export default function ApplicationSidebar({ collapse = false, theme, onThemeCha
     window.dispatchEvent(new CustomEvent('careerforge-snow-palette-change'));
   };
   const adminView = location.pathname.split('/')[1] === 'admin' && user?.role === 'admin';
-  const links = adminView ? [...adminLinks, ['/dashboard', 'Learner Dashboard', FiGrid]] : [
+  const adminLinksFull = [
+    ['/admin', 'Overview', FiGrid],
+    ['/admin/users', 'Users', FiUser],
+    ['/admin#analytics', 'Analytics', FiBarChart2],
+    ['/admin#domains', 'Domains', FiLayers],
+    ['/admin#topics', 'Video links', FiVideo],
+    ['/admin/topics', 'Topics', FiBookOpen],
+    ['/admin/problems', 'Problems', FiCode],
+    ['/admin/submissions', 'Submissions', FiCheckCircle],
+    ['/admin/contest', 'Contest', FiAward],
+    ['/admin#assessments', 'Assessments', FiHelpCircle],
+    ['/admin#feedback', 'Feedback', FiMessageSquare],
+  ];
+  const links = adminView ? [...adminLinksFull, ['/dashboard', 'Learner Dashboard', FiGrid]] : [
     ...browseLinks,
     ...(user?.role === 'admin' ? [['/admin', 'Administration', FiShield]] : []),
   ];

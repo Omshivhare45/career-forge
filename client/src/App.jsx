@@ -9,6 +9,7 @@ import { Toaster } from 'react-hot-toast';
 import ProtectedRoute from './components/ProtectedRoute';
 import InstallPrompt from './components/InstallPrompt';
 import ContentSkeleton from './components/ContentSkeleton';
+import SnowfallBackground from './components/SnowfallBackground';
 
 // Layout
 const Layout = lazy(() => import('./components/Layout'));
@@ -101,6 +102,7 @@ function App() {
     <AuthProvider>
       <Router>
         <RunSignInProvider>
+        <SnowfallBackground />
         <Toaster
           position="top-right"
           toastOptions={{

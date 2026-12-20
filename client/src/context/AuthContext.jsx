@@ -7,7 +7,6 @@ import {
   useCallback,
 } from 'react';
 import api, { setApiSessionToken } from '../api/axios';
-import { startAnalyticsTracking } from '../utils/analyticsTracker';
 
 const AuthContext = createContext(null);
 
@@ -25,12 +24,6 @@ function verify(token) {
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(() => Boolean(localStorage.getItem('cf_token')));
-
-  useEffect(() => {
-    if (!loading) {
-      return startAnalyticsTracking(user?._id);
-    }
-  }, [loading, user?._id]);
 
   useEffect(() => {
     let cancelled = false;

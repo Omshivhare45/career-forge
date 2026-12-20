@@ -52,7 +52,9 @@ const cleanProblemPayload = (body = {}, { partial = false } = {}) => {
     title: getValue('title')?.trim(),
     slug: getValue('slug')?.trim(),
     domain: getValue('domain', body.domainId) || body.domainId,
-    phase: getValue('phase', body.phaseId ?? null) || body.phaseId || null,
+    phase: partial && body.phase === undefined && body.phaseId === undefined
+      ? undefined
+      : body.phase || body.phaseId || null,
     topic: getValue('topic')?.trim(),
     difficulty: getValue('difficulty', undefined),
     problemType: getValue('problemType', undefined),
@@ -265,8 +267,10 @@ exports.updateProblem = async (req, res) => {
       return res.status(400).json({ success: false, message: errors.join(' ') });
     }
 
-    const problem = await Problem.findByIdAndUpdate(
-      req.params.id,
+    const filter = { _id: req.params.id };
+    if (req.body.expectedUpdatedAt) filter.updatedAt = req.body.expectedUpdatedAt;
+    const problem = await Problem.findOneAndUpdate(
+      filter,
       {
         $set: Object.fromEntries(
           Object.entries(partialPayload).filter(([, value]) => value !== undefined)
@@ -274,6 +278,7 @@ exports.updateProblem = async (req, res) => {
       },
       { new: true, runValidators: true }
     );
+    if (!problem) return res.status(409).json({ success: false, message: 'This question changed. Reload before saving.' });
 
     res.json({ success: true, data: problem });
   } catch (error) {

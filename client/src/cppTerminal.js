@@ -1,22 +1,21 @@
 const toolsURL = 'https://runno.dev/langs';
 
-function report(status, done = false) {
-  parent.postMessage({ type: 'terminal-status', status, done }, location.origin);
-}
-
-async function receive(event) {
-  if (event.source !== parent || event.origin !== location.origin ||
-      event.data?.type !== 'run-cpp' || typeof event.data.code !== 'string') return;
-  window.removeEventListener('message', receive);
+export async function runBrowserCpp({ host, code, signal, report }) {
+  let terminal;
+  const stop = () => terminal?.stop();
+  signal.addEventListener('abort', stop, { once: true });
   let binaryURL;
   try {
     if (!crossOriginIsolated) throw new Error('Terminal isolation unavailable. Try preset input.');
     const { fetchWASIFS } = await import('@runno/runtime');
-    const terminal = document.createElement('runno-terminal');
-    document.body.append(terminal);
+    signal.throwIfAborted();
+    terminal = document.createElement('runno-terminal');
+    terminal.style.cssText = 'display:block;height:100%;background:black';
+    host.replaceChildren(terminal);
     const now = new Date();
     const fs = await fetchWASIFS(toolsURL + '/clang-fs.tar.gz');
-    fs['/main.cpp'] = { path: '/main.cpp', mode: 'string', content: event.data.code,
+    signal.throwIfAborted();
+    fs['/main.cpp'] = { path: '/main.cpp', mode: 'string', content: code,
       timestamps: { access: now, modification: now, change: now } };
 
     // Running the compiler and linker in the terminal exposes their diagnostics.
@@ -28,6 +27,7 @@ async function receive(event) {
       '-internal-isystem', '/sys/lib/clang/8.0.1/include', '-fcolor-diagnostics',
       '-O2', '-o', '/program.o', '-x', 'c++', '/main.cpp',
     ], {});
+    signal.throwIfAborted();
     if (compiled.resultType !== 'complete' || compiled.exitCode !== 0) {
       report('Compilation failed', true);
       return;
@@ -38,6 +38,7 @@ async function receive(event) {
       '--no-threads', '--export-dynamic', '-z', 'stack-size=1048576', '-L/sys/lib/wasm32-wasi',
       '/sys/lib/wasm32-wasi/crt1.o', '/program.o', '-lc', '-lc++', '-lc++abi', '-o', '/program.wasm',
     ], {});
+    signal.throwIfAborted();
     if (linked.resultType !== 'complete' || linked.exitCode !== 0) {
       report('Linking failed', true);
       return;
@@ -50,8 +51,8 @@ async function receive(event) {
   } catch (error) {
     report(error.message || 'Could not start the compiler.', true);
   } finally {
+    signal.removeEventListener('abort', stop);
     if (binaryURL) URL.revokeObjectURL(binaryURL);
   }
 }
 
-window.addEventListener('message', receive);

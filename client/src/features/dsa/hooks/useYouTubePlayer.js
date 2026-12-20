@@ -1,5 +1,4 @@
 import api, { hasApiSession } from '../../../api/axios';
-import { recordAudience } from '../../../utils/audience';
 import { useEffect, useRef } from 'react';
 
 const YT_SCRIPT_ID = 'careerforge-youtube-iframe-api';
@@ -167,7 +166,6 @@ export const useYouTubePlayer = ({
               if (!player || typeof player.getCurrentTime !== 'function') return;
               if (event.data === YT.PlayerState.PLAYING) {
                 started = true;
-                recordAudience('viewer');
                 if (hasApiSession()) api.post('/progress/watch').catch(console.error);
               }
               callbacksRef.current.onStateChange?.(event);

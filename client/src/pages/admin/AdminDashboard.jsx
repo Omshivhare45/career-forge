@@ -90,19 +90,6 @@ export default function AdminDashboard() {
   const [editingAssessment, setEditingAssessment] = useState(null);
   const [selectedDomainForTopics, setSelectedDomainForTopics] = useState('');
 
-  const loadAnalytics = async (range) => {
-    setAnalyticsLoading(true);
-    try {
-      const response = await api.get('/admin/analytics', { params: { range } });
-      setAnalytics(response.data.data);
-    } catch {
-      setErrors((current) => current.includes('Could not load analytics.')
-        ? current
-        : [...current, 'Could not load analytics.']);
-    } finally {
-      setAnalyticsLoading(false);
-    }
-  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -136,6 +123,7 @@ export default function AdminDashboard() {
     const controller = new AbortController();
     const load = async () => {
       setAnalyticsLoading(true);
+      setAnalytics(null);
       try {
         const response = await api.get('/admin/analytics', {
           params: { range: analyticsRange },
@@ -272,15 +260,6 @@ export default function AdminDashboard() {
     }
   };
 
-  const backfillAnalytics = async () => {
-    try {
-      await api.post('/admin/analytics/backfill');
-      toast.success('Analytics history backfilled');
-      loadAnalytics(analyticsRange);
-    } catch {
-      toast.error('Failed to backfill analytics');
-    }
-  };
 
   const switchTab = (key) => {
     navigate(key === 'overview' ? '/admin' : key === 'users' ? '/admin/users' : `/admin#${key}`);
@@ -406,25 +385,17 @@ export default function AdminDashboard() {
                       className={`rounded-lg px-3 py-1.5 text-xs font-black ${analyticsRange === range ? 'bg-[var(--primary)] text-white' : 'border border-[var(--border)]'}`}>{range}</button>
                   ))}
                 </div>
-                <button type="button" onClick={backfillAnalytics} className="rounded-lg border border-[var(--border)] px-3 py-2 text-xs font-bold">Backfill history</button>
               </div>
               {analyticsLoading ? <p role="status">Loading analytics…</p> : (
                 <>
                   <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
-                    <Metric label="Total installs" value={analytics?.totalInstalls} accent />
-                    <Metric label="Current online" value={analytics?.currentOnline} />
-                    <Metric label="Installs today" value={analytics?.installsToday} />
-                    <Metric label="Installs this week" value={analytics?.installsThisWeek} />
-                    <Metric label="Installs this month" value={analytics?.installsThisMonth} />
-                    <Metric label="DAU" value={analytics?.dau} />
-                    <Metric label="WAU" value={analytics?.wau} />
-                    <Metric label="MAU" value={analytics?.mau} />
-                    <Metric label="Returning users" value={analytics?.returningUsers} />
-                    <Metric label="Avg session" value={analytics?.avgSessionDuration ? `${Math.round(analytics.avgSessionDuration / 60)}m` : '—'} />
+                    <Metric label="New accounts" value={historyData.reduce((sum, day) => sum + day.registrations, 0)} accent />
+                    <Metric label="Recorded study minutes" value={historyData.reduce((sum, day) => sum + day.minutes, 0)} />
+                    <Metric label="Peak daily active learners" value={historyData.reduce((peak, day) => Math.max(peak, day.activeUsers), 0)} />
                   </dl>
                   <div className="grid gap-4 xl:grid-cols-2">
                     <div className="h-80 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-4">
-                      <h2 className="mb-3 font-black">Past history</h2>
+                      <h2 className="mb-3 font-black">Registrations and learning activity</h2>
                       <ResponsiveContainer width="100%" height="90%">
                         <AreaChart data={historyData}>
                           <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
@@ -432,20 +403,20 @@ export default function AdminDashboard() {
                           <YAxis tick={{ fontSize: 10 }} />
                           <Tooltip />
                           <Legend />
-                          <Area type="monotone" dataKey="installs" name="Installs" stroke="#a43b18" fill="#a43b18" fillOpacity={0.12} />
+                          <Area type="monotone" dataKey="registrations" name="New accounts" stroke="#a43b18" fill="#a43b18" fillOpacity={0.12} />
                           <Area type="monotone" dataKey="activeUsers" name="Active users" stroke="#14b8a6" fill="#14b8a6" fillOpacity={0.12} />
                         </AreaChart>
                       </ResponsiveContainer>
                     </div>
                     <div className="h-80 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-4">
-                      <h2 className="mb-3 font-black">Daily/active trend</h2>
+                      <h2 className="mb-3 font-black">Study minutes per day</h2>
                       <ResponsiveContainer width="100%" height="90%">
                         <BarChart data={historyData}>
                           <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
                           <XAxis dataKey="date" tick={{ fontSize: 10 }} />
                           <YAxis tick={{ fontSize: 10 }} />
                           <Tooltip />
-                          <Bar dataKey="activeUsers" name="Active users" fill="#00a6c7" radius={[6, 6, 0, 0]} />
+                          <Bar dataKey="minutes" name="Study minutes" fill="#00a6c7" radius={[6, 6, 0, 0]} />
                         </BarChart>
                       </ResponsiveContainer>
                     </div>

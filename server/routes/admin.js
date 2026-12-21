@@ -3,6 +3,7 @@ const router = express.Router();
 const c = require('../controllers/adminController');
 const { protect, authorize } = require('../middleware/auth');
 
+router.get('/analytics', protect, authorize('admin'), c.getAnalytics);
 router.get('/stats', protect, authorize('admin'), c.getAdminStats);
 router.get('/users', protect, authorize('admin'), c.getAllUsers);
 router.put('/users/:id/role', protect, authorize('admin'), c.updateUserRole);

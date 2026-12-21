@@ -144,3 +144,43 @@ exports.updateUserProgress = async (req, res) => {
     res.status(500).json({ success: false, message: error.message });
   }
 };
+
+exports.getAnalytics = async (req, res) => {
+  const range = req.query.range || '30d';
+  if (!['7d', '30d', '90d', 'all'].includes(range)) {
+    return res.status(400).json({ success: false, message: 'Invalid analytics range' });
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  const start = new Date(today);
+  if (range !== 'all') start.setUTCDate(start.getUTCDate() - parseInt(range, 10) + 1);
+  const first = range === 'all' ? '' : start.toISOString().slice(0, 10);
+  try {
+    const dates = { $gte: first, $lte: today };
+    const [activity, registrations] = await Promise.all([
+      User.aggregate([
+        { $project: { activityLog: 1 } },
+        { $unwind: '$activityLog' },
+        { $match: { 'activityLog.date': { ...dates, $regex: /^\d{4}-\d{2}-\d{2}$/ } } },
+        { $group: { _id: { day: '$activityLog.date', user: '$_id' }, minutes: { $sum: '$activityLog.minutes' } } },
+        { $group: { _id: '$_id.day', activeUsers: { $sum: 1 }, minutes: { $sum: '$minutes' } } }
+      ]),
+      User.aggregate([
+        { $match: { createdAt: { ...(first && { $gte: start }), $lte: new Date() } } },
+        { $group: { _id: { $dateToString: { format: '%Y-%m-%d', date: '$createdAt' } }, registrations: { $sum: 1 } } }
+      ])
+    ]);
+    const byDay = new Map();
+    for (const { _id, ...values } of [...activity, ...registrations]) {
+      byDay.set(_id, { ...byDay.get(_id), ...values });
+    }
+    const history = [];
+    const firstDay = first || [...byDay.keys()].sort()[0];
+    for (const day = new Date(firstDay); day <= new Date(today); day.setUTCDate(day.getUTCDate() + 1)) {
+      const date = day.toISOString().slice(0, 10);
+      history.push({ date, registrations: 0, activeUsers: 0, minutes: 0, ...byDay.get(date) });
+    }
+    res.json({ success: true, data: { history } });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};

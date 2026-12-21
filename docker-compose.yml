@@ -51,9 +51,10 @@ services:
 
   frontend:
     build:
-      context: ./client
+      context: .
+      dockerfile: ./client/Dockerfile
       args:
-        VITE_API_URL: ${VITE_API_URL:-http://localhost:5173}
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5000}
         VITE_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
     container_name: careerforge-frontend
     restart: unless-stopped

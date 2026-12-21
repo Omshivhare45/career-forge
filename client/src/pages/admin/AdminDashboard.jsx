@@ -10,8 +10,6 @@ import {
   Tooltip, XAxis, YAxis
 } from 'recharts';
 import api from '../../api/axios';
-import brandMark from '../../assets/logo-sidebar.png';
-import './adminDashboard.css';
 import ContentEditor from './ContentEditor';
 
 const sections = [
@@ -54,7 +52,6 @@ function Metric({ label, value, accent = false }) {
 }
 
 export default function AdminDashboard() {
-  const [editor, setEditor] = useState('');
   const location = useLocation();
   const navigate = useNavigate();
   const hashSection = location.hash.slice(1);
@@ -99,7 +96,7 @@ export default function AdminDashboard() {
       const requests = [
         ['/admin/stats', setStats, 'Admin counts'],
         ['/admin/users', setUsers, 'Users'],
-        ['/domains', setDomains, 'Domains'],
+        ['/domains?view=directory', setDomains, 'Domains'],
         ['/feedback', setFeedback, 'Feedback'],
         ['/assessments', setAssessments, 'Assessments'],
         ['/topics/all', setTopics, 'Topics'],
@@ -268,32 +265,32 @@ export default function AdminDashboard() {
   const historyData = analytics?.history || [];
 
   return (
-    <section className="admin-console">
-      <aside className="admin-rail">
-        <Link className="admin-brand" to="/admin"><img src={brandMark} alt="" width="32" height="32" /><span>CareerForge <small>Administration</small></span></Link>
-        <nav aria-label="Admin sections">
-          {sections.map(([key, label, Icon]) => (
-            <Link key={key} to={key === 'overview' ? '/admin' : key === 'users' ? '/admin/users' : '/admin#' + key}
-              aria-current={activeTab === key ? 'page' : undefined}><Icon aria-hidden="true" />{label}</Link>
-          ))}
-        </nav>
-        <select aria-label="Admin section" value={activeTab} onChange={event => switchTab(event.target.value)}>
-          {sections.map(([key, label]) => <option value={key} key={key}>{label}</option>)}
-        </select>
-      </aside>
-      <div className="admin-workarea">
-        <header className="admin-heading">
-          <h1>{activeTab === 'overview' ? 'Platform overview' : sections.find(([key]) => key === activeTab)[1]}</h1>
-          <Link to="/dashboard">Learner dashboard ↗</Link>
-        </header>
-        <div className="admin-editors" aria-label="Content editors">
-          {['Video links', 'Question test cases'].map((label, index) => (
-            <button key={label} aria-expanded={editor === label} onClick={() => setEditor(editor === label ? '' : label)}>
-              {index === 0 ? <FiBookOpen /> : <FiCode />}{index === 0 ? 'Edit video links' : 'Edit test cases'}
-            </button>
-          ))}
+    <section className="mx-auto min-h-full max-w-[1500px] p-4 md:p-6">
+      <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--primary)]">CareerForge control center</p>
+          <h1 className="mt-1 text-3xl font-black text-[var(--land-text)]">Admin Panel</h1>
         </div>
-      {editor && <ContentEditor key={editor} videos={editor === 'Video links'} />}
+        <Link to="/dashboard" className="text-sm font-bold text-[var(--primary)]">Back to dashboard</Link>
+      </div>
+
+      <nav className="mb-5 flex gap-2 overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-2" aria-label="Admin sections">
+        {sections.map(([key, label, Icon]) => (
+          <button
+            type="button"
+            key={key}
+            onClick={() => switchTab(key)}
+            aria-current={activeTab === key ? 'page' : undefined}
+            className={`flex min-h-9 shrink-0 items-center gap-2 rounded-xl px-3 text-xs font-black transition ${
+              activeTab === key
+                ? 'bg-[var(--brand-green)] text-white'
+                : 'text-[var(--land-nav)] hover:bg-[var(--bg-sub)]'
+            }`}
+          >
+            <Icon size={15} />{label}
+          </button>
+        ))}
+      </nav>
 
       {errors.map((error) => <p key={error} role="alert" className="mb-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">{error}</p>)}
 
@@ -305,22 +302,16 @@ export default function AdminDashboard() {
         <>
           {activeTab === 'overview' && (
             <div className="space-y-5">
-              <dl className="admin-audience">
+              <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 <Metric label="Registered users" value={stats?.totalUsers} accent />
                 <Metric label="Guest users" value={stats?.guestVisitors} />
                 <Metric label="Registrations today" value={stats?.registrationsToday} />
+                <Metric label="Domains" value={domains.length} />
+                <Metric label="Topics" value={topics.length} />
+                <Metric label="Assessments" value={assessments.length} />
+                <Metric label="Feedback items" value={feedback.length} />
+                <Metric label="Total installs" value={analytics?.totalInstalls} />
               </dl>
-              <div className="admin-summary">
-                {[
-                  ['Curriculum', [['domains', 'Domains', domains.length, FiLayers], ['topics', 'Topics', topics.length, FiBookOpen], ['assessments', 'Assessments', assessments.length, FiCode]]],
-                  ['Platform activity', [['feedback', 'Feedback items', feedback.length, FiMessageSquare], ['analytics', 'Total installs', analytics?.totalInstalls, FiBarChart2]]],
-                ].map(([heading, rows]) => <section key={heading}>
-                  <h2>{heading}</h2>
-                  {rows.map(([key, label, count, Icon]) => <Link key={key} to={'/admin#' + key}>
-                    <Icon aria-hidden="true" />{label}<strong>{count?.toLocaleString() ?? '—'}</strong><span aria-hidden="true">›</span>
-                  </Link>)}
-                </section>)}
-              </div>
             </div>
           )}
 
@@ -602,7 +593,6 @@ export default function AdminDashboard() {
           </form>
         </div>
       )}
-      </div>
     </section>
   );
 }

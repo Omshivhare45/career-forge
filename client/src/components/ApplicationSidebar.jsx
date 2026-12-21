@@ -4,6 +4,11 @@ import { useAuth } from '../context/AuthContext';
 import { loginPath } from '../utils/guestNavigation';
 import logo from '../assets/logo-sidebar.png';
 
+import { useEffect, useState } from 'react';
+
+const SNOW_ENABLED_KEY = 'careerforge_snow_enabled';
+const SNOW_PALETTE_KEY = 'careerforge_snow_palette';
+
 const browseLinks = [
   ['/dashboard', 'Dashboard', FiGrid],
   ['/roadmap', 'Roadmaps', FiMap],
@@ -16,6 +21,69 @@ export default function ApplicationSidebar({ collapse = false, theme, onThemeCha
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
+  const [snowEnabled, setSnowEnabled] = useState(() => {
+    try {
+      const stored = localStorage.getItem(SNOW_ENABLED_KEY);
+      if (stored === 'true') return true;
+      if (stored === 'false') return false;
+    } catch {
+      // Fall back to the motion preference.
+    }
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+  const [snowPalette, setSnowPalette] = useState(() => {
+    try {
+      const stored = localStorage.getItem(SNOW_PALETTE_KEY);
+      if (['theme', 'pastel', 'classic'].includes(stored)) return stored;
+    } catch {
+      // Fall back to the theme palette.
+    }
+    return 'theme';
+  });
+
+  useEffect(() => {
+    const sync = () => {
+      try {
+        const storedEnabled = localStorage.getItem(SNOW_ENABLED_KEY);
+        if (storedEnabled === 'true') setSnowEnabled(true);
+        if (storedEnabled === 'false') setSnowEnabled(false);
+        const storedPalette = localStorage.getItem(SNOW_PALETTE_KEY);
+        if (['theme', 'pastel', 'classic'].includes(storedPalette)) setSnowPalette(storedPalette);
+      } catch {
+        // Ignore unavailable storage.
+      }
+    };
+    window.addEventListener('storage', sync);
+    window.addEventListener('careerforge-snow-change', sync);
+    window.addEventListener('careerforge-snow-palette-change', sync);
+    return () => {
+      window.removeEventListener('storage', sync);
+      window.removeEventListener('careerforge-snow-change', sync);
+      window.removeEventListener('careerforge-snow-palette-change', sync);
+    };
+  }, []);
+
+  const toggleSnow = () => {
+    const next = !snowEnabled;
+    setSnowEnabled(next);
+    try {
+      localStorage.setItem(SNOW_ENABLED_KEY, String(next));
+    } catch {
+      // State remains active for this session.
+    }
+    window.dispatchEvent(new CustomEvent('careerforge-snow-change'));
+  };
+
+  const changeSnowPalette = (event) => {
+    const next = event.target.value;
+    setSnowPalette(next);
+    try {
+      localStorage.setItem(SNOW_PALETTE_KEY, next);
+    } catch {
+      // State remains active for this session.
+    }
+    window.dispatchEvent(new CustomEvent('careerforge-snow-palette-change'));
+  };
   const adminView = location.pathname.split('/')[1] === 'admin' && user?.role === 'admin';
   const adminLinksFull = [
     ['/admin', 'Overview', FiGrid],
@@ -63,6 +131,33 @@ export default function ApplicationSidebar({ collapse = false, theme, onThemeCha
         ))}
       </nav>
       <div className="shrink-0 border-t border-[var(--border)] px-2 py-2 space-y-1">
+        <button
+          type="button"
+          onClick={toggleSnow}
+          aria-pressed={snowEnabled}
+          aria-label={snowEnabled ? 'Turn snowfall off' : 'Turn snowfall on'}
+          title={snowEnabled ? 'Snow: On' : 'Snow: Off'}
+          className={item + ' w-full min-h-8 py-1.5 text-xs hover:bg-[var(--bg-sub)]'}
+        >
+          <span aria-hidden="true" className="shrink-0 text-base leading-none">❄</span>
+          {label(`Snow: ${snowEnabled ? 'On' : 'Off'}`)}
+        </button>
+        {snowEnabled && !collapse && (
+          <div className="flex h-8 items-center gap-2 rounded-lg px-2 text-xs text-[var(--land-nav)]">
+            <label className="min-w-0 shrink-0 font-bold" htmlFor="careerforge-snow-palette">Palette</label>
+            <select
+              id="careerforge-snow-palette"
+              value={snowPalette}
+              onChange={changeSnowPalette}
+              aria-label="Snowfall palette"
+              className="h-7 min-w-0 flex-1 cursor-pointer rounded-md border border-[var(--border)] bg-[var(--land-bg)] px-2 text-xs font-bold text-[var(--land-text)] outline-none"
+            >
+              <option value="classic">Classic</option>
+              <option value="theme">Glow</option>
+              <option value="pastel">Pastel</option>
+            </select>
+          </div>
+        )}
         <button type="button" className={item + ' w-full hover:bg-[var(--bg-sub)]'} title={theme === 'dark' ? 'Use light mode' : 'Use dark mode'}
           onClick={onThemeChange}>
           {theme === 'dark' ? <FiSun size={18} className="shrink-0" /> : <FiMoon size={18} className="shrink-0" />}

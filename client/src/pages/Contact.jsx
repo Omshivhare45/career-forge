@@ -52,8 +52,8 @@ const Contact = () => {
       a: "Absolutely! We have a 'Zero to Coding' track customized exactly for beginners, which teaches fundamental building blocks, logical loops, and problem solving before diving into core technical roadmaps."
     },
     {
-      q: "How do I claim my certificates or badges?",
-      a: "CareerForge may award in-platform badges for learning activity. They are progress markers, not accredited qualifications or a guarantee of employment."
+      q: "Where can I see my progress?",
+      a: "Open your dashboard to see your learning progress."
     }
   ];
 

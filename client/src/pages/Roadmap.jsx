@@ -532,7 +532,6 @@ const Roadmap = () => {
                       <div className="text-[9px] font-black text-[var(--primary)] uppercase tracking-widest mb-3">Completion Rewards</div>
                       <div className="roadmap-devops__reward-pills">
                         <span><FiZap /> +500 XP</span>
-                        <span><FiAward /> Master Badge</span>
                         <span><FiCheckCircle /> Completion Certificate</span>
                       </div>
                     </div>

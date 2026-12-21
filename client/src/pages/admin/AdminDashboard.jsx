@@ -10,6 +10,8 @@ import {
   Tooltip, XAxis, YAxis
 } from 'recharts';
 import api from '../../api/axios';
+import brandMark from '../../assets/logo-sidebar.png';
+import './adminDashboard.css';
 import ContentEditor from './ContentEditor';
 
 const sections = [
@@ -52,13 +54,7 @@ function Metric({ label, value, accent = false }) {
 }
 
 export default function AdminDashboard() {
-<<<<<<< HEAD
-  const [stats, setStats] = useState(null);
-  const [users, setUsers] = useState(null);
-  const [query, setQuery] = useState('');
-  const [role, setRole] = useState('');
   const [editor, setEditor] = useState('');
-=======
   const location = useLocation();
   const navigate = useNavigate();
   const hashSection = location.hash.slice(1);
@@ -69,7 +65,6 @@ export default function AdminDashboard() {
       : 'overview';
 
   const [loading, setLoading] = useState(true);
->>>>>>> 77df48663a84e68022d50cb2f0cfd53d852a143a
   const [errors, setErrors] = useState([]);
   const [stats, setStats] = useState(null);
   const [users, setUsers] = useState([]);
@@ -136,70 +131,6 @@ export default function AdminDashboard() {
     return () => controller.abort();
   }, []);
 
-<<<<<<< HEAD
-  const search = query.trim().toLowerCase();
-  const roles = [...new Set(users?.map(user => user.role).filter(Boolean))].sort();
-  const filtered = users?.filter(user => (!role || user.role === role) &&
-    [user.fullName, user.email, user.role].some(value => value?.toLowerCase().includes(search))
-  );
-  return (
-    <section className="admin-dashboard mx-auto max-w-7xl px-4 pb-16 md:px-8">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pt-8 pb-6">
-        <h1 className="text-4xl font-bold tracking-tight">Platform overview</h1>
-        <Link to="/dashboard" className="text-sm font-semibold text-[var(--primary)]">Student view →</Link>
-      </header>
-      {errors.map(message => <p role="alert" key={message}>{message}</p>)}
-      <dl className="grid gap-4 my-6 md:grid-cols-3">
-        {[
-          ['Registered users', stats?.totalUsers],
-          ['Guest users (unique browsers)', stats?.guestVisitors],
-          ['Registrations today (UTC)', stats?.registrationsToday],
-        ].map(([label, value]) => (
-          <div className="admin-metric" key={label}>
-            <dt>{label}</dt><dd className="admin-count">{value?.toLocaleString() ?? '—'}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className="mb-5 flex flex-wrap gap-2" aria-label="Content editors">
-        {['Video links', 'Question test cases'].map(label => (
-          <button className="btn-secondary" key={label} aria-expanded={editor === label}
-            onClick={() => setEditor(editor === label ? '' : label)}>{label}</button>
-        ))}
-      </div>
-      {editor && <ContentEditor key={editor} videos={editor === 'Video links'} />}
-      <section className="rounded-3xl border border-[var(--border)] bg-[var(--bg-card)] p-4 shadow-sm md:p-6">
-      <h2 className="mb-4 text-xl font-bold">User directory</h2>
-      <div className="mb-5 flex flex-wrap items-end gap-4">
-      <label className="min-w-0 flex-1 text-sm font-semibold">Search users
-        <input type="search" className="input block mt-1" value={query}
-          placeholder="Name, email, or role" onChange={event => setQuery(event.target.value)} />
-      </label>
-      <label className="text-sm font-semibold">Assigned role
-        <select className="input block mt-1" value={role} onChange={event => setRole(event.target.value)}>
-          <option value="">All roles</option>
-          {roles.map(value => <option key={value}>{value}</option>)}
-        </select>
-      </label>
-      </div>
-      <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
-        <table className="w-full text-left">
-          <thead className="bg-[var(--bg-sub)] text-xs uppercase tracking-wide"><tr>{['User identity', 'Role', 'Specialization', 'College', 'Registered'].map(label =>
-            <th scope="col" className="p-3" key={label}>{label}</th>)}</tr></thead>
-          <tbody>{filtered?.map(user => (
-            <tr className="border-t border-[var(--border)]" key={user._id}>
-              <td className="p-3"><span className="block font-semibold">{user.fullName}</span><span className="text-sm text-[var(--text-muted)]">{user.email}</span></td>
-              <td className="p-3"><span className="rounded-full bg-[var(--bg-sub)] px-3 py-1 text-xs font-semibold capitalize">{user.role}</span></td>
-              <td className="p-3">{user.activeDomain?.name || '—'}</td>
-              <td className="p-3">{user.profile?.collegeName || '—'}</td>
-              <td className="p-3">{user.createdAt ? new Date(user.createdAt).toLocaleDateString(undefined, { timeZone: 'UTC' }) : '—'}</td>
-            </tr>
-          ))}</tbody>
-        </table>
-        {!users && !errors.includes('Could not load the user list.') && <p role="status">Loading users…</p>}
-        {filtered?.length === 0 && <p>No users found.</p>}
-      </div>
-      </section>
-=======
   useEffect(() => {
     if (activeTab !== 'analytics') return;
     const controller = new AbortController();
@@ -358,32 +289,32 @@ export default function AdminDashboard() {
   const historyData = analytics?.history || [];
 
   return (
-    <section className="mx-auto min-h-full max-w-[1500px] p-4 md:p-6">
-      <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--primary)]">CareerForge control center</p>
-          <h1 className="mt-1 text-3xl font-black text-[var(--land-text)]">Admin Panel</h1>
+    <section className="admin-console">
+      <aside className="admin-rail">
+        <Link className="admin-brand" to="/admin"><img src={brandMark} alt="" width="32" height="32" /><span>CareerForge <small>Administration</small></span></Link>
+        <nav aria-label="Admin sections">
+          {sections.map(([key, label, Icon]) => (
+            <Link key={key} to={key === 'overview' ? '/admin' : key === 'users' ? '/admin/users' : '/admin#' + key}
+              aria-current={activeTab === key ? 'page' : undefined}><Icon aria-hidden="true" />{label}</Link>
+          ))}
+        </nav>
+        <select aria-label="Admin section" value={activeTab} onChange={event => switchTab(event.target.value)}>
+          {sections.map(([key, label]) => <option value={key} key={key}>{label}</option>)}
+        </select>
+      </aside>
+      <div className="admin-workarea">
+        <header className="admin-heading">
+          <h1>{activeTab === 'overview' ? 'Platform overview' : sections.find(([key]) => key === activeTab)[1]}</h1>
+          <Link to="/dashboard">Learner dashboard ↗</Link>
+        </header>
+        <div className="admin-editors" aria-label="Content editors">
+          {['Video links', 'Question test cases'].map((label, index) => (
+            <button key={label} aria-expanded={editor === label} onClick={() => setEditor(editor === label ? '' : label)}>
+              {index === 0 ? <FiBookOpen /> : <FiCode />}{index === 0 ? 'Edit video links' : 'Edit test cases'}
+            </button>
+          ))}
         </div>
-        <Link to="/dashboard" className="text-sm font-bold text-[var(--primary)]">Back to dashboard</Link>
-      </div>
-
-      <nav className="mb-5 flex gap-2 overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-2" aria-label="Admin sections">
-        {sections.map(([key, label, Icon]) => (
-          <button
-            type="button"
-            key={key}
-            onClick={() => switchTab(key)}
-            aria-current={activeTab === key ? 'page' : undefined}
-            className={`flex min-h-9 shrink-0 items-center gap-2 rounded-xl px-3 text-xs font-black transition ${
-              activeTab === key
-                ? 'bg-[var(--brand-green)] text-white'
-                : 'text-[var(--land-nav)] hover:bg-[var(--bg-sub)]'
-            }`}
-          >
-            <Icon size={15} />{label}
-          </button>
-        ))}
-      </nav>
+      {editor && <ContentEditor key={editor} videos={editor === 'Video links'} />}
 
       {errors.map((error) => <p key={error} role="alert" className="mb-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">{error}</p>)}
 
@@ -395,16 +326,22 @@ export default function AdminDashboard() {
         <>
           {activeTab === 'overview' && (
             <div className="space-y-5">
-              <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              <dl className="admin-audience">
                 <Metric label="Registered users" value={stats?.totalUsers} accent />
                 <Metric label="Guest users" value={stats?.guestVisitors} />
                 <Metric label="Registrations today" value={stats?.registrationsToday} />
-                <Metric label="Domains" value={domains.length} />
-                <Metric label="Topics" value={topics.length} />
-                <Metric label="Assessments" value={assessments.length} />
-                <Metric label="Feedback items" value={feedback.length} />
-                <Metric label="Total installs" value={analytics?.totalInstalls} />
               </dl>
+              <div className="admin-summary">
+                {[
+                  ['Curriculum', [['domains', 'Domains', domains.length, FiLayers], ['topics', 'Topics', topics.length, FiBookOpen], ['assessments', 'Assessments', assessments.length, FiCode]]],
+                  ['Platform activity', [['feedback', 'Feedback items', feedback.length, FiMessageSquare], ['analytics', 'Total installs', analytics?.totalInstalls, FiBarChart2]]],
+                ].map(([heading, rows]) => <section key={heading}>
+                  <h2>{heading}</h2>
+                  {rows.map(([key, label, count, Icon]) => <Link key={key} to={'/admin#' + key}>
+                    <Icon aria-hidden="true" />{label}<strong>{count?.toLocaleString() ?? '—'}</strong><span aria-hidden="true">›</span>
+                  </Link>)}
+                </section>)}
+              </div>
             </div>
           )}
 
@@ -694,7 +631,7 @@ export default function AdminDashboard() {
           </form>
         </div>
       )}
->>>>>>> 77df48663a84e68022d50cb2f0cfd53d852a143a
+      </div>
     </section>
   );
 }

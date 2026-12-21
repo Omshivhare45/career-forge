@@ -52,6 +52,7 @@ function buildBadges(activity, { days, solves, entries }) {
 }
 
 async function careerBadges(user) {
+  if (!require('../config/badges').badgesEnabled) return [];
   const [stats] = await SheetAttempt.aggregate([
     { $match: { user: user._id } },
     { $facet: {

@@ -82,7 +82,7 @@ export default function TopicLesson({ topic, selection, watchOnly = false }) {
             />
           )}
           <div
-            hidden={watchOnly} className="h-full min-w-0 flex-shrink-0 [&>div]:!h-full"
+            hidden={watchOnly || (isMobile && !activeVideo?.embedUrl && ctx.activeWorkspaceTab !== 'code')} className="min-h-0 min-w-0 flex-1 [&>div]:!h-full"
             style={{ width: isMobile || watchOnly ? '100%' : `${100 - (ctx?.leftWidth || 60)}%` }}
           >
             <CodeWorkspace ctx={editorCtx} variant="checkpoint" />
@@ -107,7 +107,7 @@ export default function TopicLesson({ topic, selection, watchOnly = false }) {
             />
           )}
           <div
-            hidden={watchOnly} className="h-full min-w-0 flex-shrink-0 [&>div]:!h-full"
+            hidden={watchOnly || (isMobile && !activeVideo?.embedUrl && ctx.activeWorkspaceTab !== 'code')} className="min-h-0 min-w-0 flex-1 [&>div]:!h-full"
             style={{ width: isMobile || watchOnly ? '100%' : `${100 - (ctx?.leftWidth || 60)}%` }}
           >
             <CodeWorkspace ctx={editorCtx} variant="standard" />

@@ -106,6 +106,14 @@
 .careerforge-app :is(h1,h2,h3,h4) { font-family: var(--font-display); }
 .careerforge-app .app-browse h1 { letter-spacing: -.05em; line-height: 1.12; }
 .careerforge-app .app-wordmark { letter-spacing: -.055em; }
+.app-nav-drawer {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.app-nav-drawer .app-wordmark { padding-inline-end: 3.5rem; }
+@media (max-height: 32rem) {
+  .app-sidebar-body { overflow-y: auto; overscroll-behavior: contain; }
+  .app-sidebar-body .app-navigation { flex: none; overflow: visible; }
+}
 .careerforge-app .app-navigation { border-top: 1px solid var(--border); }
 .careerforge-app .app-navigation a { transition: background-color .16s, color .16s; }
 .careerforge-app .app-navigation a[aria-current="page"] { box-shadow: inset 2px 0 var(--primary); }

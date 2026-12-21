@@ -1,4 +1,5 @@
 const Badge = require('../models/Badge');
+const { badgesEnabled } = require('../config/badges');
 const Problem = require('../models/Problem');
 const Topic = require('../models/Topic');
 const User = require('../models/User');
@@ -259,7 +260,7 @@ const updateAfterSubmission = async ({ userId, problem, status }) => {
   if (status === 'Accepted') {
     user.lastActiveDate = progressDoc.streak.lastActiveDate;
     user.dailyStreak = progressDoc.streak.currentStreak;
-    await syncProgressBadges(user, progressDoc);
+    if (badgesEnabled) await syncProgressBadges(user, progressDoc);
   }
 
   await Promise.all([progressDoc.save(), user.save()]);

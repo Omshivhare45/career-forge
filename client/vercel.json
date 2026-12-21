@@ -7,14 +7,7 @@
   ],
   "headers": [
     {
-      "source": "/topic/:id",
-      "has": [
-        {
-          "type": "query",
-          "key": "view",
-          "value": "editor"
-        }
-      ],
+      "source": "/dsa/:category/:lesson",
       "headers": [
         {
           "key": "Cross-Origin-Opener-Policy",

@@ -291,7 +291,7 @@
 .dash-tools a svg:first-child {color:var(--primary)}
 .dash-tools a svg:last-child {margin-left:auto;color:var(--text-muted)}
 .dash-tools a:hover {color:var(--primary)}
-.dash-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--border);background:var(--bg-card);border-radius:14px;overflow:hidden}
+.dash-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border);background:var(--bg-card);border-radius:14px;overflow:hidden}
 .dash-metrics > div {gap:.85rem;min-width:0;padding:1.1rem;border-inline-end:1px solid var(--border)}
 .dash-metrics > div:last-child {border:0;display:grid;gap:.35rem}
 .dash-metrics svg {color:var(--primary)}
@@ -306,6 +306,7 @@
   .dash-top {grid-template-columns:1fr}
   .dash-tools a {min-height:44px}
   .dash-metrics {grid-template-columns:1fr 1fr}
+  .dash-metrics > div:last-child {grid-column:1 / -1}
   .dash-metrics > div:nth-child(2) {border-inline-end:0}
   .dash-metrics > div:nth-child(-n+2) {border-bottom:1px solid var(--border)}
 }

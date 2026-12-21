@@ -1,6 +1,7 @@
 import { FiAward as FiTrophy, FiAward, FiZap } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
 import BadgeVisual, { getBadgeMetadata } from '../../../components/BadgeVisual';
+import { badgesEnabled } from '../../../utils/badgeSettings';
 
 // Premium Gamified Celebration Overlay — shown when a coding challenge is
 // conquered (code submitted / topic completed). Faithful port of the original.
@@ -47,7 +48,7 @@ export const CelebrationOverlay = ({ ctx }) => {
             </div>
 
             {/* Newly Earned Badges Section */}
-            {celebrationData.newlyEarnedBadges && celebrationData.newlyEarnedBadges.length > 0 && (
+            {badgesEnabled && celebrationData.newlyEarnedBadges?.length > 0 && (
               <div className="w-full p-4 bg-slate-900/60 border border-white/5 rounded-2xl text-center space-y-3 relative z-10">
                 <div className="text-[9px] text-amber-500 font-black uppercase tracking-widest">
                   🎉 New Badges Unlocked!

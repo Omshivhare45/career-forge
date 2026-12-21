@@ -1,4 +1,5 @@
 import ForgeCollection, { ForgeMedal } from '../components/ForgeCollection';
+import { badgesEnabled } from '../utils/badgeSettings';
 import SheetProfileStats from '../components/SheetProfileStats';
 import './Profile.css';
 import SubmissionCalendar from '../components/SubmissionCalendar';
@@ -208,7 +209,7 @@ const ProfileView = ({ username }) => {
           <div className="profile-practice-summary">
             <SheetProfileStats statuses={sheetStatuses} />
             {/* Badges Box */}
-            <div className="practice-card">
+            {badgesEnabled && <div className="practice-card">
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-sm font-black text-[var(--text-main)]">Badges</h2>
                 <span className="text-xs font-bold text-[var(--text-light)]">{totalBadges}</span>
@@ -233,9 +234,9 @@ const ProfileView = ({ username }) => {
                   <span className="text-xs font-bold">No badges yet</span>
                 </div>
               )}
-            </div>
+            </div>}
           </div>
-          {data.collection?.length > 0 && <ForgeCollection collection={data.collection} onSelect={setSelectedBadge} />}
+          {badgesEnabled && data.collection?.length > 0 && <ForgeCollection collection={data.collection} onSelect={setSelectedBadge} />}
           <SubmissionCalendar counts={submissionCounts} />
 
 

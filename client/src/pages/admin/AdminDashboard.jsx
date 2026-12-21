@@ -109,7 +109,7 @@ export default function AdminDashboard() {
       const requests = [
         ['/admin/stats', setStats, 'Admin counts'],
         ['/admin/users', setUsers, 'Users'],
-        ['/domains', setDomains, 'Domains'],
+        ['/domains?view=directory', setDomains, 'Domains'],
         ['/feedback', setFeedback, 'Feedback'],
         ['/assessments', setAssessments, 'Assessments'],
         ['/topics/all', setTopics, 'Topics'],

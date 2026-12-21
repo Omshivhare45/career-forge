@@ -20,7 +20,6 @@ const sections = [
 const features = [
   [FiMap, 'Guided roadmaps'],
   [FiZap, 'AI coding help'],
-  [FiAward, 'Skill badges'],
   [FiBarChart2, 'Progress tracking'],
 ];
 

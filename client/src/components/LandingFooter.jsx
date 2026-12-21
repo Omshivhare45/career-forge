@@ -20,7 +20,7 @@ const groups = [
   ['Features', [
     ['Dashboard', '/dashboard'],
     ['Code Guru', '/code-guru'],
-    ['Badges & streaks', '/profile'],
+    ['Learning profile', '/profile'],
   ]],
   ['Company & support', [
     ['About us', '/about'],

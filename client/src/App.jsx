@@ -8,8 +8,8 @@ import { Toaster } from 'react-hot-toast';
 
 import ProtectedRoute from './components/ProtectedRoute';
 import InstallPrompt from './components/InstallPrompt';
-import ContentSkeleton from './components/ContentSkeleton';
 import SnowfallBackground from './components/SnowfallBackground';
+import ContentSkeleton from './components/ContentSkeleton';
 
 // Layout
 const Layout = lazy(() => import('./components/Layout'));
@@ -82,7 +82,7 @@ function AdminDashboardLoadError() {
 }
 
 function needsEditorIsolation(url) {
-  return url.pathname.startsWith('/topic/') && new URLSearchParams(url.search).get('view') === 'editor';
+  return url.pathname.startsWith('/dsa/');
 }
 
 // Isolation is a document policy. SPA transitions across this boundary need a new document.
@@ -159,6 +159,7 @@ function App() {
               <Route path="/domains" element={<Dashboard />} />
               <Route path="/roadmap" element={<Roadmap />} />
               <Route path="/topic/:id" element={<TopicDetail />} />
+                <Route path="/dsa/:category/:lesson" element={<TopicDetail />} />
               <Route path="/contest" element={<Contest />} />
               <Route path="/contest/:problemId" element={<Contest><StriverPractice contestMode /></Contest>} />
               <Route path="/striver-a2z" element={<StriverSheet />} />

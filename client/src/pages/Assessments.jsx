@@ -81,7 +81,7 @@ const Assessments = () => {
           Certifications & Tests
         </h1>
         <p className="text-[var(--text-muted)] dark:text-slate-400 text-lg font-medium max-w-2xl">
-          Validate your technical skills through platform-vetted assessments and earn badges to verify your mastery.
+          Practice your technical skills and check your understanding with assessments.
         </p>
       </div>
 

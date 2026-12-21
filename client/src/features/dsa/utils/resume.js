@@ -1,9 +1,9 @@
 const lessonKey = id => 'cf:dsa:last:' + id;
 
-export function rememberLesson(userId, domainId, topicId, track, video) {
+export function rememberLesson(userId, domainId, topicId, track, video, path) {
   if (!userId || !domainId || !topicId) return;
   try {
-    localStorage.setItem(lessonKey(userId), JSON.stringify({ domainId, topicId, track, video }));
+    localStorage.setItem(lessonKey(userId), JSON.stringify({ domainId, topicId, track, video, path }));
   } catch { /* Storage may be disabled. */ }
 }
 
@@ -15,6 +15,7 @@ export function resumePath(user, location) {
     const saved = JSON.parse(localStorage.getItem(lessonKey(user._id)));
     if (!saved || saved.domainId !== (domain?._id || domain) ||
         !/^[\w-]+$/.test(saved.topicId || '')) return null;
+    if (/^\/dsa\/[a-z0-9-]+\/[a-z0-9-]+$/.test(saved.path)) return saved.path;
     const params = new URLSearchParams();
     if (saved.track) params.set('track', saved.track);
     if (saved.video) params.set('v', saved.video);

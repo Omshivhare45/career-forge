@@ -33,20 +33,20 @@ export const WorkspaceSidebar = ({
       className={`bg-[var(--bg-card)] flex flex-col h-full overflow-hidden shrink-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]
         ${isMobile
           ? `absolute top-0 left-0 bottom-0 z-50 shadow-2xl ${open ? 'w-72 max-w-[85vw] translate-x-0' : 'w-72 max-w-[85vw] -translate-x-full'}`
-          : `${open ? 'w-[clamp(16rem,27vw,30rem)] border-r border-[var(--border)]' : 'w-0 border-r-0'}`
+          : `${open ? 'w-[clamp(16rem,23vw,22rem)] border-r border-[var(--border)]' : 'w-0 border-r-0'}`
         }`}
     >
       {open && (
         <>
           {/* Header */}
-          <div className="p-5 border-b border-[var(--border)] bg-[var(--bg-card)] shrink-0">
-            <div className="flex flex-wrap items-center gap-3 mb-4">{controls}
+          <div className="p-4 border-b border-[var(--border)] bg-[var(--bg-card)] shrink-0">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 mb-3 [&>label]:col-span-2 [&>label]:row-start-2">{controls}
               <button
                 type="button"
                 aria-label="Close roadmap sidebar"
                 title="Close roadmap sidebar"
                 onClick={onClose}
-                className="ml-auto shrink-0 rounded-lg p-2 text-[var(--text-muted)] hover:bg-[var(--bg-sub)] hover:text-[var(--primary)] cursor-pointer"
+                className="col-start-2 row-start-1 grid size-11 place-items-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--bg-sub)] hover:text-[var(--primary)] cursor-pointer"
               >
                 <FiChevronsLeft size={18} />
               </button>
@@ -64,7 +64,7 @@ export const WorkspaceSidebar = ({
           </div>
 
           {/* Scrollable accordion */}
-          <div className="flex-1 overflow-y-auto custom-scrollbar">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain custom-scrollbar">
             {loading && (
               <div className="p-6 text-center">
                 <div className="animate-spin rounded-full h-8 w-8 border-4 border-[var(--primary)] border-t-transparent mx-auto" />

@@ -8,6 +8,7 @@ const Domain = require('../models/Domain');
 const Phase = require('../models/Phase');
 const Topic = require('../models/Topic');
 const Badge = require('../models/Badge');
+const { badgesEnabled } = require('../config/badges');
 const Certificate = require('../models/Certificate');
 const WebDevProject = require('../models/WebDevProject');
 const { getBadgeVisual } = require('../services/devopsBadgeConfig');
@@ -259,8 +260,8 @@ exports.completeTopic = async (req, res) => {
     let newlyEarnedCertificate = null;
 
     // 1. Topic completion badge (One video = One badge)
-    let topicBadge = await Badge.findOne({ topicId });
-    if (!topicBadge) {
+    let topicBadge = badgesEnabled ? await Badge.findOne({ topicId }) : null;
+    if (badgesEnabled && !topicBadge) {
       const topicObj = await Topic.findById(topicId).populate('phaseId');
       const devopsTopic = user.activeDomain.slug === 'devops';
       const visual = devopsTopic
@@ -313,8 +314,8 @@ exports.completeTopic = async (req, res) => {
         domainProgress.xp = (domainProgress.xp || 0) + 500; // Bonus XP for phase completion
         
         // Award phase badge if exists
-        let badge = await Badge.findOne({ phaseId: currentPhase._id, type: 'phase-completion', isActive: true });
-        if (!badge && user.activeDomain.slug === 'devops') {
+        let badge = badgesEnabled ? await Badge.findOne({ phaseId: currentPhase._id, type: 'phase-completion', isActive: true }) : null;
+        if (badgesEnabled && !badge && user.activeDomain.slug === 'devops') {
           const visual = getBadgeVisual(currentPhase.phaseNumber + 1, '', 1, true);
           badge = await Badge.create({
             name: visual.name,
@@ -743,7 +744,7 @@ exports.skipPhase = async (req, res) => {
     domainProgress.xp = (domainProgress.xp || 0) + 500;
 
     const newlyEarnedBadges = [];
-    const badge = await Badge.findOne({ phaseId: phase._id });
+    const badge = badgesEnabled ? await Badge.findOne({ phaseId: phase._id }) : null;
     if (badge) {
       const alreadyEarned = user.earnedBadges.some(b => b.badgeId.toString() === badge._id.toString());
       if (!alreadyEarned) {

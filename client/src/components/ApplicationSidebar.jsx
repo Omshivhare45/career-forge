@@ -3,6 +3,7 @@ import { FiAward, FiBarChart2, FiBookOpen, FiCode, FiGrid, FiLogOut, FiMap, FiMo
 import { useAuth } from '../context/AuthContext';
 import { loginPath } from '../utils/guestNavigation';
 import logo from '../assets/logo-sidebar.png';
+
 import { useEffect, useState } from 'react';
 
 const SNOW_ENABLED_KEY = 'careerforge_snow_enabled';
@@ -104,11 +105,11 @@ export default function ApplicationSidebar({ collapse = false, theme, onThemeCha
     ...browseLinks,
     ...(user?.role === 'admin' ? [['/admin', 'Administration', FiShield]] : []),
   ];
-  const item = 'flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium';
+  const item = 'flex min-h-11 items-center rounded-lg py-2 text-sm font-medium ' + (collapse ? 'justify-center px-0' : 'gap-3 px-3');
   const label = (text, style = '') => <span className={collapse ? 'sr-only' : 'min-w-0 truncate ' + style}>{text}</span>;
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <Link to="/" onClick={onNavigate} className="app-wordmark flex h-16 shrink-0 items-center gap-2.5 px-3 font-black" aria-label="CareerForge home">
+    <div className="app-sidebar-body flex min-h-0 min-w-0 flex-1 flex-col">
+      <Link to="/" onClick={onNavigate} className={'app-wordmark flex h-16 shrink-0 items-center font-black ' + (collapse ? 'justify-center' : 'gap-2.5 px-3')} aria-label="CareerForge home">
         <img src={logo} width="32" height="32" className="rounded-lg shrink-0" alt="" />
         {label('CareerForge', 'text-logo-gradient text-xl')}
       </Link>
@@ -123,7 +124,7 @@ export default function ApplicationSidebar({ collapse = false, theme, onThemeCha
           <NavLink key={path} to={path} onClick={onNavigate} title={collapse ? name : undefined}
             end={path === '/admin'}
             className={({ isActive }) => item + ' ' +
-              (isActive || (path === '/roadmap' && location.pathname.startsWith('/topic/'))
+              (isActive || (path === '/roadmap' && /^\/(topic|dsa)\//.test(location.pathname))
                 || (path === '/dashboard' && location.pathname === '/domains')
                 || (path === '/admin/users' && location.pathname === '/admin')
                 ? 'bg-[var(--brand-green-light)] text-[var(--brand-green)]'

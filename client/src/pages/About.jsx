@@ -24,12 +24,12 @@ const About = () => {
     {
       icon: <FiUsers className="text-blue-500 text-2xl" />,
       title: "Progress You Can Follow",
-      description: "An account can save learning progress, completed topics, and platform badges so you can continue where you left off."
+      description: "Your account saves completed topics so you can continue where you left off."
     },
     {
       icon: <FiAward className="text-purple-500 text-2xl" />,
       title: "Milestones, Not Accreditation",
-      description: "Badges and progress markers recognize activity within CareerForge. They are not accredited qualifications or a guarantee of employment."
+      description: "Your dashboard tracks the topics you complete as you work through your roadmap."
     }
   ];
 

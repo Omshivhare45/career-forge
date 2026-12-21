@@ -14,7 +14,7 @@ export default function Layout() {
   const drawer = useRef(null);
   const main = useRef(null);
   const admin = /^\/admin(?:\/|$)/i.test(location.pathname);
-  const editorRoute = /^(?:\/(?:topic|striver-a2z|contest)\/[^/]+|\/(?:ide|zero-to-coding)\/?$)/.test(location.pathname);
+  const editorRoute = /^(?:\/(?:topic|dsa|striver-a2z|contest)\/[^/]+|\/(?:ide|zero-to-coding)\/?$)/.test(location.pathname);
   const mode = editorRoute ? 'editor' : 'browse';
   const [sidebar, setSidebar] = useState({ editor: true, browse: false });
   const [savedTheme, setSavedTheme] = useState(() => localStorage.getItem('careerforge_theme'));
@@ -57,7 +57,7 @@ export default function Layout() {
       {!admin && <aside className={'hidden shrink-0 flex-col border-r border-[var(--border)] bg-[var(--land-bg)] lg:flex ' +
         (collapsed ? 'w-16' : 'w-56 xl:w-60')}>
         <button type="button" onClick={() => setSidebar((value) => ({ ...value, [mode]: !collapsed }))}
-          className="m-2 flex min-h-8 items-center gap-2 rounded-lg px-2 text-xs font-bold hover:bg-[var(--bg-sub)]"
+          className={'mx-2 mt-2 flex min-h-11 items-center rounded-lg text-xs font-bold hover:bg-[var(--bg-sub)] ' + (collapsed ? 'justify-center' : 'gap-3 px-3')}
           aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} aria-expanded={!collapsed}>
           <FiSidebar size={17} className="shrink-0" />{!collapsed && 'Collapse navigation'}
         </button>
@@ -66,7 +66,7 @@ export default function Layout() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {!admin && <header className="flex h-12 shrink-0 items-center gap-3 border-b border-[var(--border)] bg-[var(--land-bg)] px-3 lg:hidden">
-          <button type="button" aria-label="Open navigation" onClick={() => drawer.current?.showModal()} className="rounded-lg p-2 hover:bg-[var(--bg-sub)]">
+          <button type="button" aria-label="Open navigation" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()} className="grid size-11 place-items-center rounded-lg hover:bg-[var(--bg-sub)]">
             <FiMenu size={20} />
           </button>
           <span className="text-logo-gradient font-black">CareerForge</span>
@@ -83,10 +83,10 @@ export default function Layout() {
 
       {!admin && <dialog ref={drawer} aria-label="Navigation"
         onClick={(event) => { if (event.target === drawer.current) drawer.current.close(); }}
-        className="fixed inset-y-0 left-0 m-0 h-[100dvh] max-h-none w-72 max-w-[85vw] bg-[var(--land-bg)] text-[var(--text-main)] backdrop:bg-black/40 lg:hidden">
+        className="app-nav-drawer fixed inset-y-0 left-0 m-0 h-[100dvh] max-h-none w-80 max-w-[90vw] bg-[var(--land-bg)] text-[var(--text-main)] backdrop:bg-black/40 lg:hidden">
         <div className="relative flex h-full flex-col">
           <button type="button" aria-label="Close navigation" onClick={() => drawer.current.close()}
-            className="absolute right-2 top-3 rounded-lg p-2 hover:bg-[var(--bg-sub)]"><FiX size={20} /></button>
+            className="absolute right-2 top-2.5 grid size-11 place-items-center rounded-lg hover:bg-[var(--bg-sub)]"><FiX size={20} /></button>
           <ApplicationSidebar theme={theme} onThemeChange={switchTheme} onNavigate={() => drawer.current.close()} />
         </div>
       </dialog>}

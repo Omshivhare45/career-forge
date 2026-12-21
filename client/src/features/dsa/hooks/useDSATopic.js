@@ -73,8 +73,8 @@ export const useDSATopic = (topic, selection = {}) => {
   const videoCheckpointId = activeVideo?.checkpointId;
   const resumeUser = isDsaDomain && canSaveTopic ? user?._id : null;
   useEffect(() => {
-    rememberLesson(resumeUser, topicDomainId, id, dsaTutor, activeVideoKey);
-  }, [resumeUser, topicDomainId, id, dsaTutor, activeVideoKey]);
+    rememberLesson(resumeUser, topicDomainId, id, dsaTutor, activeVideoKey, activeVideo?.path);
+  }, [resumeUser, topicDomainId, id, dsaTutor, activeVideoKey, activeVideo?.path]);
 
   // Learning flow step state: 1=Video, 2=Assessment/Challenge, 'transition'=overlay
   const [learningStep, setLearningStep] = useState(1);

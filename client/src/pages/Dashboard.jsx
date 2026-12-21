@@ -123,7 +123,6 @@ function DashboardContent({ user, refreshUser }) {
       {user && <section className="dash-metrics" aria-label="Your progress">
         <div data-tone="blue"><FiZap /><dl><dt>Total XP</dt><dd>{account?.totalXP ?? account?.xp ?? 0}</dd></dl></div>
         <div data-tone="gold"><FiCalendar /><dl><dt>Day streak</dt><dd>{account?.dailyStreak ?? 0}</dd></dl></div>
-        <div data-tone="purple"><FiAward /><dl><dt>Badges</dt><dd>{summary?.totalBadges ?? user.earnedBadges?.length ?? 0}</dd></dl></div>
         <div data-tone="mint"><dl><dt>Overall progress</dt><dd>{overallProgress}%</dd></dl><ProgressBar value={overallProgress} /></div>
       </section>}
 

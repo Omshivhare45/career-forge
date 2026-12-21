@@ -52,11 +52,11 @@ function GuestVideos({ videos }) {
   );
 }
 
-const GuestLearningMaterial = () => {
-  const { topicId, id } = useParams();
+const GuestLearningMaterial = ({ resolvedId, video }) => {
+  const { topicId, id = resolvedId } = useParams();
   const Container = id ? 'section' : 'main';
   const location = useLocation();
-  const signIn = loginPath({ ...location, pathname: '/topic/' + (topicId || id) });
+  const signIn = loginPath({ ...location, pathname: location.pathname.startsWith('/dsa/') ? location.pathname : '/topic/' + (topicId || id) });
   const navigate = useNavigate();
   const { data, loading, error } = useCurriculum(paths.guestTopic(topicId || id));
   const topic = data?.data;
@@ -93,7 +93,8 @@ const GuestLearningMaterial = () => {
         <h1 className="text-3xl font-black text-slate-900">{topic.title}</h1>
         {topic.description && <p className="mt-4 text-base font-semibold leading-relaxed text-slate-600">{topic.description}</p>}
 
-        {topic.videos?.length > 0 && <GuestVideos key={topic._id} videos={topic.videos} />}
+        {video?.embedUrl ? <GuestVideos key={video.path} videos={[{ url: video.embedUrl, label: video.title }]} />
+          : topic.videos?.length > 0 && <GuestVideos key={topic._id} videos={topic.videos} />}
 
         {topic.theoryNotes ? (
           <section className="mt-8 rounded-2xl bg-slate-50 p-5 sm:p-7" aria-label="Written lesson">

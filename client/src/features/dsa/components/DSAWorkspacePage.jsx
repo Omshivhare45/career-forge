@@ -1,6 +1,6 @@
 import { useYouTubePlayer } from '../hooks/useYouTubePlayer';
 import { useState, useEffect, useMemo } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { paths, prefetch } from '../../../api/curriculum';
 import { useCurriculum } from '../../../hooks/useCurriculum';
 import { useDsaSelection } from '../hooks/useDsaSelection';
@@ -8,20 +8,18 @@ import ContentSkeleton from '../../../components/ContentSkeleton';
 import { roadmapPath } from '../../../utils/guestNavigation';
 import { useAuth } from '../../../context/AuthContext';
 
-import { getDsaTopicNeighbors, getDsaTopicPath, getDsaTrackSections } from '../utils/dsaVideoCatalog';
+import { getDsaTopicNeighbors, getDsaTopicPath, getDsaCatalog } from '../utils/dsaVideoCatalog';
 import { DSA_TUTOR_OPTIONS, readDsaVideoDone, getDsaVideoDoneKey } from '../../../utils/dsaPersonalization';
 import { rememberLesson, readPosition, savePosition } from '../utils/resume';
 import WorkspaceSidebar from './WorkspaceSidebar';
 
 // Course navigation outlives the active lesson, including cold detail reads.
-export const DSAWorkspacePage = ({ activeTopic, pending, roadmapDomainId, renderLesson }) => {
+export const DSAWorkspacePage = ({ activeTopic, entry, pending, roadmapDomainId, renderLesson }) => {
   const navigate = useNavigate();
-  const [params, setParams] = useSearchParams();
+  const location = useLocation();
+  const [editorOpen, setEditorOpen] = useState(() => Boolean(location.state?.editorOpen) || new URLSearchParams(location.search).get('view') === 'editor');
 
   const { user } = useAuth();
-  const selection = useDsaSelection(activeTopic);
-  const { dsaTutor: tutor, selectDsaTutor: selectTutor, activeVideo, activeVideoKey } = selection;
-  const watchOnly = params.get('view') !== 'editor' && Boolean(activeVideo?.embedUrl || !activeTopic);
   const [, progressChanged] = useState(0);
   const [sidebarOpen, setSidebarOpen] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 1024);
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 1024);
@@ -47,8 +45,11 @@ export const DSAWorkspacePage = ({ activeTopic, pending, roadmapDomainId, render
   const activeTopicId = activeTopic?._id;
   const completedTopicIds = useMemo(() => (user?.domainsProgress?.dsa?.completedTopics || [])
     .map(t => t.topicId?._id || t.topicId), [user]);
-  const sections = useMemo(() => getDsaTrackSections(course.data?.data?.phases || [], courseTopics, tutor),
-    [course.data, courseTopics, tutor]);
+  const catalog = useMemo(() => getDsaCatalog(course.data?.data?.phases || [], courseTopics), [course.data, courseTopics]);
+  const selection = useDsaSelection(activeTopic, catalog, entry);
+  const { dsaTutor: tutor, selectDsaTutor: selectTutor, activeVideo, activeVideoKey } = selection;
+  const sections = catalog.tracks[tutor];
+  const watchOnly = !editorOpen && Boolean(activeVideo?.embedUrl || !activeTopic);
   const firstTopic = !activeTopic && sections.flatMap(section => section.topics)
     .find(topic => topic.videos.some(video => video.embedUrl));
   const firstLecture = firstTopic && firstTopic.videos.find(video => video.embedUrl);
@@ -60,7 +61,7 @@ export const DSAWorkspacePage = ({ activeTopic, pending, roadmapDomainId, render
     iframeId: 'roadmap-preview-video', enabled: Boolean(previewSrc), identity: previewSrc,
     resumeTime: readPosition(previewUser, previewKey),
     onStateChange: ({ data, target }) => {
-      if (data === 1) rememberLesson(previewUser, domainId, firstTopic._id, tutor, firstLecture.key);
+      if (data === 1) rememberLesson(previewUser, domainId, firstTopic._id, tutor, firstLecture.key, firstLecture.path);
       if (data === 2) savePosition(previewUser, previewKey, target.getCurrentTime());
     },
     onProgress: seconds => savePosition(previewUser, previewKey, seconds),
@@ -74,7 +75,7 @@ export const DSAWorkspacePage = ({ activeTopic, pending, roadmapDomainId, render
 
   const handleSelectTopic = (topic, video) => {
     const path = getDsaTopicPath(topic, video);
-    navigate(watchOnly ? path : path + (path.includes('?') ? '&' : '?') + 'view=editor');
+    navigate(path, { state: { editorOpen } });
     if (isMobile) setSidebarOpen(false);
   };
 
@@ -84,6 +85,15 @@ export const DSAWorkspacePage = ({ activeTopic, pending, roadmapDomainId, render
     const timer = setTimeout(() => prefetch(paths.topic(nextId)), 350);
     return () => clearTimeout(timer);
   }, [activeTopicId, nextId]);
+
+  if (!entry && activeTopic && location.pathname.startsWith('/topic/')) {
+    const checkpoint = activeVideo?.checkpointId;
+    const rows = [...catalog.routes.values()];
+    const match = rows.find(row => activeVideo?.videoId && row.video?.videoId === activeVideo.videoId && row.tutor === tutor)
+      || rows.find(row => row.topic._id === activeTopicId && (!checkpoint || row.video?.checkpointId === checkpoint));
+    const path = activeVideo?.path || match?.video?.path || match?.topic.path;
+    if (path) return <Navigate replace to={path} state={{ editorOpen }} />;
+  }
 
   return (
     <div data-video-view={activeTopic ? true : undefined} className="dsa-player flex h-full min-h-0 w-full overflow-hidden bg-[var(--bg-main)] relative">
@@ -129,15 +139,10 @@ export const DSAWorkspacePage = ({ activeTopic, pending, roadmapDomainId, render
                 onClick={() => handleSelectTopic(neighbor.topic, neighbor.video)}>{offset < 0 ? 'Previous' : 'Next'}</button>;
             })}
           </nav>}
-          {!activeTopic && firstLecture && <button className="px-3 py-2" onClick={() => navigate(getDsaTopicPath(firstTopic, firstLecture) + "&view=editor")}>Open code editor</button>}
+          {!activeTopic && firstLecture && <button className="px-3 py-2" onClick={() => navigate(firstLecture.path, { state: { editorOpen: true } })}>Open code editor</button>}
           {activeTopic && activeVideo?.embedUrl && <button type="button" aria-expanded={!watchOnly}
             className="rounded-lg border border-[var(--border)] px-3 py-2 aria-pressed:bg-[var(--primary-light)]"
-            onClick={() => setParams(previous => {
-              const query = new URLSearchParams(previous);
-              if (watchOnly) query.set('view', 'editor');
-              else query.set('view', 'watch');
-              return query;
-            })}>{watchOnly ? 'Open code editor' : 'Close code editor'}</button>}
+            onClick={() => setEditorOpen(open => !open)}>{watchOnly ? 'Open code editor' : 'Close code editor'}</button>}
 
         </div>
         {(pending || ((course.loading || index.loading) && !activeTopic)) ? (

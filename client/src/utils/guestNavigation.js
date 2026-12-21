@@ -1,4 +1,5 @@
 const browsePaths = [
+  /^\/dsa\/[a-z0-9-]+\/[a-z0-9-]+\/?$/,
   /^\/contest(?:\/[\w-]+)?\/?$/,
   /^\/(?:dashboard|domains|roadmap|ide)\/?$/,
   /^\/topic\/[\w-]+\/?$/,

@@ -137,7 +137,7 @@ export function resolveDsaLesson(topic, lessons, params, tutor) {
   return lessons[0] || null;
 }
 
-export function getDsaTrackSections(phases, courseTopics, tutor) {
+function trackSections(phases, courseTopics, tutor) {
   if (tutor === DSA_TUTORS.STRIVER) {
     const order = new Map(striverPhaseOrder.map((phaseNumber, i) => [phaseNumber, i]));
     const position = (phase) => order.get(phase.phaseNumber) ?? order.size;
@@ -163,8 +163,36 @@ export function getDsaTrackSections(phases, courseTopics, tutor) {
   });
 }
 
-export const getDsaTopicPath = (topic, video = topic.videos?.[0]) =>
-  '/topic/' + topic._id + (video ? '?v=' + encodeURIComponent(video.key) + '&track=' + encodeURIComponent(video.tutor) : '');
+const slug = text => String(text || '').normalize('NFKD').toLowerCase()
+  .replace(/c\+\+/g, 'cpp').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+export function getDsaCatalog(phases, courseTopics) {
+  const tracks = {};
+  const routes = new Map();
+  for (const tutor of [DSA_TUTORS.STRIVER, DSA_TUTORS.BABBAR]) {
+    tracks[tutor] = trackSections(phases, courseTopics, tutor);
+    for (const section of tracks[tutor]) {
+      for (const topic of section.topics) {
+        const category = slug((tutor === DSA_TUTORS.BABBAR ? section.name : topic.title)
+          ?.replace(/\s+(Explorer|Survivor|Master)$/i, '')) || 'lessons';
+        for (const video of topic.videos.length ? topic.videos : [null]) {
+          const title = slug(video?.title?.replace(/^Lecture\s*\d+\s*:\s*/i, '') || topic.title) || 'introduction';
+          const base = '/dsa/' + category + '/' + title;
+          let path = base;
+          if (routes.has(path)) path = base + '-' + tutor;
+          for (let n = 2; routes.has(path); n++) path = base + '-' + tutor + '-' + n;
+          if (video) video.path = path;
+          topic.path ??= path;
+          routes.set(path, { topic, video, tutor });
+        }
+      }
+    }
+  }
+  return { tracks, routes };
+}
+
+export const getDsaTrackSections = (phases, topics, tutor) => getDsaCatalog(phases, topics).tracks[tutor];
+export const getDsaTopicPath = (topic, video = topic.videos?.[0]) => video?.path || topic.path;
 
 export function getDsaTopicNeighbors(sections, topicId, activeVideo) {
   const topics = sections.flatMap((section) => section.topics);

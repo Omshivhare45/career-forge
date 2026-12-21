@@ -22,31 +22,10 @@ export default function BrowserProgramTerminal({ ctx }) {
     return () => controller.abort();
   }, [run]);
 
-  const resumeKey = 'dsa-terminal-start:' + ctx.modelPath;
-  useEffect(() => {
-    if (!ctx.user) return;
-    const code = sessionStorage.getItem(resumeKey);
-    if (code === null) return;
-    sessionStorage.removeItem(resumeKey);
-    if (window.crossOriginIsolated) begin(code);
-    else setStatus('Live input requires browser isolation. Use preset input in this browser.');
-  }, [ctx.user, resumeKey]);
-
-  function begin(code) {
-    setStatus('Loading compiler?');
-    setBusy(true);
-    setRun({ code, id: crypto.randomUUID() });
-  }
-
   function start() {
     if (!ctx.user) return ctx.handleRunCode();
     if (!window.crossOriginIsolated) {
-      const url = new URL(location.href);
-      if (url.searchParams.get('view') !== 'editor') {
-        url.searchParams.set('view', 'editor');
-        sessionStorage.setItem(resumeKey, ctx.editorCode);
-        location.assign(url.href);
-      } else setStatus('Live input requires browser isolation. Use preset input in this browser.');
+      setStatus('Live input requires browser isolation. Use preset input in this browser.');
       return;
     }
     setStatus('Loading compiler…');

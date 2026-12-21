@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import {
-  getDsaTopicNeighbors, getDsaTopicPath, getDsaTrackSections, getDsaVideoList, resolveDsaLesson,
+  getDsaCatalog, getDsaTopicNeighbors, getDsaTopicPath, getDsaTrackSections, getDsaVideoList, resolveDsaLesson,
 } from '../src/features/dsa/utils/dsaVideoCatalog.js';
 import {
   readDsaVideoDone, readStoredDsaTutor, writeDsaVideoDone, writeStoredDsaTutor,
@@ -81,10 +81,16 @@ test('deep links and refresh select an exact lesson or keep the requested practi
   const arrays = topic(1);
   const striver = getDsaVideoList(arrays, 'striver');
   const babbar = getDsaVideoList(arrays, 'babbar');
-  const link = new URL(getDsaTopicPath(arrays, striver[1]), 'http://localhost');
-  assert.equal(link.pathname, '/topic/' + arrays._id);
-  assert.equal(resolveDsaLesson(arrays, striver, params(link.search), 'striver').videoId, striver[1].videoId);
-  const practice = resolveDsaLesson(arrays, babbar, params(link.search), 'babbar');
+  const catalog = getDsaCatalog(phases, courseTopics);
+  for (const sections of Object.values(catalog.tracks)) {
+    for (const section of sections) for (const row of section.topics) for (const video of row.videos) {
+      const path = getDsaTopicPath(row, video);
+      assert.match(path, /^\/dsa\/[a-z0-9-]+\/[a-z0-9-]+$/);
+      assert.equal(catalog.routes.get(path).video, video);
+      assert.equal(catalog.routes.get(path).topic._id, row._id);
+    }
+  }
+  const practice = resolveDsaLesson(arrays, babbar, params('cp=' + striver[1].checkpointId), 'babbar');
   assert.equal(practice.checkpointId, striver[1].checkpointId);
   assert.equal(practice.embedUrl, null);
   const oldCheckpoint = resolveDsaLesson(arrays, striver, params('cp=' + striver[1].checkpointId), 'striver');

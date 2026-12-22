@@ -8,7 +8,6 @@ const connectDB = require('./config/db');
 const { invalidateCurriculumOnWrite } = require('./services/curriculumCache');
 const errorHandler = require('./middleware/errorHandler');
 
-app.set('trust proxy', 1);
 
 
 // Load env vars
@@ -16,6 +15,7 @@ dotenv.config();
 
 const app = express();
 
+app.set('trust proxy', 1);
 // Stamp only complete requests, before authentication and queue admission.
 const executionPaths = ['/api/code', '/api/progress/sheet-attempt', '/api/submissions'];
 app.use(executionPaths, express.json({ limit: '1mb' }), (req, res, next) => {

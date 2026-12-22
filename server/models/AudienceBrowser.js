@@ -1,10 +1,34 @@
 const mongoose = require('mongoose');
 
-// One record per browser, regardless of reloads or concurrent tabs.
-const schema = new mongoose.Schema({
-  _id: String,
-  guest: Boolean,
-  viewer: Boolean
-}, { versionKey: false });
+const audienceBrowserSchema = new mongoose.Schema({
+    _id: {
+        type: String,
+        required: true
+    },
+    guest: {
+        type: Boolean,
+        default: false
+    },
+    viewer: {
+        type: Boolean,
+        default: false
+    },
+    ipHash: {
+        type: String,
+        index: true
+    },
+    userAgent: {
+        type: String
+    },
+    requestCount: {
+        type: Number,
+        default: 0
+    }
+}, {
+    timestamps: true
+});
 
-module.exports = mongoose.model('AudienceBrowser', schema);
+module.exports = mongoose.model(
+    'AudienceBrowser',
+    audienceBrowserSchema
+);

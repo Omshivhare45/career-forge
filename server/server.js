@@ -8,6 +8,9 @@ const connectDB = require('./config/db');
 const { invalidateCurriculumOnWrite } = require('./services/curriculumCache');
 const errorHandler = require('./middleware/errorHandler');
 
+app.set('trust proxy', 1);
+
+
 // Load env vars
 dotenv.config();
 

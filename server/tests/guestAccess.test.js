@@ -29,6 +29,13 @@ function bootFixture() {
   const calls = [];
   const ordered = (items) => ({ async sort() { return items; } });
   const models = {
+    AudienceBrowser: {
+      updateCalls: [],
+      async updateOne(filter, update) {
+        this.updateCalls.push({ filter, update });
+        return { acknowledged: true };
+      },
+    },
     User: {
       findById(id) { return signedQuery(users[id]); },
       async findOne({ googleId }) { return users[googleId] || null; },
@@ -88,13 +95,13 @@ function bootFixture() {
   const app = express();
   app.use(express.json());
   for (const [path, file] of Object.entries({
-    code: 'codeRoutes', progress: 'progress',
+    code: 'codeRoutes', progress: 'progress', device: 'audience',
     submissions: 'submissionRoutes', auth: 'auth', admin: 'admin',
     domains: 'domains', topics: 'topics', 'guest-explore': 'guestExplore', certificates: 'certificates',
     ai: 'ai',
   })) app.use('/api/' + path, load(resolve(__dirname, '../routes/' + file + '.js')));
 
-  return { app, users, writes, calls };
+  return { app, users, writes, calls, audienceBrowser: models.AudienceBrowser };
 }
 
 test('guest, Google-authenticated student, logout and admin boundaries over HTTP', async (t) => {
@@ -142,6 +149,16 @@ test('guest, Google-authenticated student, logout and admin boundaries over HTTP
   assert.equal((await request('/admin/users', 'GET', token)).status, 403);
   assert.equal((await request('/code/execute', 'POST', token)).status, 200);
   assert.equal((await request('/admin/users', 'GET', fixture.users.admin.generateToken())).status, 200);
+
+  const browserId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  const audienceResponse = await fetch(base + '/device/audience', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'User-Agent': 'Fixture browser' },
+    body: JSON.stringify({ browserId, kind: 'guest' }),
+  });
+  assert.equal(audienceResponse.status, 204);
+  assert.equal(fixture.audienceBrowser.updateCalls.length, 1);
+  assert.equal(fixture.audienceBrowser.updateCalls[0].update.$set.guest, true);
 
   // Logout drops the bearer token; the next read returns only public curriculum.
   assert.equal((await request('/auth/me')).status, 401);

@@ -305,6 +305,7 @@ export default function AdminDashboard() {
               <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 <Metric label="Registered users" value={stats?.totalUsers} accent />
                 <Metric label="Guest users" value={stats?.guestVisitors} />
+                <Metric label="Video viewers" value={stats?.videoViewers} />
                 <Metric label="Registrations today" value={stats?.registrationsToday} />
                 <Metric label="Domains" value={domains.length} />
                 <Metric label="Topics" value={topics.length} />

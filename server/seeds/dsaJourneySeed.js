@@ -3,13 +3,12 @@ const { insertMissing, runSeedCli } = require('./seedSafety');
 const Domain = require('../models/Domain');
 const Phase = require('../models/Phase');
 const Topic = require('../models/Topic');
-const Assessment = require('../models/Assessment');
-const Badge = require('../models/Badge');
+const lectures = require('./dsaLoveBabbar');
 
 const domainData = {
   name: 'DSA',
   slug: 'dsa',
-  shortDescription: 'Master data structures and algorithms with Striver\'s A2Z Roadmap.',
+  shortDescription: 'Study data structures and algorithms with Love Babbar.',
   icon: '🏆',
   color: '#eab308',
   difficultyLevel: 'intermediate',
@@ -32,30 +31,8 @@ const phases = [
   { phaseNumber: 11, name: 'Placement Challenger', description: 'Bit Manipulation, Heaps, and high-frequency placement problems.', estimatedDuration: '2 weeks', icon: '🏆' }
 ];
 
-const dsaBadges = [
-  { name: 'Array Rookie', level: 1, icon: '🛡️' },
-  { name: 'Recursion Survivor', level: 3, icon: '🥷' },
-  { name: 'OOPs Master', level: 4, icon: '💎' },
-  { name: 'Tree Explorer', level: 7, icon: '🌳' },
-  { name: 'Graph Warrior', level: 8, icon: '⚔️' },
-  { name: 'DP Beast', level: 9, icon: '👹' },
-  { name: 'Placement Ready', level: 11, icon: '🎓' }
-];
-
 async function seedDSA() {
-  const domain = await insertMissing(Domain, { slug: domainData.slug }, { ...domainData, totalPhases: phases.length });
-  const topicData = { ...require('./topicData') };
-  const dsaLoveBabbar = require('./dsaLoveBabbar');
-    
-  // Append Love Babbar topics instead of overwriting
-  for (const key in dsaLoveBabbar) {
-    if (topicData[key]) {
-      topicData[key] = [...topicData[key], ...dsaLoveBabbar[key]];
-    } else {
-      topicData[key] = dsaLoveBabbar[key];
-    }
-  }
-
+  const domain = await insertMissing(Domain, { slug: domainData.slug }, { ...domainData, totalPhases: phases.length, totalTopics: Object.values(lectures).flat().length });
   for (const phaseInfo of phases) {
     const phase = await insertMissing(Phase, { domainId: domain._id, phaseNumber: phaseInfo.phaseNumber }, {
       ...phaseInfo,
@@ -63,82 +40,18 @@ async function seedDSA() {
       order: phaseInfo.phaseNumber
     });
 
-    // Add topics for this phase and their individual badges
     const topicKey = `dsa:${phase.phaseNumber}`;
-    const topics = topicData[topicKey] || [];
+    const topics = lectures[topicKey] || [];
     let orderIndex = 1;
     for (const topicInfo of topics) {
-      const topic = await insertMissing(Topic, { domainId: domain._id, phaseId: phase._id, title: topicInfo.title }, { ...topicInfo, phaseId: phase._id, domainId: domain._id, order: orderIndex });
-
-      // One video = One badge
-      await insertMissing(Badge, { domainId: domain._id, phaseId: phase._id, topicId: topic._id, type: 'topic-completion' }, {
-        name: `${topic.title} Badge`,
-        description: `Mastered the "${topic.title}" topic!`,
-        icon: '📜',
-        domainId: domain._id,
-        phaseId: phase._id,
-        topicId: topic._id,
-        type: 'topic-completion',
-        unlockCondition: `Complete the ${topic.title} video and challenge`,
-        order: orderIndex
-      });
+      await insertMissing(Topic, { domainId: domain._id, phaseId: phase._id, title: topicInfo.title }, { ...topicInfo, phaseId: phase._id, domainId: domain._id, order: orderIndex });
       orderIndex++;
     }
 
-    // Add assessment
-    await insertMissing(Assessment, { domainId: domain._id, phaseId: phase._id }, {
-      phaseId: phase._id,
-      domainId: domain._id,
-      title: `${phase.name} Mastery Test`,
-      description: `Final test to prove your mastery in ${phase.name}`,
-      type: 'custom',
-      platform: 'HackerRank',
-      assessmentLink: 'https://hackerrank.com',
-      passingScore: 70,
-      difficultyRating: phase.phaseNumber <= 3 ? 'beginner' : phase.phaseNumber <= 7 ? 'intermediate' : 'advanced',
-      maxAttempts: 3,
-      unlocksNextPhase: true,
-      order: phase.phaseNumber
-    });
-
-    // Check if this phase has a special badge
-    const specialBadge = dsaBadges.find(b => b.level === phase.phaseNumber);
-    if (specialBadge) {
-      await insertMissing(Badge, { domainId: domain._id, phaseId: phase._id, type: 'phase-completion' }, {
-        name: specialBadge.name,
-        description: `Achieved ${specialBadge.name} rank by mastering ${phase.name}`,
-        icon: specialBadge.icon,
-        domainId: domain._id,
-        phaseId: phase._id,
-        type: 'phase-completion',
-        unlockCondition: `Master all topics in ${phase.name}`,
-        order: phase.phaseNumber
-      });
-    } else {
-      await insertMissing(Badge, { domainId: domain._id, phaseId: phase._id, type: 'phase-completion' }, {
-        name: `${phase.name} Badge`,
-        description: `Completed ${phase.name} in DSA Journey`,
-        icon: '🏅',
-        domainId: domain._id,
-        phaseId: phase._id,
-        type: 'phase-completion',
-        unlockCondition: `Master all topics in ${phase.name}`,
-        order: phase.phaseNumber
-      });
-    }
   }
-
-  // Seed default streak badges
-  const streakBadges = [
-    { name: 'Bronze Badge', description: 'Maintained a 5-day study streak', icon: '🥉', type: 'streak', unlockCondition: 'Maintain 5-day study streak' },
-    { name: 'Monthly Badge', description: 'Maintained a 30-day study streak', icon: '📅', type: 'streak', unlockCondition: 'Maintain 30-day study streak' },
-    { name: 'First Step', description: 'Completed your first topic', icon: '👣', type: 'special', unlockCondition: 'Complete any topic' }
-  ];
-  for (const sb of streakBadges) {
-    await insertMissing(Badge, { name: sb.name }, sb);
-  }
-
 }
+
+module.exports = seedDSA;
 
 if (require.main === module) {
   runSeedCli(seedDSA);

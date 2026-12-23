@@ -21,17 +21,6 @@ export const DSA_LANGUAGE_LABELS = {
   js: 'JavaScript'
 };
  
-export const DSA_BADGES = [
-  { minLevel: 0, name: 'Beginner Warrior' },
-  { minLevel: 1, name: 'Array Rookie' },
-  { minLevel: 3, name: 'Recursion Survivor' },
-  { minLevel: 4, name: 'OOPs Master' },
-  { minLevel: 7, name: 'Tree Explorer' },
-  { minLevel: 8, name: 'Graph Master' },
-  { minLevel: 9, name: 'DP Beast' },
-  { minLevel: 11, name: 'Placement Ready' }
-];
-
 export const normalizeDsaLanguage = (language) => {
   if (language === 'js') return 'javascript';
   return ['cpp', 'java', 'python', 'javascript'].includes(language) ? language : 'cpp';
@@ -140,10 +129,6 @@ export const getStreakRank = (streak = 0) => {
   if (streak >= 30) return { name: 'Gold', next: '60-day platinum streak', color: 'text-amber-500' };
   if (streak >= 5) return { name: 'Bronze', next: '30-day silver streak', color: 'text-orange-500' };
   return { name: 'Rookie', next: `${Math.max(5 - streak, 1)} days to Bronze`, color: 'text-indigo-500' };
-};
-
-export const getDsaBadgeForLevel = (level = 0) => {
-  return [...DSA_BADGES].reverse().find((badge) => level >= badge.minLevel) || DSA_BADGES[0];
 };
 
 const hasKnown = (answers, topic) => (answers.dsa_known_topics || []).includes(topic);

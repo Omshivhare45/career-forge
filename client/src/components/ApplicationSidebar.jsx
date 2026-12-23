@@ -94,7 +94,6 @@ export default function ApplicationSidebar({ collapse = false, theme, onThemeCha
     ['/admin#domains', 'Domains', FiLayers],
     ['/admin#topics', 'Video links', FiVideo],
     ['/admin/topics', 'Topics', FiBookOpen],
-    ['/admin/academics', 'Academics', FiBookOpen],
     ['/admin/problems', 'Problems', FiCode],
     ['/admin/submissions', 'Submissions', FiCheckCircle],
     ['/admin/contest', 'Contest', FiAward],

@@ -1,6 +1,6 @@
 # CareerForge
 
-> CareerForge helps students build programming skills and prepare for technical interviews through learning roadmaps, coding practice, and academic study materials.
+> CareerForge helps students build programming skills and prepare for technical interviews through learning roadmaps and coding practice.
 
 ## Learning resources
 

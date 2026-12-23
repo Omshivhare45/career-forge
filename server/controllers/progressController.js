@@ -1,4 +1,3 @@
-const { careerBadges } = require('../services/careerBadges');
 const contest = require('../shared/striver/contest.json');
 const publicUserId = require('../utils/publicUserId');
 const SheetAttempt = require('../models/SheetAttempt');
@@ -7,11 +6,7 @@ const Submission = require('../models/Submission');
 const Domain = require('../models/Domain');
 const Phase = require('../models/Phase');
 const Topic = require('../models/Topic');
-const Badge = require('../models/Badge');
-const { badgesEnabled } = require('../config/badges');
-const Certificate = require('../models/Certificate');
 const WebDevProject = require('../models/WebDevProject');
-const { getBadgeVisual } = require('../services/devopsBadgeConfig');
 
 // Helper function to map database slugs to domainsProgress keys
 const getProgressKey = (slug) => {
@@ -256,37 +251,6 @@ exports.completeTopic = async (req, res) => {
     }
     user.lastActiveDate = new Date();
 
-    const newlyEarnedBadges = [];
-    let newlyEarnedCertificate = null;
-
-    // 1. Topic completion badge (One video = One badge)
-    let topicBadge = badgesEnabled ? await Badge.findOne({ topicId }) : null;
-    if (badgesEnabled && !topicBadge) {
-      const topicObj = await Topic.findById(topicId).populate('phaseId');
-      const devopsTopic = user.activeDomain.slug === 'devops';
-      const visual = devopsTopic
-        ? getBadgeVisual(topicObj?.phaseId?.phaseNumber + 1 || 1, topicObj?.title || 'DevOps Topic', topicObj?.order || 1, false)
-        : null;
-      topicBadge = await Badge.create({
-        name: visual?.name || `Mastered: ${topicObj ? topicObj.title : 'Topic'}`,
-        description: 'Successfully completed the lecture and code exercises.',
-        icon: '🎖️',
-        type: 'topic-completion',
-        topicId: topicId,
-        domainId: user.activeDomain._id,
-        phaseId: topicObj?.phaseId?._id,
-        ...(visual || {})
-      });
-    }
-
-    if (topicBadge) {
-      const alreadyEarned = user.earnedBadges.some(b => b.badgeId.toString() === topicBadge._id.toString());
-      if (!alreadyEarned) {
-        user.earnedBadges.push({ badgeId: topicBadge._id, earnedAt: new Date() });
-        newlyEarnedBadges.push(topicBadge);
-      }
-    }
-
     // Calculate overall progress and auto-advance phase
     const totalTopicsInDomain = await Topic.countDocuments({ domainId: user.activeDomain._id, isActive: true });
     const completedTopicsInDomain = await Topic.countDocuments({
@@ -312,47 +276,8 @@ exports.completeTopic = async (req, res) => {
         // Phase complete! Advance to next phase
         domainProgress.currentPhase += 1;
         domainProgress.xp = (domainProgress.xp || 0) + 500; // Bonus XP for phase completion
-        
-        // Award phase badge if exists
-        let badge = badgesEnabled ? await Badge.findOne({ phaseId: currentPhase._id, type: 'phase-completion', isActive: true }) : null;
-        if (badgesEnabled && !badge && user.activeDomain.slug === 'devops') {
-          const visual = getBadgeVisual(currentPhase.phaseNumber + 1, '', 1, true);
-          badge = await Badge.create({
-            name: visual.name,
-            description: `Completed all lessons in ${currentPhase.name}`,
-            icon: '🏆',
-            type: 'phase-completion',
-            topicId: null,
-            domainId: user.activeDomain._id,
-            phaseId: currentPhase._id,
-            ...visual
-          });
-        }
-        if (badge) {
-          const alreadyEarned = user.earnedBadges.some(b => b.badgeId.toString() === badge._id.toString());
-          if (!alreadyEarned) {
-            user.earnedBadges.push({ badgeId: badge._id, earnedAt: new Date() });
-            newlyEarnedBadges.push(badge);
-          }
-        }
       } else if (averageConfidence >= 4.5 && completedInPhase.length >= topicsInPhase.length * 0.7) {
         domainProgress.xp = (domainProgress.xp || 0) + 100; // Fast-track bonus
-      }
-    }
-
-    // Check if domain is fully completed (overallProgress === 100)
-    if (domainProgress.overallProgress >= 100) {
-      const existingCert = await Certificate.findOne({ userId: user._id, domainId: user.activeDomain._id });
-      if (!existingCert) {
-        const domainObj = await Domain.findById(user.activeDomain._id);
-        const cert = await Certificate.create({
-          userId: user._id,
-          domainId: user.activeDomain._id,
-          title: `${domainObj.name} Completion Certificate`,
-          description: `Successfully completed the full course of ${domainObj.name} including all phases, coding exercises, and assessments.`,
-          completionPercentage: 100
-        });
-        newlyEarnedCertificate = cert;
       }
     }
 
@@ -371,9 +296,6 @@ exports.completeTopic = async (req, res) => {
         dailyStreak: user.dailyStreak,
         xp: domainProgress.xp,
         totalXP: user.totalXP,
-        newlyEarnedBadges,
-        newlyEarnedCertificate,
-        topicBadge
       }
     });
   } catch (error) {
@@ -485,24 +407,19 @@ exports.getPublicProfile = async (req, res, next) => {
     const domains = ['dsa', 'webdev', 'devops', 'opensource'];
     const fields = domains.flatMap(key => ['xp', 'codeSubmissions.submittedAt'].map(field => 'domainsProgress.' + key + '.' + field));
     const user = await User.findOne({ username })
-      .select(['username', 'fullName', 'avatar', 'profile.about', 'profile.collegeName', 'activityLog', 'dailyStreak', 'earnedBadges', 'activeDomain', ...fields].join(' '))
-      .populate('activeDomain', 'slug')
-      .populate('earnedBadges.badgeId', 'name description icon color accent rarity lessonNumber levelMastery type domainId').lean();
+      .select(['username', 'fullName', 'avatar', 'profile.about', 'profile.collegeName', 'activityLog', 'dailyStreak', 'activeDomain', ...fields].join(' '))
+      .populate('activeDomain', 'slug').lean();
     if (!user) return res.sendStatus(404);
-    const [submissionCounts, statuses, collection] = await Promise.all([
-      profileSubmissionCounts(user, req.query.timeZone), sheetStatuses(user._id), careerBadges(user)
+    const [submissionCounts, statuses] = await Promise.all([
+      profileSubmissionCounts(user, req.query.timeZone), sheetStatuses(user._id)
     ]);
-    const badges = (user.earnedBadges || []).filter(b => b.badgeId).map(({ badgeId, earnedAt }) => ({ badgeId, earnedAt }));
-    badges.push(...collection.filter(b => b.earnedAt));
     res.json({ data: {
-      collection,
       user: {
         publicId: publicUserId(user._id), username: user.username, fullName: user.fullName, avatar: user.avatar,
         profile: { about: user.profile?.about, collegeName: user.profile?.collegeName },
         dailyStreak: user.dailyStreak, xp: user.domainsProgress?.[getProgressKey(user.activeDomain?.slug)]?.xp || 0,
-        earnedBadges: badges
       },
-      totalBadges: badges.length, submissionCounts, sheetStatuses: statuses
+      submissionCounts, sheetStatuses: statuses
     } });
   } catch (err) { next(err); }
 };
@@ -513,7 +430,7 @@ exports.getDashboard = async (req, res) => {
     const user = req.user;
     await user.populate(summary
       ? [{ path: 'activeDomain', select: 'name slug' }]
-      : ['activeDomain', { path: 'earnedBadges.badgeId', populate: { path: 'domainId' } }]);
+      : ['activeDomain']);
 
     const activeDomain = user.activeDomain;
     const key = activeDomain ? getProgressKey(activeDomain.slug) : 'dsa';
@@ -544,9 +461,6 @@ exports.getDashboard = async (req, res) => {
       topicId: byId.get(String(item.topicId)) || null,
     }));
     const testsPassed = (domainProgress.testResults || []).filter(t => t.passed).length;
-    const collection = await careerBadges(user);
-    const badges = [...user.earnedBadges.filter(b => b.badgeId), ...collection.filter(b => b.earnedAt)];
-    const totalBadges = badges.length;
 
     res.set("Cache-Control", "private, no-store");
     res.json({
@@ -569,7 +483,6 @@ exports.getDashboard = async (req, res) => {
           xp: domainProgress.xp || 0,
           totalXP: user.totalXP,
           dsaStats: domainProgress.dsaStats || {},
-          earnedBadges: summary ? undefined : badges,
           completedTopics: completedWithDetails,
           domainsProgress: summary ? Object.fromEntries(Object.entries((user.toObject().domainsProgress || {})).map(([key, progress]) => [key, {
             overallProgress: progress.overallProgress,
@@ -580,8 +493,6 @@ exports.getDashboard = async (req, res) => {
         currentPhaseData,
         upcomingAssessment,
         testsPassed,
-        collection: summary ? undefined : collection,
-        totalBadges,
         completedTopicsCount: completed.length,
         submissionCounts: req.query.view === 'profile' ? await profileSubmissionCounts(user, req.query.timeZone) : undefined,
         sheetStatuses: req.query.view === 'profile' ? await sheetStatuses(user._id) : undefined,
@@ -658,7 +569,7 @@ exports.submitCode = async (req, res) => {
 
     domainProgress.codeSubmissions.push(newSubmission);
 
-    // Submissions are archival only. Topic completion, badges, streaks and XP are
+    // Submissions are archival only. Topic completion, streaks and XP are
     // awarded exclusively by complete-topic so one accepted solve cannot be
     // rewarded twice or pre-empt the completion flow.
 
@@ -743,16 +654,6 @@ exports.skipPhase = async (req, res) => {
     domainProgress.currentPhase += 1;
     domainProgress.xp = (domainProgress.xp || 0) + 500;
 
-    const newlyEarnedBadges = [];
-    const badge = badgesEnabled ? await Badge.findOne({ phaseId: phase._id }) : null;
-    if (badge) {
-      const alreadyEarned = user.earnedBadges.some(b => b.badgeId.toString() === badge._id.toString());
-      if (!alreadyEarned) {
-        user.earnedBadges.push({ badgeId: badge._id, earnedAt: now });
-        newlyEarnedBadges.push(badge);
-      }
-    }
-
     const totalTopicsInDomain = await Topic.countDocuments({ domainId: user.activeDomain._id, isActive: true });
     const completedTopicsInDomain = await Topic.countDocuments({
       _id: { $in: domainProgress.completedTopics.map(t => t.topicId) },
@@ -760,22 +661,6 @@ exports.skipPhase = async (req, res) => {
       isActive: true
     });
     domainProgress.overallProgress = totalTopicsInDomain > 0 ? Math.round((completedTopicsInDomain / totalTopicsInDomain) * 100) : 0;
-
-    let newlyEarnedCertificate = null;
-    if (domainProgress.overallProgress >= 100) {
-      const existingCert = await Certificate.findOne({ userId: user._id, domainId: user.activeDomain._id });
-      if (!existingCert) {
-        const domainObj = await Domain.findById(user.activeDomain._id);
-        const cert = await Certificate.create({
-          userId: user._id,
-          domainId: user.activeDomain._id,
-          title: `${domainObj.name} Completion Certificate`,
-          description: `Successfully completed the full course of ${domainObj.name} including all phases, coding exercises, and assessments.`,
-          completionPercentage: 100
-        });
-        newlyEarnedCertificate = cert;
-      }
-    }
 
     if (key === 'dsa') {
       updateDSAStats(user);
@@ -791,8 +676,6 @@ exports.skipPhase = async (req, res) => {
         currentPhase: domainProgress.currentPhase,
         overallProgress: domainProgress.overallProgress,
         xp: domainProgress.xp,
-        newlyEarnedBadges,
-        newlyEarnedCertificate
       }
     });
   } catch (error) {

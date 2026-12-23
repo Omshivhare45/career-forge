@@ -90,7 +90,7 @@ function bootFixture() {
   for (const [path, file] of Object.entries({
     code: 'codeRoutes', progress: 'progress',
     submissions: 'submissionRoutes', auth: 'auth', admin: 'admin',
-    domains: 'domains', topics: 'topics', 'guest-explore': 'guestExplore', certificates: 'certificates',
+    domains: 'domains', topics: 'topics', 'guest-explore': 'guestExplore',
     ai: 'ai',
   })) app.use('/api/' + path, load(resolve(__dirname, '../routes/' + file + '.js')));
 
@@ -126,7 +126,7 @@ test('guest, Google-authenticated student, logout and admin boundaries over HTTP
     ['/topics/' + chapterId, 'GET'], ['/progress/dashboard', 'GET'], ['/progress/start-topic', 'POST'],
     ['/progress/complete-topic', 'POST'], ['/progress/video-progress', 'POST'],
     ['/progress/submit-code', 'POST'], ['/submissions/my', 'GET'],
-    ['/certificates/my', 'GET'], ['/code/execute', 'POST'], ['/code/judge', 'POST'],
+    ['/code/execute', 'POST'], ['/code/judge', 'POST'],
     ['/code/executions/123', 'GET'], ['/code/sheet-history', 'GET'], ['/code/sheet-preview', 'POST'],
     ['/progress/sheet-attempt', 'POST'], ['/code/submit', 'POST'], ['/submissions', 'POST'],
     ['/ai/history', 'GET'], ['/auth/me', 'GET'], ['/admin/users', 'GET'],

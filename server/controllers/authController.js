@@ -193,7 +193,6 @@ exports.getMe = async (req, res) => {
   try {
     const user = await req.user.populate([
       'activeDomain',
-      { path: 'earnedBadges.badgeId', populate: { path: 'domainId' } },
       { path: 'assignedMentor', select: 'fullName email' },
     ]);
     res.set('Cache-Control', 'private, no-store');

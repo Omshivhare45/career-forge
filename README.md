@@ -1,6 +1,6 @@
 # CareerForge 🚀
 
-CareerForge is a career-guidance and skill-tracking platform for BTech/engineering students. It helps students choose a career domain, follow a structured roadmap, track progress, attempt assessments, earn badges, and get guided by an AI career agent.
+CareerForge is a career-guidance and skill-tracking platform for BTech/engineering students. It helps students choose a career domain, follow a structured roadmap, track progress, attempt assessments, and get guided by an AI career agent.
 
 ## Tech Stack
 - **Frontend**: React.js, Tailwind CSS (v4), React Router, Axios, Recharts
@@ -111,7 +111,7 @@ docker compose exec backend node -e "console.log(process.env.MONGODB_URI)"
 ## Features
 - **14 Career Domains**: Comprehensive roadmaps from Web Dev to Data Science.
 - **Progress Tracking**: Heatmaps, topic completion, phase-wise tracking.
-- **Assessments & Badges**: HackerRank certification integration and custom badges.
+- **Assessments** track progress through roadmap phases.
 - **AI Career Mentor**: Get personalized advice based on your domain and progress.
 - **Admin Dashboard**: Manage domains, phases, topics, users, and resources.
 
@@ -141,7 +141,7 @@ npm run dev
 
 ### 2. Database Seeding
 
-An operator with database access can insert missing default curriculum and resources into a non-production database. Set `NODE_ENV` to `development` or `test` and provide `SEED_MONGODB_URI` in the operator's process environment, including the target database name. Use credentials scoped to that database. The CLI does not load application `.env` files.
+An operator with database access can insert missing Love Babbar DSA lectures and Web Development lessons into a non-production database. Set `NODE_ENV` to `development` or `test` and provide `SEED_MONGODB_URI` in the operator's process environment, including the target database name. Use credentials scoped to that database. The CLI does not load application `.env` files.
 
 ```bash
 cd server

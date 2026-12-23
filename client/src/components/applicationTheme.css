@@ -167,11 +167,29 @@
 [aria-label="Sheet test cases"] button[aria-pressed=true] {outline:2px solid currentColor;outline-offset:2px}
 [aria-label="Sheet test cases"] button[data-verdict=passed] {background:#15803d;border-color:#15803d;color:white}
 [aria-label="Sheet test cases"] button[data-verdict=failed] {background:#b91c1c;border-color:#b91c1c;color:white}
-.dsa-player [data-watch-only] .custom-scrollbar { display:grid; align-items:center; background:#080808; }
-.dsa-player [data-watch-only] .custom-scrollbar > div:has(iframe) { padding:0; margin:0; border:0; }
-.dsa-player [data-watch-only] .aspect-video { width:100%; max-height:100%; border:0; border-radius:0; margin:0; }
+.dsa-player .dsa-preview,
+.dsa-player [data-watch-only] .custom-scrollbar:has(iframe) {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  background: #080808;
+}
+.dsa-player .dsa-preview iframe,
+.dsa-player [data-watch-only] .custom-scrollbar > div:has(iframe) {
+  width: min(100cqw, calc(100cqh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  height: auto;
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.dsa-player [data-watch-only] .aspect-video {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+}
+.dsa-player [data-watch-only] .aspect-video iframe { display: block; }
 .dsa-player [data-watch-only] .aspect-video + div,
-.dsa-player [data-watch-only] div:has(+ .custom-scrollbar) { display:none; }
-.dsa-player [data-watch-only] .custom-scrollbar:has(iframe) { grid-template-rows:minmax(0,1fr); }
-.dsa-player [data-watch-only] .custom-scrollbar > div:has(iframe),
-.dsa-player [data-watch-only] .aspect-video { height:100%; }
+.dsa-player [data-watch-only] div:has(+ .custom-scrollbar) { display: none; }

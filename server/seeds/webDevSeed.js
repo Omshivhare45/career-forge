@@ -3,209 +3,171 @@ const Domain = require('../models/Domain');
 const Phase = require('../models/Phase');
 const Topic = require('../models/Topic');
 
-const domainData = require('./domainData');
+const domainData = {
+    name: 'Web Development',
+    slug: 'web-development',
+    shortDescription: 'Build modern, responsive websites and full-stack web applications.',
+    icon: '🌐',
+    color: '#6366f1',
+    difficultyLevel: 'beginner',
+    estimatedDuration: '4-6 months',
+    order: 1
+  };
 
-const domainsToSeed = domainData.map(d => ({
-  ...d,
-  phases: [
-    { phaseNumber: 0, name: 'Getting Started', description: `Introductory concepts for ${d.name}.` },
-    { phaseNumber: 1, name: 'Fundamentals', description: `Core foundations of ${d.name}.` },
-    { phaseNumber: 2, name: 'Intermediate Mastery', description: `Stepping up your ${d.name} skills.` }
-  ]
-}));
+const phases = [
+    { phaseNumber: 0, name: 'Web Foundations & Responsive Layouts', description: 'Master the fundamentals of web pages (HTML, CSS, basic JS) and construct highly responsive layouts.', estimatedDuration: '1 week' },
+    { phaseNumber: 1, name: 'JavaScript Mastery', description: 'Deep dive into JS fundamentals, scoping, asynchronous behavior, and preparation for placement interviews.', estimatedDuration: '3 weeks' },
+    { phaseNumber: 2, name: 'Modern Frontend (React, Redux & TS)', description: 'Master component-driven development using React.js, global state using Redux Toolkit, and type safety with TypeScript.', estimatedDuration: '3 weeks' },
+    { phaseNumber: 3, name: 'Backend Engineering & APIs', description: 'Learn servers, databases, advanced transactions, and production-grade auth systems using Node, Express, and MongoDB.', estimatedDuration: '4 weeks' },
+    { phaseNumber: 4, name: 'Full Stack Integration & AI', description: 'Connect frontend and backend, secure your stack, and integrate Gemini AI APIs into a complete full stack project.', estimatedDuration: '2 weeks' }
+];
 
-const webDevTopics = {
-  0: [
-    { 
-      title: 'How the Internet Works', 
-      description: 'The foundation of everything. DNS, IP, and Browsers.', 
-      time: '1h', 
-      youtube: 'https://www.youtube.com/watch?v=7_LPdttKXPc', 
-      instructor: 'Apna College',
-      challenge: 'Explain how a browser fetches a website to a non-technical friend.',
-      notes: 'Focus on the Request/Response cycle and the role of the ISP.'
+const topics = {
+  'web-development:0': [
+    {
+      title: 'HTML, CSS and JavaScript Basics',
+      description: 'Get started with the fundamentals of HTML, CSS, and Javascript. Learn how the MERN stack coordinates frontend structure and basic interactivity.',
+      instructor: 'Sheryians Coding School',
+      difficulty: 'beginner',
+      estimatedTime: '2 hours',
+      order: 1,
+      youtubeLink: 'https://www.youtube.com/watch?v=kkOuRJ69BRY'
     },
-    { 
-      title: 'HTTP/HTTPS Deep Dive', 
-      description: 'Understanding the protocol of the web.', 
-      time: '1h', 
-      youtube: 'https://www.youtube.com/watch?v=iYM2zFP3Zn0', 
-      instructor: 'Apna College',
-      challenge: 'Find the status code of a broken link on any website.',
-      notes: 'Learn about 200, 404, 500 status codes.'
+    {
+      title: 'Responsive Web Design & Layouts',
+      description: 'Master media queries, CSS Flexbox, CSS Grid, and responsive layout patterns by building a complete responsive landing page project from scratch.',
+      instructor: 'Sheryians Coding School',
+      difficulty: 'beginner',
+      estimatedTime: '4 hours',
+      order: 2,
+      youtubeLink: 'https://www.youtube.com/watch?v=J_r6hBo9lO4'
     }
   ],
-  1: [
-    { 
-      title: 'Semantic HTML5', 
-      description: 'Building meaningful structure.', 
-      time: '2h', 
-      youtube: 'https://www.youtube.com/watch?v=hcMzwfj824A', 
-      instructor: 'Apna College',
-      challenge: 'Convert a <div> based layout to a semantic one using <header>, <main>, and <footer>.',
-      notes: 'Accessibility is the key here.'
-    }
-  ],
-  2: [
-    { 
-      title: 'Modern CSS & Flexbox', 
-      description: 'Mastering layouts without floats.', 
-      time: '3h', 
-      youtube: 'https://www.youtube.com/watch?v=Edsxf_NBFrw', 
-      instructor: 'Chai aur Code',
-      challenge: 'Create a responsive 3-column layout using Flexbox.',
-      notes: 'justify-content vs align-items is the most important concept.'
-    }
-  ],
-  3: [
-    { 
-      title: 'JavaScript Fundamentals', 
-      description: 'Variables, Data types, and Loops.', 
-      time: '5h', 
-      youtube: 'https://www.youtube.com/watch?v=2md4HQNRqJA', 
-      instructor: 'Chai aur Code',
-      challenge: 'Write a program that calculates the sum of all prime numbers between 1 and 100.',
-      notes: 'Master the "let" vs "const" and arrow functions.'
+  'web-development:1': [
+    {
+      title: 'JavaScript Fundamentals & Basics',
+      description: 'Deep dive into JS syntax, variable scopes, objects, arrays, loops, functions, and core programming structures.',
+      instructor: 'Sheryians Coding School',
+      difficulty: 'beginner',
+      estimatedTime: '6 hours',
+      order: 1,
+      youtubeLink: 'https://www.youtube.com/watch?v=a-wVHL0lpb0'
     },
-    { 
-      title: 'DOM Manipulation', 
-      description: 'Making the web alive.', 
-      time: '4h', 
-      youtube: 'https://www.youtube.com/watch?v=y17RuWkWdn8', 
-      instructor: 'Chai aur Code',
-      challenge: 'Build a simple "To-Do" list that adds items on click.',
-      notes: 'Events and event listeners are your best friends.'
+    {
+      title: 'Core JavaScript & Developer Fundamentals',
+      description: 'Master prototype inheritance, scopes, call stacks, context matching, execution cycles, and developer logic patterns.',
+      instructor: 'Sheryians Coding School',
+      difficulty: 'intermediate',
+      estimatedTime: '4 hours',
+      order: 2,
+      youtubeLink: 'https://www.youtube.com/watch?v=1aR7tcmWo_w'
+    },
+    {
+      title: 'Advanced JavaScript & Dynamic Projects',
+      description: 'Learn event loops, asynchronous programming, closures, APIs integration, and build multiple dynamic vanilla JavaScript projects.',
+      instructor: 'Sheryians Coding School',
+      difficulty: 'advanced',
+      estimatedTime: '5 hours',
+      order: 3,
+      youtubeLink: 'https://www.youtube.com/watch?v=wH6uf20dpAo'
+    },
+    {
+      title: 'JavaScript Interview Prep & Placement Challenges',
+      description: 'Prepare for technical placement interviews. Deep dive into standard JS interview questions, algorithmic problem solving in JS, and optimization tricks.',
+      instructor: 'Sheryians Coding School',
+      difficulty: 'advanced',
+      estimatedTime: '4 hours',
+      order: 4,
+      youtubeLink: 'https://www.youtube.com/watch?v=GVdBPJzmwQg'
     }
   ],
-  4: [
-    { 
-      title: 'Git & GitHub Mastery', 
-      description: 'Version control for everyone.', 
-      time: '2h', 
-      youtube: 'https://www.youtube.com/watch?v=apGV9Kg7ics', 
-      instructor: 'Chai aur Code',
-      challenge: 'Initialize a repo, make 3 commits, and push to GitHub.',
-      notes: 'Learn the "staging area" concept properly.'
+  'web-development:2': [
+    {
+      title: 'ReactJS Fundamentals & Component Architecture',
+      description: 'Master React components, state, props, JSX syntax, hooks (useState, useEffect, useRef), and virtual DOM reconciliation.',
+      instructor: 'Sheryians Coding School',
+      difficulty: 'intermediate',
+      estimatedTime: '10 hours',
+      order: 1,
+      youtubeLink: 'https://www.youtube.com/watch?v=3LRZRSIh_KE'
+    },
+    {
+      title: 'State Management with Redux Toolkit',
+      description: 'Learn modern global state management using Redux Toolkit (RTK). Implement stores, slices, reducers, and selectors in a real-world project.',
+      instructor: 'Sheryians Coding School',
+      difficulty: 'intermediate',
+      estimatedTime: '3 hours',
+      order: 2,
+      youtubeLink: 'https://www.youtube.com/watch?v=Q5TqsetwCoE'
+    },
+    {
+      title: 'TypeScript Domination',
+      description: 'Master TypeScript features including types, interfaces, generics, TS configuration, and integrating strict typing with React.',
+      instructor: 'Sheryians Coding School',
+      difficulty: 'intermediate',
+      estimatedTime: '4 hours',
+      order: 3,
+      youtubeLink: 'https://www.youtube.com/watch?v=lVzb6pmel_E'
     }
   ],
-  5: [
-    { 
-      title: 'React Fundamentals', 
-      description: 'Components, Props, and State.', 
-      time: '10h', 
-      youtube: 'https://www.youtube.com/watch?v=e6O9shS_C0Q', 
-      instructor: 'Chai aur Code',
-      challenge: 'Build a weather app using a public API and React.',
-      notes: 'Think in components.'
+  'web-development:3': [
+    {
+      title: 'Node.js, Express & MongoDB Foundations',
+      description: 'Build scalable backend servers using Node.js, Express.js routing, and document-based data persistence with MongoDB/Mongoose schemas.',
+      instructor: 'Sheryians Coding School',
+      difficulty: 'intermediate',
+      estimatedTime: '8 hours',
+      order: 1,
+      youtubeLink: 'https://www.youtube.com/watch?v=0IciwnJ6PJI'
+    },
+    {
+      title: 'Bank Transaction System Backend Project',
+      description: 'Build a secure and reliable backend for a banking transaction system. Learn concurrent db transactions, account schemas, and routing logic.',
+      instructor: 'Sheryians Coding School',
+      difficulty: 'advanced',
+      estimatedTime: '5 hours',
+      order: 2,
+      youtubeLink: 'https://www.youtube.com/watch?v=NQOAQP0mow0'
+    },
+    {
+      title: 'Production Authentication & Security',
+      description: 'Implement professional authentication: JSON Web Tokens (JWT), refresh tokens rotation, secure HTTP-only cookies, OTP systems, and multi-device logouts.',
+      instructor: 'Sheryians Coding School',
+      difficulty: 'advanced',
+      estimatedTime: '4 hours',
+      order: 3,
+      youtubeLink: 'https://www.youtube.com/watch?v=pkKn8q5AvsY'
     }
   ],
-  6: [
-    { 
-      title: 'Backend with Node & Express', 
-      description: 'Building server-side logic.', 
-      time: '8h', 
-      youtube: 'https://www.youtube.com/watch?v=7H_QH9ippp8', 
-      instructor: 'Sheriyans',
-      challenge: 'Create a simple API that returns a list of your favorite books.',
-      notes: 'Understanding middleware is crucial.'
+  'web-development:4': [
+    {
+      title: 'GenAI + Full Stack Integration with Gemini',
+      description: 'Connect frontend React and backend Node.js with Gemini AI APIs. Build a production-ready application integrating artificial intelligence features.',
+      instructor: 'Sheryians Coding School',
+      difficulty: 'advanced',
+      estimatedTime: '6 hours',
+      order: 1,
+      youtubeLink: 'https://www.youtube.com/watch?v=zG3hNL08Dro'
     }
   ],
-  7: [
-    { 
-      title: 'MongoDB & Mongoose', 
-      description: 'Persisting data elegantly.', 
-      time: '6h', 
-      youtube: 'https://www.youtube.com/watch?v=9OD4V9fR_V0', 
-      instructor: 'Sheriyans',
-      challenge: 'Design a schema for a "User" and "Post" relationship.',
-      notes: 'Focus on .populate() and referencing.'
-    }
-  ],
-  8: [
-    { 
-      title: 'The Full Stack Project', 
-      description: 'Connecting everything together.', 
-      time: '20h', 
-      youtube: 'https://www.youtube.com/watch?v=X7U-9_n_0oU', 
-      instructor: 'Chai aur Code',
-      challenge: 'Deploy a full-stack MERN application to Render.',
-      notes: 'CORS and Environment variables are the biggest hurdles.'
-    }
-  ]
 };
 
-// Overwrite Web Dev with the new 5-phase roadmap
-const webDevIdx = domainsToSeed.findIndex(d => d.slug === 'web-development');
-if (webDevIdx !== -1) {
-  domainsToSeed[webDevIdx].phases = [
-    { phaseNumber: 0, name: 'Web Foundations & Responsive Layouts', description: 'Master the fundamentals of web pages (HTML, CSS, basic JS) and construct highly responsive layouts.' },
-    { phaseNumber: 1, name: 'JavaScript Mastery', description: 'Deep dive into JS fundamentals, scoping, asynchronous behavior, and preparation for placement interviews.' },
-    { phaseNumber: 2, name: 'Modern Frontend (React, Redux & TS)', description: 'Master component-driven development using React.js, global state using Redux Toolkit, and type safety with TypeScript.' },
-    { phaseNumber: 3, name: 'Backend Engineering & APIs', description: 'Learn servers, databases, advanced transactions, and production-grade auth systems using Node, Express, and MongoDB.' },
-    { phaseNumber: 4, name: 'Full Stack Integration & AI', description: 'Connect frontend and backend, secure your stack, and integrate Gemini AI APIs into a complete full stack project.' }
-  ];
-}
-
-const phaseData = require('./phaseData');
-const topicData = require('./topicData');
-
-async function seedAllDomains() {
-  for (const d of domainsToSeed) {
-    const domain = await insertMissing(Domain,
-      { slug: d.slug },
-      { ...d }
-    );
-    console.log(`✅ Domain set: ${domain.name}`);
-
-    const phases = phaseData[domain.slug] || [];
-    for (const phaseInfo of phases) {
-      const phase = await insertMissing(Phase,
-        { domainId: domain._id, phaseNumber: phaseInfo.phaseNumber },
-        {
-          ...phaseInfo,
-          domainId: domain._id,
-          order: phaseInfo.phaseNumber
-        }
-      );
-        
-      const topicKey = `${domain.slug}:${phase.phaseNumber}`;
-      const topics = topicData[topicKey] || [];
-        
-      if (topics.length > 0) {
-        for (const t of topics) {
-          await insertMissing(Topic,
-            { domainId: domain._id, phaseId: phase._id, title: t.title },
-            {
-              ...t,
-              phaseId: phase._id,
-              domainId: domain._id,
-              isActive: true
-            }
-          );
-        }
-      } else {
-        // Default topic if none specified
-        await insertMissing(Topic,
-          { domainId: domain._id, phaseId: phase._id, title: `Intro to ${phase.name}` },
-          {
-            title: `Intro to ${phase.name}`,
-            description: `Core concepts and foundations of ${phase.name}.`,
-            youtubeLink: 'https://www.youtube.com/watch?v=hcMzwfj824A',
-            estimatedTime: '1 hour',
-            phaseId: phase._id,
-            domainId: domain._id,
-            isActive: true,
-            order: 0
-          }
-        );
-      }
+async function seedWebDev() {
+  const domain = await insertMissing(Domain, { slug: domainData.slug }, {
+    ...domainData, totalPhases: phases.length, totalTopics: Object.values(topics).flat().length
+  });
+  for (const data of phases) {
+    const phase = await insertMissing(Phase, { domainId: domain._id, phaseNumber: data.phaseNumber }, {
+      ...data, order: data.phaseNumber
+    });
+    for (const topic of topics['web-development:' + data.phaseNumber]) {
+      await insertMissing(Topic, { domainId: domain._id, phaseId: phase._id, title: topic.title }, topic);
     }
   }
-  console.log('🎉 All domains seeded!');
 }
 
-module.exports = seedAllDomains;
+module.exports = seedWebDev;
 
 if (require.main === module) {
-  runSeedCli(seedAllDomains);
+  runSeedCli(seedWebDev);
 }

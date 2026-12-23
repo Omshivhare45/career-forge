@@ -1704,7 +1704,7 @@ export const getDsaLanguageContent = (topicTitle, languageKey = 'cpp', difficult
     hints: q.hints,
     constraints: q.constraints,
     notes: `Select the difficulity rank from the Progression Ladder above to gradually unlock challenges.`,
-    recommendations: `Complete all 4 Progression Ladder steps to earn your Badge for this Level!`,
+    recommendations: `Complete all 4 Progression Ladder steps to finish this level!`,
     resources: [
       { name: 'Striver A2Z DSA Sheet', url: 'https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/' },
       { name: 'CareerForge DSA Community Playground', url: 'https://leetcode.com' },

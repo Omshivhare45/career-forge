@@ -566,8 +566,8 @@ export const executeSandbox = (userCode, lang, testCases, fnNameOverride = null)
 
 // XP rank ladder used by the gamification celebration flow
 export const getRank = (xp) => {
-  if (xp >= 15000) return { title: 'Pro', badge: 'Recursion Wizard', style: 'badge-emerald text-emerald-400' };
-  if (xp >= 5000) return { title: 'Coder', badge: 'Array Tactician', style: 'badge-gold text-amber-400' };
-  if (xp >= 1000) return { title: 'Apprentice', badge: 'Loop Master', style: 'badge-silver text-slate-300' };
-  return { title: 'Beginner', badge: 'Hello World Pioneer', style: 'text-indigo-400' };
+  if (xp >= 15000) return { title: 'Pro', style: 'text-emerald-400' };
+  if (xp >= 5000) return { title: 'Coder', style: 'text-amber-400' };
+  if (xp >= 1000) return { title: 'Apprentice', style: 'text-slate-300' };
+  return { title: 'Beginner', style: 'text-indigo-400' };
 };

@@ -1,7 +1,5 @@
 import { FiAward as FiTrophy, FiAward, FiZap } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
-import BadgeVisual, { getBadgeMetadata } from '../../../components/BadgeVisual';
-import { badgesEnabled } from '../../../utils/badgeSettings';
 
 // Premium Gamified Celebration Overlay — shown when a coding challenge is
 // conquered (code submitted / topic completed). Faithful port of the original.
@@ -47,43 +45,6 @@ export const CelebrationOverlay = ({ ctx }) => {
               </p>
             </div>
 
-            {/* Newly Earned Badges Section */}
-            {badgesEnabled && celebrationData.newlyEarnedBadges?.length > 0 && (
-              <div className="w-full p-4 bg-slate-900/60 border border-white/5 rounded-2xl text-center space-y-3 relative z-10">
-                <div className="text-[9px] text-amber-500 font-black uppercase tracking-widest">
-                  🎉 New Badges Unlocked!
-                </div>
-                <div className="flex flex-wrap justify-center gap-3">
-                  {celebrationData.newlyEarnedBadges.map((badge, idx) => {
-                    const metadata = getBadgeMetadata(badge);
-                    return (
-                      <div key={idx} className="flex flex-col items-center gap-1 p-2 rounded-xl bg-slate-950/45 border border-white/5 max-w-[90px] text-center">
-                        <BadgeVisual badge={badge} size="sm" />
-                        <div className="text-[8px] font-black text-white w-full mt-1 break-words leading-tight">{badge.name}</div>
-                        <div className={`text-[6px] font-black tracking-wider uppercase ${metadata.rarity.textColor}`}>{metadata.rarity.name}</div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* Newly Earned Certificate Section */}
-            {celebrationData.newlyEarnedCertificate && (
-              <div className="w-full p-4 bg-emerald-500/10 border border-emerald-500/25 rounded-2xl text-center space-y-2 relative z-10">
-                <div className="text-[9px] text-emerald-500 font-black uppercase tracking-widest">
-                  🎓 Course Certified!
-                </div>
-                <div className="text-3xl filter drop-shadow animate-bounce">🏆</div>
-                <div className="text-xs font-black text-[var(--text-main)]">
-                  You earned the {celebrationData.newlyEarnedCertificate.title}!
-                </div>
-                <p className="text-[8px] text-[var(--text-muted)] font-semibold leading-normal">
-                  View and print your official certificate on the Dashboard.
-                </p>
-              </div>
-            )}
-
             {/* XP and Streak stats */}
             <div className="flex gap-4 w-full mt-2">
               <div className="flex-1 p-4 bg-[var(--bg-sub)] border border-[var(--border)] rounded-2xl flex flex-col items-center justify-center gap-0.5 shadow-inner">
@@ -109,11 +70,10 @@ export const CelebrationOverlay = ({ ctx }) => {
               </p>
             </div>
 
-            {/* Badge Rank Unlocked */}
             <div className="w-full py-2 border-y border-[var(--border)] flex justify-between items-center text-[10px] font-black text-[var(--text-light)] uppercase tracking-wider px-2">
-              <span>Codex Badge:</span>
+              <span>Rank</span>
               <span className={`flex items-center gap-1.5 ${celebrationData.rank.style}`}>
-                <FiAward /> {celebrationData.rank.badge} ({celebrationData.rank.title})
+                <FiAward /> {celebrationData.rank.title}
               </span>
             </div>
 

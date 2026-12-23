@@ -9,7 +9,7 @@ import {
 } from '../src/utils/dsaPersonalization.js';
 
 const require = createRequire(import.meta.url);
-const seed = require('../../server/seeds/topicData.js');
+const seed = require('./fixtures/dsaTopics.cjs');
 const legacy = require('../../server/seeds/dsaLoveBabbar.js');
 const playlist = require('../../yt_videos.json').filter((entry) => /^Lecture \d+:/.test(entry.title));
 const phases = [];
@@ -135,3 +135,13 @@ test('completion is scoped to exact video and segment while existing practice st
   assert.equal(readDsaVideoDone(topic(1)._id, oldVerified), false);
 });
 
+
+test('Babbar-only seed resolves every numbered lecture in playlist order', () => {
+  const topics = Object.fromEntries(Object.entries(legacy).map(([key, entries]) => [
+    key, entries.map((entry) => ({ ...entry, _id: entry.youtubeLink })),
+  ]));
+  const catalog = getDsaCatalog(phases, topics);
+  const videos = lectures(getDsaTrackSections(phases, topics, 'babbar'));
+  assert.deepEqual(videos.map(video => video.videoId), playlist.map(entry => entry.videoId));
+  for (const video of videos) assert.ok(catalog.routes.has(video.path), video.title);
+});

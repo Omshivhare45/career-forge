@@ -36,7 +36,7 @@ const Careers = () => {
       location: "Remote (Global)",
       type: "Full-Time",
       salary: "$90k - $120k",
-      description: "Perfect our vector-based SVGs, interactive badge progression showcases, and dashboard visual cues."
+      description: "Perfect our vector-based SVGs, and dashboard visual cues."
     },
     {
       title: "AI Research Engineer (LLM Integration)",

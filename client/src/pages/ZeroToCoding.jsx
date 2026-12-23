@@ -90,7 +90,6 @@ const ZeroToCoding = () => {
     level: 1,
     streak: 5,
     completedQuestions: [],
-    unlockedBadges: []
   });
   
   const [activeLevelIndex, setActiveLevelIndex] = useState(0);

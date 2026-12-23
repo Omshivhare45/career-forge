@@ -1,5 +1,3 @@
-import ForgeCollection, { ForgeMedal } from '../components/ForgeCollection';
-import { badgesEnabled } from '../utils/badgeSettings';
 import SheetProfileStats from '../components/SheetProfileStats';
 import './Profile.css';
 import SubmissionCalendar from '../components/SubmissionCalendar';
@@ -8,10 +6,8 @@ import { useState, useEffect } from 'react';
 
 import { useParams } from 'react-router-dom';
 import api, { submissionActivityEvent } from '../api/axios';
-import { FiEdit2,  FiStar, FiAward, FiActivity, FiX } from 'react-icons/fi';
+import { FiEdit2, FiStar, FiActivity } from 'react-icons/fi';
 import toast from 'react-hot-toast';
-import { motion, AnimatePresence } from 'framer-motion';
-import BadgeVisual, { getBadgeMetadata } from '../components/BadgeVisual';
 
 const profileFields = user => ({
   username: user.username || '', fullName: user.fullName || '', phone: user.phone || '', avatar: user.avatar || '',
@@ -25,7 +21,6 @@ const ProfileView = ({ username }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [editForm, setEditForm] = useState({ fullName: '', phone: '' });
   const [isSaving, setIsSaving] = useState(false);
-  const [selectedBadge, setSelectedBadge] = useState(null);
 
   useEffect(() => {
     let controller;
@@ -88,7 +83,7 @@ const ProfileView = ({ username }) => {
     </div>
   );
 
-  const { user, submissionCounts = {}, sheetStatuses = {}, totalBadges } = data;
+  const { user, submissionCounts = {}, sheetStatuses = {} } = data;
 
   return (
     <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -206,131 +201,10 @@ const ProfileView = ({ username }) => {
 
         {/* RIGHT COLUMN: Stats & Progress */}
         <div className="w-full min-w-0 lg:w-3/4 flex flex-col gap-6">
-          <div className="profile-practice-summary">
-            <SheetProfileStats statuses={sheetStatuses} />
-            {/* Badges Box */}
-            {badgesEnabled && <div className="practice-card">
-              <div className="flex justify-between items-center mb-6">
-                <h2 className="text-sm font-black text-[var(--text-main)]">Badges</h2>
-                <span className="text-xs font-bold text-[var(--text-light)]">{totalBadges}</span>
-              </div>
-              {totalBadges > 0 ? (
-                <div className="flex flex-wrap gap-4">
-                  {[...(user.earnedBadges || [])].sort((a,b) => new Date(b.earnedAt) - new Date(a.earnedAt)).slice(0, 3).map((b, i) => (
-                    <div 
-                      key={i} 
-                      onClick={() => setSelectedBadge({ ...b.badgeId, earnedAt: b.earnedAt })}
-                      className="flex flex-col items-center group cursor-pointer" 
-                      title={b.badgeId?.description}
-                    >
-                      {b.badgeId?.group ? <ForgeMedal badge={b.badgeId} size={48} /> : <BadgeVisual badge={b.badgeId} size="sm" />}
-                      <span className="text-[9px] font-bold text-slate-400 group-hover:text-white transition-colors text-center w-20 break-words leading-tight mt-1">{b.badgeId?.name}</span>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="flex flex-col items-center justify-center text-[var(--text-light)] opacity-60 mt-4">
-                  <FiAward size={28} className="mb-2" />
-                  <span className="text-xs font-bold">No badges yet</span>
-                </div>
-              )}
-            </div>}
-          </div>
-          {badgesEnabled && data.collection?.length > 0 && <ForgeCollection collection={data.collection} onSelect={setSelectedBadge} />}
+          <SheetProfileStats statuses={sheetStatuses} />
           <SubmissionCalendar counts={submissionCounts} />
-
-
-
         </div>
 
-        {/* Badge Showcase Modal */}
-        <AnimatePresence>
-          {selectedBadge && (
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 z-[110] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4"
-            >
-              <motion.div 
-                initial={{ scale: 0.9, y: 20 }}
-                animate={{ scale: 1, y: 0 }}
-                exit={{ scale: 0.9, y: 20 }}
-                className="bg-slate-950/90 border border-white/5 rounded-3xl p-8 max-w-sm w-full shadow-2xl relative text-center space-y-6 overflow-hidden"
-              >
-                {/* Outer decorative glowing background */}
-                {(() => {
-                  const metadata = getBadgeMetadata(selectedBadge);
-                  return (
-                    <div 
-                      className="absolute -inset-10 rounded-full blur-3xl opacity-30 pointer-events-none"
-                      style={{
-                        background: `radial-gradient(circle, ${metadata.rarity.ringColor} 0%, transparent 65%)`
-                      }}
-                    />
-                  );
-                })()}
-
-                <button 
-                  onClick={() => setSelectedBadge(null)}
-                  className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-900 border border-white/5 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-all cursor-pointer z-20"
-                >
-                  <FiX />
-                </button>
-
-                <div className="flex flex-col items-center gap-2 relative z-10 pt-4">
-                  <div className="animate-[bounce_3s_ease-in-out_infinite]">
-                    {selectedBadge.group ? <ForgeMedal badge={selectedBadge} size={120} locked={!selectedBadge.earnedAt} /> : <BadgeVisual badge={selectedBadge} size="lg" locked={!selectedBadge.earnedAt} />}
-                  </div>
-                  
-                  {/* Rarity & Category Pill */}
-                  {(() => {
-                    const metadata = getBadgeMetadata(selectedBadge);
-                    return (
-                      <div className="flex flex-col items-center gap-1.5 mt-4">
-                        <span className={`px-4 py-1.5 rounded-full text-[9px] font-black tracking-widest uppercase border ${metadata.rarity.borderClass} ${metadata.rarity.textColor} ${metadata.rarity.badgeBg}`}>
-                          ✨ {metadata.rarity.name} Rank
-                        </span>
-                        <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">
-                          Category: {selectedBadge.group || metadata.category}
-                        </span>
-                      </div>
-                    );
-                  })()}
-                </div>
-
-                <div className="space-y-2 relative z-10">
-                  <h3 className="text-xl font-black text-white tracking-tight uppercase">{selectedBadge.name}</h3>
-                  <p className="text-slate-300 text-xs font-semibold leading-relaxed max-w-[280px] mx-auto">
-                    {selectedBadge.description || 'No description available for this achievement.'}
-                  </p>
-
-                  {selectedBadge.unlockCondition && !selectedBadge.earnedAt && (
-                    <div className="mt-4 p-3 rounded-xl bg-slate-900/60 border border-white/5 text-[10px] text-slate-400 font-semibold leading-relaxed max-w-[280px] mx-auto">
-                      <span className="text-amber-500 font-black uppercase tracking-wider block mb-0.5">Required to Unlock:</span>
-                      {selectedBadge.unlockCondition}
-                    </div>
-                  )}
-
-                  {selectedBadge.earnedAt && (
-                    <p className="text-[9px] text-slate-500 font-black uppercase tracking-widest pt-2">
-                      Earned on {new Date(selectedBadge.earnedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', ...(selectedBadge.type === 'streak' && { timeZone: 'UTC' }) })}
-                    </p>
-                  )}
-                </div>
-
-                <div className="pt-2 relative z-10">
-                  <button
-                    onClick={() => setSelectedBadge(null)}
-                    className="w-full py-3 bg-slate-900 hover:bg-slate-800 border border-white/5 text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all cursor-pointer"
-                  >
-                    Close Detail View
-                  </button>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
     </div>
   );

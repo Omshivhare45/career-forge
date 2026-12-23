@@ -28,7 +28,6 @@ const emptyDomain = {
   shortDescription: '',
   estimatedDuration: '4-6 months',
   difficultyLevel: 'beginner',
-  certificationLink: '',
 };
 
 const emptyAssessment = {
@@ -542,7 +541,7 @@ export default function AdminDashboard() {
             <div className="grid gap-3 md:grid-cols-2">
               {[
                 ['name', 'Name'], ['slug', 'Slug'], ['shortDescription', 'Description'],
-                ['estimatedDuration', 'Duration'], ['difficultyLevel', 'Difficulty'], ['certificationLink', 'Certification link'],
+                ['estimatedDuration', 'Duration'], ['difficultyLevel', 'Difficulty'],
               ].map(([key, label]) => (
                 <label key={key} className="text-xs font-bold text-[var(--text-muted)]">{label}
                   {key === 'difficultyLevel' ? (

@@ -73,7 +73,7 @@ api.interceptors.response.use(async response => {
         localStorage.setItem(submissionActivityEvent, String(Date.now()));
       } catch { /* Same-tab updates still work when storage is unavailable. */ }
     }
-    if (/^\/(topics|domains|phases|badges|assessments)(\/|$)/.test(url)) {
+    if (/^\/(topics|domains|phases|assessments)(\/|$)/.test(url)) {
       publicCurriculum.clear();
       memberTopics.clear();
     }

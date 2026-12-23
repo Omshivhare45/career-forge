@@ -3,7 +3,6 @@ const Domain = require('../models/Domain');
 const Phase = require('../models/Phase');
 const Topic = require('../models/Topic');
 const Assessment = require('../models/Assessment');
-const Badge = require('../models/Badge');
 
 // @desc    Get all domains
 // @route   GET /api/domains
@@ -31,13 +30,12 @@ exports.getDomain = async (req, res) => {
     const domain = await Domain.findById(req.params.id);
     if (!domain) return res.status(404).json({ success: false, message: 'Domain not found' });
     
-    const [phases, assessments, badges] = await Promise.all([
+    const [phases, assessments] = await Promise.all([
       Phase.find({ domainId: domain._id, isActive: true }).sort('phaseNumber').lean(),
       Assessment.find({ domainId: domain._id, isActive: true }).sort('order').lean(),
-      Badge.find({ domainId: domain._id, isActive: true }).sort('order').lean(),
     ]);
 
-    res.json({ success: true, data: { domain, phases, assessments, badges } });
+    res.json({ success: true, data: { domain, phases, assessments } });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
@@ -76,7 +74,6 @@ exports.deleteDomain = async (req, res) => {
     await Phase.deleteMany({ domainId: req.params.id });
     await Topic.deleteMany({ domainId: req.params.id });
     await Assessment.deleteMany({ domainId: req.params.id });
-    await Badge.deleteMany({ domainId: req.params.id });
     res.json({ success: true, message: 'Domain deleted' });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });

@@ -1033,7 +1033,6 @@ export const useDSATopic = (topic, selection = {}) => {
       quote,
       rank: newRank,
       leveledUp,
-      newlyEarnedBadges: topic?.badge ? [topic.badge] : []
     });
   };
 
@@ -1105,7 +1104,7 @@ export const useDSATopic = (topic, selection = {}) => {
         const isAlreadyCompleted = activeDomainProgress.completedTopics?.some(t => t.topicId === id || t.topicId?._id === id);
         if (!isAlreadyCompleted) {
           try {
-            const res = await api.post('/progress/complete-topic', {
+            await api.post('/progress/complete-topic', {
               topicId: id,
               studyTimeMinutes: Number(studyTime),
               notes: notes || 'Code submitted successfully via editor.',
@@ -1113,25 +1112,6 @@ export const useDSATopic = (topic, selection = {}) => {
               confidenceLevel: confidenceLevel || 5,
               revisionNeeded: false
             });
-            if (res.data.success) {
-              const { newlyEarnedBadges, newlyEarnedCertificate, topicBadge } = res.data.data;
-              setCelebrationData(prev => {
-                if (!prev) return null;
-                const finalBadges = newlyEarnedBadges && newlyEarnedBadges.length > 0
-                  ? [...newlyEarnedBadges, ...(topicBadge ? [topicBadge] : [])]
-                  : (topicBadge ? [topicBadge] : (topic?.badge ? [topic.badge] : []));
-
-                const uniqueBadges = finalBadges.filter((b, idx, self) =>
-                  self.findIndex(x => x.name === b.name || x._id === b._id) === idx
-                );
-
-                return {
-                  ...prev,
-                  newlyEarnedBadges: uniqueBadges,
-                  newlyEarnedCertificate
-                };
-              });
-            }
           } catch (autoErr) {
             console.error('Failed to auto-complete topic:', autoErr);
           }
@@ -1199,19 +1179,12 @@ export const useDSATopic = (topic, selection = {}) => {
       toast.success('Expedition Completed successfully! +50 XP 🚀');
       triggerConfettiExplosion();
 
-      const { newlyEarnedBadges, newlyEarnedCertificate, topicBadge } = res.data.data;
-      const finalBadges = newlyEarnedBadges && newlyEarnedBadges.length > 0
-        ? newlyEarnedBadges
-        : (topicBadge ? [topicBadge] : (topic?.badge ? [topic.badge] : []));
-
       setCelebrationData({
         xpEarned: 50,
         streak: res.data.data.dailyStreak || 1,
-        quote: "Fantastic work! You have completed the topic and claimed its completion badge.",
-        rank: { badge: "Mastered", title: "Topic Complete", style: "text-emerald-500" },
+        quote: "Fantastic work! You have completed the topic.",
+        rank: { title: "Topic Complete", style: "text-emerald-500" },
         leveledUp: false,
-        newlyEarnedBadges: finalBadges,
-        newlyEarnedCertificate,
         navigateOnClose: nextTopic
           ? `/topic/${nextTopic._id}`
           : nextLevelTopic

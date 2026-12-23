@@ -32,14 +32,10 @@ exports.getTopic = async (req, res) => {
     const topic = await Topic.findById(req.params.id).populate('phaseId').populate('domainId');
     if (!topic) return res.status(404).json({ success: false, message: 'Topic not found' });
     
-    const Badge = require('../models/Badge');
-    const badge = await Badge.findOne({ topicId: topic._id });
-    
     res.json({ 
       success: true, 
       data: {
         ...topic.toObject(),
-        badge
       } 
     });
   } catch (error) {

@@ -147,6 +147,7 @@ function trackSections(phases, courseTopics, tutor) {
         .map((topic) => ({ ...topic, videos: getDsaVideoList(topic, tutor) })),
     })).filter((phase) => phase.topics.length);
   }
+  const numberedTopics = Object.values(courseTopics).flat().filter(isNumberedBabbarTopic);
   return babbarSections.flatMap(([name, first, last, phaseNumber, anchor], index) => {
     const phase = phases.find((item) => item.phaseNumber === phaseNumber);
     const topics = courseTopics[phase?._id] || [];
@@ -155,7 +156,7 @@ function trackSections(phases, courseTopics, tutor) {
       : babbarAnchorTitles[topic.title] === phaseNumber);
     const rows = sharedTopic ? [{
       ...sharedTopic, title: name, videos: getDsaVideoList(sharedTopic, tutor).filter((item) => numbers.has(item.videoId))
-    }] : topics.filter(isNumberedBabbarTopic)
+    }] : numberedTopics
       .map((topic) => ({ ...topic, videos: getDsaVideoList(topic, tutor) }))
       .filter((topic) => numbers.has(topic.videos[0]?.videoId))
       .sort((a, b) => numbers.get(a.videos[0].videoId) - numbers.get(b.videos[0].videoId));

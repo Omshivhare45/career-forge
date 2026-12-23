@@ -109,12 +109,6 @@ const userSchema = new mongoose.Schema({
   totalStudyMinutes: { type: Number, default: 0 },
   terminalProgress: { type: mongoose.Schema.Types.Mixed, default: {} },
 
-  // Badges earned
-  earnedBadges: [{
-    badgeId: { type: mongoose.Schema.Types.ObjectId, ref: 'Badge' },
-    earnedAt: { type: Date, default: Date.now }
-  }],
-
   // Activity heatmap data
   activityLog: [{
     date: { type: String },  // YYYY-MM-DD
@@ -188,5 +182,10 @@ userSchema.methods.generateToken = function() {
     { expiresIn: process.env.JWT_EXPIRE || '30d' }
   );
 };
+
+userSchema.pre(['find', 'findOne', 'findOneAndUpdate'], function () {
+  // Older records may still contain retired fields. Exclude them on full reads.
+  if (!this.selectedInclusively()) this.select('-earnedBadges');
+});
 
 module.exports = mongoose.model('User', userSchema);

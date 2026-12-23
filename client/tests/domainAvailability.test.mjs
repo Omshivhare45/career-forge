@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { isDomainAvailable, partitionDomains } from '../src/utils/domainAvailability.js';
 
-test('launch lineup includes DSA and web development only', () => {
-  for (const slug of ['dsa', 'web-development']) assert.equal(isDomainAvailable({ _id: slug, slug, isActive: true }), true);
-  for (const slug of ['data-science', 'devops', 'cloud-computing', 'new-domain']) assert.equal(isDomainAvailable({ _id: slug, slug, isActive: true }), false);
+test('launch lineup includes DSA, web development and DevOps', () => {
+  for (const slug of ['dsa', 'web-development', 'devops']) assert.equal(isDomainAvailable({ _id: slug, slug, isActive: true }), true);
+  for (const slug of ['data-science', 'cloud-computing', 'new-domain']) assert.equal(isDomainAvailable({ _id: slug, slug, isActive: true }), false);
 });
 test('inactive and missing domains never become available', () => {
   assert.equal(isDomainAvailable({ _id: 'dsa', slug: 'dsa', isActive: false }), false);

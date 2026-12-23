@@ -149,8 +149,8 @@ export const DSAWorkspacePage = ({ activeTopic, entry, pending, roadmapDomainId,
           <ContentSkeleton title="Loading lesson" />
         ) : !activeTopic ? (
           firstLecture ? (
-            <section className="min-h-0 flex-1 bg-black">
-              <iframe className="h-full w-full bg-black"
+            <section className="dsa-preview min-h-0 flex-1">
+              <iframe className="bg-black"
                 id="roadmap-preview-video" key={previewSrc} src={previewSrc} title={firstLecture.title}
                 allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
             </section>

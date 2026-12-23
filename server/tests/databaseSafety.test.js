@@ -7,11 +7,7 @@ const { once } = require('node:events');
 const { runInNewContext } = require('node:vm');
 const { test } = require('node:test');
 const express = require('express');
-const { getSeedOptions, insertMissing, upsertSeeded } = require('../seeds/seedSafety');
-const domains = require('../seeds/domainData');
-const phasesByDomain = require('../seeds/phaseData');
-const topicsByPhase = require('../seeds/topicData');
-
+const { getSeedOptions, insertMissing } = require('../seeds/seedSafety');
 const confirmation = '--confirm-non-production';
 const development = {
   NODE_ENV: 'development',
@@ -70,55 +66,6 @@ test('existing curriculum is matched by identity and all field changes are inser
   assert.equal(await insertMissing(Model, identity, { title: 'Default lecture' }), existing);
 });
 
-test('seeded curriculum upserts refresh fields without replacing existing identities', async () => {
-  const existing = { _id: 'existing-topic', domainId: 'devops', order: 1, title: 'Old lesson' };
-  const identity = { domainId: 'devops', order: 1 };
-  const Model = {
-    findOneAndUpdate(filter, update, options) {
-      assert.deepEqual(filter, identity);
-      assert.equal(update.$set.title, 'Current lesson');
-      assert.equal(update.$set.isActive, true);
-      assert.equal(update.$set.domainId, identity.domainId);
-      assert.ok(update.$set.updatedAt instanceof Date);
-      assert.ok(update.$setOnInsert.createdAt instanceof Date);
-      assert.equal(options.upsert, true);
-      assert.equal(options.timestamps, false);
-      return existing;
-    }
-  };
-  assert.equal(await upsertSeeded(Model, identity, { title: 'Current lesson', isActive: true }), existing);
-});
-
-test('DevOps seed defines six complete modules with lesson resources and labs', () => {
-  const domain = domains.find(item => item.slug === 'devops');
-  const phases = phasesByDomain.devops;
-  assert.equal(domain.name, 'Cloud Computing & DevOps');
-  assert.equal(domain.isActive, true);
-  assert.equal(phases.length, 6);
-  assert.deepEqual(phases.map(phase => phase.name), [
-    'Linux Fundamentals & Networking',
-    'Version Control & Collaborative Git Workflows',
-    'Containerization with Docker',
-    'CI/CD Automation Pipelines',
-    'Container Orchestration with Kubernetes',
-    'Cloud Infrastructure, Terraform & Observability'
-  ]);
-  assert.deepEqual(Object.keys(topicsByPhase).filter(key => key.startsWith('devops:')), [
-    'devops:1', 'devops:2', 'devops:3', 'devops:4', 'devops:5', 'devops:6'
-  ]);
-  for (const phase of phases) {
-    const topics = topicsByPhase[`devops:${phase.phaseNumber}`];
-    assert.ok(topics.length > 0, `${phase.name} has topics`);
-    for (const topic of topics) {
-      assert.ok(topic.title && topic.description && topic.challenge && topic.theoryNotes, topic.title);
-      assert.ok(topic.youtubeLink && topic.theoryLink && topic.documentationLink && topic.practiceLink, topic.title);
-      for (const link of [topic.youtubeLink, topic.theoryLink, topic.documentationLink, topic.practiceLink]) {
-        assert.ok(['http:', 'https:'].includes(new URL(link).protocol), `${topic.title}: ${link}`);
-      }
-    }
-  }
-});
-
 test('seed entry points require the CLI guard and seed sources have no delete or reset calls', () => {
   const directory = resolve(__dirname, '../seeds');
   const sources = new Map(readdirSync(directory).filter(file => file.endsWith('.js')).map(file => [
@@ -130,7 +77,7 @@ test('seed entry points require the CLI guard and seed sources have no delete or
       assert.doesNotMatch(source, /mongoose\.connect|dotenv\.config/, file);
     }
   }
-  for (const file of ['seedAll.js', 'dsaJourneySeed.js', 'webDevSeed.js', 'runWebDevSeed.js']) {
+  for (const file of ['seedAll.js', 'dsaJourneySeed.js', 'webDevSeed.js']) {
     assert.match(sources.get(file), /if \(require\.main === module\) \{\s+runSeedCli\(/, file);
   }
 });

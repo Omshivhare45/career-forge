@@ -40,7 +40,7 @@ const SHEET_QUESTIONS = [
 import toast from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import LinuxTerminal from '../components/LinuxTerminal';
-import { analyzeDsaProfile, DSA_LEVELS, DSA_LANGUAGE_LABELS, getDsaBadgeForLevel, getStreakRank, normalizeDsaLanguage } from '../utils/dsaPersonalization';
+import { analyzeDsaProfile, DSA_LEVELS, DSA_LANGUAGE_LABELS, getStreakRank, normalizeDsaLanguage } from '../utils/dsaPersonalization';
 import { STRIVER_A2Z_SHEET } from '../utils/striverA2ZContent';
 import { DSAWorkspacePage } from '../features/dsa/components/DSAWorkspacePage';
 import './devopsRoadmap.css';
@@ -203,7 +203,6 @@ const Roadmap = () => {
   const dsaAnswers = user?.profile?.onboardingAnswers || {};
   const dsaAnalysis = isDSA ? (dsaAnswers.dsaAnalysis || analyzeDsaProfile(dsaAnswers)) : null;
   const streakRank = getStreakRank(currentStreak);
-  const activeBadge = getDsaBadgeForLevel(activeDomainProgress.currentPhase ?? 0);
 
   const langNames = DSA_LANGUAGE_LABELS;
 
@@ -532,7 +531,6 @@ const Roadmap = () => {
                       <div className="text-[9px] font-black text-[var(--primary)] uppercase tracking-widest mb-3">Completion Rewards</div>
                       <div className="roadmap-devops__reward-pills">
                         <span><FiZap /> +500 XP</span>
-                        <span><FiCheckCircle /> Completion Certificate</span>
                       </div>
                     </div>
                     <div className="roadmap-devops__lesson-actions">

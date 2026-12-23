@@ -78,7 +78,7 @@ const Assessments = () => {
       <div className="mb-12">
         <div className="badge badge-blue mb-4 py-1.5 px-4 font-bold">Skill Validation</div>
         <h1 className="text-4xl font-extrabold text-[var(--land-text)] dark:text-slate-100 tracking-tight mb-4 flex items-center gap-4">
-          Certifications & Tests
+          Skill Assessments
         </h1>
         <p className="text-[var(--text-muted)] dark:text-slate-400 text-lg font-medium max-w-2xl">
           Practice your technical skills and check your understanding with assessments.

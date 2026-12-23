@@ -1,5 +1,3 @@
-const Badge = require('../models/Badge');
-const { badgesEnabled } = require('../config/badges');
 const Problem = require('../models/Problem');
 const Topic = require('../models/Topic');
 const User = require('../models/User');
@@ -157,36 +155,6 @@ const recomputeAggregates = async (progressDoc, user) => {
   );
 };
 
-const syncProgressBadges = async (user, progressDoc) => {
-  const badgeNames = [];
-
-  if ((progressDoc.solvedProblems || []).length > 0) {
-    badgeNames.push('First Step');
-  }
-  if ((progressDoc.streak?.currentStreak || 0) >= 7) {
-    badgeNames.push('7-Day Streak');
-  }
-  if ((progressDoc.streak?.currentStreak || 0) >= 30) {
-    badgeNames.push('30-Day Streak');
-  }
-
-  if (badgeNames.length === 0) {
-    return;
-  }
-
-  const badges = await Badge.find({ name: { $in: badgeNames } }).select('_id');
-  const earnedBadgeIds = new Set(
-    (user.earnedBadges || []).map((badge) => badge.badgeId?.toString()).filter(Boolean)
-  );
-
-  badges.forEach((badge) => {
-    const badgeId = badge._id.toString();
-    if (!earnedBadgeIds.has(badgeId)) {
-      user.earnedBadges.push({ badgeId: badge._id, earnedAt: new Date() });
-    }
-  });
-};
-
 const updateAfterSubmission = async ({ userId, problem, status }) => {
   const now = new Date();
   const [progressDoc, user] = await Promise.all([
@@ -260,7 +228,6 @@ const updateAfterSubmission = async ({ userId, problem, status }) => {
   if (status === 'Accepted') {
     user.lastActiveDate = progressDoc.streak.lastActiveDate;
     user.dailyStreak = progressDoc.streak.currentStreak;
-    if (badgesEnabled) await syncProgressBadges(user, progressDoc);
   }
 
   await Promise.all([progressDoc.save(), user.save()]);

@@ -22,12 +22,16 @@ const domainSchema = new mongoose.Schema({
     description: { type: String, default: '' }
   },
   suggestedNextDomain: { type: String, default: '' },
-  certificationAvailable: { type: Boolean, default: true },
   freeBenefits: [{
     title: { type: String },
     link: { type: String },
     platform: { type: String }
   }]
 }, { timestamps: true });
+
+domainSchema.pre(['find', 'findOne', 'findOneAndUpdate'], function () {
+  // Older records may still contain retired fields. Exclude them on full reads.
+  if (!this.selectedInclusively()) this.select('-certificationAvailable -certificationLink');
+});
 
 module.exports = mongoose.model('Domain', domainSchema);

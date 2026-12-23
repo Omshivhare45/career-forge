@@ -23,6 +23,14 @@ const audienceBrowserSchema = new mongoose.Schema({
     requestCount: {
         type: Number,
         default: 0
+    },
+    isBot: {
+        type: Boolean,
+        default: false,
+        index: true
+    },
+    lastSeenAt: {
+        type: Date
     }
 }, {
     timestamps: true

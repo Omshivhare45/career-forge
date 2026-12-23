@@ -80,12 +80,21 @@ exports.getAdminStats = async (req, res) => {
   try {
     const startOfDay = new Date();
     startOfDay.setUTCHours(0, 0, 0, 0);
-    const [totalUsers, guestVisitors, registrationsToday] = await Promise.all([
+    const [totalUsers, guestVisitors, videoViewers, registrationsToday] = await Promise.all([
       User.countDocuments(),
-      AudienceBrowser.countDocuments({ guest: true }),
+      AudienceBrowser.countDocuments({
+        guest: true,
+        isBot: { $ne: true },
+        userAgent: { $not: /bot|crawler|spider|slurp|headless|lighthouse|preview/i }
+      }),
+      AudienceBrowser.countDocuments({
+        viewer: true,
+        isBot: { $ne: true },
+        userAgent: { $not: /bot|crawler|spider|slurp|headless|lighthouse|preview/i }
+      }),
       User.countDocuments({ createdAt: { $gte: startOfDay, $lt: new Date(startOfDay.getTime() + 86400000) } }),
     ]);
-    res.json({ success: true, data: { totalUsers, guestVisitors, registrationsToday } });
+    res.json({ success: true, data: { totalUsers, guestVisitors, videoViewers, registrationsToday } });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }

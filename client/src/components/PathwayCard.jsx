@@ -4,7 +4,7 @@ import toast from 'react-hot-toast';
 import { useState } from 'react';
 import { DSA_TUTOR_OPTIONS, writeStoredDsaTutor } from '../utils/dsaPersonalization';
 import { Link, useNavigate } from 'react-router-dom';
-import { FiCheck, FiLock } from 'react-icons/fi';
+import { FiCheck, FiLock, FiGitBranch, FiCode, FiServer, FiLayers, FiCloud, FiDatabase, FiShield, FiSmartphone, FiBarChart2, FiCpu, FiPenTool, FiBox, FiCheckSquare } from 'react-icons/fi';
 import {
   GiArtificialIntelligence, GiCircuitry, GiCloudRing, GiCyberEye, GiDatabase,
   GiHistogram, GiLightningTree, GiLinkedRings, GiMaterialsScience, GiMeshNetwork,
@@ -39,11 +39,19 @@ function DomainArt({ domain }) {
   </div>;
 }
 
-export default function PathwayCard({ domain, selected, progress, selection, onSelect, comingSoon = false }) {
+const pathIcons = {
+  dsa: FiGitBranch, 'web-development': FiCode, devops: FiServer,
+  'data-science': FiBarChart2, 'data-analytics': FiBarChart2, 'cloud-computing': FiCloud,
+  cybersecurity: FiShield, 'app-development': FiSmartphone, 'ai-ml': FiCpu,
+  blockchain: FiBox, 'ui-ux': FiPenTool, 'database-administration': FiDatabase, 'qa-testing': FiCheckSquare,
+};
+
+export default function PathwayCard({ compact = false, domain, selected, progress, selection, onSelect, comingSoon = false }) {
   const [choice, setChoice] = useState(null);
   const navigate = useNavigate();
   const isDsa = domain.slug === 'dsa';
-  const isDevops = domain.slug === 'devops';
+  const isDevops = !compact && domain.slug === 'devops';
+  const Icon = pathIcons[domain.slug] || FiLayers;
   const [opening, setOpening] = useState(false);
   async function chooseTutor(key) {
     if (opening) return;
@@ -67,10 +75,13 @@ export default function PathwayCard({ domain, selected, progress, selection, onS
   }
   return (
     <article className={'pathway-card' + (comingSoon ? ' pathway-card--upcoming' : '') + (isDevops ? ' pathway-card--devops' : '')}>
-      <DomainArt domain={domain} />
-      {comingSoon && <span className="pathway-card__status"><FiLock aria-hidden="true" />Coming soon</span>}
+      {compact ? <div className="dash-path-heading">
+        <span className="dash-path-icon" data-path={domain.slug}><Icon aria-hidden="true" /></span>
+        {selected && <span className="pathway-card__status"><FiCheck aria-hidden="true" />Current path</span>}
+      </div> : <DomainArt domain={domain} />}
+      {!compact && comingSoon && <span className="pathway-card__status"><FiLock aria-hidden="true" />Coming soon</span>}
       <div className="pathway-card__body">
-        {!comingSoon && selected && <span className="pathway-card__status"><FiCheck aria-hidden="true" />Current path</span>}
+        {!compact && !comingSoon && selected && <span className="pathway-card__status"><FiCheck aria-hidden="true" />Current path</span>}
         <h3>{domain.name}</h3>
         <p className="pathway-card__description">{domain.shortDescription}</p>
         {!comingSoon && progress !== undefined && (
@@ -80,15 +91,15 @@ export default function PathwayCard({ domain, selected, progress, selection, onS
           </div>
         )}
         {comingSoon ? (
-          <p className="pathway-card__notice">This track is not open for enrollment yet.</p>
+          !compact && <p className="pathway-card__notice">This track is not open for enrollment yet.</p>
         ) : (
           choice ? <div className="pathway-card__actions" role="group" aria-label="Choose your DSA instructor">
             <strong style={{ width: '100%' }}>Choose your instructor</strong>
             {DSA_TUTOR_OPTIONS.map(tutor => <button key={tutor.key} disabled={opening} type="button" className="pathway-card__explore" onClick={() => chooseTutor(tutor.key)}>{tutor.label}</button>)}
             <button type="button" className="pathway-card__select" disabled={opening} onClick={() => setChoice(null)}>Cancel</button>
           </div> : <div className="pathway-card__actions">
-            {isDsa ? <button type="button" className="pathway-card__explore" onClick={() => setChoice('explore')}>Explore track</button> : <Link to={roadmapPath(domain._id)} aria-label={'Explore track: ' + domain.name} className="pathway-card__explore">
-              Explore track
+            {isDsa ? <button type="button" className="pathway-card__explore" onClick={() => setChoice('explore')}>{compact ? 'Choose instructor' : 'Explore track'}</button> : <Link to={roadmapPath(domain._id)} aria-label={(compact ? 'View roadmap for ' : 'Explore track: ') + domain.name} className="pathway-card__explore">
+              {compact ? 'View roadmap' : 'Explore track'}
             </Link>}
             {onSelect && (
               <button type="button" disabled={Boolean(selection)} onClick={() => isDsa ? setChoice('select') : onSelect(domain._id)} className="pathway-card__select">

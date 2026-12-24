@@ -14,7 +14,7 @@ const getProgressKey = (slug) => {
   const lowercaseSlug = slug.toLowerCase();
   if (lowercaseSlug === 'web-development' || lowercaseSlug === 'webdev') return 'webdev';
   if (lowercaseSlug === 'open-source' || lowercaseSlug === 'opensource') return 'opensource';
-  if (lowercaseSlug === 'devops') return 'devops';
+  if (lowercaseSlug === 'devops' || lowercaseSlug === 'system-design') return lowercaseSlug;
   if (lowercaseSlug === 'dsa') return 'dsa';
   // Fallback mappings for other possible seed domains
   if (lowercaseSlug.includes('web') || lowercaseSlug.includes('ui-ux')) return 'webdev';
@@ -388,7 +388,7 @@ async function profileSubmissionCounts(user, requestedZone) {
   ));
   const counts = {};
   for (const row of groups.flat()) counts[row._id] = (counts[row._id] || 0) + row.count;
-  for (const key of ['dsa', 'webdev', 'devops', 'opensource']) {
+  for (const key of ['dsa', 'webdev', 'devops', 'opensource', 'system-design']) {
     for (const attempt of user.domainsProgress?.[key]?.codeSubmissions || []) {
       if (attempt.submittedAt) {
         const parts = Object.fromEntries(dates.formatToParts(attempt.submittedAt).map(part => [part.type, part.value]));
@@ -404,7 +404,7 @@ exports.getPublicProfile = async (req, res, next) => {
   try {
     const username = req.params.username.toLowerCase();
     if (!/^[a-z0-9_]{3,24}$/.test(username)) return res.sendStatus(404);
-    const domains = ['dsa', 'webdev', 'devops', 'opensource'];
+    const domains = ['dsa', 'webdev', 'devops', 'opensource', 'system-design'];
     const fields = domains.flatMap(key => ['xp', 'codeSubmissions.submittedAt'].map(field => 'domainsProgress.' + key + '.' + field));
     const user = await User.findOne({ username })
       .select(['username', 'fullName', 'avatar', 'profile.about', 'profile.collegeName', 'activityLog', 'dailyStreak', 'activeDomain', ...fields].join(' '))

@@ -1,6 +1,7 @@
 const { runSeedCli } = require('./seedSafety');
 const seedLoveBabbar = require('./dsaJourneySeed');
 const seedWebDev = require('./webDevSeed');
+const seedSystemDesign = require('./systemDesignSeed');
 const User = require('../models/User');
 
 async function seedCurriculum(admin) {
@@ -9,6 +10,7 @@ async function seedCurriculum(admin) {
   }
   await seedLoveBabbar();
   await seedWebDev();
+  await seedSystemDesign();
 }
 
 if (require.main === module) {

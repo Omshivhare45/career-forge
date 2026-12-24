@@ -101,6 +101,7 @@ export default function ApplicationSidebar({ collapse = false, theme, onThemeCha
     ['/admin#feedback', 'Feedback', FiMessageSquare],
   ];
   const links = adminView ? [...adminLinksFull, ['/dashboard', 'Learner Dashboard', FiGrid]] : [
+    ...(user?.role === 'mentor' ? [['/mentor', 'My students', FiUser]] : []),
     ...browseLinks,
     ...(user?.role === 'admin' ? [['/admin', 'Administration', FiShield]] : []),
   ];
@@ -166,12 +167,14 @@ export default function ApplicationSidebar({ collapse = false, theme, onThemeCha
           {label(theme === 'dark' ? 'Light mode' : 'Dark mode')}
         </button>
         {user ? <>
+          {user.role !== 'mentor' && <>
           <Link to="/profile" onClick={onNavigate} className={item + ' hover:bg-[var(--bg-sub)]'} title="Profile">
             <FiUser size={18} className="shrink-0" />{label(user.fullName || 'Profile')}
           </Link>
           <Link to="/setup-profile" onClick={onNavigate} className={item + ' hover:bg-[var(--bg-sub)]'} title="Settings">
             <FiSettings size={18} className="shrink-0" />{label('Settings')}
           </Link>
+          </>}
           <button type="button" className={item + ' w-full hover:bg-[var(--bg-sub)]'} title="Sign out"
             onClick={() => { logout(); onNavigate?.(); navigate('/dashboard', { replace: true }); }}>
             <FiLogOut size={18} className="shrink-0" />{label('Sign out')}

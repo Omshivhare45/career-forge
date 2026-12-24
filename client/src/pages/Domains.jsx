@@ -1,3 +1,4 @@
+import { compareDomainOrder } from '../utils/domainAvailability';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { roadmapPath, validatedReturnPath } from '../utils/guestNavigation';
@@ -57,14 +58,14 @@ const Domains = () => {
 
   if (loading) return <div className="flex justify-center py-24"><div className="spinner"></div></div>;
 
-  const activeKeys = ['dsa', 'web-development', 'web development', 'devops'];
+  const activeKeys = ['dsa', 'web-development', 'web development', 'devops', 'system-design'];
 
   const activeDomains = domains.filter(d => {
     const name = d.name.toLowerCase();
     const slug = (d.slug || '').toLowerCase();
     if (slug === 'open-source' || name.includes('open source')) return false;
     return activeKeys.includes(slug) || name.includes('dsa') || name.includes('web development') || name.includes('devops');
-  });
+  }).sort(compareDomainOrder);
 
   const comingSoonDomains = domains.filter(d => {
     const name = d.name.toLowerCase();
@@ -92,7 +93,7 @@ const Domains = () => {
             const lowercaseSlug = slug.toLowerCase();
             if (lowercaseSlug === 'web-development' || lowercaseSlug === 'webdev') return 'webdev';
             if (lowercaseSlug === 'open-source' || lowercaseSlug === 'opensource') return 'opensource';
-            if (lowercaseSlug === 'devops') return 'devops';
+            if (lowercaseSlug === 'devops' || lowercaseSlug === 'system-design') return lowercaseSlug;
             if (lowercaseSlug === 'dsa') return 'dsa';
             return '';
           };

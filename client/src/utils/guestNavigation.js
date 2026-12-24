@@ -8,10 +8,12 @@ const accountPaths = /^\/(?:setup-profile|assessments|code-guru|resources|zero-t
 const adminPaths = /^\/admin(?:\/(?:users|submissions|topics|problems(?:\/create|\/(?:edit|test-cases)\/[\w-]+)?))?\/?$/;
 
 export function validatedReturnPath(path, role) {
-  if (typeof path !== 'string' || !path.startsWith('/') || /[\\\u0000-\u0020\u007f]/.test(path)) return null;
+  if (typeof path !== 'string' || !path.startsWith('/')) return null;
+  if (Array.from(path).some(char => char === '\\' || char <= ' ' || char.charCodeAt(0) === 127)) return null;
   const pathname = path.split(/[?#]/, 1)[0];
   if (browsePaths.some((pattern) => pattern.test(pathname))) return path;
   if (['student', 'admin'].includes(role) && accountPaths.test(pathname)) return path;
+  if (role === 'mentor' && /^\/mentor\/?$/.test(pathname)) return path;
   if (role === 'admin' && adminPaths.test(pathname)) return path;
   return null;
 }
@@ -21,8 +23,9 @@ export function loginPath({ pathname, search = '', hash = '' }) {
 }
 
 export function loginDestination(next, user) {
+  if (user.role === 'mentor' && (!next || next === '/dashboard')) return '/mentor';
   return validatedReturnPath(next, user.role) ||
-    (user.role === 'admin' ? '/admin' : user.activeDomain || user.selectedDomain ? '/dashboard' : '/domains');
+    (user.role === 'admin' ? '/admin' : user.role === 'mentor' ? '/mentor' : user.activeDomain || user.selectedDomain ? '/dashboard' : '/domains');
 }
 
 export function roadmapPath(domainId) {

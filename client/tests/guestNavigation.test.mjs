@@ -43,3 +43,13 @@ test('external, encoded-path, unknown and login-loop destinations are rejected',
     assert.equal(loginDestination(path, student), '/dashboard');
   }
 });
+
+test('mentor sign-in opens the roster and respects valid public deep links', () => {
+  const mentor = { role: 'mentor' };
+  assert.equal(loginDestination(null, mentor), '/mentor');
+  assert.equal(loginDestination('/dashboard', mentor), '/mentor');
+  assert.equal(loginDestination('/admin', mentor), '/mentor');
+  assert.equal(loginDestination('/topic/lesson', mentor), '/topic/lesson');
+  assert.equal(validatedReturnPath('/mentor', 'mentor'), '/mentor');
+  for (const role of ['student', 'admin', undefined]) assert.equal(validatedReturnPath('/mentor', role), null);
+});

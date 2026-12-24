@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { FiChevronDown, FiCheckCircle, FiPlayCircle, FiBookOpen, FiChevronsLeft } from 'react-icons/fi';
 
 export const WorkspaceSidebar = ({
-  controls, sections,
+  controls, sections, title = 'DSA course outline',
   loading,
   activeVideoKey,
   videoDone,
@@ -51,7 +51,7 @@ export const WorkspaceSidebar = ({
                 <FiChevronsLeft size={18} />
               </button>
             </div>
-            <h2 className="text-xl font-semibold mb-3">DSA course outline</h2>
+            <h2 className="text-xl font-semibold mb-3">{title}</h2>
             <div className="flex items-center gap-2">
               <div className="flex-1 h-1.5 bg-[var(--bg-sub)] rounded-full overflow-hidden border border-[var(--border)]">
                 <div
@@ -75,18 +75,19 @@ export const WorkspaceSidebar = ({
             {sections.map((phase, index) => {
               const phaseId = phase._id;
               const topics = phase.topics;
-              const isOpen = isPhaseOpen(phaseId);
+              const isOpen = !phase.locked && isPhaseOpen(phaseId);
 
 
               return (
                 <div key={phaseId} className="border-b border-[var(--border)]">
                   <button
                     type="button"
+                    disabled={phase.locked}
                     onClick={() => togglePhase(phaseId)}
                     aria-expanded={isOpen}
                     className="w-full flex items-center gap-3 px-4 py-3 hover:bg-[var(--bg-sub)] transition-colors cursor-pointer text-left"
                   >
-                    <span className="flex-1 py-2 text-sm font-semibold">{index + 1}. {phase.name}</span><FiChevronDown className={isOpen ? "rotate-180" : ""} />
+                    <span className="flex-1 py-2 text-sm font-semibold">{index + 1}. {phase.name}{phase.locked && ' ? Locked'}</span><FiChevronDown className={isOpen ? "rotate-180" : ""} />
                   </button>
 
                   {isOpen && (

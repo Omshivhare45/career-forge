@@ -1,5 +1,7 @@
 const AudienceBrowser = require('../models/AudienceBrowser');
 const User = require('../models/User');
+const UserProgress = require('../models/UserProgress');
+const SheetAttempt = require('../models/SheetAttempt');
 const Feedback = require('../models/Feedback');
 
 // @desc    Get all users (admin)
@@ -34,16 +36,56 @@ exports.deleteUser = async (req, res) => {
   }
 };
 
-// @desc    Get assigned students (mentor)
-exports.getAssignedStudents = async (req, res) => {
+// The student's assignedMentor is the single source of roster membership.
+exports.assignMentor = async (req, res) => {
+  const mentorId = req.body?.mentorId;
+  const validId = value => typeof value === 'string' && /^[a-f0-9]{24}$/i.test(value);
+  if (!validId(req.params.id) || (mentorId !== null && !validId(mentorId))) {
+    return res.status(400).json({ message: 'Invalid student or mentor ID.' });
+  }
   try {
-    const mentor = await User.findById(req.user._id);
-    const students = await User.find({ assignedMentor: req.user._id })
-      .select('-password')
-      .populate('activeDomain');
-    res.json({ success: true, data: students });
-  } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    if (mentorId && !await User.exists({ _id: mentorId, role: 'mentor' })) {
+      return res.status(400).json({ message: 'Choose a current mentor.' });
+    }
+    const student = await User.findOneAndUpdate(
+      { _id: req.params.id, role: 'student' },
+      mentorId ? { $set: { assignedMentor: mentorId } } : { $unset: { assignedMentor: 1 } },
+      { new: true }
+    ).select('_id assignedMentor');
+    if (!student) return res.status(404).json({ message: 'Student not found.' });
+    res.json({ success: true, data: { assignedMentor: student.assignedMentor || null } });
+  } catch {
+    res.status(500).json({ message: 'Could not update the mentor.' });
+  }
+};
+
+exports.getAssignedStudents = async (req, res) => {
+  res.set('Cache-Control', 'private, no-store');
+  try {
+    const students = await User.find({ role: 'student', assignedMentor: req.user._id })
+      .select('_id fullName activeDomain').populate('activeDomain', 'name').sort({ fullName: 1, _id: 1 }).lean();
+    if (!students.length) return res.json({ success: true, data: [] });
+    const users = { $in: students.map(student => student._id) };
+    const [practice, sheet] = await Promise.all([
+      UserProgress.find({ user: users }).select('user solvedProblems').lean(),
+      SheetAttempt.aggregate([
+        { $match: { user: users, status: 'solved' } },
+        { $group: { _id: { user: '$user', problem: '$problem' } } },
+        { $group: { _id: '$_id.user', count: { $sum: 1 } } }
+      ])
+    ]);
+    const practiceCounts = new Map(practice.map(row => [String(row.user),
+      new Set((row.solvedProblems || []).filter(Boolean).map(String)).size]));
+    const sheetCounts = new Map(sheet.map(row => [String(row._id), row.count]));
+    const data = students.map(student => ({
+      _id: student._id,
+      fullName: student.fullName,
+      domain: student.activeDomain?.name || null,
+      totalSolved: (practiceCounts.get(String(student._id)) || 0) + (sheetCounts.get(String(student._id)) || 0)
+    }));
+    res.json({ success: true, data });
+  } catch {
+    res.status(500).json({ message: 'Could not load assigned students.' });
   }
 };
 
@@ -117,7 +159,7 @@ exports.updateUserProgress = async (req, res) => {
       const lowercaseSlug = slug.toLowerCase();
       if (lowercaseSlug === 'web-development' || lowercaseSlug === 'webdev') return 'webdev';
       if (lowercaseSlug === 'open-source' || lowercaseSlug === 'opensource') return 'opensource';
-      if (lowercaseSlug === 'devops') return 'devops';
+      if (lowercaseSlug === 'devops' || lowercaseSlug === 'system-design') return lowercaseSlug;
       if (lowercaseSlug === 'dsa') return 'dsa';
       if (lowercaseSlug.includes('web') || lowercaseSlug.includes('ui-ux')) return 'webdev';
       if (lowercaseSlug.includes('open') || lowercaseSlug.includes('git')) return 'opensource';

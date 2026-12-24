@@ -4,6 +4,7 @@ import { FiArrowLeft, FiBookOpen, FiClock, FiLock } from 'react-icons/fi';
 import { paths, prefetch } from '../../api/curriculum';
 import { useCurriculum } from '../../hooks/useCurriculum';
 import ContentSkeleton from '../../components/ContentSkeleton';
+import SystemDesignLesson from '../../pages/SystemDesignLesson';
 import SignInPrompt from './SignInPrompt';
 
 const GuestExploreRoadmap = () => {
@@ -28,6 +29,7 @@ const GuestExploreRoadmap = () => {
   }
 
   const { domain, phases, freeTopics } = roadmap;
+  if (domain.slug === 'system-design') return <SystemDesignLesson domain={domain} phases={phases} guestTopics={freeTopics} />;
   const selectedFreePhase = params.get('phase') === phases[0]?._id ? phases[0] : null;
   const isSelectedFreePhase = selectedFreePhase && selectedFreePhase.phaseNumber === phases[0]?.phaseNumber;
 

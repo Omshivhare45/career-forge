@@ -49,6 +49,7 @@ const GuestLearningMaterial = lazy(() =>
 
 
 // Admin Pages
+const MentorDashboard = lazy(() => import('./pages/MentorDashboard'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard').catch(error => {
   console.error('Failed to load the admin dashboard', error);
   return { default: AdminDashboardLoadError };
@@ -176,6 +177,10 @@ function App() {
                 <Route path="/zero-to-coding" element={<ZeroToCoding />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/feedback" element={<Feedback />} />
+              </Route>
+
+              <Route element={<ProtectedRoute allowedRoles={['mentor']} />}>
+                <Route path="/mentor" element={<MentorDashboard />} />
               </Route>
 
               {/* Admin Routes */}

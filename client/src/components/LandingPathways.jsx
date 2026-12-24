@@ -1,3 +1,4 @@
+import { compareDomainOrder } from '../utils/domainAvailability';
 import { Link } from 'react-router-dom';
 import { FiArrowUpRight } from 'react-icons/fi';
 import PathArtwork from './PathArtwork';
@@ -21,14 +22,14 @@ const pathways = [
     description: 'Deploy services with Linux, Docker, Kubernetes, and CI/CD pipelines.',
   },
   {
-    title: 'System Design', art: 'Layers', accent: '#efa3e1',
+    title: 'System Design', slug: 'system-design', art: 'Layers', accent: '#efa3e1',
     description: 'Design distributed systems with caches, queues, and load balancers.',
   },
   {
     title: 'Cybersecurity', art: 'Security', accent: '#f5c56f',
     description: 'Learn how encryption, authentication, and network security protect data.',
   },
-];
+].sort(compareDomainOrder);
 
 export default function LandingPathways() {
   return (

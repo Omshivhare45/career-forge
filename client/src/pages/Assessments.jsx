@@ -16,7 +16,7 @@ const Assessments = () => {
     const lowercaseSlug = slug.toLowerCase();
     if (lowercaseSlug === 'web-development' || lowercaseSlug === 'webdev') return 'webdev';
     if (lowercaseSlug === 'open-source' || lowercaseSlug === 'opensource') return 'opensource';
-    if (lowercaseSlug === 'devops') return 'devops';
+    if (lowercaseSlug === 'devops' || lowercaseSlug === 'system-design') return lowercaseSlug;
     if (lowercaseSlug === 'dsa') return 'dsa';
     return 'dsa';
   };

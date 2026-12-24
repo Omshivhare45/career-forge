@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import GuestLearningMaterial from '../pipelines/guestExplore/GuestLearningMaterial';
 import { paths } from '../api/curriculum';
 import { useCurriculum } from '../hooks/useCurriculum';
+
 import ContentSkeleton from '../components/ContentSkeleton';
 import DSAWorkspacePage from '../features/dsa/components/DSAWorkspacePage';
 
@@ -55,6 +56,7 @@ export default function TopicDetail() {
   }
   if (!user) return <div className="h-full overflow-y-auto"><GuestLearningMaterial resolvedId={id} video={entry?.video} /></div>;
   if (error) return <p role="alert" className="p-6">Could not load this topic. <Link to="/roadmap" className="underline">Back to roadmap</Link></p>;
+  if (topic?.domainId?.slug === 'system-design') return <Navigate replace to={'/roadmap?domain=system-design&topic=' + encodeURIComponent(id)} />;
   if (dsaDomain || (!topic && lastDomain)) {
     return <DSAWorkspacePage activeTopic={topic} entry={entry} roadmapDomainId={dsaDomain || lastDomain} pending={!topic}
       renderLesson={props => <Suspense fallback={<ContentSkeleton title="Loading lesson" />}>

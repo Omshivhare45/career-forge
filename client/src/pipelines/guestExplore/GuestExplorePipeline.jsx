@@ -4,7 +4,7 @@ import { FiArrowRight, FiX } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import { readCurriculum } from '../../api/curriculum';
 
-const DOMAIN_ORDER = ['devops', 'dsa', 'web-development'];
+import { partitionDomains } from '../../utils/domainAvailability';
 
 const GuestExplorePipeline = ({ onClose }) => {
   const [domains, setDomains] = useState([]);
@@ -35,9 +35,7 @@ const GuestExplorePipeline = ({ onClose }) => {
     };
   }, [retryCount]);
 
-  const orderedDomains = DOMAIN_ORDER
-    .map((slug) => domains.find((domain) => domain.slug === slug))
-    .filter(Boolean);
+  const { available: orderedDomains } = partitionDomains(domains);
 
   const handleSelectDomain = (slug) => {
     onClose();

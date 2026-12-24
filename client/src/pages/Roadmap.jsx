@@ -1,11 +1,12 @@
 import PathwayCard from '../components/PathwayCard';
 import { partitionDomains } from '../utils/domainAvailability';
 import './dashboardPathways.css';
+import SystemDesignLesson from './SystemDesignLesson';
 import WebDevPlaylist from '../components/WebDevPlaylist';
 import ContentSkeleton from '../components/ContentSkeleton';
 import { useCurriculum } from '../hooks/useCurriculum';
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import api from '../api/axios';
 import { paths, prefetch } from '../api/curriculum';
 import { useSignInPrompt } from '../hooks/useSignInPrompt';
@@ -93,7 +94,7 @@ const Roadmap = () => {
     const lowercaseSlug = slug.toLowerCase();
     if (lowercaseSlug === 'web-development' || lowercaseSlug === 'webdev') return 'webdev';
     if (lowercaseSlug === 'open-source' || lowercaseSlug === 'opensource') return 'opensource';
-    if (lowercaseSlug === 'devops') return 'devops';
+    if (lowercaseSlug === 'devops' || lowercaseSlug === 'system-design') return lowercaseSlug;
     if (lowercaseSlug === 'dsa') return 'dsa';
     return 'dsa';
   };
@@ -125,7 +126,10 @@ const Roadmap = () => {
   const phaseParam = params.get('level');
   const selectedPhase = domainData?.phases.find(phase => String(phase.phaseNumber) === phaseParam
     && (!canSave || phase.phaseNumber <= activeDomainProgress.currentPhase));
-  const activeLevel = selectedPhase?.phaseNumber ?? (canSave ? activeDomainProgress.currentPhase : null)
+  const currentLevel = domainData?.domain.slug === 'system-design' && domainData.phases.length
+    ? Math.min(activeDomainProgress.currentPhase, domainData.phases.at(-1).phaseNumber)
+    : activeDomainProgress.currentPhase;
+  const activeLevel = selectedPhase?.phaseNumber ?? (canSave ? currentLevel : null)
     ?? domainData?.phases[0]?.phaseNumber ?? 0;
   const requestedView = params.get('view');
   const roadmapView = domainData?.domain.slug === 'dsa' && ['sheet', 'a2z'].includes(requestedView) ? requestedView : 'path';
@@ -295,13 +299,14 @@ const Roadmap = () => {
     );
   };
 
+  if (domain.slug === 'system-design') return user ? <SystemDesignLesson domain={domain} phases={phases} /> : <Navigate replace to="/explore/roadmap/system-design" />;
   if (domain.slug === 'web-development') {
     return <WebDevPlaylist domainId={domainId} />;
   }
 
   return (
-    <div className={'pb-20 max-w-6xl mx-auto px-6 pt-10 transition-colors duration-300' + (domain.slug === 'devops' ? ' roadmap-devops' : '')}>
-      {domain.slug === 'devops' && (
+    <div className={'pb-20 max-w-6xl mx-auto px-6 pt-10 transition-colors duration-300' + ((domain.slug === 'devops') ? ' roadmap-devops' : '')}>
+      {(domain.slug === 'devops') && (
         <header className="roadmap-devops__summary">
           <div className="roadmap-devops__header-copy">
             <p className="roadmap-devops__eyebrow">Learning Roadmap</p>
@@ -560,7 +565,7 @@ const Roadmap = () => {
 
                 {/* Right Side: Topics List */}
                 <div className="flex flex-col">
-                  <TopicsList 
+                  <TopicsList
                     phaseId={activePhase?._id} 
                     isTopicCompleted={isTopicCompleted}
                     activeLevel={activeLevel}

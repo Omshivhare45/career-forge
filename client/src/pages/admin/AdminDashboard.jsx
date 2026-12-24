@@ -10,7 +10,7 @@ import {
   Tooltip, XAxis, YAxis
 } from 'recharts';
 import api from '../../api/axios';
-import ContentEditor from './ContentEditor';
+
 
 const sections = [
   ['overview', 'Overview', FiGrid],
@@ -74,6 +74,8 @@ export default function AdminDashboard() {
   const [query, setQuery] = useState('');
   const [roleFilter, setRoleFilter] = useState('all');
   const [page, setPage] = useState(1);
+  const [mentorChoice, setMentorChoice] = useState('');
+  const [assigning, setAssigning] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const [customXp, setCustomXp] = useState(0);
   const [customProgress, setCustomProgress] = useState(0);
@@ -158,16 +160,33 @@ export default function AdminDashboard() {
     const slug = (user.activeDomain?.slug || user.selectedDomain?.slug || 'dsa').toLowerCase();
     if (slug.includes('web')) return 'webdev';
     if (slug.includes('open') || slug.includes('git')) return 'opensource';
+    if (slug === 'system-design') return slug;
     if (slug.includes('devops')) return 'devops';
     return 'dsa';
   };
 
   const openUser = (user) => {
     const progress = user.domainsProgress?.[progressKey(user)] || {};
+    setMentorChoice(user.assignedMentor || '');
     setSelectedUser(user);
     setCustomXp(progress.xp || 0);
     setCustomProgress(progress.overallProgress || 0);
     setCustomPhase(progress.currentPhase || 0);
+  };
+
+  const saveMentor = async () => {
+    const id = selectedUser._id;
+    setAssigning(true);
+    try {
+      const response = await api.put('/admin/users/' + id + '/mentor', { mentorId: mentorChoice || null });
+      const assignedMentor = response.data.data.assignedMentor;
+      const update = user => user?._id === id ? { ...user, assignedMentor } : user;
+      setUsers(current => current.map(update));
+      setSelectedUser(update);
+      toast.success(assignedMentor ? 'Mentor assigned' : 'Mentor removed');
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Could not update the mentor.');
+    } finally { setAssigning(false); }
   };
 
   const saveUserProgress = async () => {
@@ -523,6 +542,22 @@ export default function AdminDashboard() {
               <button type="button" onClick={() => setSelectedUser(null)} aria-label="Close" className="p-2"><FiX /></button>
             </div>
             <div className="mt-5 space-y-4">
+              {selectedUser.role === 'student' && <div className="border-b border-[var(--border)] pb-4">
+                <label className="block text-sm font-bold">Assigned mentor
+                  <select className="mt-2 block h-11 w-full rounded-sm border border-[var(--border)] bg-[var(--bg-card)] px-2 font-normal"
+                    disabled={assigning} value={mentorChoice} onChange={event => setMentorChoice(event.target.value)}>
+                    <option value="">Unassigned</option>
+                    {mentorChoice && !users.some(u => u._id === mentorChoice && u.role === 'mentor') &&
+                      <option disabled value={mentorChoice}>Previous mentor unavailable</option>}
+                    {users.filter(u => u.role === 'mentor').map(u =>
+                      <option key={u._id} value={u._id}>{u.fullName} ({u.email})</option>)}
+                  </select>
+                </label>
+                <button type="button" className="mt-2 min-h-10 rounded-sm border border-[var(--border)] px-3 text-sm font-bold disabled:opacity-50"
+                  disabled={assigning || mentorChoice === (selectedUser.assignedMentor || '')} onClick={saveMentor}>
+                  {assigning ? 'Saving...' : 'Save mentor'}
+                </button>
+              </div>}
               {[['XP', customXp, setCustomXp], ['Overall progress', customProgress, setCustomProgress], ['Current phase', customPhase, setCustomPhase]].map(([label, value, setter]) => (
                 <label key={label} className="block text-xs font-bold text-[var(--text-muted)]">{label}
                   <input type="number" value={value} onChange={(event) => setter(Number(event.target.value))}

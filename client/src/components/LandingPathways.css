@@ -79,14 +79,14 @@
 }
 .cf-path h3 {
   margin: 0;
-  font: 650 clamp(1.18rem, 1.5vw, 1.42rem)/1.25 var(--font-display);
+  font: 700 clamp(1.5rem, 2vw, 1.875rem)/1.2 var(--font-display);
   letter-spacing: -.035em;
   text-wrap: balance;
   color: #faf9f7;
 }
 .cf-path p {
   margin: .65rem 0 1.35rem;
-  font: 400 .96rem/1.55 var(--font-sans);
+  font: 400 .875rem/1.55 var(--font-sans);
   color: #b7bac5;
 }
 .cf-path__action {

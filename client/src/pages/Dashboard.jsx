@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { FiArrowRight, FiBookOpen, FiCalendar, FiCode, FiLayers, FiSearch, FiZap } from 'react-icons/fi';
+import { FiArrowRight, FiBookOpen, FiCode, FiLayers, FiSearch } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { getDomainDirectory } from '../api/curriculum';
@@ -12,11 +12,6 @@ import { roadmapPath, validatedReturnPath } from '../utils/guestNavigation';
 
 const domainProgressKey = (slug) =>
   ({ 'web-development': 'webdev', 'open-source': 'opensource' })[slug] || slug;
-
-function ProgressBar({ value }) {
-  const percent = Math.max(0, Math.min(100, Number(value) || 0));
-  return <progress aria-label="Learning progress" className="h-2 w-full accent-[var(--primary)]" value={percent} max="100" />;
-}
 
 function DashboardContent({ user, refreshUser }) {
   const navigate = useNavigate();
@@ -55,13 +50,6 @@ function DashboardContent({ user, refreshUser }) {
   const lastTopic = activeProgress.lastOpenedTopic?._id || activeProgress.lastOpenedTopic;
   const activeDomainName = activeDomain?.name || domains?.find((item) => item._id === activeDomainId)?.name;
   const recent = summary?.recentActivity?.slice().reverse() || [];
-  const overall = account?.domainsProgress
-    ? Object.values(account.domainsProgress).filter((item) => item.completedTopicsCount || item.completedTopics?.length || item.overallProgress)
-    : [];
-  const overallProgress = overall.length
-    ? Math.round(overall.reduce((sum, item) => sum + (item.overallProgress || 0), 0) / overall.length)
-    : 0;
-
   const { available, upcoming } = partitionDomains(domains || []);
   const searchTerm = domainSearch.trim().toLowerCase();
   const matchesSearch = (domain) => !searchTerm ||
@@ -135,12 +123,6 @@ function DashboardContent({ user, refreshUser }) {
             })}
           </div>}
       </section>
-
-      {user && <section className="dash-metrics" aria-label="Your progress">
-        <div data-tone="blue"><FiZap /><dl><dt>Total XP</dt><dd>{account?.totalXP ?? account?.xp ?? 0}</dd></dl></div>
-        <div data-tone="gold"><FiCalendar /><dl><dt>Day streak</dt><dd>{account?.dailyStreak ?? 0}</dd></dl></div>
-        <div data-tone="mint"><dl><dt>Overall progress</dt><dd>{overallProgress}%</dd></dl><ProgressBar value={overallProgress} /></div>
-      </section>}
 
       {!domainsFailed && domains?.length > 0 && !availableDomains.length && !searchTerm &&
         <p role="status">No tracks are available right now.</p>}

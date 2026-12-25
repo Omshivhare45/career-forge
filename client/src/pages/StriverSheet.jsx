@@ -1,118 +1,177 @@
 ﻿import { useEffect, useState } from 'react';
-import './StriverSheet.css';
-import { FiArrowRight, FiBookOpen, FiChevronDown, FiCode, FiExternalLink, FiSearch } from 'react-icons/fi';
 import { Link, useSearchParams } from 'react-router-dom';
+import { FiArrowRight, FiCheckCircle, FiCircle, FiChevronDown, FiSidebar, FiClock, FiExternalLink, FiSearch } from 'react-icons/fi';
 import sheet from '../../../server/shared/striver/striverA2z.json';
-
-import api from '../api/axios';
+import DailyChallenge, { Countdown } from '../components/problems/DailyChallenge';
 import { useAuth } from '../context/AuthContext';
-const topicsByStep = sheet.steps.map(step => {
-  const topics = new Map();
-  for (const row of sheet.problems.filter(problem => problem.step === step.n)) {
-    if (!topics.has(row.topic)) topics.set(row.topic, []);
-    topics.get(row.topic).push(row);
-  }
-  return { ...step, topics: [...topics] };
-});
+import api, { submissionActivityEvent } from '../api/axios';
+import './StriverSheet.css';
 
-export default function StriverSheet() {
-  const { user } = useAuth();
-  const userId = user?._id;
+const levels = ['Easy', 'Medium', 'Hard'];
+const modules = new Map(sheet.steps.map(step => [step.n, step.title]));
+const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function matchingSheetProblem(problem) {
+  if (!problem) return null;
+  const ids = new Set([problem.slug, slug(problem.title)]);
+  return sheet.problems.find(row => [row.id, slug(row.title),
+    row.statement?.split('?')[0].split('/').filter(Boolean).pop(),
+    row.leetcode?.split('/problems/')[1]?.split('/')[0]].some(key => ids.has(key)));
+}
+
+const moduleTopics = new Map(sheet.steps.map(step => [step.n, new Map()]));
+for (const row of sheet.problems) {
+  const topics = moduleTopics.get(row.step);
+  topics.set(row.topic, (topics.get(row.topic) || 0) + 1);
+}
+
+function ModuleSidebar({ step, topic, select, collapsed, toggle }) {
+  const [expanded, setExpanded] = useState(new Set(step ? [Number(step)] : []));
+  useEffect(() => {
+    if (step) setExpanded(current => new Set(current).add(Number(step)));
+  }, [step]);
+  function toggleTopics(id) {
+    setExpanded(current => {
+      const next = new Set(current);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+  }
+  return <aside className="sheet-modules">
+    <button type="button" className="sheet-modules-toggle" onClick={toggle}
+      aria-expanded={!collapsed} aria-controls="sheet-module-list"
+      aria-label={collapsed ? 'Show modules' : 'Hide modules'}><FiSidebar /><span>Modules</span></button>
+    {!collapsed && <nav id="sheet-module-list" aria-label="Sheet modules">
+      <button aria-pressed={!step} onClick={() => select('', '')}>All modules <small>{sheet.problems.length}</small></button>
+      {sheet.steps.map(module => <div key={module.n}>
+        <div className="sheet-module-line">
+          <button aria-pressed={step === String(module.n)} onClick={() => select(module.n, '')}>{module.title}<small>{module.count}</small></button>
+          <button aria-label={'Subtopics for ' + module.title} aria-expanded={expanded.has(module.n)}
+            onClick={() => toggleTopics(module.n)}><FiChevronDown /></button>
+        </div>
+        {expanded.has(module.n) && <div className="sheet-subtopics">
+          {[...moduleTopics.get(module.n)].map(([name, count]) => <button key={name}
+            aria-pressed={step === String(module.n) && topic === name}
+            onClick={() => select(module.n, name)}>{name}<small>{count}</small></button>)}
+        </div>}
+      </div>)}
+    </nav>}
+  </aside>;
+}
+
+function Status({ value }) {
+  const Icon = value === 'Solved' ? FiCheckCircle : value === 'Attempted' ? FiClock : FiCircle;
+  return <span className="sheet-status" data-status={value} title={value}><Icon aria-hidden="true" /><span className="sr-only">{value}</span></span>;
+}
+
+function Catalog({ user }) {
+  const [params, setParams] = useSearchParams();
+  const [today, setToday] = useState(null);
   const [progress, setProgress] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => window.matchMedia('(max-width: 900px)').matches);
+  const userId = user?._id;
   useEffect(() => {
     if (!userId) return;
-    let active = true;
-    api.get('/progress/sheet-status').then(({ data }) => {
-      if (active) setProgress({ userId, statuses: data.statuses });
-    }).catch(() => {
-      if (active) setProgress({ userId, error: true });
-    });
-    return () => { active = false; };
+    let controller;
+    function refresh() {
+      controller?.abort();
+      controller = new AbortController();
+      const { signal } = controller;
+      api.get('/progress/sheet-status', { signal }).then(({ data }) => {
+        if (!signal.aborted) { setProgress(data.statuses); setFailed(false); }
+      }).catch(() => { if (!signal.aborted) setFailed(true); });
+    }
+    const storage = event => { if (event.key === submissionActivityEvent) refresh(); };
+    refresh();
+    window.addEventListener(submissionActivityEvent, refresh);
+    window.addEventListener('storage', storage);
+    return () => {
+      controller.abort();
+      window.removeEventListener(submissionActivityEvent, refresh);
+      window.removeEventListener('storage', storage);
+    };
   }, [userId]);
-  const statuses = progress?.userId === userId ? progress?.statuses || {} : {};
-  const completed = new Set(Object.keys(statuses).filter(id => statuses[id] === 'solved'));
-  const [params, setParams] = useSearchParams();
   const query = params.get('q') || '';
-  const difficulty = params.get('level') || 'All levels';
-  const moduleId = Number(params.get('module')) || 0;
+  const level = params.get('level') || '';
+  const step = params.get('module') || '';
+  const topic = params.get('topic') || '';
+  function selectModule(id, name) {
+    const next = new URLSearchParams(params);
+    if (id) next.set('module', id);
+    else next.delete('module');
+    if (name) next.set('topic', name);
+    else next.delete('topic');
+    setParams(next, { replace: true });
+  }
   function filter(key, value) {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value);
     else next.delete(key);
     setParams(next, { replace: true });
   }
-  const sheetSearch = params.toString();
-  const practiceState = { sheetSearch };
-  const nextProblem = sheet.problems.find(p => !completed.has(p.id));
+  const practiceState = { sheetSearch: params.toString() };
+  const daily = today?.problem;
+  const match = matchingSheetProblem(daily);
   const search = query.trim().toLowerCase();
-  const solved = sheet.problems.filter(row => completed.has(row.id)).length;
-
-  const modules = topicsByStep.map(step => {
-    if (moduleId && step.n !== moduleId) return null;
-    const topics = step.topics.map(([name, rows]) => [name, rows.filter(row =>
-      (difficulty === 'All levels' || row.difficulty === difficulty) && [row.title, name, step.title].some(value => value.toLowerCase().includes(search))
-    )]).filter(([, rows]) => rows.length);
-    if (!topics.length) return null;
-    return (
-      <details id={'step-' + step.n} className="a2z-module" key={step.n + (search ? '-search' : '')} open={moduleId || search || difficulty !== 'All levels' || step.n === 1 ? true : undefined}>
-        <summary><span className="a2z-step">Step {step.n}</span><strong>{step.title}</strong>
-          <span className="a2z-count">{sheet.problems.filter(p => p.step === step.n && completed.has(p.id)).length} / {step.count}</span><FiChevronDown /></summary>
-        {topics.map(([topic, rows]) => <section key={topic}>
-          <h2 className="a2z-topic">{topic}</h2>
-          <ul className="divide-y divide-[var(--border-light)]">
-            {rows.map(row => <li key={row.id} className="a2z-row" data-complete={completed.has(row.id)}>
-              <div className="a2z-question">
-                <span className={completed.has(row.id) ? 'text-green-600' : 'text-[var(--text-muted)]'}>
-                  {completed.has(row.id) ? 'Solved' : statuses[row.id] === 'attempted' ? 'Attempted' : 'Unattempted'}
-                </span>
-                <Link state={practiceState} to={'/striver-a2z/' + row.id}>{row.title}</Link>
-              </div>
-              <span className="a2z-level" data-level={row.difficulty}>{row.difficulty}</span>
-              {row.leetcode ? <a className="a2z-external" href={row.leetcode} target="_blank" rel="noreferrer">
-                LeetCode{row.premium ? ' (Premium)' : ''} <FiExternalLink />
-              </a> : <span className="a2z-unavailable" aria-label="No LeetCode link">&mdash;</span>}
-              <Link to={'/striver-a2z/' + row.id} state={practiceState} aria-label={'Solve ' + row.title + ' on CareerForge'}
-                className="a2z-solve"><FiCode /> Solve</Link>
-            </li>)}
-          </ul>
-        </section>)}
-      </details>
-    );
-  });
-
-  return <div className="a2z-sheet">
-    <header className="a2z-hero">
-      <div><a href={sheet.source} target="_blank" rel="noreferrer">Striver / takeUforward <FiExternalLink /></a>
-        <h1>Striver&rsquo;s <em>A2Z</em><br />DSA Sheet</h1>
-        <p>{sheet.steps.length} modules &middot; {sheet.problems.length} practice questions</p>
-        {nextProblem && <Link className="a2z-primary" state={practiceState} to={'/striver-a2z/' + nextProblem.id}>
-          {solved ? 'Continue practice' : 'Start practicing'} <FiArrowRight /></Link>}</div>
-      <div className="a2z-progress"><div className="a2z-ring" aria-hidden="true" style={{ '--completion': (solved / sheet.problems.length * 360) + 'deg' }}><b>{Math.round(solved / sheet.problems.length * 100)}%</b></div><div><strong>Overall progress</strong><p>{solved} of {sheet.problems.length} solved</p></div>
-        <progress aria-label="Overall completion" value={solved} max={sheet.problems.length} />
-        <div className="a2z-breakdown">{['Easy', 'Medium', 'Hard'].map(level => {
-          const rows = sheet.problems.filter(p => p.difficulty === level);
-          return <div key={level}><small className="a2z-level" data-level={level}>{level}</small>
-            <b>{rows.filter(p => completed.has(p.id)).length} / {rows.length}</b></div>;
-        })}</div></div>
+  const filtered = sheet.problems.filter(row => row !== match && (!step || row.step === Number(step))
+    && (!topic || row.topic === topic)
+    && (!level || row.difficulty === level)
+    && [row.title, row.topic, modules.get(row.step)].some(text => text.toLowerCase().includes(search)));
+  const next = sheet.problems.find(row => progress?.[row.id] !== 'solved');
+  const count = filtered.length + Number(Boolean(daily));
+  function renderRow(row, pinned = false) {
+    const value = pinned ? (today.completed ? 'Solved' : 'Open') :
+      userId && !progress ? 'Unknown' : ({ solved: 'Solved', attempted: 'Attempted' }[progress?.[row.id]] || 'Unattempted');
+    const source = pinned ? match : row;
+    return <tr key={pinned ? 'potd' : row.id} className={pinned ? 'sheet-daily' : undefined}>
+      <td><Status value={value} /></td>
+      <td><div className="sheet-title">
+        <Link state={practiceState} to={pinned ? '/problems/' + encodeURIComponent(row.slug) : '/striver-a2z/' + row.id}>{row.title}</Link>
+        {pinned && <span className="sheet-badge" title="Problem of the Day">POTD</span>}
+      </div>{pinned && <small className="sheet-time"><FiClock /><Countdown expiresAt={today.expiresAt} /></small>}
+      <small className="sheet-mobile-topic">{row.topic}</small></td>
+      <td><span className="sheet-level" data-level={row.difficulty}>{row.difficulty || 'Unrated'}</span></td>
+      <td className="sheet-topic">{row.topic}</td>
+      <td>{source?.leetcode && <a href={source.leetcode} target="_blank" rel="noreferrer"
+        aria-label={'Open ' + row.title + ' on LeetCode'} title={source.premium ? 'LeetCode (Premium)' : 'LeetCode'}><FiExternalLink /></a>}</td>
+    </tr>;
+  }
+  return <main className="practice-sheet">
+    <header className="sheet-header">
+      <div className="sheet-intro"><h1>Striver&rsquo;s A2Z DSA Sheet</h1>
+        <p>Practice data structures and algorithms, module by module.</p>
+        <small>{sheet.steps.length} modules &middot; {sheet.problems.length} problems &middot; Source: Striver / takeUforward</small>
+        {next && <Link state={practiceState} to={'/striver-a2z/' + next.id}>Continue practice <FiArrowRight /></Link>}
+      </div>
+      <div className="sheet-progress">{['Overall', ...levels].map(label => {
+        const rows = label === 'Overall' ? sheet.problems : sheet.problems.filter(row => row.difficulty === label);
+        const solved = rows.filter(row => progress?.[row.id] === 'solved').length;
+        const known = !userId || Boolean(progress);
+        return <div key={label} data-level={label}><div><strong>{label}</strong><span>{known ? solved : '\u2014'}/{rows.length}</span></div>
+          <progress aria-label={label + ' progress'} max={rows.length} value={known ? solved : undefined} /></div>;
+      })}</div>
+      {userId && user.role !== 'mentor' && <DailyChallenge headerOnly onToday={setToday} />}
     </header>
-    <div className="a2z-catalog">
-      <nav className="a2z-outline" aria-label="Course modules">
-        <h2><FiBookOpen /> Modules</h2>
-        {[{ n: 0, title: 'All modules', count: sheet.problems.length }, ...sheet.steps].map(step =>
-          <button key={step.n} type="button" aria-pressed={moduleId === step.n} onClick={() => filter('module', step.n)}>
-            {step.title}<small>{step.count}</small>
-          </button>)}
-      </nav>
-      <section className="a2z-content">
-      <label className="a2z-mobile-module">Module<select value={moduleId} onChange={e => filter('module', Number(e.target.value))}>
-        <option value={0}>All modules</option>{sheet.steps.map(step => <option key={step.n} value={step.n}>{step.title}</option>)}</select></label>
-    <div className="a2z-tools"><h2>Course content</h2>
-      <label><FiSearch /><input aria-label="Search questions or topics" type="search" placeholder="Search questions or topics" value={query} onChange={e => filter('q', e.target.value)} /></label>
-      <select aria-label="Filter by difficulty" value={difficulty} onChange={e => filter('level', e.target.value === 'All levels' ? '' : e.target.value)}>
-        {['All levels','Easy','Medium','Hard'].map(level => <option key={level}>{level}</option>)}</select></div>
-    {progress?.userId === userId && progress?.error && <p role="alert">Could not load your submission history.</p>}
-    {modules}
-    {!modules.some(Boolean) && <div className="a2z-empty"><FiSearch /><h3>No matching questions</h3><button onClick={() => setParams({}, { replace: true })}>Clear filters</button></div>}
-      </section></div>
-  </div>;
+    <div className="sheet-workspace" data-collapsed={collapsed}>
+      <ModuleSidebar step={step} topic={topic} select={selectModule} collapsed={collapsed} toggle={() => setCollapsed(value => !value)} />
+    <section aria-label="Practice questions">
+      <div className="sheet-filters">
+        <label><FiSearch /><input type="search" aria-label="Search questions or topics" placeholder="Search questions or topics" value={query} onChange={e => filter('q', e.target.value)} /></label>
+        <select aria-label="Difficulty" value={level} onChange={e => filter('level', e.target.value)}>
+          <option value="">All levels</option>{levels.map(l => <option key={l}>{l}</option>)}</select>
+        <span aria-live="polite">{count} {count === 1 ? 'problem' : 'problems'}</span>
+      </div>
+      {failed && <p role="alert">Could not load your submission history.</p>}
+      <table className="sheet-table"><thead><tr><th>Status</th><th>Problem</th><th>Difficulty</th><th className="sheet-topic">Topic</th><th><span className="sr-only">LeetCode</span></th></tr></thead>
+        <tbody>{daily && renderRow(daily, true)}{filtered.map(row => renderRow(row))}</tbody></table>
+      {!filtered.length && !daily && <p className="sheet-empty">No matching questions. <button onClick={() => setParams({}, { replace: true })}>Clear filters</button></p>}
+    </section>
+    </div>
+  </main>;
+}
+
+export default function StriverSheet() {
+  const { user } = useAuth();
+  return <Catalog key={user?._id || 'guest'} user={user} />;
 }

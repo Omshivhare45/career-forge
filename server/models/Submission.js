@@ -31,6 +31,7 @@ const submissionSchema = new mongoose.Schema(
     runtime: { type: String, default: '' },
     memory: { type: String, default: '' },
     errorMessage: { type: String, default: '' },
+    pendingDailyReward: Boolean,
     submittedAt: { type: Date, default: Date.now }
   },
   { timestamps: true }
@@ -39,5 +40,7 @@ const submissionSchema = new mongoose.Schema(
 submissionSchema.index({ user: 1, submittedAt: -1 });
 submissionSchema.index({ problem: 1, submittedAt: -1 });
 submissionSchema.index({ domain: 1, submittedAt: -1 });
+
+submissionSchema.index({ user: 1, pendingDailyReward: 1 }, { partialFilterExpression: { pendingDailyReward: true } });
 
 module.exports = mongoose.model('Submission', submissionSchema);

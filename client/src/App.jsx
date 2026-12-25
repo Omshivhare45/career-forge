@@ -25,6 +25,7 @@ const TopicDetail = lazy(() => import('./pages/TopicDetail'));
 const Assessments = lazy(() => import('./pages/Assessments'));
 const AiChat = lazy(() => import('./pages/AiChat'));
 const Resources = lazy(() => import('./pages/Resources'));
+const CodingProblem = lazy(() => import('./pages/CodingProblem'));
 const ZeroToCoding = lazy(() => import('./pages/ZeroToCoding'));
 const Contest = lazy(() => import('./pages/Contest'));
 const StriverPractice = lazy(() => import('./pages/StriverPractice'));
@@ -171,6 +172,8 @@ function App() {
               <Route
                 element={<ProtectedRoute allowedRoles={['student', 'admin']} />}
               >
+                <Route path="/daily-challenge" element={<Navigate to="/striver-a2z" replace />} />
+                <Route path="/problems/:slug" element={<CodingProblem />} />
                 <Route path="/setup-profile" element={<Onboarding />} />
                 <Route path="/assessments" element={<Assessments />} />
                 <Route path="/code-guru" element={<AiChat />} />

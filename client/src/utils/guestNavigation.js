@@ -4,7 +4,7 @@ const browsePaths = [
   /^\/(?:dashboard|domains|roadmap|ide)\/?$/,
   /^\/topic\/[\w-]+\/?$/,
 ];
-const accountPaths = /^\/(?:setup-profile|assessments|code-guru|resources|zero-to-coding|profile|feedback)\/?$/;
+const accountPaths = /^\/(?:daily-challenge|problems\/[a-z0-9-]+|setup-profile|assessments|code-guru|resources|zero-to-coding|profile|feedback)\/?$/;
 const adminPaths = /^\/admin(?:\/(?:users|submissions|topics|problems(?:\/create|\/(?:edit|test-cases)\/[\w-]+)?))?\/?$/;
 
 export function validatedReturnPath(path, role) {

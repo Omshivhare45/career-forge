@@ -1,3 +1,4 @@
+import DailyChallenge from '../../components/problems/DailyChallenge';
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
@@ -83,6 +84,7 @@ const ManageProblems = () => {
         </button>
       </div>
 
+      <DailyChallenge />
       <ProblemFilters
         filters={filters}
         domains={domains}

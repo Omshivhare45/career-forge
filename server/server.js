@@ -67,6 +67,7 @@ const limiter = rateLimit({
 app.use('/api/', limiter);
 
 // Routes
+app.use('/api/potd', require('./routes/potd.routes'));
 app.use(["/api/domains", "/api/phases", "/api/topics"], invalidateCurriculumOnWrite);
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/domains', require('./routes/domains'));

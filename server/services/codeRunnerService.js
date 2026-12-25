@@ -79,6 +79,11 @@ async function prepare(spec, user, received) {
     check(problem.problemType === 'Coding', 'Select a coding problem.');
     meta.problem = { _id: problem._id, domain: problem.domain, topic: problem.topic,
       title: problem.title, difficulty: problem.difficulty };
+    if (kind === 'submit' && problem.isPublished) {
+      const { assign, dateKey } = require('./potd.service');
+      const daily = await assign(dateKey(received));
+      meta.dailyChallenge = Boolean(daily && daily.problemId.equals(problem._id));
+    }
     const group = (rows, hidden) => (rows || []).map(row => ({
       native: true, source: code, input: text(row.input ?? ''), expected: text(row.expectedOutput), hidden
     }));
@@ -155,9 +160,10 @@ async function record(job, response) {
   } else if (spec.kind === 'submit') {
     const { problem } = job.meta;
     const { status, passedTestCases, totalTestCases, runtime, memory } = response.data;
-    await Submission.create({ _id, user, problem: problem._id, domain: problem.domain, topic: problem.topic,
-      language, code, status, passedTestCases, totalTestCases, runtime, memory, submittedAt: received });
-    await updateAfterSubmission({ userId: user, problem, status });
+    const submission = await Submission.create({ _id, user, problem: problem._id, domain: problem.domain, topic: problem.topic,
+      language, code, status, passedTestCases, totalTestCases, runtime, memory, submittedAt: received,
+      ...(job.meta.dailyChallenge && status === 'Accepted' && { pendingDailyReward: true }) });
+    await Promise.all([updateAfterSubmission({ userId: user, problem, status }), submission.pendingDailyReward && require('./potd.service').settle(submission)]);
   }
 }
 

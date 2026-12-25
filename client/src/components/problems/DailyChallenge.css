@@ -1,0 +1,32 @@
+.potd-card {
+  margin-bottom: 1rem;
+  padding: .8rem 1rem;
+  border: 1px solid #764632;
+  border-radius: 12px;
+  background: #241f1e;
+  color: #faf5f2;
+}
+.potd-label, .potd-streak, .potd-clock, .potd-solve, .potd-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.potd-label {font-size:.73rem; font-weight:750; letter-spacing:.055em; text-transform:uppercase; color:#ffb188}
+.potd-streak {border:1px solid #615047; background:#302824; border-radius:7px; padding:.35rem .55rem; font-size:.78rem; white-space:nowrap}
+.potd-streak svg:first-child {color:#ff9249}
+.potd-streak svg:last-child {margin-left:.25rem; color:#e8cdc0}
+.potd-streak:hover {border-color:#ffb188}
+.potd-body {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem 1rem; margin:.45rem 0}
+.potd-meta {flex-wrap:wrap; color:#d4c5be; font-size:.8rem}
+.potd-meta [data-level=Easy] {color:#80dba0}
+.potd-meta [data-level=Medium] {color:#f4cd65}
+.potd-meta [data-level=Hard] {color:#ff9091}
+.potd-clock {font-size:.8rem; color:#dfd1c9; font-variant-numeric:tabular-nums}
+.potd-solve {border-radius:7px; background:#ffb188; color:#29180e; padding:.42rem .7rem; font-weight:700; font-size:.82rem}
+.potd-solve:hover {background:#ffcaad}
+.potd-week {display:flex; gap:.4rem; margin:.6rem 0 0; padding:0; list-style:none}
+.potd-week li {text-align:center; font-size:.64rem; color:#c7b7ae}
+.potd-week b {display:grid; place-items:center; margin:.15rem auto 0; width:1.4rem; height:1.4rem; border:1px solid #64544b; border-radius:50%; font-size:.72rem}
+.potd-week [data-state=Completed] b {background:#ffb188; color:#322018; border-color:#ffb188}
+.potd-week [aria-current=date] b {outline:1px solid #ffb188; outline-offset:2px}
+.potd-week [data-state=Missed] b {background:#403733; color:#c1b6af}

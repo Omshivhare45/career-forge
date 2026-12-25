@@ -56,6 +56,7 @@ const domainProgressSchema = new mongoose.Schema({
 }, { _id: false });
 
 const userSchema = new mongoose.Schema({
+  dailyChallengeXP: { type: Number, default: 0 },
   fullName: { type: String, required: true, trim: true },
   username: { type: String, lowercase: true, trim: true, match: /^[a-z0-9_]{3,24}$/, unique: true, sparse: true },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
@@ -137,7 +138,7 @@ userSchema.virtual('selectedDomain').get(function() {
 });
 
 userSchema.virtual('totalXP').get(function() {
-  let total = 0;
+  let total = this.dailyChallengeXP || 0;
   if (this.domainsProgress) {
     for (const key of ['dsa', 'webdev', 'devops', 'opensource', 'system-design']) {
       if (this.domainsProgress[key] && typeof this.domainsProgress[key].xp === 'number') {

@@ -17,9 +17,11 @@ function handle(action) {
 
 async function reply(req, res, job, wait) {
   const until = Date.now() + wait;
+  const initial = job?.progress?.passedCount;
   while (job && !terminal.has(job.state) && Date.now() < until && !res.destroyed) {
     await sleep(600);
     job = await queue().find(req.user._id, job._id);
+    if (req.query.progress === '1' && job?.progress?.passedCount !== initial) break;
   }
   if (res.destroyed) return;
   if (!job) throw new ExecutionError(404, 'Execution not found.');
@@ -29,7 +31,7 @@ async function reply(req, res, job, wait) {
     return res.status(status).json(job.response);
   }
   const phase = { queued: 'Queued', claimed: 'Queued', sending: 'Running', recording: 'Evaluating' }[job.state];
-  res.status(202).json({ phase, executionId: job._id, status: job.state === 'queued' ? 'Queued' : 'Processing' });
+  res.status(202).json({ phase, progress: job.progress, executionId: job._id, status: job.state === 'queued' ? 'Queued' : 'Processing' });
 }
 
 const submit = kind => handle(async (req, res) => {

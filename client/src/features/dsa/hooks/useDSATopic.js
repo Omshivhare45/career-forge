@@ -3,7 +3,7 @@ import { executeProgram } from '../utils/programExecution';
 import { getTopicEditorLanguage } from '../utils/editorLanguage';
 import { useState, useEffect, useMemo, useCallback, useRef, useLayoutEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import api from '../../../api/axios';
+import api, { ensureExecutionSession } from '../../../api/axios';
 import codeApi from '../../../api/codeApi';
 import { roadmapPath } from '../../../utils/guestNavigation';
 import { useSignInPrompt } from '../../../hooks/useSignInPrompt';
@@ -829,12 +829,26 @@ export const useDSATopic = (topic, selection = {}) => {
     const custom = !submit && Boolean(customInput.trim());
     setCompilerStatus('running');
     setIsPanelCollapsed(false);
-    setFunctionResult(null);
+    setFunctionResult(submit ? {phase:'Submitting'} : null);
+    const config = submit ? {
+      onExecutionState(phase, progress) {
+        if (exerciseRequest.current === request && runningModel.current === modelPath) {
+          setFunctionResult({phase, progress});
+        }
+      }
+    } : undefined;
     try {
+      const ready = await ensureExecutionSession(user._id);
+      if (exerciseRequest.current !== request || runningModel.current !== modelPath) return;
+      if (!ready) {
+        setCompilerStatus('idle');
+        setFunctionResult(null);
+        return promptRunSignIn();
+      }
       const payload = {language:currentLangName, code:editorCode, ...(custom && {customInput})};
       const response = sheetId
-        ? await api.post(submit ? '/progress/sheet-attempt' : '/code/sheet-preview', {...payload, problem:sheetId, mode:'function'})
-        : await codeApi.judge({...payload, functionName, testCases});
+        ? await api.post(submit ? '/progress/sheet-attempt' : '/code/sheet-preview', {...payload, problem:sheetId, mode:'function'}, config)
+        : await codeApi.judge({...payload, functionName, testCases}, config);
       if (exerciseRequest.current !== request || runningModel.current !== modelPath) return;
       const data = sheetId ? response.data : response.data.data;
       const row = data.testCaseResults?.[0] || data.results?.[0];
@@ -843,6 +857,10 @@ export const useDSATopic = (topic, selection = {}) => {
     } catch (error) {
       if (exerciseRequest.current !== request || runningModel.current !== modelPath) return;
       setCompilerStatus('failed');
+      if (error.response?.status === 401) {
+        setFunctionResult(null);
+        return promptRunSignIn();
+      }
       setFunctionResult({error:error.response?.data?.message || 'Execution unavailable.'});
     } finally {
       if (exerciseRequest.current === request) exerciseRequest.current = null;

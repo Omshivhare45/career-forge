@@ -93,7 +93,7 @@ function ExerciseOutput({ ctx }) {
       <textarea value={customInput} onChange={event=>setCustomInput(event.target.value)}
         className="w-full bg-[var(--bg-main)] p-2" placeholder={functionExercise.sheetId ? 'One JSON argument per line' : 'Comma-separated arguments'} />
     </details>
-    {running ? <p role="status">Running…</p> : functionResult?.output
+    {running && !functionResult ? <p role="status">Running…</p> : functionResult?.output
       ? <pre>{functionResult.output}</pre>
       : functionResult && <SubmissionResult submission={functionResult} cases={functionExercise.testCases} />}
   </section>;

@@ -5,7 +5,7 @@ const { ExecutionError, unavailable } = require('./verdictMapper');
 const runner = require('../codeRunnerService');
 const onlineCompiler = require('./onlineCompiler');
 
-const publicFields = { kind: 1, _id: 1, state: 1, response: 1, failure: 1, received: 1 };
+const publicFields = { progress: 1, kind: 1, _id: 1, state: 1, response: 1, failure: 1, received: 1 };
 const terminal = new Set(['done','failed']);
 const retention = 24 * 3600000;
 
@@ -54,7 +54,8 @@ function createQueue(db, provider = onlineCompiler.createProvider(), config = li
       throw new ExecutionError(429, 'Contest cooldown active. Wait before submitting again.');
     }
     const plan = await runner.prepare(spec, user, received);
-    const job = { ...plan, _id: new ObjectId(), owner, hash, active: owner, kind,
+    const progress = { passedCount: 0, totalCount: plan.tasks.length };
+    const job = { ...plan, progress, _id: new ObjectId(), owner, hash, active: owner, kind,
       contest: spec.contest || null, received, ready: new Date(), state: 'queued', results: [], retries: 0 };
     // The sparse unique index bounds admission even across simultaneous workers.
     for (let attempt = 0; attempt < 12; attempt++) {
@@ -68,7 +69,7 @@ function createQueue(db, provider = onlineCompiler.createProvider(), config = li
       job.queueSlot = free[randomInt(free.length)];
       try {
         await jobs.insertOne(job);
-        return { _id: job._id, state: job.state, received };
+        return { _id: job._id, state: job.state, received, progress };
       } catch (err) {
         if (err.code !== 11000) throw err;
         const raced = await duplicate();
@@ -82,7 +83,7 @@ function createQueue(db, provider = onlineCompiler.createProvider(), config = li
   function finish(filter, payload) {
     return jobs.updateOne(filter, {
       $set: { ...payload, expires: new Date(Date.now() + retention) },
-      $unset: { active: '', queueSlot: '', tasks: '', spec: '', results: '', meta: '', lease: '', until: '' }
+      $unset: { progress: '', active: '', queueSlot: '', tasks: '', spec: '', results: '', meta: '', lease: '', until: '' }
     });
   }
   function fail(filter, err) {
@@ -155,14 +156,15 @@ function createQueue(db, provider = onlineCompiler.createProvider(), config = li
           (runs.length < tasks.length && runs.at(-1).verdict !== 'CE')) throw unavailable();
       const rows = await Promise.all(runs.map((run,i) => runner.evaluate(job.spec,tasks[i],run)));
       job.results.push(...rows);
+      const progress = { passedCount: job.results.filter(row => row.passed).length, totalCount: job.tasks.length };
       const stop = rows.some(row => !['AC','WA'].includes(row.verdict) ||
         (row.verdict === 'WA' && (job.kind === 'sheet' || job.kind === 'submit')));
       if (!stop && job.results.length < job.tasks.length) {
-        await requeue(0, { results: job.results, retries: 0 });
+        await requeue(0, { results: job.results, progress, retries: 0 });
       } else {
         const response = runner.summarize(job);
         const commit = await jobs.updateOne({ ...filter, state: 'sending', until: { $gt: new Date() } },
-          { $set: { state: 'recording' } });
+          { $set: { state: 'recording', progress } });
         if (!commit.modifiedCount) return false;
         await runner.record(job, response);
         await finish(filter, { state: 'done', response });

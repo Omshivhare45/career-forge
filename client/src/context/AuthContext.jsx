@@ -89,6 +89,7 @@ export function AuthProvider({ children }) {
     const { data } = await verify(token);
     if (localStorage.getItem('cf_token') !== token) return null;
 
+    setApiSessionToken(token);
     setUser(data.user);
 
     return data.user;

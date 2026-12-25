@@ -5,7 +5,7 @@ import {
   FiPlay, FiTrash2, FiRotateCcw, FiMaximize, FiMinimize, FiTerminal,
   FiAlertTriangle, FiSun, FiMoon
 } from 'react-icons/fi';
-import profileApi from '../api/axios';
+import profileApi, { ensureExecutionSession } from '../api/axios';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import CodeEditor from '../components/CodeEditor';
@@ -82,6 +82,7 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId, onAc
   const codeKey = problem ? CODE_KEY + (problem._id ? '_solve_input_v1_' : problem.step === 7 ? '_nodes_v2_' : '_function_v1_') + problem.id : CODE_KEY;
   const stdinKey = problem ? STDIN_KEY + '_' + problem.id : STDIN_KEY;
   const promptRunSignIn = useRunSignIn();
+  const { user } = useAuth();
   const rootRef = useRef(null);
   const [fullscreen, setFullscreen] = useState(false);
   useEffect(() => {
@@ -196,11 +197,16 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId, onAc
     setSubmitting(true);
     setSubmission({ phase: 'Submitting' });
     const config = {
-      onExecutionState(phase) {
-        if (pending.current === request) setSubmission({ phase });
+      onExecutionState(phase, progress) {
+        if (pending.current === request) setSubmission({ phase, progress });
       }
     };
     try {
+      if (!await ensureExecutionSession(user?._id)) {
+        setSubmission({ error: 'Please sign in again before submitting.' });
+        return promptRunSignIn();
+      }
+      if (pending.current !== request) return;
       const language = activeLang.label;
       const response = problem._id
         ? await codeApi.submit({ problemId: problem._id, language, code, mode: submissionMode() }, config)
@@ -216,6 +222,10 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId, onAc
       if (data.verdict === 'AC') onAccepted?.();
     } catch (error) {
       if (pending.current === request) {
+        if (error.response?.status === 401) {
+          setSubmission({ error: 'Please sign in again before submitting.' });
+          return promptRunSignIn();
+        }
         setSubmission({ error: error.response?.data?.message || 'Could not retrieve the verdict. Check your connection and submission history.' });
       }
     } finally {
@@ -234,7 +244,8 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId, onAc
       return;
     }
 
-    pending.current = Symbol();
+    const request = Symbol();
+    pending.current = request;
     setCollapsed(false);
     if (problem && activeTab !== 'input') {
       setActiveTab('tests');
@@ -245,6 +256,8 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId, onAc
     setResult(null);
 
     try {
+      if (!await ensureExecutionSession(user?._id)) return promptRunSignIn();
+      if (pending.current !== request) return;
       if (problem?._id) {
         const custom = activeTab === 'input';
         const payload = { language: activeLang.label, code, mode: submissionMode() };
@@ -293,6 +306,7 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId, onAc
         toast.success('Executed successfully.');
       }
     } catch (error) {
+      if (error.response?.status === 401) return promptRunSignIn();
       const message =
         error.response?.data?.message ||
         error.message ||

@@ -53,7 +53,12 @@ test('isolated Mongo execution queue', {skip: !process.env.MONGOMS_SYSTEM_BINARY
     const body={...input,problem:'a2z-42',contest:id};
     await assert.rejects(q.enqueue(account,'sheet',body),{status:403});
     const row=await q.enqueue(account,'sheet',body,received);
+    assert.deepEqual(row.progress,{passedCount:0,totalCount:7});
     await q.step();
+    const pending=await q.find(account._id,row._id);
+    assert.deepEqual(pending.progress,{passedCount:1,totalCount:7});
+    assert.equal(pending.tasks,undefined);
+    assert.equal(pending.results,undefined);
     assert.equal(await SheetAttempt.countDocuments(),0);
     const resumed=await create(send);
     for(let i=0;i<6;i++) await resumed.step();

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { FiLock, FiLoader } from 'react-icons/fi';
 
 const guidance = {
@@ -10,15 +11,42 @@ const guidance = {
   IE: 'Try again when the execution service is available.'
 };
 
+function TestProgress({ counts, tone }) {
+  const { passedCount, totalCount } = counts;
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (shown === passedCount) return;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    // Animate only through passes already confirmed by the queue.
+    const timer = window.setTimeout(() => {
+      setShown(reduced ? passedCount : Math.min(shown + 1, passedCount));
+    }, reduced ? 0 : Math.min(120, 900 / passedCount));
+    return () => window.clearTimeout(timer);
+  }, [passedCount, shown]);
+  return <div className={tone}>
+    <div className="mb-1 font-semibold tabular-nums">{shown} / {totalCount} tests passed</div>
+    <div className="h-1.5 overflow-hidden rounded-full bg-[var(--border)]" role="progressbar"
+      aria-label="Tests passed" aria-valuenow={shown} aria-valuemin={0} aria-valuemax={totalCount}>
+      <div className="h-full origin-left rounded-full bg-current motion-safe:transition-transform motion-safe:duration-150"
+        style={{transform: 'scaleX(' + shown / totalCount + ')'}} />
+    </div>
+  </div>;
+}
+
 export default function SubmissionResult({ submission, cases }) {
   if (!submission) return <p className="text-[var(--text-muted)]">Submit your solution to see the result.</p>;
   const { phase, data, error } = submission;
   if (error) return <div role="alert"><h3 className="font-bold">Internal Error</h3>{error}</div>;
-  if (!data) return <div role="status" className="flex items-center gap-2">
-    <FiLoader className="motion-safe:animate-spin" />{phase}
-  </div>;
+  const counts = data || submission.progress;
+  const hasCounts = Number.isInteger(counts?.passedCount) && counts.totalCount > 0;
+  if (!data) return <section className="space-y-3 text-[var(--text-main)]">
+    <header role="status" className="flex items-center gap-2">
+      <FiLoader className="motion-safe:animate-spin" />{phase}
+    </header>
+    {hasCounts && <TestProgress counts={counts} tone="text-emerald-600 dark:text-emerald-400" />}
+  </section>;
 
-  const { verdict, passedCount, totalCount, runtime, memory, language, hiddenFailure } = data;
+  const { verdict, runtime, memory, language, hiddenFailure } = data;
   const rows = data.testCaseResults || data.results || [];
   const index = rows.findIndex(row => !row.passed && row.verdict === verdict);
   const failed = hiddenFailure ? null : rows[index];
@@ -39,13 +67,7 @@ export default function SubmissionResult({ submission, cases }) {
       <h3 className={'text-lg font-bold ' + tone}>{data.verdictLabel || data.status}</h3>
       <span className="text-xs text-[var(--text-muted)]">Completed</span>
     </header>
-    {Number.isInteger(passedCount) && totalCount > 0 && <div className={tone}>
-      <div className="mb-1 font-semibold">{passedCount} / {totalCount} tests passed</div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-[var(--border)]" role="progressbar"
-        aria-label="Tests passed" aria-valuenow={passedCount} aria-valuemin={0} aria-valuemax={totalCount}>
-        <div className="h-full bg-current" style={{width: (passedCount / totalCount * 100) + '%'}} />
-      </div>
-    </div>}
+    {hasCounts && <TestProgress counts={counts} tone={tone} />}
     <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--text-muted)]">
       {metrics.map(metric => <span key={metric}>{metric}</span>)}
     </div>

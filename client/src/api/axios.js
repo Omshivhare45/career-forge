@@ -34,6 +34,18 @@ let sessionToken = null;
 
 export const hasApiSession = () => Boolean(sessionToken);
 
+export async function ensureExecutionSession(userId) {
+  const token = localStorage.getItem('cf_token');
+  if (!userId || !token) return false;
+  if (sessionToken) return sessionToken === token;
+  // A refreshed editor can outlive its API module. Verify ownership before sending code.
+  const { data } = await api.get('/auth/me', { headers: { Authorization: 'Bearer ' + token } });
+  if (data.user?._id !== userId || localStorage.getItem('cf_token') !== token ||
+      (sessionToken && sessionToken !== token)) return false;
+  setApiSessionToken(token);
+  return true;
+}
+
 export const setApiSessionToken = (token) => {
   if (sessionToken !== token) {
     memberTopics.clear();
@@ -57,10 +69,16 @@ api.interceptors.response.use(async response => {
     const id = response.data.executionId;
     if (!/^[a-f0-9]{24}$/.test(id)) throw new Error('Invalid execution receipt.');
     const token = sessionToken;
+    if (!token || response.config.headers.get('Authorization') !== 'Bearer ' + token) {
+      throw new Error('Session changed during execution. Please sign in again.');
+    }
     while (response.status === 202) {
       if (token !== sessionToken) throw new Error('Session changed during execution.');
-      response.config.onExecutionState?.(response.data.phase || response.data.status);
-      const poll = await api.get('/code/executions/' + id, { signal: response.config.signal });
+      response.config.onExecutionState?.(response.data.phase || response.data.status, response.data.progress);
+      const poll = await api.get('/code/executions/' + id, {
+        signal: response.config.signal,
+        params: response.config.onExecutionState ? { progress: 1 } : undefined
+      });
       if (token !== sessionToken) throw new Error('Session changed during execution.');
       response.data = poll.data;
       response.status = poll.status;

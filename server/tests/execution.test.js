@@ -38,10 +38,11 @@ test('free compiler endpoints, aliases, Unicode stdin, stdout, timing and memory
 });
 
 test('compilation failures, infinite loop timeouts, runtime, memory and unknown statuses fail closed', async () => {
-  for (const [id, verdict] of [[1,'Queued'],[2,'Processing'],[3,'AC'],[4,'WA'],[5,'TLE'],[6,'CE'],[11,'RE'],[12,'RE'],[13,'IE'],[99,'IE']]) {
+  for (const [id, verdict] of [[1,'Queued'],[2,'Processing'],[3,'AC'],[4,'WA'],[5,'TLE'],[6,'CE'],[11,'RTE'],[12,'RTE'],[13,'IE'],[99,'IE']]) {
     assert.equal(compatible({status:{id}}), verdict);
   }
-  assert.equal(compatible({status:{id:12},exit_signal:9}), 'MLE');
+  assert.equal(compatible({status:{id:12},exit_signal:9}), 'RTE');
+  assert.equal(compatible({status:{id:3},message:'Output truncated'}), 'OLE');
   assert.throws(() => summarize({tasks:[],results:[]}));
   assert.throws(() => summarize({tasks:[{},{}],results:[{passed:true,verdict:'AC'}]}));
   for (const id of [5,6,11]) {
@@ -71,6 +72,21 @@ test('native multi-test judging hides diagnostics and refuses incomplete results
   assert.equal(response.data.failedTestCase,null);
   assert.doesNotMatch(JSON.stringify(response),/secret/);
   await assert.rejects(mockProvider(()=>({tests:[],total:2})).execute('C++',tasks));
+});
+
+test('native resource verdicts preserve configured limits and hidden result privacy', async () => {
+  for (const [status, expected] of [['memory_limit_exceeded','MLE'], ['output_limit_exceeded','OLE'], ['runtime_error','RTE']]) {
+    const provider = mockProvider(({data}) => {
+      assert.equal(data.time_limit, 3);
+      assert.equal(data.memory_limit, 64);
+      return {total:1, passed:0, verdict:status, tests:[{hidden:true,verdict:status}]};
+    });
+    const task = {native:true, source:'code', input:'private', expected:'private', hidden:true, timeLimit:3, memoryLimit:64};
+    const [run] = await provider.execute('Python',[task]);
+    const row = await evaluate({},task,run);
+    assert.equal(row.verdict, expected);
+    assert.doesNotMatch(JSON.stringify(row), /private/);
+  }
 });
 
 test('correct and incorrect sheet submissions, including a private regression', async () => {
@@ -116,3 +132,21 @@ test('rolling budget counts each test, keeps in-flight leases across month bound
   assert.equal(reserve(state,start+121000,'a',1,cfg).runs,1);
 });
 
+
+test('Merge Sorting official suite adds deterministic private arrays up to one million elements', async () => {
+  const code = 'function solveMergeSorting(values){return values}';
+  const preview = await sheetTasks('a2z-945','JavaScript',code,true);
+  const official = await sheetTasks('a2z-945','JavaScript',code,false);
+  assert.equal(preview.length,8);
+  assert.deepEqual(official.slice(0,8),preview);
+  const stress = official.slice(8);
+  assert.deepEqual(stress.map(task=>task.input.length),[100000,100000,100000,100000,1000000]);
+  for (const task of stress) {
+    assert.equal(task.hidden,true);
+    assert.equal(task.native,true);
+    const sorted = [...Buffer.from(task.input)].sort((a,b)=>a-b);
+    const counts = Array(26).fill(0);
+    for (const byte of sorted) counts[byte-65]++;
+    assert.equal(task.expected,counts.join(','));
+  }
+});

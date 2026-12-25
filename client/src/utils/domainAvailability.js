@@ -1,5 +1,5 @@
 // Launch lineup only. Curriculum IDs and stored progress remain unchanged.
-const domainOrder = ['dsa', 'web-development', 'system-design', 'devops'];
+const domainOrder = ['dsa', 'web-development', 'system-design', 'devops', 'spring-boot'];
 
 export function compareDomainOrder(a, b) {
   const rank = slug => domainOrder.includes(slug) ? domainOrder.indexOf(slug) : domainOrder.length;

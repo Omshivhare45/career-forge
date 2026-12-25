@@ -26,9 +26,9 @@ MongoDB executionJobs holds the work, cursor and lease. Unique active-owner and 
 Verified against the [migration table](https://onlinecompiler.io/migrate-from-judge0), [native tests](https://onlinecompiler.io/docs/run-tests) and [limits](https://onlinecompiler.io/docs/limits) on 2026-12-15.
 
 - HTTPS host api.onlinecompiler.io. POST /api/judge0/submissions?wait=true&base64_encoded=true&fields=* uses X-Auth-Token for standalone runs and generated per-case harnesses. IDs are C++ 105, Java 91, Python 113 and JavaScript 102.
-- Native POST /api/run-tests/ uses raw Authorization, compiler names g++-15, openjdk-25, python-3.14 and nodejs-24, trim comparison and a two-second limit. Same-source tests can share a request. Hidden results expose no input, expected answer or diagnostics. Runtime and memory are shown when available.
+- Native POST /api/run-tests/ uses raw Authorization, compiler names g++-15, openjdk-25, python-3.14 and nodejs-24, trim comparison and configurable limits (1?30 seconds and 16?512 MB, defaulting to 2 seconds and 512 MB). Same-source tests can share a request. Hidden results expose no input, expected answer or diagnostics. Runtime and memory are shown when available.
 - GET /api/usage/ uses raw Authorization. A successful free-plan check is cached for one minute. Unrecognized limits block execution. Replace createProvider with another configured adapter implementing execute(language, tasks) to change engines. Preserve ordered per-case verdicts and cost accounting.
-- AC requires all required cases. WA, CE, RE, TLE and MLE are judged failures. IE covers infrastructure errors. Queued and Processing are intermediate states. Signal-based memory classification can be ambiguous.
+- AC requires all required cases. WA, CE, RTE, OLE, TLE and MLE are judged failures. IE covers infrastructure errors. Queued and Processing are intermediate states. Only explicit native memory-limit verdicts produce MLE. A kill signal alone is reported as a runtime error. Runtime totals and memory peaks cover measured visible cases. The provider handles Java startup allowance. Queue and compilation durations are not reported as execution time.
 
 ## Qualification and capacity
 

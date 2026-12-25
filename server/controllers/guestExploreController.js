@@ -2,7 +2,7 @@ const Domain = require('../models/Domain');
 const Phase = require('../models/Phase');
 const Topic = require('../models/Topic');
 
-const AVAILABLE_SLUGS = ['devops', 'dsa', 'web-development', 'system-design'];
+const AVAILABLE_SLUGS = ['devops', 'dsa', 'web-development', 'system-design', 'spring-boot'];
 const VIDEO_HOSTS = ['youtube.com', 'youtu.be', 'youtube-nocookie.com', 'vimeo.com'];
 const GUEST_TEXT_LESSONS = {
   devops: {

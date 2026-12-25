@@ -131,3 +131,30 @@ test('only unordered result sets allow reordering, preserving paths and multipli
   assert.ok(!matchesSample('[["a","b"]]', '[["b","a"]]', 'a2z-510'));
   assert.ok(!matchesSample('[2,1]', '[1,2]', 'a2z-627'));
 });
+
+test('semantic comparisons reject malformed candidates and accept valid alternatives', async () => {
+  const {matchesSample} = await import('../shared/striver/matchesSample.mjs');
+  assert.ok(matchesSample('[1,0]', '[0,1]', 'a2z-37'));
+  assert.ok(!matchesSample('[0,0]', '[0,1]', 'a2z-37'));
+  assert.ok(matchesSample('[1,0,2]', '[0,1,2]', 'a2z-502','3\n[[0,2],[1,2]]'));
+  assert.ok(!matchesSample('[2,0,1]', '[0,1,2]', 'a2z-502','3\n[[0,2],[1,2]]'));
+  assert.ok(matchesSample('2','0','a2z-75','[3,1,4]'));
+  assert.ok(!matchesSample('1','0','a2z-75','[3,1,4]'));
+  assert.ok(matchesSample('[1,1]','[0,0]','a2z-65','[[3,1],[1,4]]'));
+  assert.ok(matchesSample('0.5000001','0.5','a2z-78'));
+  assert.ok(!matchesSample('"0.5"','0.5','a2z-78'));
+});
+
+test('independent references match the public suites and extra fixtures remain private', async () => {
+  const { families, generated } = require('../services/judgeFixtures');
+  const { matchesSample } = await import('../shared/striver/matchesSample.mjs');
+  for (const [id, family] of families) {
+    const extra = generated(id,cases[id]);
+    assert.deepEqual(extra,generated(id,cases[id]));
+    for (const t of extra) assert.equal(t.hidden,true);
+    for (const t of cases[id]) {
+      const expected = family.solve(...t.input.split('\n').map(JSON.parse));
+      assert.ok(matchesSample(family.text ? expected : JSON.stringify(expected),t.expected,id,t.input),id);
+    }
+  }
+});

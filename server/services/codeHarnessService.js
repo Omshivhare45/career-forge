@@ -437,7 +437,7 @@ const toJsLiteral = (node) => {
 };
 
 // ─── Program builders ───────────────────────────────────────────────────────
-const CPP_SUPPORT = `#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\n`;
+const CPP_SUPPORT = `#include <bits/stdc++.h>\nusing namespace std;\n`;
 
 const CPP_PRINTER = `
 template <typename T> void __cf_print(const T& value) { cout << value; }
@@ -597,7 +597,7 @@ const buildJavaProgram = ({ code, functionName, input }) => {
     ? `${call};\n      ${containerArgs.length ? containerArgs.map((arg) => `__cf_print(${arg});`).join(' ') : ''}`
     : `__cf_print(${call});`;
 
-  const source = `${body}\n
+  const source = `import java.util.*;\n${body}\n
 class Main {
 ${JAVA_PRINTER}
   public static void main(String[] args) {
@@ -638,7 +638,7 @@ const buildPythonProgram = ({ code, functionName, input }) => {
     ? `(${args.map(toPythonLiteral).join(', ')},)`
     : '()';
 
-  const source = `${code}\n
+  const source = `from typing import *\nfrom collections import *\n${code}\n
 __cf_args = ${argsLiteral}
 __cf_result = ${functionName}(*__cf_args)
 if __cf_result is None:

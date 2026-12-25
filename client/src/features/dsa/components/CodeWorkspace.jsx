@@ -1,7 +1,7 @@
 import ProgramOutput from './ProgramOutput';
 import { Link } from 'react-router-dom';
 import {
-  FiCode, FiPlay, FiCheckCircle, FiTerminal, FiArrowLeft,
+  FiPlay, FiCheckCircle, FiTerminal, FiArrowLeft,
   FiMaximize2, FiMinimize2
 } from 'react-icons/fi';
 import toast from 'react-hot-toast';
@@ -57,7 +57,7 @@ export const CodeWorkspace = ({ ctx, variant }) => {
   // ─── CHECKPOINT VARIANT ────────────────────────────────────────────────────
   if (variant === 'checkpoint') {
     return (
-      <div className={`flex-1 h-full flex flex-col overflow-hidden bg-[#1e1e1e] min-w-0
+      <div className={`flex-1 h-full flex flex-col overflow-hidden bg-[var(--bg-card)] min-w-0 ${isFullscreen ? "fixed inset-0 z-50" : ""}
         ${isMobile && activeWorkspaceTab !== 'code' ? 'hidden' : 'flex'}
       `}>
         {isWebDevDomain ? (
@@ -75,13 +75,14 @@ export const CodeWorkspace = ({ ctx, variant }) => {
         ) : (
           <>
             {/* Editor toolbar */}
-            <div className="flex items-center justify-between px-4 py-2 bg-[#252526] border-b border-[#3e3e42] shrink-0">
+            <div className="flex items-center justify-between px-4 py-2 bg-[var(--bg-card)] border-b border-[var(--border)] shrink-0">
               <div className="flex items-center gap-2">
-                <FiCode className="text-[var(--primary)] text-sm" />
-                <span className="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest">Code Editor</span>
-                <span className="text-[9px] font-bold text-[var(--text-light)] bg-[var(--border-light)] px-2 py-0.5 rounded border border-[var(--border)]">
-                  {selectedLang.toUpperCase()}
-                </span>
+                <span className="text-sm font-semibold">Code</span>
+                <select aria-label="Language" value={selectedLang} onChange={event=>setSelectedLang(event.target.value)}
+                  className="rounded bg-[var(--bg-card)] p-1 text-xs text-[var(--text-main)]">
+                  {availableLanguages.map(lang=><option key={lang} value={lang}>{lang === 'cpp' ? 'C++' : lang}</option>)}
+                </select>
+                <button aria-label="Toggle fullscreen" onClick={()=>setIsFullscreen(!isFullscreen)}>{isFullscreen ? <FiMinimize2 /> : <FiMaximize2 />}</button>
               </div>
               <div className="flex items-center gap-2">
                 {cpContent?.challengeTitle && (
@@ -119,7 +120,7 @@ export const CodeWorkspace = ({ ctx, variant }) => {
             ) : (
               <>
                 {/* Monaco Editor */}
-                <div className="flex-1 overflow-hidden min-h-[400px] w-full relative" style={{ minHeight: '400px' }}>
+                <div className="flex-1 overflow-hidden min-h-0 w-full relative">
                   <CodeEditor
                     language={selectedLang === 'js' ? 'javascript' : selectedLang}
                     modelPath={ctx.modelPath}

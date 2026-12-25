@@ -21,6 +21,7 @@ const submissionSchema = new mongoose.Schema(
         'Compilation Error',
         'Time Limit Exceeded',
         'Memory Limit Exceeded',
+        'Output Limit Exceeded',
         'Internal Error',
         'Judge Error'
       ],

@@ -160,7 +160,7 @@ export default function AdminDashboard() {
     const slug = (user.activeDomain?.slug || user.selectedDomain?.slug || 'dsa').toLowerCase();
     if (slug.includes('web')) return 'webdev';
     if (slug.includes('open') || slug.includes('git')) return 'opensource';
-    if (slug === 'system-design') return slug;
+    if (slug === 'system-design' || slug === 'spring-boot') return slug;
     if (slug.includes('devops')) return 'devops';
     return 'dsa';
   };

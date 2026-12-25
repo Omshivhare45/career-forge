@@ -59,6 +59,7 @@ api.interceptors.response.use(async response => {
     const token = sessionToken;
     while (response.status === 202) {
       if (token !== sessionToken) throw new Error('Session changed during execution.');
+      response.config.onExecutionState?.(response.data.phase || response.data.status);
       const poll = await api.get('/code/executions/' + id, { signal: response.config.signal });
       if (token !== sessionToken) throw new Error('Session changed during execution.');
       response.data = poll.data;

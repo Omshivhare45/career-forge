@@ -10,26 +10,35 @@ import { getGreedyCheckpointContent } from './greedyContent';
 import { getDsaSheetCheckpointContent } from './dsaSheetContent';
 import { getOopsCheckpointContent } from './oopsContent';
 
-// DSA editor starters: a minimal, language-native program skeleton so learners
-// write a complete program from main() instead of filling in a problem-specific
-// function stub. Applied to every DSA topic and checkpoint.
-const DSA_MINIMAL_STARTERS = {
-  cpp: '#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}\n',
-  java: 'public class Main {\n    public static void main(String[] args) {\n    }\n}\n',
-  python: 'def main():\n    pass\n\nif __name__ == "__main__":\n    main()\n',
-  javascript: ''
+import sheet from '../../../server/shared/striver/striverA2z.json';
+import samples from '../../../server/shared/striver/striverCases.json';
+import { methodSpec } from '../../../server/shared/striver/sheetStarter.mjs';
+
+const sheetCheckpoint = {
+  sheet_cp1:37, sheet_cp2:301, sheet_cp5:29, sheet_cp6:627, sheet_cp7:620, sheet_cp8:613,
+  sheet_cp9:966, sheet_cp12:131, sheet_cp14:134, sheet_cp17:287, sheet_cp19:308,
+  arr_cp8:29, arr_cp23:712,
+  ll_cp2:624, ll_cp6:625, ll_cp7:628, ll_cp8:629, ll_cp9:626, ll_cp10:627,
+  ll_cp11:618, ll_cp12:617, ll_cp13:621, ll_cp14:448, ll_cp15:620, ll_cp16:623,
+  ll_cp17:619, ll_cp18:622, ll_cp19:609, ll_cp20:452, ll_cp21:610, ll_cp22:614,
+  ll_cp23:615, ll_cp24:613, ll_cp25:612, ll_cp27:616, ll_cp28:611,
+  tree_cp6:137, tree_cp7:133, tree_cp8:135, tree_cp9:134, tree_cp10:137, tree_cp11:133,
+  tree_cp12:135, tree_cp13:135, tree_cp14:136, tree_cp15:131, tree_cp16:127, tree_cp17:130,
+  tree_cp18:132, tree_cp19:129, tree_cp20:126, tree_cp21:116, tree_cp22:125, tree_cp23:124,
+  tree_cp24:115, tree_cp25:123, tree_cp26:128, tree_cp27:122, tree_cp28:118, tree_cp29:119,
+  tree_cp30:185, tree_cp31:121, tree_cp32:120, tree_cp33:117, tree_cp35:110, tree_cp36:109,
+  tree_cp37:112, tree_cp39:486, tree_cp41:108, tree_cp44:104, tree_cp45:102, tree_cp46:105,
+  tree_cp47:100, tree_cp48:106
 };
 
-const getDsaMinimalStarter = (lang) => {
-  const key = (lang || 'cpp').toLowerCase();
-  const normalized = key === 'c++' ? 'cpp' : key === 'js' ? 'javascript' : key;
-  return DSA_MINIMAL_STARTERS[normalized] ?? '';
-};
+function cleanStarter(text = '') {
+  return text.split('\n').filter(line => !/^\s*(#include|import |from |using namespace|\/\/|# )/.test(line)).join('\n').trim();
+}
 
 // DSA Content Engine - Striver A2Z Aligned with 4 Unlockable Difficulty Levels per Topic
 // Boilerplates are strictly minimal starters (only imports + class/function signatures) - NO solutions/loops prefilled.
 
-export const getDsaLanguageContent = (topicTitle, languageKey = 'cpp', difficulty = 'beginner', useStriverAdvanced = false, dbYoutubeLink = '', dsaCourse = 'default') => {
+export const getDsaLanguageContent = (topicTitle, languageKey = 'cpp', difficulty = 'beginner', useStriverAdvanced = false, dbYoutubeLink = '', dsaCourse = 'default', catalogOnly = false) => {
   const t = (topicTitle || '').toLowerCase();
   const lang = (languageKey || 'cpp').toLowerCase() === 'js' ? 'javascript' : (languageKey || 'cpp').toLowerCase();
   const diff = (difficulty || 'beginner').toLowerCase();
@@ -1658,8 +1667,9 @@ export const getDsaLanguageContent = (topicTitle, languageKey = 'cpp', difficult
       }
     }
   };
+  if (catalogOnly) return catalog;
 
-  // â”€â”€â”€ CATEGORY MATCHING â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // Category matching
   let category = 'basics';
   if (t.includes('start coding')) {
     category = 'basics'; // "Start Coding" module uses basics catalog for its final challenge
@@ -1695,7 +1705,7 @@ export const getDsaLanguageContent = (topicTitle, languageKey = 'cpp', difficult
     challengeDescription: q.desc,
     approach: q.approach,
     code: q.sol[lang] || '',
-    editorBoilerplate: getDsaMinimalStarter(lang),
+    editorBoilerplate: cleanStarter(q.bp?.[lang]),
     timeComplexity: q.time,
     spaceComplexity: q.space,
     testCases: q.testCases,
@@ -2307,7 +2317,20 @@ export const getCheckpointContent = (checkpointId, lang = 'cpp', dsaCourse = 'de
         content.videoEmbedUrl = `https://www.youtube.com/embed/${babbarVideoId}?list=PLDzeHZWIZsTryvtXdMr6rPh4IDexB5NIA&rel=0&modestbranding=1`;
       }
     }
-    return { ...content, editorBoilerplate: getDsaMinimalStarter(lang) };
+    const problem = sheet.problems.find(row => row.id === 'a2z-' + sheetCheckpoint[checkpointId]);
+    if (problem) {
+      const spec = methodSpec(problem,lang);
+      return { ...content, challengeTitle:problem.title, step:problem.step, sheetId:problem.id, functionName:spec.method, editorBoilerplate:spec.starter,
+        testCases:samples[problem.id], challengeDescription:problem.id === 'a2z-29'
+          ? 'Given an integer array nums, find the contiguous subarray with the largest sum and return its sum.'
+          : content.functionName === 'solve' ? problem.title : content.challengeDescription,
+        constraints: content.functionName === 'solve' ? '' : content.constraints };
+    }
+    // Video-only checkpoints carry a dummy solve() returning 1. Never judge it.
+    if (content.functionName === 'solve' && content.challengeTitle === 'Implement Concept') {
+      return { ...content, functionName:null, testCases:[], editorBoilerplate:'' };
+    }
+    return { ...content, editorBoilerplate:cleanStarter(content.editorBoilerplate) };
   }
   const language = (lang || 'cpp').toLowerCase();
 
@@ -2622,7 +2645,7 @@ export const getCheckpointContent = (checkpointId, lang = 'cpp', dsaCourse = 'de
     challengeDescription: langChallenge.desc,
     approach: langChallenge.approach || '',
     code: langChallenge.sol || '',
-    editorBoilerplate: getDsaMinimalStarter(language),
+    editorBoilerplate: cleanStarter(langChallenge.bp),
     testCases: langChallenge.testCases,
     functionName: langChallenge.functionName,
     hints: langChallenge.hints,

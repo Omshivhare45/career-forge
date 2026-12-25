@@ -8,7 +8,7 @@ const getProgressKey = (slug) => {
   const lowercaseSlug = slug.toLowerCase();
   if (lowercaseSlug === 'web-development' || lowercaseSlug === 'webdev') return 'webdev';
   if (lowercaseSlug === 'open-source' || lowercaseSlug === 'opensource') return 'opensource';
-  if (lowercaseSlug === 'devops' || lowercaseSlug === 'system-design') return lowercaseSlug;
+  if (['devops', 'system-design', 'spring-boot'].includes(lowercaseSlug)) return lowercaseSlug;
   if (lowercaseSlug === 'dsa') return 'dsa';
   if (lowercaseSlug.includes('web') || lowercaseSlug.includes('ui-ux')) return 'webdev';
   if (lowercaseSlug.includes('open') || lowercaseSlug.includes('git')) return 'opensource';

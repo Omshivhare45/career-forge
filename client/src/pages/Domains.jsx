@@ -58,7 +58,7 @@ const Domains = () => {
 
   if (loading) return <div className="flex justify-center py-24"><div className="spinner"></div></div>;
 
-  const activeKeys = ['dsa', 'web-development', 'web development', 'devops', 'system-design'];
+  const activeKeys = ['dsa', 'web-development', 'web development', 'devops', 'system-design', 'spring-boot'];
 
   const activeDomains = domains.filter(d => {
     const name = d.name.toLowerCase();
@@ -93,7 +93,7 @@ const Domains = () => {
             const lowercaseSlug = slug.toLowerCase();
             if (lowercaseSlug === 'web-development' || lowercaseSlug === 'webdev') return 'webdev';
             if (lowercaseSlug === 'open-source' || lowercaseSlug === 'opensource') return 'opensource';
-            if (lowercaseSlug === 'devops' || lowercaseSlug === 'system-design') return lowercaseSlug;
+            if (['devops', 'system-design', 'spring-boot'].includes(lowercaseSlug)) return lowercaseSlug;
             if (lowercaseSlug === 'dsa') return 'dsa';
             return '';
           };

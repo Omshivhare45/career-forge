@@ -1,4 +1,4 @@
-import { listStarter, listProgram, listSpec } from './linkedList.mjs';
+import { listSignature, listStarter, listProgram, listSpec } from './linkedList.mjs';
 import samples from './striverCases.json' with { type: 'json' };
 
 function shape(values) {
@@ -144,4 +144,52 @@ export function sheetProgram(problem, lang, code, input, example) {
   const output = pattern || result === 'json' ? call : 'encode(' + call + ')';
   if (lang === 'java') return javaSupport + '\n' + code + '\npublic static void main(String[] args) { System.out.print(' + output + '); }\n}';
   return cppSupport + '\n' + code + '\nint main() { cout << ' + output + '; }';
+}
+
+// The existing free-function interface remains available for saved drafts.
+const signatures = {
+  'a2z-27': ['threeSum','nums'],
+  'a2z-28': ['fourSum','nums','target'],
+  'a2z-315': ['knapsack'],
+  'a2z-29': ['maxSubArray','nums'],
+  'a2z-37': ['twoSum','nums','target'],
+  'a2z-712': ['merge','intervals'],
+  'a2z-396': ['isPalindrome','s'],
+  'a2z-378': ['isPalindrome','s'],
+  'a2z-627': ['reverseList','head'],
+  'a2z-131': ['maxDepth','root'],
+  'a2z-46': ['moveZeroes','nums']
+};
+
+export function methodSpec(problem, lang, example) {
+  const {name, args, result:output, pattern} = contract(problem, example);
+  const signature = signatures[problem.id];
+  const method = signature?.[0] ?? (/\d/.test(name[5]) ? name : name[5].toLowerCase() + name.slice(6));
+  const tree = (problem.step === 12 && ![111,110,109].includes(Number(problem.id.slice(4)))) ||
+    (problem.step === 13 && !['a2z-101','a2z-96'].includes(problem.id));
+  const trees = tree ? (problem.id === 'a2z-129' ? 2 : 1) : 0;
+  const inplace = problem.id === 'a2z-46';
+  const list = problem.step === 7 ? listSignature(problem,lang) : null;
+  const typedLanguage = lang === 'java' || lang === 'cpp';
+  const returnType = list?.type ?? (pattern ? 'void' : nativeType(output,lang));
+  const start = typedLanguage ? returnType + ' ' : lang === 'python' ? 'def ' : 'function ';
+  const original = list?.args ?? args.map(arg => typedLanguage
+    ? nativeType(arg.type,lang) + ' ' + arg.name : arg.name);
+  const params = original.map((param,i) => {
+    const variable = signature?.[i+1] ?? (i < trees ? (trees === 1 ? 'root' : 'root' + (i+1)) : param.split(' ').at(-1));
+    let type = param.slice(0,param.lastIndexOf(' ')+1).trim();
+    if (i < trees) type = lang === 'cpp' ? 'TreeNode*' : 'TreeNode';
+    if (lang === 'cpp' && type.startsWith('vector<')) type += '&';
+    return {variable, type};
+  });
+  const names = params.map(p=>p.variable);
+  const typed = params.map(p=>p.type + ' ' + p.variable).join(', ');
+  const result = inplace ? 'void ' : start;
+  const starter = {
+    cpp: 'class Solution {\npublic:\n    ' + result + method + '(' + typed + ') {\n        \n    }\n};\n',
+    java: 'class Solution {\n    public ' + result + method + '(' + typed + ') {\n        \n    }\n}\n',
+    python: 'class Solution:\n    def ' + method + '(self' + (names.length ? ', ' + names.join(', ') : '') + '):\n        pass\n',
+    javascript: 'function ' + method + '(' + names.join(', ') + ') {\n    \n}\n'
+  }[lang];
+  return {starter, method, name, names, original, start, trees, inplace};
 }

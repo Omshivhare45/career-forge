@@ -99,6 +99,7 @@ const userSchema = new mongoose.Schema({
     dsa: { type: domainProgressSchema, default: () => ({}) },
     webdev: { type: domainProgressSchema, default: () => ({}) },
     devops: { type: domainProgressSchema, default: () => ({}) },
+    'spring-boot': { type: domainProgressSchema, default: () => ({}) },
     'system-design': { type: domainProgressSchema, default: () => ({}) },
     opensource: { type: domainProgressSchema, default: () => ({}) }
   },
@@ -140,7 +141,7 @@ userSchema.virtual('selectedDomain').get(function() {
 userSchema.virtual('totalXP').get(function() {
   let total = this.dailyChallengeXP || 0;
   if (this.domainsProgress) {
-    for (const key of ['dsa', 'webdev', 'devops', 'opensource', 'system-design']) {
+    for (const key of ['dsa', 'webdev', 'devops', 'opensource', 'system-design', 'spring-boot']) {
       if (this.domainsProgress[key] && typeof this.domainsProgress[key].xp === 'number') {
         total += this.domainsProgress[key].xp;
       }

@@ -1,47 +1,63 @@
-﻿import { useEffect, useState } from 'react';
+import { publicExamples, functionCase } from '../utils/problemFunction';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
-import CodeEditor from '../components/CodeEditor';
+import { FaFire } from 'react-icons/fa';
 import api from '../api/axios';
-import codeApi from '../api/codeApi';
+import { useAuth } from '../context/AuthContext';
+import PracticeWorkspace from '../components/PracticeWorkspace';
+import { Countdown } from '../components/problems/DailyChallenge';
+import { IdeWorkspace } from './Ide';
 
 function Workspace({ slug }) {
   const { state } = useLocation();
+  const { user } = useAuth();
   const [problem, setProblem] = useState(null);
-  const [language, setLanguage] = useState('python');
-  const [drafts, setDrafts] = useState({});
-  const [message, setMessage] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [daily, setDaily] = useState(null);
+  const [dailyError, setDailyError] = useState(false);
+  const [version, refresh] = useState(0);
+  const sheetUrl = '/striver-a2z' + (state?.sheetSearch ? '?' + state.sheetSearch : '');
   useEffect(() => {
     const controller = new AbortController();
     api.get('/problems/' + encodeURIComponent(slug), { signal: controller.signal })
-      .then(({ data }) => setProblem(data.data))
-      .catch(() => { if (!controller.signal.aborted) setMessage('Problem unavailable.'); });
+      .then(({ data }) => setProblem({ ...data.data, id: data.data._id }))
+      .catch(() => { if (!controller.signal.aborted) setFailed(true); });
     return () => controller.abort();
   }, [slug]);
-  const code = drafts[language] ?? problem?.starterCode?.[language] ?? '';
-  async function execute(mode) {
-    setBusy(true);
-    setMessage('Judging…');
-    try {
-      const { data } = await codeApi[mode]({ problemId: problem._id, language, code });
-      setMessage(data.data.status + ' · ' + data.data.passedCount + '/' + data.data.totalCount + ' tests passed');
-    } catch (error) { setMessage(error.response?.data?.message || 'Execution unavailable.'); }
-    finally { setBusy(false); }
-  }
-  return <main className="card space-y-4 p-5">
-    <Link className="pathway-link" to={'/striver-a2z' + (state?.sheetSearch ? '?' + state.sheetSearch : '')}>Back to questions</Link>
-    {problem ? <><h1 className="dashboard-title">{problem.title}</h1>
-      <p>{problem.difficulty} · {problem.topic}</p>
-      {[problem.description, problem.inputFormat, problem.outputFormat, problem.constraints].filter(Boolean).map((text, i) => <p className="whitespace-pre-wrap" key={i}>{text}</p>)}
-      {problem.examples?.map((ex, i) => <pre className="overflow-auto" key={i}>Input: {ex.input}{'\n'}Output: {ex.output}</pre>)}
-      <label>Language <select className="bg-[var(--bg-card)]" value={language} onChange={e => setLanguage(e.target.value)}>
-        {Object.entries({ python: 'Python', cpp: 'C++', java: 'Java', javascript: 'JavaScript' }).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-      </select></label>
-      <div className="h-96"><CodeEditor mobileInput value={code} language={language} onChange={value => setDrafts(d => ({ ...d, [language]: value }))} /></div>
-      <div className="flex gap-4">{['run', 'submit'].map(mode => <button key={mode} className="pathway-link capitalize" disabled={busy || !code.trim()} onClick={() => execute(mode)}>{mode}</button>)}</div>
-    </> : !message && <p>Loading problem…</p>}
-    <p role="status">{message}</p>
-  </main>;
+  useEffect(() => {
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    let timer;
+    Promise.all([api.get('/potd/today', options), api.get('/potd/streak', options)])
+      .then(([today, streak]) => {
+        if (controller.signal.aborted) return;
+        setDaily({ ...today.data.data, streak: streak.data.data.currentStreak });
+        setDailyError(false);
+        timer = setTimeout(() => refresh(v => v + 1), Math.max(1000, Date.parse(today.data.data.expiresAt) - Date.now()));
+      }).catch(() => { if (!controller.signal.aborted) setDailyError(true); });
+    return () => { controller.abort(); clearTimeout(timer); };
+  }, [version]);
+  if (!problem) return <p role="status" className="p-4">{failed ? <>Problem unavailable. <Link to={sheetUrl}>Back to questions</Link></> : 'Loading problem...'}</p>;
+  const info = dailyError ? <button className="text-sm underline" onClick={() => refresh(v => v + 1)}>Retry challenge status</button> :
+    daily?.problem?.slug === slug && <div aria-label="Daily challenge" className="flex flex-wrap items-center gap-3 text-xs font-semibold">
+      <span>Problem of the Day</span>
+      <span className="flex items-center gap-1" aria-label={'Current streak: ' + daily.streak}><FaFire aria-hidden="true" className="text-orange-500" />{daily.streak}</span>
+      <span className="tabular-nums"><Countdown expiresAt={daily.expiresAt} /></span>
+      <span role="status">{daily.completed ? 'Solved' : 'Unsolved'}</span>
+    </div>;
+  return <PracticeWorkspace problem={problem} sheetUrl={sheetUrl} backLabel="Back to A2Z sheet" navigation={info}
+    description={<div className="space-y-2 whitespace-pre-wrap leading-relaxed">
+      <p>{problem.description}</p>
+      {!problem.contract && problem.inputFormat && <p><strong>Input</strong>{'\n'}{problem.inputFormat}</p>}
+      {!problem.contract && problem.outputFormat && <p><strong>Output</strong>{'\n'}{problem.outputFormat}</p>}
+    </div>}
+    examples={publicExamples(problem).map(ex => <div className="space-y-1 whitespace-pre-wrap">
+      <p><strong>Input</strong>{'\n'}{ex.input}</p><p><strong>Output</strong>{'\n'}{ex.output}</p>{ex.explanation && <p>{ex.explanation}</p>}
+    </div>)}
+    constraints={problem.constraints && <p className="whitespace-pre-wrap">{problem.constraints}</p>}>
+    <IdeWorkspace canSave={Boolean(user)} problem={problem} onAccepted={() => refresh(v => v + 1)}
+      cases={(problem.visibleTestCases || []).map(row => functionCase(problem, row))} />
+  </PracticeWorkspace>;
 }
 
 export default function CodingProblem() {

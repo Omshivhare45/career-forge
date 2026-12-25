@@ -12,6 +12,7 @@ const exampleSchema = new mongoose.Schema(
 const testCaseSchema = new mongoose.Schema(
   {
     input: { type: String, default: '' },
+    category: { type: String, enum: ['basic', 'edge', 'boundary', 'stress', 'randomized'], default: 'basic' },
     expectedOutput: { type: String, default: '' },
     explanation: { type: String, default: '' }
   },
@@ -63,8 +64,11 @@ const problemSchema = new mongoose.Schema(
     outputFormat: { type: String, default: '' },
     constraints: { type: String, default: '' },
     examples: { type: [exampleSchema], default: [] },
+    memoryLimitMB: { type: Number, min: 16, max: 512, validate: Number.isInteger, default: 512 },
+    timeLimitSeconds: { type: Number, min: 1, max: 30, default: 2 },
     visibleTestCases: { type: [testCaseSchema], default: [] },
     hiddenTestCases: { type: [testCaseSchema], default: [] },
+    driverKey: { type: String, enum: ['maximum-subarray', 'two-sum', 'third-maximum-number'] },
     starterCode: { type: codeSchema, default: () => ({}) },
     functionSignature: { type: codeSchema, default: () => ({}) },
     expectedComplexity: { type: String, default: '' },

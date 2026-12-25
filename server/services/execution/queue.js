@@ -119,7 +119,13 @@ function createQueue(db, provider = onlineCompiler.createProvider(), config = li
     try {
       const offset = job.results.length;
       const count = job.tasks[offset].native ? batch : 1;
-      const tasks = job.tasks.slice(offset, offset + count);
+      const first = job.tasks[offset];
+      const tasks = [first];
+      for (const next of job.tasks.slice(offset + 1, offset + count)) {
+        if (!next.native || next.source !== first.source || next.timeLimit !== first.timeLimit ||
+            next.memoryLimit !== first.memoryLimit) break;
+        tasks.push(next);
+      }
       slot = await credits.acquire(String(job.owner), tasks.length);
       if (!slot) {
         await requeue(1250);

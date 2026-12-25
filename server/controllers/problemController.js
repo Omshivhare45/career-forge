@@ -67,16 +67,21 @@ const cleanProblemPayload = (body = {}, { partial = false } = {}) => {
       output: example.output || '',
       explanation: example.explanation || ''
     })),
+    memoryLimitMB: getValue('memoryLimitMB', 512),
+    timeLimitSeconds: getValue('timeLimitSeconds', 2),
     visibleTestCases: getList('visibleTestCases', (testCase) => ({
+      category: testCase.category ?? 'basic',
       input: testCase.input || '',
       expectedOutput: testCase.expectedOutput || '',
       explanation: testCase.explanation || ''
     })),
     hiddenTestCases: getList('hiddenTestCases', (testCase) => ({
+      category: testCase.category ?? 'basic',
       input: testCase.input || '',
       expectedOutput: testCase.expectedOutput || '',
       explanation: testCase.explanation || ''
     })),
+    driverKey: body.driverKey,
     starterCode: getCodeObject('starterCode'),
     functionSignature: getCodeObject('functionSignature'),
     expectedComplexity: getValue('expectedComplexity', ''),
@@ -106,6 +111,12 @@ const validateProblemPayload = (payload) => {
   if (!payload.description) errors.push('Description is required.');
 
   if (payload.problemType === 'Coding') {
+    const cases = [...payload.visibleTestCases, ...payload.hiddenTestCases];
+    if (cases.length > 128) errors.push('The judge supports up to 128 tests.');
+    if (cases.some(row => typeof row.input !== 'string' || typeof row.expectedOutput !== 'string' ||
+      Buffer.byteLength(row.input) > 65536 || Buffer.byteLength(row.expectedOutput) > 65536)) {
+      errors.push('Each test input and expected output must fit within 64 KiB.');
+    }
     if (!payload.visibleTestCases.length) {
       errors.push('At least one visible test case is required for coding problems.');
     }
@@ -148,7 +159,7 @@ const serializeProblem = (problem, { isAdmin = false, statusMap } = {}) => {
     delete data.hiddenTestCases;
   }
 
-  return data;
+  return require('../services/problemDriver').publicProblem(data);
 };
 
 // @desc    Get problems with filters

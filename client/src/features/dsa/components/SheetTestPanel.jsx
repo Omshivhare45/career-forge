@@ -17,7 +17,7 @@ function listDisplay(value, names, lines) {
 export default function SheetTestPanel({ linked, cases, names, results, running, submitting, error }) {
   const [selected, setSelected] = useState(0);
   const sample = cases[selected];
-  const lines = sample.input.split('\n');
+  const lines = names && sample ? sample.input.split('\n') : [];
   const result = results?.[selected];
   const passed = results?.filter(row => row.passed).length;
   return <section aria-label="Sheet test cases" className="flex h-full flex-col overflow-auto bg-[var(--bg-card)] p-4 text-sm text-[var(--text-main)]">
@@ -34,11 +34,13 @@ export default function SheetTestPanel({ linked, cases, names, results, running,
     })}</div>
     {error && <p role="alert" className="text-red-500">{error}</p>}
     {linked && <p className="mb-2 text-xs">Lists are built before your function runs. Positions and skip counts describe the links.</p>}
+    {!sample && <p>No public test cases available.</p>}
+    {sample && !names && <Value label="Input" value={sample.input} />}
     {lines.map((value, i) => (
       <Value key={i} label={names[i] + ' ='}
         value={linked && names[i]?.startsWith('head') ? listDisplay(value, names, lines) : value} />
     ))}
     {result && <Value label={result.error ? 'Execution error' : 'Your output'} value={result.error || result.actual || '(empty)'} />}
-    <Value label="Expected output" value={sample.expected} />
+    {sample && <Value label="Expected output" value={sample.expected} />}
   </section>;
 }

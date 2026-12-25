@@ -1,0 +1,137 @@
+{
+  "a2z-946/C++/optimized": {
+    "fingerprint": "8f7ee99b7b95ff2b5882f6bd1f76a1bae70b1a279bcebc4fe19058d18f205242",
+    "verdict": "AC",
+    "passedCount": 12,
+    "totalCount": 12,
+    "visibleRuntime": "0.233s",
+    "visibleMemory": "7376 KB",
+    "elapsedMs": 12970
+  },
+  "a2z-946/C++/alternative": {
+    "fingerprint": "e60950accbac6d54681164ce5bfc30e00ecbe235a6056d7760b1f02cc0fc9934",
+    "verdict": "AC",
+    "passedCount": 12,
+    "totalCount": 12,
+    "visibleRuntime": "0.215s",
+    "visibleMemory": "7224 KB",
+    "elapsedMs": 12091
+  },
+  "a2z-946/C++/incorrect": {
+    "fingerprint": "412dd46941e1ee12e979da37bc280647ab524e624708245e07d344c7e8ca0e17",
+    "verdict": "WA",
+    "passedCount": 0,
+    "totalCount": 12,
+    "visibleRuntime": "0.026s",
+    "visibleMemory": "6632 KB",
+    "elapsedMs": 1256
+  },
+  "a2z-946/C++/exchange": {
+    "fingerprint": "4d240792c3df0a9cbe666b48f4b3d9379bda2f13b3d3c61e620eb7dbd3e62453",
+    "verdict": "TLE",
+    "passedCount": 8,
+    "totalCount": 12,
+    "visibleRuntime": "0.176s",
+    "visibleMemory": "7628 KB",
+    "elapsedMs": 12730
+  },
+  "a2z-946/C++/bubble": {
+    "fingerprint": "f40b6a340c560135557f63448cf0a5e29edded5583035618540a57c384add169",
+    "verdict": "TLE",
+    "passedCount": 8,
+    "totalCount": 12,
+    "visibleRuntime": "0.175s",
+    "visibleMemory": "7764 KB",
+    "elapsedMs": 12261
+  },
+  "a2z-946/C++/selection": {
+    "fingerprint": "b6f4a0ebb539bac0e74bcf8549ffd883877cc1d36c33cb749116e64872a9d453",
+    "verdict": "TLE",
+    "passedCount": 8,
+    "totalCount": 12,
+    "visibleRuntime": "0.195s",
+    "visibleMemory": "7752 KB",
+    "elapsedMs": 18833
+  },
+  "a2z-946/C++/poorPivot": {
+    "fingerprint": "0a59acf03421783b772447939d9ff97e093e24476e19fe63218b80e17139a3aa",
+    "verdict": "AC",
+    "passedCount": 12,
+    "totalCount": 12,
+    "visibleRuntime": "0.215s",
+    "visibleMemory": "7704 KB",
+    "elapsedMs": 14355
+  },
+  "a2z-946/Java/alternative": {
+    "fingerprint": "fae3087d90f0664f40a75777a95d0082f69ffc9a63988cdba997b87a32457e59",
+    "verdict": "AC",
+    "passedCount": 12,
+    "totalCount": 12,
+    "visibleRuntime": "5.175s",
+    "visibleMemory": "243876 KB",
+    "elapsedMs": 14113
+  },
+  "a2z-946/Python/alternative": {
+    "fingerprint": "84f874e52279b1f90f908c3f88bd4cda515defca036fd30a7226061eb801fbeb",
+    "verdict": "AC",
+    "passedCount": 12,
+    "totalCount": 12,
+    "visibleRuntime": "0.434s",
+    "visibleMemory": "17508 KB",
+    "elapsedMs": 7161
+  },
+  "a2z-946/JavaScript/alternative": {
+    "fingerprint": "d94a21cb8b1eee95f8a6c8fac2a7c1437fa34bbd92db25d00836d359e570e9e1",
+    "verdict": "AC",
+    "passedCount": 12,
+    "totalCount": 12,
+    "visibleRuntime": "0.448s",
+    "visibleMemory": "132396 KB",
+    "elapsedMs": 6619
+  },
+  "a2z-946/C++/compilation": {
+    "fingerprint": "030c0157a29e730433d47871eb072c806b6f92617a439be63c8b7a1d60347bf1",
+    "verdict": "CE",
+    "passedCount": 0,
+    "totalCount": 12,
+    "visibleRuntime": "0.000s",
+    "visibleMemory": "0 KB",
+    "elapsedMs": 1504
+  },
+  "a2z-946/C++/exception": {
+    "fingerprint": "6a8eec932896a804cc5cff05aa60f78b091e87684b1ba9483fc90c5496372337",
+    "verdict": "RTE",
+    "passedCount": 0,
+    "totalCount": 12,
+    "visibleRuntime": "0.025s",
+    "visibleMemory": "6952 KB",
+    "elapsedMs": 1144
+  },
+  "a2z-946/C++/wrongType": {
+    "fingerprint": "389f008499dfebfec09ad81e9bb7ff29483a207d07ef2649fa8bac4d6a9dffa7",
+    "verdict": "CE",
+    "passedCount": 0,
+    "totalCount": 12,
+    "visibleRuntime": "0.000s",
+    "visibleMemory": "0 KB",
+    "elapsedMs": 1006
+  },
+  "a2z-946/C++/malformed": {
+    "fingerprint": "c034ec9b0dba8e6d67198e440802d682854e39c04604c7a56855db283fbfec78",
+    "verdict": "WA",
+    "passedCount": 0,
+    "totalCount": 12,
+    "visibleRuntime": "0.032s",
+    "visibleMemory": "7380 KB",
+    "elapsedMs": 1285
+  },
+  "a2z-946/C++/infinite": {
+    "fingerprint": "f18f614f2da315dfd939c0631338adf0c44de2eae66db23979d87272a4b3b321",
+    "verdict": "TLE",
+    "passedCount": 0,
+    "totalCount": 12,
+    "visibleRuntime": "2.021s",
+    "visibleMemory": "0 KB",
+    "elapsedMs": 3202
+  }
+}

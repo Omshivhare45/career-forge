@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import BrowserProgramTerminal from './BrowserProgramTerminal';
+import SubmissionResult from './SubmissionResult';
 import { FiPlay } from 'react-icons/fi';
 
 export default function ProgramOutput({ ctx }) {
   const [batch, setBatch] = useState(false);
+  if (ctx.functionExercise) return <ExerciseOutput ctx={ctx} />;
   if (ctx.currentLangName !== 'C++') return <BatchOutput ctx={ctx} />;
   return <div className="shrink-0">
     <label className="flex items-center gap-2 px-3 py-1 text-xs">
@@ -47,4 +49,52 @@ function BatchOutput({ ctx }) {
       </div>}
     </section>
   );
+}
+
+const statements = import.meta.glob('../utils/statements/*.json', { import: 'default' });
+
+function ExerciseOutput({ ctx }) {
+  const {functionExercise, functionResult, runExercise, compilerStatus, customInput, setCustomInput} = ctx;
+  const running = compilerStatus === 'running';
+  const { sheetId, step } = functionExercise;
+  const [statement, setStatement] = useState(null);
+  useEffect(() => {
+    let current = true;
+    const load = statements['../utils/statements/' + step + '.json'];
+    if (load) load().then(rows => {
+      if (!current) return;
+      const text = html => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        doc.querySelectorAll('sup').forEach(node => node.prepend('^'));
+        return doc.body.innerText || doc.body.textContent;
+      };
+      const row = rows[sheetId];
+      setStatement({ id:sheetId, description:text(row.description), constraints:text(row.constraints) });
+    }).catch(() => { /* The checkpoint also includes its local prompt. */ });
+    return () => { current = false; };
+  }, [sheetId,step]);
+  const prompt = sheetId && statement?.id === sheetId ? statement : null;
+  return <section className="max-h-[45%] shrink-0 space-y-2 overflow-auto border-t border-[var(--border)] bg-[var(--bg-card)] p-3 text-sm text-[var(--text-main)]">
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="mr-auto font-semibold">{functionExercise.challengeTitle || functionExercise.functionName}</span>
+      <button disabled={running} className="rounded border border-[var(--border)] px-3 py-1 hover:bg-gray-500/10"
+        onClick={() => runExercise(false)}>{customInput.trim() ? 'Run input' : 'Run tests'}</button>
+      {functionExercise.sheetId && <button disabled={running} className="rounded bg-green-700 px-3 py-1 text-white"
+        onClick={() => runExercise(true)}>Submit</button>}
+    </div>
+    <details>
+      <summary className="cursor-pointer">Problem and test cases</summary>
+      <p className="whitespace-pre-wrap">{sheetId === 'a2z-29' ? functionExercise.challengeDescription : prompt?.description || functionExercise.challengeDescription}</p>
+      <p className="whitespace-pre-wrap">{prompt?.constraints || functionExercise.constraints}</p>
+      {functionExercise.testCases.map((row,index) => <pre key={index} className="my-2 whitespace-pre-wrap text-xs">{row.input} → {row.expected}</pre>)}
+    </details>
+    <details>
+      <summary className="cursor-pointer">Custom input</summary>
+      <textarea value={customInput} onChange={event=>setCustomInput(event.target.value)}
+        className="w-full bg-[var(--bg-main)] p-2" placeholder={functionExercise.sheetId ? 'One JSON argument per line' : 'Comma-separated arguments'} />
+    </details>
+    {running ? <p role="status">Running…</p> : functionResult?.output
+      ? <pre>{functionResult.output}</pre>
+      : functionResult && <SubmissionResult submission={functionResult} cases={functionExercise.testCases} />}
+  </section>;
 }

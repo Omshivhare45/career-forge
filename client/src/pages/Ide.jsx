@@ -1,7 +1,8 @@
+import { functionStarters } from '../utils/problemFunction';
 import { useRunSignIn } from '../context/RunSignInContext';
 import { useState, useEffect, useRef } from 'react';
 import {
-  FiPlay, FiTrash2, FiRotateCcw, FiCode, FiTerminal,
+  FiPlay, FiTrash2, FiRotateCcw, FiMaximize, FiMinimize, FiTerminal,
   FiAlertTriangle, FiSun, FiMoon
 } from 'react-icons/fi';
 import profileApi from '../api/axios';
@@ -10,9 +11,10 @@ import { useAuth } from '../context/AuthContext';
 import CodeEditor from '../components/CodeEditor';
 import codeApi from '../api/codeApi';
 
+import SubmissionResult from '../features/dsa/components/SubmissionResult';
 import SheetTestPanel from '../features/dsa/components/SheetTestPanel';
 
-import { sheetStarter, parameterNames } from '../../../server/shared/striver/sheetStarter.mjs';
+import { sheetStarter, parameterNames, methodSpec } from '../../../server/shared/striver/sheetStarter.mjs';
 
 const LANGUAGE_KEY = 'cf_ide_lang';
 const CODE_KEY = 'cf_ide_code';
@@ -50,7 +52,9 @@ const DEFAULT_STDIN = '';
 
 const buildDefaultCodeMap = (problem, example) =>
   LANGUAGES.reduce((acc, lang) => {
-    acc[lang.key] = (problem && sheetStarter(problem, lang.key, example)) ?? lang.boilerplate;
+    if (!problem) acc[lang.key] = lang.boilerplate;
+    else if (problem._id) acc[lang.key] = problem.contract ? problem.starterCode[lang.key] : functionStarters[lang.key];
+    else acc[lang.key] = methodSpec(problem, lang.key, example).starter;
     return acc;
   }, {});
 
@@ -62,9 +66,11 @@ const readStoredCode = (key, problem, example) => {
     const defaults = buildDefaultCodeMap(problem, example);
     return LANGUAGES.reduce((acc, lang) => {
       const saved = parsed[lang.key];
-      const originalStarter = problem && sheetStarter(problem, lang.key, example, true);
-      const previousStarter = problem?.topic === 'Patterns' && sheetStarter(problem, lang.key, example, false, true);
-      acc[lang.key] = typeof saved === 'string' && saved !== originalStarter && saved !== previousStarter ? saved : defaults[lang.key];
+      const originalStarter = problem && !problem._id && sheetStarter(problem, lang.key, example, true);
+      const previousStarter = !problem?._id && problem?.topic === 'Patterns' && sheetStarter(problem, lang.key, example, false, true);
+      const oldTemplate = problem?._id ? functionStarters[lang.key] : problem && sheetStarter(problem, lang.key, example);
+      const generated = [oldTemplate, originalStarter, previousStarter].includes(saved);
+      acc[lang.key] = typeof saved === 'string' && !generated ? saved : defaults[lang.key];
       return acc;
     }, {});
   } catch {
@@ -72,11 +78,19 @@ const readStoredCode = (key, problem, example) => {
   }
 };
 
-export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) => {
-  const codeKey = problem ? CODE_KEY + (problem.step === 7 ? '_nodes_v2_' : '_function_v1_') + problem.id : CODE_KEY;
+export const IdeWorkspace = ({ canSave, problem, cases, example, contestId, onAccepted }) => {
+  const codeKey = problem ? CODE_KEY + (problem._id ? '_solve_input_v1_' : problem.step === 7 ? '_nodes_v2_' : '_function_v1_') + problem.id : CODE_KEY;
   const stdinKey = problem ? STDIN_KEY + '_' + problem.id : STDIN_KEY;
   const promptRunSignIn = useRunSignIn();
   const rootRef = useRef(null);
+  const [fullscreen, setFullscreen] = useState(false);
+  useEffect(() => {
+    function escape(event) {
+      if (event.key === 'Escape') setFullscreen(false);
+    }
+    window.addEventListener('keydown', escape);
+    return () => window.removeEventListener('keydown', escape);
+  }, []);
 
   const [languageKey, setLanguageKey] = useState(() => (canSave && localStorage.getItem(LANGUAGE_KEY)) || 'cpp');
   const [codeByLang, setCodeByLang] = useState(() => canSave ? readStoredCode(codeKey, problem, example) : buildDefaultCodeMap(problem, example));
@@ -87,7 +101,7 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) =>
   });
   const [editorTheme, setEditorTheme] = useState('vs-dark');
 
-  const [activeTab, setActiveTab] = useState('output');
+  const [activeTab, setActiveTab] = useState(problem ? 'tests' : 'output');
   const [sampleResults, setSampleResults] = useState(null);
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState(null);
@@ -98,6 +112,15 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) =>
 
   const activeLang = LANGUAGES.find((lang) => lang.key === languageKey) || LANGUAGES[0];
   const code = codeByLang[languageKey] || '';
+
+  function submissionMode() {
+    if (problem._id) {
+      const oldDraft = /\bsolve\s*\(/.test(code) && !code.includes(problem.contract?.name);
+      return problem.contract && !oldDraft ? 'function' : 'legacy';
+    }
+    const legacy = methodSpec(problem, languageKey, example).name;
+    return new RegExp('\\b' + legacy + '\\s*\\(').test(code) && !/class\s+Solution\b/.test(code) ? 'legacy' : 'function';
+  }
 
   // Persist workspace so code/stdin survive reloads and panel/language switches.
   useEffect(() => {
@@ -154,47 +177,95 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) =>
   };
 
   const [submitting, setSubmitting] = useState(false);
+  const [submission, setSubmission] = useState(null);
+  const [collapsed, setCollapsed] = useState(false);
+  const pending = useRef(null);
+  useEffect(() => () => { pending.current = null; }, []);
+
   const submitSolution = async () => {
     if (!canSave) return promptRunSignIn();
-    if (!code.trim()) return toast.error('Write a solution first.');
-    if (running || submitting) return;
-    setRequestError('');
-    setSampleResults(null);
+    if (!problem || pending.current) return;
+    setCollapsed(false);
+    setActiveTab('submission');
+    if (!code.trim()) {
+      setSubmission(previous => ({ ...previous, message: 'Write a solution first.' }));
+      return;
+    }
+    const request = Symbol();
+    pending.current = request;
     setSubmitting(true);
-    try {
-      const { data } = await profileApi.post('/progress/sheet-attempt', { problem: problem.id, language: activeLang.label, code, contest: contestId });
-      setSampleResults(data.results);
-      if (data.hiddenCount && data.status !== 'solved' && data.results.every(row => row.passed)) {
-        setRequestError('A private test failed (' + data.verdict + ').');
+    setSubmission({ phase: 'Submitting' });
+    const config = {
+      onExecutionState(phase) {
+        if (pending.current === request) setSubmission({ phase });
       }
-      if (data.status === 'solved') toast.success('Accepted. Question solved.');
-      else toast.error('Submission failed (' + data.verdict + ').');
+    };
+    try {
+      const language = activeLang.label;
+      const response = problem._id
+        ? await codeApi.submit({ problemId: problem._id, language, code, mode: submissionMode() }, config)
+        : await profileApi.post('/progress/sheet-attempt', { problem: problem.id, language, code, mode: submissionMode(), contest: contestId }, config);
+      if (pending.current !== request) return;
+      const data = problem._id ? response.data.data : response.data;
+      if (problem.contract && submissionMode() === 'function') {
+        data.testCaseResults = data.testCaseResults.map((row, i) => ({
+          ...row, input: cases[i]?.input, expectedOutput: cases[i]?.expected
+        }));
+      }
+      setSubmission({ data });
+      if (data.verdict === 'AC') onAccepted?.();
     } catch (error) {
-      setRequestError(error.response?.data?.message || 'Could not judge your submission. Please retry.');
+      if (pending.current === request) {
+        setSubmission({ error: error.response?.data?.message || 'Could not retrieve the verdict. Check your connection and submission history.' });
+      }
     } finally {
-      setSubmitting(false);
+      if (pending.current === request) {
+        pending.current = null;
+        setSubmitting(false);
+      }
     }
   };
 
   const handleRun = async () => {
     if (!canSave) return promptRunSignIn();
-    if (running || submitting) return;
+    if (pending.current) return;
     if (!code.trim()) {
       toast.error('Write some code first.');
       return;
     }
 
+    pending.current = Symbol();
+    setCollapsed(false);
+    if (problem && activeTab !== 'input') {
+      setActiveTab('tests');
+      setSampleResults(null);
+    }
     setRunning(true);
     setRequestError('');
     setResult(null);
 
     try {
+      if (problem?._id) {
+        const custom = activeTab === 'input';
+        const payload = { language: activeLang.label, code, mode: submissionMode() };
+        const { data: { data } } = await codeApi.run({ ...payload, problemId: problem._id, ...(custom && { customInput: stdin }) });
+        setResult({ ...data, compileOutput: data.compile_output });
+        if (!custom) setSampleResults(data.testCaseResults.map(row => ({
+          passed: row.passed, actual: row.actualOutput, error: row.compile_output || row.stderr, verdict: row.verdict
+        })));
+        if (custom) setActiveTab(current => current === 'input' ? (data.executionStatus ? 'errors' : 'output') : current);
+        return;
+      }
       if (cases) {
-        setSampleResults(null);
         const { data } = await profileApi.post('/code/sheet-preview', {
-          problem: problem.id, language: activeLang.label, code
+          problem: problem.id, language: activeLang.label, code, mode: submissionMode(),
+          ...(activeTab === 'input' && { customInput: stdin })
         });
-        setSampleResults(data.results);
+        if (activeTab === 'input') {
+          const row = data.results[0];
+          setResult({ stdout: row.actual, stderr: row.error });
+          setActiveTab(current => current === 'input' ? (row.error ? 'errors' : 'output') : current);
+        } else setSampleResults(data.results);
         return;
       }
       const response = await codeApi.execute({
@@ -227,9 +298,12 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) =>
         error.message ||
         'Execution failed. Please try again.';
       setRequestError(message);
-      setActiveTab('errors');
-      toast.error(message);
+      if (!problem) {
+        setActiveTab('errors');
+        toast.error(message);
+      }
     } finally {
+      pending.current = null;
       setRunning(false);
     }
   };
@@ -264,28 +338,20 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) =>
   const statusTone = hasErrors ? 'text-rose-400' : 'text-emerald-400';
 
   const tabs = [
+    ...(problem ? [{ key: 'tests', label: 'Test Cases' }, { key: 'submission', label: 'Submission Result' }] : []),
     { key: 'input', label: 'Custom Input' },
     { key: 'output', label: 'Output' },
     { key: 'errors', label: 'Errors' }
   ];
 
   return (
-    <div ref={rootRef} className="h-full flex flex-col overflow-hidden bg-[var(--bg-main)] text-[var(--text-main)]">
+    <div ref={rootRef} className={(fullscreen ? 'fixed inset-0 z-50 ' : '') + "h-full flex flex-col overflow-hidden bg-[var(--bg-main)] text-[var(--text-main)]"}>
       {/* Toolbar */}
-      <header className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-2.5 bg-[var(--bg-card)]/95 backdrop-blur border-b border-[var(--border)]">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-xl bg-[var(--brand-green-light)] flex items-center justify-center text-[var(--primary)] shrink-0">
-            <FiCode size={16} />
-          </div>
-          <div className="min-w-0">
-            <h1 className="text-sm font-black leading-none truncate">{problem ? 'Code editor' : 'CareerForge IDE'}</h1>
-            <p className="text-[9px] font-bold text-[var(--text-muted)] uppercase tracking-widest mt-0.5">
-              Write &amp; run your own programs
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+      <header className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-[var(--bg-card)]/95 backdrop-blur border-b border-[var(--border)]">
+        <h1 className="text-sm font-semibold">{problem ? 'Code' : 'CareerForge IDE'}</h1>
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <button type="button" aria-label={fullscreen ? 'Exit fullscreen' : 'Fullscreen'} onClick={() => setFullscreen(value => !value)}
+            className="rounded p-2 hover:bg-gray-500/10">{fullscreen ? <FiMinimize /> : <FiMaximize />}</button>
           {/* Language selector */}
           <select aria-label="Programming language" value={languageKey} disabled={running || submitting}
             onChange={event => {
@@ -325,7 +391,7 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) =>
             type="button"
             title="Run (Ctrl + ')" aria-keyshortcuts="Control+'" onClick={handleRun}
             disabled={running || submitting}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-[var(--dashboard-on-accent)] text-[11px] font-black uppercase tracking-wide shadow-md shadow-[var(--primary)]/25 transition-all disabled:opacity-60"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[var(--primary)] hover:bg-gray-600 text-[var(--dashboard-on-accent)] text-[11px] font-black uppercase tracking-wide transition-colors disabled:opacity-60"
           >
             {running ? (
               <>
@@ -335,7 +401,7 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) =>
             ) : (
               <>
                 <FiPlay size={12} />
-                {cases ? 'Run tests' : 'Run'}
+                {problem && activeTab === 'input' ? 'Run input' : cases ? 'Run tests' : 'Run'}
               </>
             )}
           </button>
@@ -359,28 +425,28 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) =>
 
         {/* Resize handle */}
         <div
-          onMouseDown={() => setIsResizing(true)}
+          onMouseDown={() => { setCollapsed(false); setIsResizing(true); }}
           title="Drag to resize the output panel"
           className={`h-1.5 w-full shrink-0 cursor-row-resize transition-colors ${
-            isResizing ? 'bg-[var(--primary)]' : 'bg-[var(--border-light)] hover:bg-[var(--primary)]'
+            isResizing ? 'bg-gray-500' : 'bg-[var(--border-light)] hover:bg-gray-400'
           }`}
         />
 
         {/* Bottom panel */}
         <div
-          className="shrink-0 border-t border-[var(--border)] bg-[#0b0b0d] flex flex-col overflow-hidden"
-          style={{ height: `${panelHeight}px`, maxHeight: problem ? '45%' : undefined }}
+          className="shrink-0 border-t border-[var(--border)] bg-[var(--bg-card)] flex flex-col overflow-hidden"
+          style={{ height: collapsed ? 'auto' : panelHeight, maxHeight: problem ? '75%' : undefined }}
         >
-          {cases ? <SheetTestPanel linked={problem.step === 7 && problem.id !== 'a2z-347'} names={parameterNames(problem, example)} submitting={submitting} cases={cases} results={sampleResults} running={running} error={requestError} /> : <>
           {/* Panel header */}
-          <div className="bg-[#111113] px-3 sm:px-4 py-2 border-b border-[var(--border)] flex items-center justify-between shrink-0 gap-2">
-            <div className="flex items-center gap-1.5">
+          <div className="bg-[var(--bg-card)] px-2 py-2 border-b border-[var(--border)] flex items-center justify-between shrink-0 gap-2">
+            <div className="flex items-center gap-1 overflow-x-auto">
               {tabs.map((tab) => (
                 <button
                   key={tab.key}
                   type="button"
-                  onClick={() => setActiveTab(tab.key)}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded text-[9px] font-black uppercase transition-all ${
+                  aria-pressed={activeTab === tab.key}
+                  onClick={() => { setActiveTab(tab.key); setCollapsed(false); }}
+                  className={`flex items-center gap-1.5 whitespace-nowrap px-2 py-1.5 rounded text-xs font-semibold hover:bg-gray-500/10 ${
                     activeTab === tab.key
                       ? 'bg-[var(--bg-sub)] border border-[var(--border)] text-[var(--text-main)] shadow-sm'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
@@ -393,7 +459,10 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) =>
               ))}
             </div>
 
-            <div className="flex items-center gap-2 sm:gap-3">
+            {problem ? <button type="button" aria-expanded={!collapsed}
+              className="rounded px-2 py-1 text-xs hover:bg-gray-500/10" onClick={() => setCollapsed(value => !value)}>
+              {collapsed ? 'Expand' : 'Collapse'}
+            </button> : <div className="flex items-center gap-2 sm:gap-3">
               {statusLabel && (
                 <span className={`text-[9px] font-black uppercase tracking-wider ${statusTone}`}>{statusLabel}</span>
               )}
@@ -407,22 +476,30 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) =>
                 <FiTrash2 size={10} />
                 Clear
               </button>
-            </div>
+            </div>}
           </div>
 
           {/* Panel body */}
-          <div className="flex-1 min-h-0 overflow-auto p-3 sm:p-4">
+          <div hidden={collapsed} className="flex-1 min-h-0 overflow-auto p-3 text-sm">
+            {activeTab === 'submission' && <>
+              {submission?.message && <p role="alert">{submission.message}</p>}
+              {!submission?.message || submission.data ? <SubmissionResult submission={submission} cases={cases} /> : null}
+            </>}
+            {activeTab === 'tests' && <SheetTestPanel cases={cases} results={sampleResults} running={running}
+              names={problem._id ? problem.contract?.parameters.map(p => p.name) : problem.step === 7 ? parameterNames(problem, example) : methodSpec(problem, languageKey, example).names}
+              linked={problem.step === 7 && problem.id !== 'a2z-347'} error={requestError} />}
+            {activeTab === 'input' && requestError && <p role="alert">{requestError}</p>}
             {activeTab === 'input' && (
               <div className="h-full flex flex-col">
                 <div className="flex items-center gap-1.5 mb-1.5 text-[8px] font-black uppercase tracking-widest text-[var(--text-muted)]">
-                  <FiTerminal size={10} /> Standard Input (stdin) — one or more lines
+                  <FiTerminal size={10} /> {problem ? 'Arguments (one JSON value per line)' : 'Standard input'}
                 </div>
                 <textarea
                   value={stdin}
                   onChange={(event) => setStdin(event.target.value)}
                   spellCheck={false}
-                  placeholder="Type the input your program reads from stdin..."
-                  className="flex-1 w-full min-h-[80px] resize-none bg-[#050505] border border-[var(--border)] rounded-lg p-3 text-[12px] font-mono leading-relaxed text-[var(--text-main)] outline-none focus:border-[var(--primary)]/60"
+                  placeholder={problem ? 'One JSON value per line, e.g. [2,7,11,15]' : 'Standard input'}
+                  className="flex-1 w-full min-h-[80px] resize-none bg-[var(--bg-main)] border border-[var(--border)] rounded-lg p-3 text-[12px] font-mono leading-relaxed text-[var(--text-main)] outline-none focus:border-[var(--primary)]/60"
                 />
               </div>
             )}
@@ -490,7 +567,6 @@ export const IdeWorkspace = ({ canSave, problem, cases, example, contestId }) =>
               )
             )}
           </div>
-          </>}
         </div>
       </div>
     </div>

@@ -3,6 +3,8 @@ const { setTimeout: sleep } = require('node:timers/promises');
 const { languages } = require('./languageMapping');
 const { compatible, native, ExecutionError, unavailable } = require('./verdictMapper');
 
+const defaultTimeSeconds = 2;
+const nativeMemoryMB = 512;
 const base = 'https://api.onlinecompiler.io/api';
 const encode = text => Buffer.from(text).toString('base64');
 function decode(text) {
@@ -71,7 +73,8 @@ function createProvider({ key = process.env.ONLINECOMPILER_API_KEY?.trim(), http
     const mapping = languages[language];
     if (tasks[0].native) {
       const data = await request('/run-tests/', {
-        compiler: mapping.compiler, code: tasks[0].source, time_limit: 2, checker: 'trim',
+        compiler: mapping.compiler, code: tasks[0].source, time_limit: tasks[0].timeLimit ?? defaultTimeSeconds, checker: 'trim',
+        memory_limit: tasks[0].memoryLimit ?? nativeMemoryMB, stop_on_failure: false,
         tests: tasks.map(t => ({ input: t.input, expected_output: t.expected, hidden: t.hidden }))
       });
       if (!Array.isArray(data.tests) || data.total !== tasks.length || !native.has(data.verdict)) throw unavailable();
@@ -93,7 +96,8 @@ function createProvider({ key = process.env.ONLINECOMPILER_API_KEY?.trim(), http
     const task = tasks[0];
     const data = await request('/judge0/submissions?wait=true&base64_encoded=true&fields=*', {
       language_id: mapping.id, source_code: encode(task.source), stdin: encode(task.input),
-      cpu_time_limit: 2, wall_time_limit: 5
+      ...(task.memoryLimit && { memory_limit: task.memoryLimit * 1024 }),
+      cpu_time_limit: task.timeLimit ?? defaultTimeSeconds, wall_time_limit: (task.timeLimit ?? defaultTimeSeconds) + 3
     });
     const verdict = compatible({ ...data, message: decode(data.message) });
     if (['IE', 'Queued', 'Processing'].includes(verdict)) throw unavailable();
@@ -103,4 +107,4 @@ function createProvider({ key = process.env.ONLINECOMPILER_API_KEY?.trim(), http
   return { configured, execute };
 }
 
-module.exports = { createProvider };
+module.exports = { createProvider, defaultTimeSeconds, nativeMemoryMB };

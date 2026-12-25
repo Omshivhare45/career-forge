@@ -809,7 +809,49 @@ export const useDSATopic = (topic, selection = {}) => {
     };
   };
 
+  const exercise = isCheckpointMode ? activeCheckpointContent : langContent;
+  // Older lessons saved standalone programs. Keep their original Run path.
+  const functionExercise = isDsaDomain && exercise?.functionName && exercise.testCases?.length &&
+    !/\b(?:int|void|def|function)\s+main\s*\(|\bclass\s+Main\b/.test(editorCode) ? exercise : null;
+  const [functionResult, setFunctionResult] = useState(null);
+  const exerciseRequest = useRef(null);
+  useLayoutEffect(() => {
+    exerciseRequest.current = null;
+    setFunctionResult(null);
+    if (isDsaDomain) setCompilerStatus('idle');
+  }, [modelPath, isDsaDomain]);
+  const runExercise = async (submit = false) => {
+    if (!user) return promptRunSignIn();
+    if (!functionExercise || exerciseRequest.current || compilerStatus === 'running') return;
+    const request = Symbol();
+    exerciseRequest.current = request;
+    const { sheetId, functionName, testCases } = functionExercise;
+    const custom = !submit && Boolean(customInput.trim());
+    setCompilerStatus('running');
+    setIsPanelCollapsed(false);
+    setFunctionResult(null);
+    try {
+      const payload = {language:currentLangName, code:editorCode, ...(custom && {customInput})};
+      const response = sheetId
+        ? await api.post(submit ? '/progress/sheet-attempt' : '/code/sheet-preview', {...payload, problem:sheetId, mode:'function'})
+        : await codeApi.judge({...payload, functionName, testCases});
+      if (exerciseRequest.current !== request || runningModel.current !== modelPath) return;
+      const data = sheetId ? response.data : response.data.data;
+      const row = data.testCaseResults?.[0] || data.results?.[0];
+      setFunctionResult(custom ? {output:row?.error || row?.compile_output || row?.stderr || row?.actualOutput || row?.actual || '(empty)'} : {data});
+      setCompilerStatus(data.verdict === 'AC' ? 'passed' : 'failed');
+    } catch (error) {
+      if (exerciseRequest.current !== request || runningModel.current !== modelPath) return;
+      setCompilerStatus('failed');
+      setFunctionResult({error:error.response?.data?.message || 'Execution unavailable.'});
+    } finally {
+      if (exerciseRequest.current === request) exerciseRequest.current = null;
+    }
+  };
+
+
   const handleRunProgram = async () => {
+    if (functionExercise) return runExercise();
     if (!user) return promptRunSignIn();
     if (compilerStatus === 'running') return;
     setCompilerStatus('running');
@@ -1303,7 +1345,7 @@ export const useDSATopic = (topic, selection = {}) => {
     selectedLang, setSelectedLang, useStriverAdvanced, setUseStriverAdvanced,
     dsaCourse, currentLangName,
     // editor state
-    editorCode, setEditorCode, modelPath,
+    editorCode, setEditorCode, modelPath, functionExercise, runExercise, functionResult,
     customInput, setCustomInput,
     editorTheme, setEditorTheme, toggleWorkspaceTheme,
     consoleLogs, setConsoleLogs,

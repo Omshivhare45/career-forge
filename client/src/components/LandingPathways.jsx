@@ -26,6 +26,10 @@ const pathways = [
     description: 'Design distributed systems with caches, queues, and load balancers.',
   },
   {
+    title: 'Spring Boot', slug: 'spring-boot', art: 'Layers', accent: '#9cdb78',
+    description: 'Build, secure, and deploy backend services in Java.',
+  },
+  {
     title: 'Cybersecurity', art: 'Security', accent: '#f5c56f',
     description: 'Learn how encryption, authentication, and network security protect data.',
   },

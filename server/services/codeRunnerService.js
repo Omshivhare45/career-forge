@@ -1,3 +1,6 @@
+const { defaultTimeSeconds, nativeMemoryMB } = require('./execution/onlineCompiler');
+const { contractFor, solutionDriver, legacyDriver, normalizeInput, maximumStress } = require('./problemDriver');
+const { languages } = require('./execution/languageMapping');
 const Problem = require('../models/Problem');
 const Submission = require('../models/Submission');
 const SheetAttempt = require('../models/SheetAttempt');
@@ -27,6 +30,8 @@ function validate(kind, body) {
   if (kind === 'sheet' || kind === 'preview') {
     check(typeof body.problem === 'string' && /^a2z-\d{1,8}$/.test(body.problem));
     spec.problem = body.problem;
+    if (body.mode === 'function') spec.mode = 'function';
+    if (kind === 'preview' && body.customInput != null) spec.custom = text(body.customInput,8192).trim();
     if (body.contest !== undefined) {
       check(kind === 'sheet' && body.contest === contest.id && contest.problems.includes(body.problem), 'Invalid contest problem.');
       spec.contest = contest.id;
@@ -44,9 +49,10 @@ function validate(kind, body) {
       }));
     }
   } else {
-    check(['run','submit'].includes(kind) && typeof body.problemId === 'string' && /^[a-f\d]{24}$/i.test(body.problemId));
+    check(['run','submit','reference'].includes(kind) && typeof body.problemId === 'string' && /^[a-f\d]{24}$/i.test(body.problemId));
     spec.problemId = body.problemId;
-    if (kind === 'run' && body.customInput != null && body.customInput !== '') spec.custom = text(body.customInput);
+    if (kind !== 'reference' && ['function','legacy'].includes(body.mode)) spec.mode = body.mode;
+    if (kind === 'run' && body.customInput != null) spec.custom = text(body.customInput);
   }
   return spec;
 }
@@ -59,7 +65,7 @@ async function prepare(spec, user, received) {
     if (spec.contest && !await require('../controllers/contestController').canSubmit(user._id, received)) {
       throw new ExecutionError(403, 'Register and submit during the contest.');
     }
-    tasks = await sheetTasks(spec.problem, language, code, kind === 'preview');
+    tasks = await sheetTasks(spec.problem, language, code, kind === 'preview', spec.mode, custom);
   } else if (kind === 'judge') {
     meta.harnessed = true;
     tasks = (spec.tests || [{ input: custom }]).map(test => {
@@ -77,6 +83,8 @@ async function prepare(spec, user, received) {
     const problem = await Problem.findOne(filter).lean();
     if (!problem) throw new ExecutionError(404, 'Problem not found.');
     check(problem.problemType === 'Coding', 'Select a coding problem.');
+    meta.memoryLimit = problem.memoryLimitMB ?? 512;
+    meta.timeLimit = problem.timeLimitSeconds ?? 2;
     meta.problem = { _id: problem._id, domain: problem.domain, topic: problem.topic,
       title: problem.title, difficulty: problem.difficulty };
     if (kind === 'submit' && problem.isPublished) {
@@ -84,15 +92,28 @@ async function prepare(spec, user, received) {
       const daily = await assign(dateKey(received));
       meta.dailyChallenge = Boolean(daily && daily.problemId.equals(problem._id));
     }
+    const contract = contractFor(problem);
+    const lang = languages[language].key;
+    const source = spec.mode === 'function' ? solutionDriver(lang, code, contract)
+      : spec.mode === 'legacy' ? legacyDriver(lang, code) : code;
+    if (custom !== undefined) {
+      let input;
+      try { input = normalizeInput(custom, contract); }
+      catch { throw new ExecutionError(400, 'Enter the array as JSON and each additional argument on a new line.'); }
+      tasks = [{ source, input, hidden:false, memoryLimit:meta.memoryLimit, timeLimit:meta.timeLimit }];
+    }
     const group = (rows, hidden) => (rows || []).map(row => ({
-      native: true, source: code, input: text(row.input ?? ''), expected: text(row.expectedOutput), hidden
+      memoryLimit: meta.memoryLimit, timeLimit: problem.timeLimitSeconds ?? 2, native: true, source, input: text(row.input ?? ''), expected: text(row.expectedOutput), hidden
     }));
     if (custom === undefined) tasks = [
       ...group(problem.visibleTestCases, false),
-      ...(kind === 'submit' ? group(problem.hiddenTestCases, true) : [])
+      ...(kind !== 'run' ? group(problem.hiddenTestCases, true) : [])
     ];
+    if (kind !== 'run' && contract?.name === 'maxSubArray') {
+      tasks.push(maximumStress(source, meta.timeLimit, meta.memoryLimit));
+    }
   }
-  if (custom !== undefined && !tasks) tasks = [{ source: code, input: custom, hidden: false }];
+  if (custom !== undefined && !tasks) tasks = [{ source: code, input: custom, hidden: false, memoryLimit: meta.memoryLimit, timeLimit: meta.timeLimit }];
   check(tasks?.length && tasks.length <= 128, 'This problem needs between 1 and 128 tests.');
   for (const task of tasks) text(task.source, 100000);
   check(Buffer.byteLength(JSON.stringify(tasks)) <= 6000000, 'Test suite exceeds the execution size limit.');
@@ -103,10 +124,10 @@ const trim = str => str.replace(/\r\n?/g, '\n').replace(/[ \t]+$/gm, '').trimEnd
 
 async function evaluate(spec, task, run) {
   let { verdict, stdout = '', stderr = '', compile_output = '', runtime = '', memory = '' } = run;
-  if (!['AC','WA','CE','RE','MLE','TLE'].includes(verdict)) throw unavailable();
+  if (!['AC','WA','CE','RTE','OLE','MLE','TLE'].includes(verdict)) throw unavailable();
   if (verdict === 'AC' && !task.native && task.expected != null) {
     const matched = spec.problem
-      ? (await import('../shared/striver/matchesSample.mjs')).matchesSample(stdout, task.expected, spec.problem)
+      ? (await import('../shared/striver/matchesSample.mjs')).matchesSample(stdout, task.expected, spec.problem, task.validatorInput)
       : trim(stdout) === trim(task.expected);
     if (!matched) verdict = 'WA';
   }
@@ -118,17 +139,24 @@ async function evaluate(spec, task, run) {
 
 function summarize(job) {
   const { results, spec, tasks, meta } = job;
+  if (results.length > tasks.length || results.some(row => row.passed !== (row.verdict === 'AC') || !labels[row.verdict])) throw unavailable();
   const failed = results.find(row => !['AC','WA'].includes(row.verdict)) || results.find(row => !row.passed);
   if (!tasks.length || (!failed && results.length !== tasks.length)) throw unavailable();
   const verdict = failed?.verdict || 'AC';
   const visible = results.filter(r => !r.hidden);
   const times = visible.map(r => parseFloat(r.runtime)).filter(Number.isFinite);
   const peaks = visible.map(r => parseFloat(r.memory)).filter(Number.isFinite);
-  const summary = { status: labels[verdict], verdict, passedCount: results.filter(r => r.passed).length,
+  const summary = { language: spec.language, hiddenFailure: Boolean(failed?.hidden),
+    status: labels[verdict], verdict, passedCount: results.filter(r => r.passed).length,
     totalCount: tasks.length, runtime: times.length ? times.reduce((a,b) => a+b,0).toFixed(3) + 's' : '',
     memory: peaks.length ? Math.max(...peaks) + ' KB' : '' };
   if (spec.problem) {
-    return { ...summary, status: verdict === 'AC' ? 'solved' : 'attempted',
+    const privateTask = tasks.find(task => task.hidden && task.native);
+    return { ...summary, verdictLabel: labels[verdict],
+      timeLimitSeconds: tasks[0].timeLimit ?? defaultTimeSeconds,
+      privateTimeLimitSeconds: privateTask?.timeLimit,
+      privateMemoryLimitMB: privateTask && (privateTask.memoryLimit ?? nativeMemoryMB),
+      status: verdict === 'AC' ? 'solved' : 'attempted',
       hiddenCount: tasks.filter(t => t.hidden).length,
       results: visible.map(r => ({ passed: r.passed, actual: r.actualOutput,
         error: r.passed || r.verdict === 'WA' ? '' : r.compile_output || r.stderr || r.status,
@@ -136,7 +164,8 @@ function summarize(job) {
   }
   if (spec.kind === 'submit') {
     const failure = visible.find(r => !r.passed);
-    return { success: true, data: { ...summary, submissionId: job._id,
+    return { success: true, data: { ...summary, submissionId: job._id, submittedAt: job.received,
+      memoryLimitMB: meta?.memoryLimit ?? 512, timeLimitSeconds: meta?.timeLimit ?? 2, hiddenCount: tasks.filter(t => t.hidden).length, testCaseResults: visible,
       passedTestCases: summary.passedCount, totalTestCases: tasks.length, failedTestCase: failure || null } };
   }
   return { success: true, data: {
@@ -163,7 +192,7 @@ async function record(job, response) {
     const submission = await Submission.create({ _id, user, problem: problem._id, domain: problem.domain, topic: problem.topic,
       language, code, status, passedTestCases, totalTestCases, runtime, memory, submittedAt: received,
       ...(job.meta.dailyChallenge && status === 'Accepted' && { pendingDailyReward: true }) });
-    await Promise.all([updateAfterSubmission({ userId: user, problem, status }), submission.pendingDailyReward && require('./potd.service').settle(submission)]);
+    await Promise.all([status === 'Accepted' && updateAfterSubmission({ userId: user, problem, status }), submission.pendingDailyReward && require('./potd.service').settle(submission)]);
   }
 }
 

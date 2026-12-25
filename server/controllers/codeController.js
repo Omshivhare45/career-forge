@@ -28,7 +28,8 @@ async function reply(req, res, job, wait) {
     const status = ['solved','attempted'].includes(job.response.status) && job.kind === 'sheet' ? 201 : 200;
     return res.status(status).json(job.response);
   }
-  res.status(202).json({ executionId: job._id, status: job.state === 'queued' ? 'Queued' : 'Processing' });
+  const phase = { queued: 'Queued', claimed: 'Queued', sending: 'Running', recording: 'Evaluating' }[job.state];
+  res.status(202).json({ phase, executionId: job._id, status: job.state === 'queued' ? 'Queued' : 'Processing' });
 }
 
 const submit = kind => handle(async (req, res) => {
@@ -36,6 +37,7 @@ const submit = kind => handle(async (req, res) => {
   await reply(req, res, job, req.get('Prefer') === 'respond-async' ? 0 : 25000);
 });
 
+exports.reference = submit('reference');
 exports.run = submit('run');
 exports.submit = submit('submit');
 exports.judge = submit('judge');

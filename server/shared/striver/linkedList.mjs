@@ -31,9 +31,9 @@ function definition({extra}, lang) {
     '\n    ListNode(int val = 0) : val(val) {}\n};';
 }
 
-export function listStarter(problem, lang, name) {
+export function listSignature(problem, lang) {
   const spec = listSpec(problem);
-  const cpp = lang === 'cpp', java = lang === 'java', py = lang === 'python';
+  const cpp = lang === 'cpp', java = lang === 'java';
   const node = cpp ? 'ListNode*' : 'ListNode';
   const array = cpp ? 'vector<int>' : 'int[]';
   const type = {array, pairs: cpp ? 'vector<vector<int>>' : 'int[][]', bool: java ? 'boolean' : 'bool',
@@ -42,6 +42,13 @@ export function listStarter(problem, lang, name) {
     if (!cpp && !java) return n;
     return (n === 'nums' ? array : spec.scalar.includes(n) ? 'int' : node) + ' ' + n;
   });
+  return {type, args};
+}
+
+export function listStarter(problem, lang, name) {
+  const spec = listSpec(problem);
+  const {type, args} = listSignature(problem, lang);
+  const cpp = lang === 'cpp', java = lang === 'java', py = lang === 'python';
   const hint = {void:'Modify the list in place.',list:'Return the resulting head.',identity:'Return the original node or null.',
     array:'Return an array of values.',pairs:'Return an array of pairs.',int:'Return the cycle length.',bool:'Return a boolean.'}[spec.result];
   const prefix = py ? '# ' : '// ';

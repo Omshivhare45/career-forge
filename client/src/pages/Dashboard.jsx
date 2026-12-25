@@ -1,3 +1,4 @@
+import { profilePath } from '../utils/profilePath';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FiArrowRight, FiBookOpen, FiCode, FiLayers, FiSearch } from 'react-icons/fi';
@@ -85,7 +86,7 @@ function DashboardContent({ user, refreshUser }) {
         <nav className="dash-tools" aria-label="Learning shortcuts">
           <Link to="/ide"><FiCode />Code editor</Link>
           <Link to="/striver-a2z"><FiLayers />A2Z DSA sheet</Link>
-          {user && <Link to="/profile">My profile <FiArrowRight /></Link>}
+          {user && <Link to={profilePath(user?.username)}>My profile <FiArrowRight /></Link>}
         </nav>
       </header>
 

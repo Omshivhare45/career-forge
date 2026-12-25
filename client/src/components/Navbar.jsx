@@ -1,3 +1,4 @@
+import { profilePath } from '../utils/profilePath';
 import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, useNavigate, Link, useLocation } from 'react-router-dom';
 import { loginPath } from '../utils/guestNavigation';
@@ -296,11 +297,11 @@ const Navbar = ({ isAdmin, isScrolled = false, isVisible = true, isCompact = fal
                         <p className="text-xs text-[var(--text-muted)] truncate">{user?.email}</p>
                       </div>
                       <Link
-                        to="/profile"
+                        to={profilePath(user?.username)}
                         className="flex items-center gap-2 px-4 py-2.5 text-sm font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-sub)]/80 transition-colors"
                         onClick={() => setIsProfileMenuOpen(false)}
                       >
-                        <MdOutlineDashboard /> Profile
+                        <MdOutlineDashboard /> My Space
                       </Link>
                       {!isAdmin && (
                         <Link

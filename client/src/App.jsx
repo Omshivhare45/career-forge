@@ -154,6 +154,7 @@ function App() {
 
             <Route element={<Layout />}>
               {/* Public Learning Routes */}
+              <Route path="/profile/:username" element={<Profile />} />
               <Route path="/u/:username" element={<Profile />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/domains" element={<Dashboard />} />

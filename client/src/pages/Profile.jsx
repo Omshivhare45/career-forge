@@ -1,10 +1,12 @@
+import { profilePath } from '../utils/profilePath';
 import SheetProfileStats from '../components/SheetProfileStats';
 import './Profile.css';
 import SubmissionCalendar from '../components/SubmissionCalendar';
 import GlobalLoader from '../components/GlobalLoader';
 import { useState, useEffect } from 'react';
 
-import { useParams } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import api, { submissionActivityEvent } from '../api/axios';
 import { FiEdit2, FiStar, FiActivity } from 'react-icons/fi';
 import toast from 'react-hot-toast';
@@ -15,6 +17,8 @@ const profileFields = user => ({
 });
 
 const ProfileView = ({ username }) => {
+  const { setUser } = useAuth();
+  const navigate = useNavigate();
   const [brokenPhoto, setBrokenPhoto] = useState('');
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -66,6 +70,8 @@ const ProfileView = ({ username }) => {
         ...prev,
         user: { ...prev.user, ...res.data.user }
       }));
+      setUser(prev => prev && ({ ...prev, username: res.data.user.username }));
+      navigate(profilePath(res.data.user.username), { replace: true });
       toast.success('Profile updated successfully!');
       setIsEditing(false);
     } catch (error) {
@@ -132,7 +138,7 @@ const ProfileView = ({ username }) => {
                 <input className="input-field" value={editForm.username} maxLength={24}
                   placeholder="e.g. om_shivhare" autoCapitalize="none" spellCheck={false}
                   onChange={e => setEditForm({ ...editForm, username: e.target.value.toLowerCase() })} />
-                <small className="block text-[var(--text-muted)]">Use 3 to 24 letters, numbers, or underscores. Saving a username publishes your profile at /u/username.</small>
+                <small className="block text-[var(--text-muted)]">Use 3 to 24 letters, numbers, or underscores. Saving a username publishes your profile at /profile/username.</small>
               </label>
               {['avatar', 'collegeName', 'about'].map(field => <label key={field} className="block text-sm font-semibold text-[var(--text-main)]">
                 {{ avatar: 'Photo URL (HTTPS)', collegeName: 'College', about: 'About' }[field]}
@@ -168,10 +174,10 @@ const ProfileView = ({ username }) => {
             )}
 
             {!isEditing && user.username && <div className="mb-5 space-y-2">
-              <a className="block break-all text-sm underline" href={'/u/' + user.username}>/u/{user.username}</a>
+              <a className="block break-all text-sm underline" href={profilePath(user.username)}>{profilePath(user.username)}</a>
               <button type="button" className="text-sm font-semibold" onClick={async () => {
                 try {
-                  await navigator.clipboard.writeText(new URL('/u/' + user.username, window.location.origin).href);
+                  await navigator.clipboard.writeText(new URL(profilePath(user.username), window.location.origin).href);
                   toast.success('Profile link copied');
                 } catch { toast.error('Copy the profile link shown above.'); }
               }}>Copy profile link</button>
@@ -212,5 +218,8 @@ const ProfileView = ({ username }) => {
 
 export default function Profile() {
   const { username } = useParams();
-  return <ProfileView key={username ? 'public/' + username : 'owner'} username={username} />;
+  const { user } = useAuth();
+  if (!username && user?.username) return <Navigate replace to={profilePath(user.username)} />;
+  const publicUsername = username && username.toLowerCase() !== user?.username ? username : undefined;
+  return <ProfileView key={publicUsername ? 'public/' + publicUsername : 'owner/' + user?._id} username={publicUsername} />;
 }

@@ -45,6 +45,7 @@ exports.register = async (req, res) => {
       user: {
         _id: user._id,
         fullName: user.fullName,
+        username: user.username,
         email: user.email,
         role: user.role,
         profile: user.profile
@@ -95,6 +96,7 @@ exports.login = async (req, res) => {
       user: {
         _id: user._id,
         fullName: user.fullName,
+        username: user.username,
         email: user.email,
         role: user.role,
         profile: user.profile,
@@ -172,6 +174,7 @@ exports.googleLogin = async (req, res) => {
       user: {
         _id: user._id,
         fullName: user.fullName,
+        username: user.username,
         email: user.email,
         role: user.role,
         profile: user.profile,

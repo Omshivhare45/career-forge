@@ -1,3 +1,4 @@
+import { profilePath } from '../utils/profilePath';
 import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
 import { FiAward, FiBarChart2, FiBookOpen, FiCode, FiGrid, FiLogOut, FiMap, FiMoon, FiSettings, FiShield, FiSun, FiUser, FiVideo, FiLayers, FiHelpCircle, FiMessageSquare, FiCheckCircle } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
@@ -168,8 +169,8 @@ export default function ApplicationSidebar({ collapse = false, theme, onThemeCha
         </button>
         {user ? <>
           {user.role !== 'mentor' && <>
-          <Link to="/profile" onClick={onNavigate} className={item + ' hover:bg-[var(--bg-sub)]'} title="Profile">
-            <FiUser size={18} className="shrink-0" />{label(user.fullName || 'Profile')}
+          <Link to={profilePath(user?.username)} onClick={onNavigate} className={item + ' hover:bg-[var(--bg-sub)]'} title="My Space">
+            <FiUser size={18} className="shrink-0" />{label('My Space')}
           </Link>
           <Link to="/setup-profile" onClick={onNavigate} className={item + ' hover:bg-[var(--bg-sub)]'} title="Settings">
             <FiSettings size={18} className="shrink-0" />{label('Settings')}

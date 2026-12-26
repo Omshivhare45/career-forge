@@ -1,3 +1,4 @@
+import OfflineStorage from '../offline/Storage';
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { validatedReturnPath } from '../utils/guestNavigation';
@@ -219,6 +220,7 @@ const Onboarding = () => {
         {theme === 'dark' ? <FiSun className="text-xl text-amber-400" /> : <FiMoon className="text-xl text-indigo-500" />}
       </button>
 
+      {user?.role==="student" && user.profile?.isProfileComplete && <OfflineStorage/>}
       <div className="w-full max-w-xl mb-8">
         <div className="flex justify-between items-center mb-3">
           <span className="text-xs font-black text-[var(--text-light)] uppercase tracking-wider">Step {currentStep + 1} of {activeQuestions.length}</span>

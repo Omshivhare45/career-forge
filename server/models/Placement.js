@@ -2,12 +2,14 @@
 const assert = require('node:assert/strict');
 const sources = require('../data/placement/sources.json').sources;
 const categories = ['aptitude', 'reasoning', 'verbal'];
-const Question = mongoose.model('PlacementQuestion', {
+const questionSchema = new mongoose.Schema({
   _id: String,
   setId: String,
   position: Number,
   data: Object,
 });
+questionSchema.index({ setId: 1, position: 1 }, { unique: true });
+const Question = mongoose.model('PlacementQuestion', questionSchema);
 const schema = new mongoose.Schema(
   {
     user: String,
@@ -27,12 +29,15 @@ schema.index(
   { user: 1, setId: 1 },
   { unique: true, partialFilterExpression: { active: true } },
 );
+schema.index({ user: 1, setId: 1, started: -1 });
 schema.index({ active: 1, deadline: 1 });
 const Attempt = mongoose.model('PlacementAttempt', schema);
 const Bookmark = mongoose.model('PlacementBookmark', {
   _id: String,
   user: String,
   question: String,
+  removed: Boolean,
+  events: [String],
 });
 const Report = mongoose.model('PlacementReport', {
   _id: String,
@@ -69,7 +74,13 @@ function validateDataset() {
             questions.length === 20 &&
             setNumber === i + 1,
         );
-        catalog.set(id, { id, title, category, durationMinutes });
+        catalog.set(id, {
+          id,
+          title,
+          category,
+          durationMinutes,
+          questionCount: questions.length,
+        });
         bundledQuestions.set(id, questions);
         questions.forEach((q, position) => {
           assert(
@@ -113,22 +124,135 @@ function validateDataset() {
   return writes;
 }
 validateDataset();
+
+const catalog = require('../data/placement/topics/catalog.json');
+for (const set of catalog) {
+  assert(!sets.has(set.id));
+  sets.set(set.id, set);
+}
+function readBank(category) {
+  return JSON.parse(
+    require('node:fs').readFileSync(
+      require.resolve('../data/placement/topics/' + category + '.json'),
+      'utf8',
+    ),
+  );
+}
+function migration() {
+  const writes = validateDataset();
+  const ids = new Set(writes.map((w) => w.replaceOne.filter._id));
+  const chapters = new Set(),
+    seen = new Set();
+  const report = require('../data/placement/topics/validation_report.json');
+  const editorial = require('../data/placement/topics/editorial_chapter_report.json');
+  for (const category of categories) {
+    const bank = readBank(category);
+    assert.equal(
+      bank.chapters.length,
+      { aptitude: 28, reasoning: 24, verbal: 20 }[category],
+    );
+    assert.equal(bank.chapters.length * 45, report.categoryTotals[category]);
+    for (const c of bank.chapters) {
+      assert(
+        !chapters.has(c.id) &&
+          editorial.some(
+            (e) =>
+              e.chapterId === c.id &&
+              e.category === category &&
+              e.questions === 45,
+          ),
+      );
+      chapters.add(c.id);
+      assert.equal(c.sets.length, 3);
+      c.sets.forEach(
+        ({ id, title, durationMinutes, questions, setNumber }, i) => {
+          assert(
+            !seen.has(id) && setNumber === i + 1 && questions.length === 15,
+          );
+          seen.add(id);
+          assert.deepEqual(sets.get(id), {
+            id,
+            title,
+            durationMinutes,
+            category,
+            chapterId: c.id,
+            chapterTitle: c.title,
+            questionCount: 15,
+          });
+          questions.forEach((q, position) => {
+            assert(
+              q.id &&
+                !ids.has(q.id) &&
+                q.setId === id &&
+                q.chapterId === c.id &&
+                q.category === category &&
+                q.questionNumber === position + 1,
+              q.id,
+            );
+            assert(
+              q.question.trim() &&
+                q.explanation.trim() &&
+                q.options.length === 4 &&
+                new Set(q.options).size === 4 &&
+                q.options.every((o) => o.trim()) &&
+                [0, 1, 2, 3].includes(q.correctOptionIndex),
+              q.id,
+            );
+            ids.add(q.id);
+            writes.push({
+              replaceOne: {
+                filter: { _id: q.id },
+                replacement: { _id: q.id, setId: id, position, data: q },
+              },
+            });
+          });
+        },
+      );
+    }
+  }
+  assert.deepEqual(
+    [chapters.size, seen.size, catalog.length, ids.size],
+    [72, 216, 216, 3540],
+  );
+  return writes.map(({ replaceOne: { filter, replacement } }) => ({
+    updateOne: { filter, update: { $setOnInsert: replacement }, upsert: true },
+  }));
+}
 async function loadQuestions(setId) {
   const bundled = bundledQuestions.get(setId);
   const rows = await Question.find({ setId }).sort({ position: 1 }).lean();
+  if (!bundled) {
+    const set = sets.get(setId);
+    if (
+      rows.length === set.questionCount &&
+      rows.every(
+        (r, i) =>
+          r.position === i && r.data?.id === r._id && r.data.setId === setId,
+      )
+    )
+      return rows.map((r) => r.data);
+    return readBank(set.category)
+      .chapters.find((c) => c.id === set.chapterId)
+      .sets.find((s) => s.id === setId).questions;
+  }
   // Attempts store answers by position. Never mix two orderings during an import.
   if (
     rows.length !== bundled.length ||
-    rows.some((row, i) =>
-      row.position !== i || row._id !== bundled[i].id || row.data?.id !== row._id
+    rows.some(
+      (row, i) =>
+        row.position !== i ||
+        row._id !== bundled[i].id ||
+        row.data?.id !== row._id,
     )
-  ) return bundled;
+  )
+    return bundled;
   return rows.map((row) => row.data);
 }
 async function seed() {
-  const writes = validateDataset();
+  const writes = migration();
+  await Question.createIndexes();
   await Attempt.createIndexes();
-  await Question.bulkWrite(writes);
+  return Question.bulkWrite(writes);
 }
 async function expire() {
   await Attempt.updateMany(
@@ -181,6 +305,7 @@ function score(a, questions) {
 module.exports = {
   loadQuestions,
   sets,
+  migration,
   seed,
   expire,
   score,

@@ -1,0 +1,1946 @@
+[
+  {
+    "id": "CF-TOP-QUANT-NUMBER-SYSTEM-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-NUMBER-SYSTEM",
+    "chapterTitle": "Number System"
+  },
+  {
+    "id": "CF-TOP-QUANT-NUMBER-SYSTEM-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-NUMBER-SYSTEM",
+    "chapterTitle": "Number System"
+  },
+  {
+    "id": "CF-TOP-QUANT-NUMBER-SYSTEM-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-NUMBER-SYSTEM",
+    "chapterTitle": "Number System"
+  },
+  {
+    "id": "CF-TOP-QUANT-HCF-LCM-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-HCF-LCM",
+    "chapterTitle": "HCF and LCM"
+  },
+  {
+    "id": "CF-TOP-QUANT-HCF-LCM-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-HCF-LCM",
+    "chapterTitle": "HCF and LCM"
+  },
+  {
+    "id": "CF-TOP-QUANT-HCF-LCM-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-HCF-LCM",
+    "chapterTitle": "HCF and LCM"
+  },
+  {
+    "id": "CF-TOP-QUANT-SIMPLIFICATION-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-SIMPLIFICATION",
+    "chapterTitle": "Simplification and Approximation"
+  },
+  {
+    "id": "CF-TOP-QUANT-SIMPLIFICATION-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-SIMPLIFICATION",
+    "chapterTitle": "Simplification and Approximation"
+  },
+  {
+    "id": "CF-TOP-QUANT-SIMPLIFICATION-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-SIMPLIFICATION",
+    "chapterTitle": "Simplification and Approximation"
+  },
+  {
+    "id": "CF-TOP-QUANT-SURDS-INDICES-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-SURDS-INDICES",
+    "chapterTitle": "Surds and Indices"
+  },
+  {
+    "id": "CF-TOP-QUANT-SURDS-INDICES-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-SURDS-INDICES",
+    "chapterTitle": "Surds and Indices"
+  },
+  {
+    "id": "CF-TOP-QUANT-SURDS-INDICES-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-SURDS-INDICES",
+    "chapterTitle": "Surds and Indices"
+  },
+  {
+    "id": "CF-TOP-QUANT-PERCENTAGE-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PERCENTAGE",
+    "chapterTitle": "Percentage"
+  },
+  {
+    "id": "CF-TOP-QUANT-PERCENTAGE-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PERCENTAGE",
+    "chapterTitle": "Percentage"
+  },
+  {
+    "id": "CF-TOP-QUANT-PERCENTAGE-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PERCENTAGE",
+    "chapterTitle": "Percentage"
+  },
+  {
+    "id": "CF-TOP-QUANT-PROFIT-LOSS-DISCOUNT-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PROFIT-LOSS-DISCOUNT",
+    "chapterTitle": "Profit, Loss and Discount"
+  },
+  {
+    "id": "CF-TOP-QUANT-PROFIT-LOSS-DISCOUNT-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PROFIT-LOSS-DISCOUNT",
+    "chapterTitle": "Profit, Loss and Discount"
+  },
+  {
+    "id": "CF-TOP-QUANT-PROFIT-LOSS-DISCOUNT-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PROFIT-LOSS-DISCOUNT",
+    "chapterTitle": "Profit, Loss and Discount"
+  },
+  {
+    "id": "CF-TOP-QUANT-RATIO-PROPORTION-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-RATIO-PROPORTION",
+    "chapterTitle": "Ratio and Proportion"
+  },
+  {
+    "id": "CF-TOP-QUANT-RATIO-PROPORTION-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-RATIO-PROPORTION",
+    "chapterTitle": "Ratio and Proportion"
+  },
+  {
+    "id": "CF-TOP-QUANT-RATIO-PROPORTION-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-RATIO-PROPORTION",
+    "chapterTitle": "Ratio and Proportion"
+  },
+  {
+    "id": "CF-TOP-QUANT-AVERAGES-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-AVERAGES",
+    "chapterTitle": "Averages"
+  },
+  {
+    "id": "CF-TOP-QUANT-AVERAGES-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-AVERAGES",
+    "chapterTitle": "Averages"
+  },
+  {
+    "id": "CF-TOP-QUANT-AVERAGES-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-AVERAGES",
+    "chapterTitle": "Averages"
+  },
+  {
+    "id": "CF-TOP-QUANT-AGES-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-AGES",
+    "chapterTitle": "Problems on Ages"
+  },
+  {
+    "id": "CF-TOP-QUANT-AGES-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-AGES",
+    "chapterTitle": "Problems on Ages"
+  },
+  {
+    "id": "CF-TOP-QUANT-AGES-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-AGES",
+    "chapterTitle": "Problems on Ages"
+  },
+  {
+    "id": "CF-TOP-QUANT-SIMPLE-INTEREST-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-SIMPLE-INTEREST",
+    "chapterTitle": "Simple Interest"
+  },
+  {
+    "id": "CF-TOP-QUANT-SIMPLE-INTEREST-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-SIMPLE-INTEREST",
+    "chapterTitle": "Simple Interest"
+  },
+  {
+    "id": "CF-TOP-QUANT-SIMPLE-INTEREST-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-SIMPLE-INTEREST",
+    "chapterTitle": "Simple Interest"
+  },
+  {
+    "id": "CF-TOP-QUANT-COMPOUND-INTEREST-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-COMPOUND-INTEREST",
+    "chapterTitle": "Compound Interest"
+  },
+  {
+    "id": "CF-TOP-QUANT-COMPOUND-INTEREST-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-COMPOUND-INTEREST",
+    "chapterTitle": "Compound Interest"
+  },
+  {
+    "id": "CF-TOP-QUANT-COMPOUND-INTEREST-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-COMPOUND-INTEREST",
+    "chapterTitle": "Compound Interest"
+  },
+  {
+    "id": "CF-TOP-QUANT-TIME-WORK-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-TIME-WORK",
+    "chapterTitle": "Time and Work"
+  },
+  {
+    "id": "CF-TOP-QUANT-TIME-WORK-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-TIME-WORK",
+    "chapterTitle": "Time and Work"
+  },
+  {
+    "id": "CF-TOP-QUANT-TIME-WORK-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-TIME-WORK",
+    "chapterTitle": "Time and Work"
+  },
+  {
+    "id": "CF-TOP-QUANT-PIPES-CISTERNS-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PIPES-CISTERNS",
+    "chapterTitle": "Pipes and Cisterns"
+  },
+  {
+    "id": "CF-TOP-QUANT-PIPES-CISTERNS-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PIPES-CISTERNS",
+    "chapterTitle": "Pipes and Cisterns"
+  },
+  {
+    "id": "CF-TOP-QUANT-PIPES-CISTERNS-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PIPES-CISTERNS",
+    "chapterTitle": "Pipes and Cisterns"
+  },
+  {
+    "id": "CF-TOP-QUANT-TIME-SPEED-DISTANCE-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-TIME-SPEED-DISTANCE",
+    "chapterTitle": "Time, Speed and Distance"
+  },
+  {
+    "id": "CF-TOP-QUANT-TIME-SPEED-DISTANCE-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-TIME-SPEED-DISTANCE",
+    "chapterTitle": "Time, Speed and Distance"
+  },
+  {
+    "id": "CF-TOP-QUANT-TIME-SPEED-DISTANCE-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-TIME-SPEED-DISTANCE",
+    "chapterTitle": "Time, Speed and Distance"
+  },
+  {
+    "id": "CF-TOP-QUANT-TRAINS-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-TRAINS",
+    "chapterTitle": "Problems on Trains"
+  },
+  {
+    "id": "CF-TOP-QUANT-TRAINS-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-TRAINS",
+    "chapterTitle": "Problems on Trains"
+  },
+  {
+    "id": "CF-TOP-QUANT-TRAINS-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-TRAINS",
+    "chapterTitle": "Problems on Trains"
+  },
+  {
+    "id": "CF-TOP-QUANT-BOATS-STREAMS-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-BOATS-STREAMS",
+    "chapterTitle": "Boats and Streams"
+  },
+  {
+    "id": "CF-TOP-QUANT-BOATS-STREAMS-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-BOATS-STREAMS",
+    "chapterTitle": "Boats and Streams"
+  },
+  {
+    "id": "CF-TOP-QUANT-BOATS-STREAMS-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-BOATS-STREAMS",
+    "chapterTitle": "Boats and Streams"
+  },
+  {
+    "id": "CF-TOP-QUANT-MIXTURES-ALLIGATION-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-MIXTURES-ALLIGATION",
+    "chapterTitle": "Mixtures and Alligation"
+  },
+  {
+    "id": "CF-TOP-QUANT-MIXTURES-ALLIGATION-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-MIXTURES-ALLIGATION",
+    "chapterTitle": "Mixtures and Alligation"
+  },
+  {
+    "id": "CF-TOP-QUANT-MIXTURES-ALLIGATION-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-MIXTURES-ALLIGATION",
+    "chapterTitle": "Mixtures and Alligation"
+  },
+  {
+    "id": "CF-TOP-QUANT-PARTNERSHIP-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PARTNERSHIP",
+    "chapterTitle": "Partnership"
+  },
+  {
+    "id": "CF-TOP-QUANT-PARTNERSHIP-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PARTNERSHIP",
+    "chapterTitle": "Partnership"
+  },
+  {
+    "id": "CF-TOP-QUANT-PARTNERSHIP-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PARTNERSHIP",
+    "chapterTitle": "Partnership"
+  },
+  {
+    "id": "CF-TOP-QUANT-PERMUTATION-COMBINATION-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PERMUTATION-COMBINATION",
+    "chapterTitle": "Permutation and Combination"
+  },
+  {
+    "id": "CF-TOP-QUANT-PERMUTATION-COMBINATION-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PERMUTATION-COMBINATION",
+    "chapterTitle": "Permutation and Combination"
+  },
+  {
+    "id": "CF-TOP-QUANT-PERMUTATION-COMBINATION-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PERMUTATION-COMBINATION",
+    "chapterTitle": "Permutation and Combination"
+  },
+  {
+    "id": "CF-TOP-QUANT-PROBABILITY-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PROBABILITY",
+    "chapterTitle": "Probability"
+  },
+  {
+    "id": "CF-TOP-QUANT-PROBABILITY-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PROBABILITY",
+    "chapterTitle": "Probability"
+  },
+  {
+    "id": "CF-TOP-QUANT-PROBABILITY-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PROBABILITY",
+    "chapterTitle": "Probability"
+  },
+  {
+    "id": "CF-TOP-QUANT-MENSURATION-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-MENSURATION",
+    "chapterTitle": "Mensuration"
+  },
+  {
+    "id": "CF-TOP-QUANT-MENSURATION-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-MENSURATION",
+    "chapterTitle": "Mensuration"
+  },
+  {
+    "id": "CF-TOP-QUANT-MENSURATION-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-MENSURATION",
+    "chapterTitle": "Mensuration"
+  },
+  {
+    "id": "CF-TOP-QUANT-ALGEBRA-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-ALGEBRA",
+    "chapterTitle": "Algebra"
+  },
+  {
+    "id": "CF-TOP-QUANT-ALGEBRA-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-ALGEBRA",
+    "chapterTitle": "Algebra"
+  },
+  {
+    "id": "CF-TOP-QUANT-ALGEBRA-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-ALGEBRA",
+    "chapterTitle": "Algebra"
+  },
+  {
+    "id": "CF-TOP-QUANT-LOGARITHMS-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-LOGARITHMS",
+    "chapterTitle": "Logarithms"
+  },
+  {
+    "id": "CF-TOP-QUANT-LOGARITHMS-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-LOGARITHMS",
+    "chapterTitle": "Logarithms"
+  },
+  {
+    "id": "CF-TOP-QUANT-LOGARITHMS-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-LOGARITHMS",
+    "chapterTitle": "Logarithms"
+  },
+  {
+    "id": "CF-TOP-QUANT-DATA-INTERPRETATION-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-DATA-INTERPRETATION",
+    "chapterTitle": "Data Interpretation"
+  },
+  {
+    "id": "CF-TOP-QUANT-DATA-INTERPRETATION-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-DATA-INTERPRETATION",
+    "chapterTitle": "Data Interpretation"
+  },
+  {
+    "id": "CF-TOP-QUANT-DATA-INTERPRETATION-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-DATA-INTERPRETATION",
+    "chapterTitle": "Data Interpretation"
+  },
+  {
+    "id": "CF-TOP-QUANT-GEOMETRY-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-GEOMETRY",
+    "chapterTitle": "Geometry"
+  },
+  {
+    "id": "CF-TOP-QUANT-GEOMETRY-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-GEOMETRY",
+    "chapterTitle": "Geometry"
+  },
+  {
+    "id": "CF-TOP-QUANT-GEOMETRY-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-GEOMETRY",
+    "chapterTitle": "Geometry"
+  },
+  {
+    "id": "CF-TOP-QUANT-TRIGONOMETRY-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 16,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-TRIGONOMETRY",
+    "chapterTitle": "Trigonometry and Heights and Distances"
+  },
+  {
+    "id": "CF-TOP-QUANT-TRIGONOMETRY-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 16,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-TRIGONOMETRY",
+    "chapterTitle": "Trigonometry and Heights and Distances"
+  },
+  {
+    "id": "CF-TOP-QUANT-TRIGONOMETRY-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 16,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-TRIGONOMETRY",
+    "chapterTitle": "Trigonometry and Heights and Distances"
+  },
+  {
+    "id": "CF-TOP-QUANT-STATISTICS-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-STATISTICS",
+    "chapterTitle": "Elementary Statistics"
+  },
+  {
+    "id": "CF-TOP-QUANT-STATISTICS-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-STATISTICS",
+    "chapterTitle": "Elementary Statistics"
+  },
+  {
+    "id": "CF-TOP-QUANT-STATISTICS-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-STATISTICS",
+    "chapterTitle": "Elementary Statistics"
+  },
+  {
+    "id": "CF-TOP-QUANT-PROGRESSIONS-S01",
+    "title": "Set 1",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PROGRESSIONS",
+    "chapterTitle": "Arithmetic and Geometric Progressions"
+  },
+  {
+    "id": "CF-TOP-QUANT-PROGRESSIONS-S02",
+    "title": "Set 2",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PROGRESSIONS",
+    "chapterTitle": "Arithmetic and Geometric Progressions"
+  },
+  {
+    "id": "CF-TOP-QUANT-PROGRESSIONS-S03",
+    "title": "Set 3",
+    "category": "aptitude",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-QUANT-PROGRESSIONS",
+    "chapterTitle": "Arithmetic and Geometric Progressions"
+  },
+  {
+    "id": "CF-TOP-LOGIC-NUMBER-SERIES-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 16,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-NUMBER-SERIES",
+    "chapterTitle": "Number Series"
+  },
+  {
+    "id": "CF-TOP-LOGIC-NUMBER-SERIES-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 16,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-NUMBER-SERIES",
+    "chapterTitle": "Number Series"
+  },
+  {
+    "id": "CF-TOP-LOGIC-NUMBER-SERIES-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 16,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-NUMBER-SERIES",
+    "chapterTitle": "Number Series"
+  },
+  {
+    "id": "CF-TOP-LOGIC-ALPHABET-SERIES-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-ALPHABET-SERIES",
+    "chapterTitle": "Alphabet Series"
+  },
+  {
+    "id": "CF-TOP-LOGIC-ALPHABET-SERIES-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-ALPHABET-SERIES",
+    "chapterTitle": "Alphabet Series"
+  },
+  {
+    "id": "CF-TOP-LOGIC-ALPHABET-SERIES-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-ALPHABET-SERIES",
+    "chapterTitle": "Alphabet Series"
+  },
+  {
+    "id": "CF-TOP-LOGIC-ALPHANUMERIC-SERIES-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-ALPHANUMERIC-SERIES",
+    "chapterTitle": "Alphanumeric Series"
+  },
+  {
+    "id": "CF-TOP-LOGIC-ALPHANUMERIC-SERIES-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-ALPHANUMERIC-SERIES",
+    "chapterTitle": "Alphanumeric Series"
+  },
+  {
+    "id": "CF-TOP-LOGIC-ALPHANUMERIC-SERIES-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-ALPHANUMERIC-SERIES",
+    "chapterTitle": "Alphanumeric Series"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CODING-DECODING-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 10,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CODING-DECODING",
+    "chapterTitle": "Coding and Decoding"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CODING-DECODING-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 10,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CODING-DECODING",
+    "chapterTitle": "Coding and Decoding"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CODING-DECODING-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 10,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CODING-DECODING",
+    "chapterTitle": "Coding and Decoding"
+  },
+  {
+    "id": "CF-TOP-LOGIC-BLOOD-RELATIONS-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 10,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-BLOOD-RELATIONS",
+    "chapterTitle": "Blood Relations"
+  },
+  {
+    "id": "CF-TOP-LOGIC-BLOOD-RELATIONS-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 10,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-BLOOD-RELATIONS",
+    "chapterTitle": "Blood Relations"
+  },
+  {
+    "id": "CF-TOP-LOGIC-BLOOD-RELATIONS-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 10,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-BLOOD-RELATIONS",
+    "chapterTitle": "Blood Relations"
+  },
+  {
+    "id": "CF-TOP-LOGIC-DIRECTION-SENSE-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-DIRECTION-SENSE",
+    "chapterTitle": "Direction Sense"
+  },
+  {
+    "id": "CF-TOP-LOGIC-DIRECTION-SENSE-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-DIRECTION-SENSE",
+    "chapterTitle": "Direction Sense"
+  },
+  {
+    "id": "CF-TOP-LOGIC-DIRECTION-SENSE-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-DIRECTION-SENSE",
+    "chapterTitle": "Direction Sense"
+  },
+  {
+    "id": "CF-TOP-LOGIC-ORDER-RANKING-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 16,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-ORDER-RANKING",
+    "chapterTitle": "Order and Ranking"
+  },
+  {
+    "id": "CF-TOP-LOGIC-ORDER-RANKING-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 16,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-ORDER-RANKING",
+    "chapterTitle": "Order and Ranking"
+  },
+  {
+    "id": "CF-TOP-LOGIC-ORDER-RANKING-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 16,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-ORDER-RANKING",
+    "chapterTitle": "Order and Ranking"
+  },
+  {
+    "id": "CF-TOP-LOGIC-LINEAR-ARRANGEMENT-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-LINEAR-ARRANGEMENT",
+    "chapterTitle": "Linear Seating Arrangement"
+  },
+  {
+    "id": "CF-TOP-LOGIC-LINEAR-ARRANGEMENT-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-LINEAR-ARRANGEMENT",
+    "chapterTitle": "Linear Seating Arrangement"
+  },
+  {
+    "id": "CF-TOP-LOGIC-LINEAR-ARRANGEMENT-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-LINEAR-ARRANGEMENT",
+    "chapterTitle": "Linear Seating Arrangement"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CIRCULAR-ARRANGEMENT-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CIRCULAR-ARRANGEMENT",
+    "chapterTitle": "Circular Seating Arrangement"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CIRCULAR-ARRANGEMENT-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CIRCULAR-ARRANGEMENT",
+    "chapterTitle": "Circular Seating Arrangement"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CIRCULAR-ARRANGEMENT-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CIRCULAR-ARRANGEMENT",
+    "chapterTitle": "Circular Seating Arrangement"
+  },
+  {
+    "id": "CF-TOP-LOGIC-LOGICAL-PUZZLES-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-LOGICAL-PUZZLES",
+    "chapterTitle": "Logical Puzzles"
+  },
+  {
+    "id": "CF-TOP-LOGIC-LOGICAL-PUZZLES-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-LOGICAL-PUZZLES",
+    "chapterTitle": "Logical Puzzles"
+  },
+  {
+    "id": "CF-TOP-LOGIC-LOGICAL-PUZZLES-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-LOGICAL-PUZZLES",
+    "chapterTitle": "Logical Puzzles"
+  },
+  {
+    "id": "CF-TOP-LOGIC-SYLLOGISM-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 23,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-SYLLOGISM",
+    "chapterTitle": "Syllogism"
+  },
+  {
+    "id": "CF-TOP-LOGIC-SYLLOGISM-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 23,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-SYLLOGISM",
+    "chapterTitle": "Syllogism"
+  },
+  {
+    "id": "CF-TOP-LOGIC-SYLLOGISM-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 23,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-SYLLOGISM",
+    "chapterTitle": "Syllogism"
+  },
+  {
+    "id": "CF-TOP-LOGIC-ANALOGY-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-ANALOGY",
+    "chapterTitle": "Analogy"
+  },
+  {
+    "id": "CF-TOP-LOGIC-ANALOGY-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-ANALOGY",
+    "chapterTitle": "Analogy"
+  },
+  {
+    "id": "CF-TOP-LOGIC-ANALOGY-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-ANALOGY",
+    "chapterTitle": "Analogy"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CLASSIFICATION-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 10,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CLASSIFICATION",
+    "chapterTitle": "Classification and Odd One Out"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CLASSIFICATION-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 10,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CLASSIFICATION",
+    "chapterTitle": "Classification and Odd One Out"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CLASSIFICATION-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 10,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CLASSIFICATION",
+    "chapterTitle": "Classification and Odd One Out"
+  },
+  {
+    "id": "CF-TOP-LOGIC-STATEMENT-CONCLUSION-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-STATEMENT-CONCLUSION",
+    "chapterTitle": "Statement and Conclusion"
+  },
+  {
+    "id": "CF-TOP-LOGIC-STATEMENT-CONCLUSION-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-STATEMENT-CONCLUSION",
+    "chapterTitle": "Statement and Conclusion"
+  },
+  {
+    "id": "CF-TOP-LOGIC-STATEMENT-CONCLUSION-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-STATEMENT-CONCLUSION",
+    "chapterTitle": "Statement and Conclusion"
+  },
+  {
+    "id": "CF-TOP-LOGIC-STATEMENT-ASSUMPTION-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-STATEMENT-ASSUMPTION",
+    "chapterTitle": "Statement and Assumption"
+  },
+  {
+    "id": "CF-TOP-LOGIC-STATEMENT-ASSUMPTION-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-STATEMENT-ASSUMPTION",
+    "chapterTitle": "Statement and Assumption"
+  },
+  {
+    "id": "CF-TOP-LOGIC-STATEMENT-ASSUMPTION-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-STATEMENT-ASSUMPTION",
+    "chapterTitle": "Statement and Assumption"
+  },
+  {
+    "id": "CF-TOP-LOGIC-STATEMENT-ARGUMENT-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-STATEMENT-ARGUMENT",
+    "chapterTitle": "Statement and Argument"
+  },
+  {
+    "id": "CF-TOP-LOGIC-STATEMENT-ARGUMENT-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-STATEMENT-ARGUMENT",
+    "chapterTitle": "Statement and Argument"
+  },
+  {
+    "id": "CF-TOP-LOGIC-STATEMENT-ARGUMENT-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-STATEMENT-ARGUMENT",
+    "chapterTitle": "Statement and Argument"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CAUSE-EFFECT-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CAUSE-EFFECT",
+    "chapterTitle": "Cause and Effect"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CAUSE-EFFECT-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CAUSE-EFFECT",
+    "chapterTitle": "Cause and Effect"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CAUSE-EFFECT-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CAUSE-EFFECT",
+    "chapterTitle": "Cause and Effect"
+  },
+  {
+    "id": "CF-TOP-LOGIC-COURSE-ACTION-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-COURSE-ACTION",
+    "chapterTitle": "Course of Action"
+  },
+  {
+    "id": "CF-TOP-LOGIC-COURSE-ACTION-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-COURSE-ACTION",
+    "chapterTitle": "Course of Action"
+  },
+  {
+    "id": "CF-TOP-LOGIC-COURSE-ACTION-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-COURSE-ACTION",
+    "chapterTitle": "Course of Action"
+  },
+  {
+    "id": "CF-TOP-LOGIC-DATA-SUFFICIENCY-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 23,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-DATA-SUFFICIENCY",
+    "chapterTitle": "Data Sufficiency"
+  },
+  {
+    "id": "CF-TOP-LOGIC-DATA-SUFFICIENCY-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 23,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-DATA-SUFFICIENCY",
+    "chapterTitle": "Data Sufficiency"
+  },
+  {
+    "id": "CF-TOP-LOGIC-DATA-SUFFICIENCY-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 23,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-DATA-SUFFICIENCY",
+    "chapterTitle": "Data Sufficiency"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CLOCKS-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CLOCKS",
+    "chapterTitle": "Clocks"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CLOCKS-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CLOCKS",
+    "chapterTitle": "Clocks"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CLOCKS-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CLOCKS",
+    "chapterTitle": "Clocks"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CALENDARS-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 16,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CALENDARS",
+    "chapterTitle": "Calendars"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CALENDARS-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 16,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CALENDARS",
+    "chapterTitle": "Calendars"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CALENDARS-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 16,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CALENDARS",
+    "chapterTitle": "Calendars"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CUBES-DICE-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CUBES-DICE",
+    "chapterTitle": "Cubes and Dice"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CUBES-DICE-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CUBES-DICE",
+    "chapterTitle": "Cubes and Dice"
+  },
+  {
+    "id": "CF-TOP-LOGIC-CUBES-DICE-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 17,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-CUBES-DICE",
+    "chapterTitle": "Cubes and Dice"
+  },
+  {
+    "id": "CF-TOP-LOGIC-VENN-DIAGRAMS-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-VENN-DIAGRAMS",
+    "chapterTitle": "Venn Diagrams"
+  },
+  {
+    "id": "CF-TOP-LOGIC-VENN-DIAGRAMS-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-VENN-DIAGRAMS",
+    "chapterTitle": "Venn Diagrams"
+  },
+  {
+    "id": "CF-TOP-LOGIC-VENN-DIAGRAMS-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-VENN-DIAGRAMS",
+    "chapterTitle": "Venn Diagrams"
+  },
+  {
+    "id": "CF-TOP-LOGIC-NON-VERBAL-S01",
+    "title": "Set 1",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-NON-VERBAL",
+    "chapterTitle": "Non-Verbal Reasoning"
+  },
+  {
+    "id": "CF-TOP-LOGIC-NON-VERBAL-S02",
+    "title": "Set 2",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-NON-VERBAL",
+    "chapterTitle": "Non-Verbal Reasoning"
+  },
+  {
+    "id": "CF-TOP-LOGIC-NON-VERBAL-S03",
+    "title": "Set 3",
+    "category": "reasoning",
+    "durationMinutes": 19,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-LOGIC-NON-VERBAL",
+    "chapterTitle": "Non-Verbal Reasoning"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SYNONYMS-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 8,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SYNONYMS",
+    "chapterTitle": "Synonyms"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SYNONYMS-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SYNONYMS",
+    "chapterTitle": "Synonyms"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SYNONYMS-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SYNONYMS",
+    "chapterTitle": "Synonyms"
+  },
+  {
+    "id": "CF-TOP-VERBAL-ANTONYMS-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 8,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-ANTONYMS",
+    "chapterTitle": "Antonyms"
+  },
+  {
+    "id": "CF-TOP-VERBAL-ANTONYMS-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-ANTONYMS",
+    "chapterTitle": "Antonyms"
+  },
+  {
+    "id": "CF-TOP-VERBAL-ANTONYMS-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-ANTONYMS",
+    "chapterTitle": "Antonyms"
+  },
+  {
+    "id": "CF-TOP-VERBAL-READING-COMPREHENSION-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-READING-COMPREHENSION",
+    "chapterTitle": "Reading Comprehension"
+  },
+  {
+    "id": "CF-TOP-VERBAL-READING-COMPREHENSION-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-READING-COMPREHENSION",
+    "chapterTitle": "Reading Comprehension"
+  },
+  {
+    "id": "CF-TOP-VERBAL-READING-COMPREHENSION-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-READING-COMPREHENSION",
+    "chapterTitle": "Reading Comprehension"
+  },
+  {
+    "id": "CF-TOP-VERBAL-ERROR-SPOTTING-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-ERROR-SPOTTING",
+    "chapterTitle": "Error Spotting"
+  },
+  {
+    "id": "CF-TOP-VERBAL-ERROR-SPOTTING-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-ERROR-SPOTTING",
+    "chapterTitle": "Error Spotting"
+  },
+  {
+    "id": "CF-TOP-VERBAL-ERROR-SPOTTING-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-ERROR-SPOTTING",
+    "chapterTitle": "Error Spotting"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SENTENCE-CORRECTION-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SENTENCE-CORRECTION",
+    "chapterTitle": "Sentence Correction"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SENTENCE-CORRECTION-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SENTENCE-CORRECTION",
+    "chapterTitle": "Sentence Correction"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SENTENCE-CORRECTION-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SENTENCE-CORRECTION",
+    "chapterTitle": "Sentence Correction"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SENTENCE-COMPLETION-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SENTENCE-COMPLETION",
+    "chapterTitle": "Sentence Completion"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SENTENCE-COMPLETION-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SENTENCE-COMPLETION",
+    "chapterTitle": "Sentence Completion"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SENTENCE-COMPLETION-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SENTENCE-COMPLETION",
+    "chapterTitle": "Sentence Completion"
+  },
+  {
+    "id": "CF-TOP-VERBAL-PARA-JUMBLES-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-PARA-JUMBLES",
+    "chapterTitle": "Para Jumbles"
+  },
+  {
+    "id": "CF-TOP-VERBAL-PARA-JUMBLES-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-PARA-JUMBLES",
+    "chapterTitle": "Para Jumbles"
+  },
+  {
+    "id": "CF-TOP-VERBAL-PARA-JUMBLES-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-PARA-JUMBLES",
+    "chapterTitle": "Para Jumbles"
+  },
+  {
+    "id": "CF-TOP-VERBAL-FILL-BLANKS-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-FILL-BLANKS",
+    "chapterTitle": "Fill in the Blanks"
+  },
+  {
+    "id": "CF-TOP-VERBAL-FILL-BLANKS-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-FILL-BLANKS",
+    "chapterTitle": "Fill in the Blanks"
+  },
+  {
+    "id": "CF-TOP-VERBAL-FILL-BLANKS-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-FILL-BLANKS",
+    "chapterTitle": "Fill in the Blanks"
+  },
+  {
+    "id": "CF-TOP-VERBAL-ARTICLES-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 8,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-ARTICLES",
+    "chapterTitle": "Articles"
+  },
+  {
+    "id": "CF-TOP-VERBAL-ARTICLES-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 8,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-ARTICLES",
+    "chapterTitle": "Articles"
+  },
+  {
+    "id": "CF-TOP-VERBAL-ARTICLES-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 8,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-ARTICLES",
+    "chapterTitle": "Articles"
+  },
+  {
+    "id": "CF-TOP-VERBAL-PREPOSITIONS-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 8,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-PREPOSITIONS",
+    "chapterTitle": "Prepositions"
+  },
+  {
+    "id": "CF-TOP-VERBAL-PREPOSITIONS-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 8,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-PREPOSITIONS",
+    "chapterTitle": "Prepositions"
+  },
+  {
+    "id": "CF-TOP-VERBAL-PREPOSITIONS-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 8,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-PREPOSITIONS",
+    "chapterTitle": "Prepositions"
+  },
+  {
+    "id": "CF-TOP-VERBAL-TENSES-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-TENSES",
+    "chapterTitle": "Tenses"
+  },
+  {
+    "id": "CF-TOP-VERBAL-TENSES-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-TENSES",
+    "chapterTitle": "Tenses"
+  },
+  {
+    "id": "CF-TOP-VERBAL-TENSES-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-TENSES",
+    "chapterTitle": "Tenses"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SUBJECT-VERB-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 8,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SUBJECT-VERB",
+    "chapterTitle": "Subject-Verb Agreement"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SUBJECT-VERB-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 8,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SUBJECT-VERB",
+    "chapterTitle": "Subject-Verb Agreement"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SUBJECT-VERB-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 8,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SUBJECT-VERB",
+    "chapterTitle": "Subject-Verb Agreement"
+  },
+  {
+    "id": "CF-TOP-VERBAL-VOICE-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-VOICE",
+    "chapterTitle": "Active and Passive Voice"
+  },
+  {
+    "id": "CF-TOP-VERBAL-VOICE-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-VOICE",
+    "chapterTitle": "Active and Passive Voice"
+  },
+  {
+    "id": "CF-TOP-VERBAL-VOICE-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-VOICE",
+    "chapterTitle": "Active and Passive Voice"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SPEECH-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SPEECH",
+    "chapterTitle": "Direct and Indirect Speech"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SPEECH-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SPEECH",
+    "chapterTitle": "Direct and Indirect Speech"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SPEECH-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SPEECH",
+    "chapterTitle": "Direct and Indirect Speech"
+  },
+  {
+    "id": "CF-TOP-VERBAL-IDIOMS-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-IDIOMS",
+    "chapterTitle": "Idioms and Phrases"
+  },
+  {
+    "id": "CF-TOP-VERBAL-IDIOMS-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-IDIOMS",
+    "chapterTitle": "Idioms and Phrases"
+  },
+  {
+    "id": "CF-TOP-VERBAL-IDIOMS-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-IDIOMS",
+    "chapterTitle": "Idioms and Phrases"
+  },
+  {
+    "id": "CF-TOP-VERBAL-ONE-WORD-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-ONE-WORD",
+    "chapterTitle": "One Word Substitution"
+  },
+  {
+    "id": "CF-TOP-VERBAL-ONE-WORD-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-ONE-WORD",
+    "chapterTitle": "One Word Substitution"
+  },
+  {
+    "id": "CF-TOP-VERBAL-ONE-WORD-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-ONE-WORD",
+    "chapterTitle": "One Word Substitution"
+  },
+  {
+    "id": "CF-TOP-VERBAL-VOCABULARY-CONTEXT-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-VOCABULARY-CONTEXT",
+    "chapterTitle": "Vocabulary in Context"
+  },
+  {
+    "id": "CF-TOP-VERBAL-VOCABULARY-CONTEXT-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-VOCABULARY-CONTEXT",
+    "chapterTitle": "Vocabulary in Context"
+  },
+  {
+    "id": "CF-TOP-VERBAL-VOCABULARY-CONTEXT-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 14,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-VOCABULARY-CONTEXT",
+    "chapterTitle": "Vocabulary in Context"
+  },
+  {
+    "id": "CF-TOP-VERBAL-CLOZE-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-CLOZE",
+    "chapterTitle": "Cloze Test"
+  },
+  {
+    "id": "CF-TOP-VERBAL-CLOZE-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-CLOZE",
+    "chapterTitle": "Cloze Test"
+  },
+  {
+    "id": "CF-TOP-VERBAL-CLOZE-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-CLOZE",
+    "chapterTitle": "Cloze Test"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SPELLING-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 8,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SPELLING",
+    "chapterTitle": "Spelling Correction"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SPELLING-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 8,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SPELLING",
+    "chapterTitle": "Spelling Correction"
+  },
+  {
+    "id": "CF-TOP-VERBAL-SPELLING-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 8,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-SPELLING",
+    "chapterTitle": "Spelling Correction"
+  },
+  {
+    "id": "CF-TOP-VERBAL-CRITICAL-REASONING-S01",
+    "title": "Set 1",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-CRITICAL-REASONING",
+    "chapterTitle": "Critical Reasoning"
+  },
+  {
+    "id": "CF-TOP-VERBAL-CRITICAL-REASONING-S02",
+    "title": "Set 2",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-CRITICAL-REASONING",
+    "chapterTitle": "Critical Reasoning"
+  },
+  {
+    "id": "CF-TOP-VERBAL-CRITICAL-REASONING-S03",
+    "title": "Set 3",
+    "category": "verbal",
+    "durationMinutes": 12,
+    "questionCount": 15,
+    "chapterId": "CF-TOP-VERBAL-CRITICAL-REASONING",
+    "chapterTitle": "Critical Reasoning"
+  }
+]

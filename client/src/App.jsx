@@ -1,3 +1,4 @@
+import Availability from './offline/Availability';
 import GuestVisit from './components/GuestVisit';
 import RunSignInProvider from './components/RunSignInProvider';
 import { lazy, Suspense, useEffect, useState } from 'react';
@@ -130,7 +131,7 @@ function App() {
         <GuestVisit />
         <InstallPrompt />
 
-        <ResumeOnLaunch>
+        <Availability><ResumeOnLaunch>
         <Suspense fallback={<ContentSkeleton />}>
           <Routes>
             {/* Public Routes */}
@@ -211,7 +212,7 @@ function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
-        </ResumeOnLaunch>
+        </ResumeOnLaunch></Availability>
         </RunSignInProvider>
       </Router>
     </AuthProvider>

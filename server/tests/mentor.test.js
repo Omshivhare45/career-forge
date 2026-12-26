@@ -20,6 +20,7 @@ test('mentor roster is private, assignment-scoped and counts distinct solves', a
     lean() { return value; }, then(resolve) { resolve(value); }
   });
   const models = {
+    PersonalPractice:{aggregate:()=>[]},
     User: {
       findById: id => query(find({ _id:id })[0]), find: filter => query(find(filter)),
       exists: filter => find(filter).length > 0,

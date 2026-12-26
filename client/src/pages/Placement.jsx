@@ -1,4 +1,7 @@
-﻿import { useState, useEffect, useEffectEvent, useRef } from 'react';
+import { useAuth } from '../context/AuthContext';
+import Storage from '../offline/Storage';
+import * as local from '../offline/practice';
+import { useState, useEffect, useEffectEvent, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import api from '../api/axios';
 import './Placement.css';
@@ -54,7 +57,7 @@ function SetCard({ set, start, open, busy }) {
   const [last] = set.history;
   const previous = set.history.find((item) => !item.active);
   const active = last?.active ? last.mode : null;
-  const attempted = last?.attempted ?? 0;
+  const attempted = set.progress.attempted;
   const resume = () => open(set.id, last.id);
   return (
     <article className="set-row">
@@ -62,20 +65,29 @@ function SetCard({ set, start, open, busy }) {
         <div>
           <h2>{set.title}</h2>
           <span>
-            {active ? 'In progress' : previous ? 'Completed' : 'Not started'}
+            {active
+              ? 'In progress'
+              : set.progress.completed
+                ? 'Completed'
+                : attempted
+                  ? 'Partial'
+                  : 'Not started'}
           </span>
         </div>
         <div>
-          <span>{attempted}/20 attempted</span>
+          <span>
+            {attempted}/{set.questionCount} attempted
+          </span>
           <progress
             aria-label={set.title + ' attempted'}
             value={attempted}
-            max={20}
+            max={set.questionCount}
           />
         </div>
         {previous && (
           <small>
-            Previous score {previous.correct}/20 ? {previous.accuracy}% accuracy
+            Previous score {previous.correct}/{set.questionCount} ·{' '}
+            {previous.accuracy}% accuracy
           </small>
         )}
       </div>
@@ -122,11 +134,18 @@ function SetCard({ set, start, open, busy }) {
               onClick={() => open(set.id, a.id)}
             >
               <span>
-                {new Date(a.started).toLocaleString()} ? {a.mode}
+                {new Date(a.started).toLocaleString()} · {a.mode}
               </span>
               <span>
-                {a.active ? 'Resume' : a.correct + '/20 ? ' + a.accuracy + '%'}{' '}
-                ? {time(a.seconds)}
+                {a.active
+                  ? 'Resume'
+                  : a.correct +
+                    '/' +
+                    set.questionCount +
+                    ' · ' +
+                    a.accuracy +
+                    '%'}{' '}
+                · {time(a.seconds)}
               </span>
             </button>
           ))}
@@ -140,7 +159,7 @@ function SetCard({ set, start, open, busy }) {
             start(set.id, 'mock', Number(minutes));
           }}
         >
-          <h2>{set.title} ? Mock test</h2>
+          <h2>{set.title} · Mock test</h2>
           <label>
             Duration in minutes{' '}
             <input
@@ -172,9 +191,53 @@ function SetCard({ set, start, open, busy }) {
 }
 export default function Placement() {
   const { category } = useParams();
-  return <Section key={category} category={category} />;
+  const { user, offlineId } = useAuth();
+  const owner = offlineId || (user?.role === 'student' ? user._id : null);
+  return (
+    <Section
+      key={category + owner}
+      category={category}
+      owner={owner}
+      offline={!!offlineId}
+    />
+  );
 }
-function Section({ category }) {
+function Progress({ rows, detail = false }) {
+  const sum = (field) =>
+    rows.reduce((n, s) => n + Number(s.progress[field]), 0);
+  const total = rows.reduce((n, s) => n + s.questionCount, 0);
+  const tried = sum('attempted'),
+    graded = sum('graded'),
+    right = sum('correct'),
+    responses = sum('responses');
+  return (
+    <div className="bank-progress">
+      <span>
+        {tried}/{total} attempted
+      </span>
+      <span>{right} correct</span>
+      <span>
+        {sum('completed')}/{rows.length} sets complete
+      </span>
+      {detail && (
+        <>
+          <span>
+            {graded ? Math.round((right * 100) / graded) + '%' : '—'} accuracy
+          </span>
+          <span>
+            {responses ? Math.round(sum('seconds') / responses) + 's' : '—'} avg
+          </span>
+        </>
+      )}
+      <progress aria-label="Questions attempted" value={tried} max={total} />
+      <span>{Math.round((tried * 100) / total)}%</span>
+    </div>
+  );
+}
+function Section({ category, owner, offline }) {
+  const [topics, showTopics] = useState(true);
+  const [query, search] = useState('');
+  const [expanded, expand] = useState(null);
   const [sets, setSets] = useState(null),
     [attempt, setAttempt] = useState(null),
     [index, setIndex] = useState(0),
@@ -192,30 +255,69 @@ function Section({ category }) {
     if (attempt?.active === false) resultHeading.current?.focus();
   }, [attempt?.active, attempt?.id]);
   const base = '/placement/';
+  const [retry, refresh] = useState(0);
   function list() {
+    refresh((n) => n + 1);
     setAttempt(null);
     say('');
     setSets(null);
   }
   useEffect(() => {
-    if (attempt || sets || message) return;
-    api
-      .get(base + category)
-      .then((r) => setSets(r.data))
-      .catch(() => say('Could not load sets. Please retry.'));
-  }, [category, attempt, sets, message]);
+    if (attempt) return;
+    let cancelled = false;
+    async function load() {
+      let remote;
+      if (!offline && navigator.onLine) {
+        try {
+          remote = (
+            await api.get(base + category + '?bank=all', { timeout: 5000 })
+          ).data;
+        } catch (e) {
+          if (e.response?.status === 401) {
+            window.dispatchEvent(new Event('practice-expired'));
+            return;
+          }
+        }
+      }
+      const rows = owner
+        ? await local.list(owner, category, remote).catch(() => remote)
+        : remote;
+      if (cancelled) return;
+      if (rows) {
+        setSets(rows);
+        say('');
+      } else say('Could not load sets. Connect to prepare offline practice.');
+    }
+    load();
+    window.addEventListener('practice-pulled', load);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('practice-pulled', load);
+    };
+  }, [category, attempt, owner, offline, retry]);
   const setId = attempt?.setId;
   async function send(action, extra = {}, target = setId) {
     if (busy) return;
     setBusy(true);
     say('');
     try {
-      const { data } = await api.post(base + target, {
-        id: attempt?.id,
-        index,
-        action,
-        ...extra,
-      });
+      const input = { id: attempt?.id, index, action, ...extra };
+      const personal =
+        owner &&
+        (input.id?.length === 36 ||
+          (action === 'start' &&
+            (await local.status(owner).catch(() => null))?.count));
+      if (personal && action === 'report') {
+        await api.post(base + 'offline/report', {
+          question: attempt.questions[index].id,
+          reason: input.reason,
+        });
+        say('Report saved.');
+        return;
+      }
+      const data = personal
+        ? await local.action(owner, target, input)
+        : (await api.post(base + target, input)).data;
       const entering = ['start', 'open'].includes(action);
       if (entering || action === 'navigate' || !data.active) choose(null);
       if (entering || action === 'navigate') setIndex(data.cursor);
@@ -229,6 +331,7 @@ function Section({ category }) {
     } catch (e) {
       say(
         e.response?.data?.message ||
+          (e.message?.startsWith('Reporting') && e.message) ||
           'Could not save. Check your connection and retry.',
       );
     } finally {
@@ -258,11 +361,32 @@ function Section({ category }) {
     }
   };
   const start = (id, mode, minutes) => send('start', { mode, minutes }, id);
+  const rows = sets?.filter((s) => Boolean(s.chapterId) === topics) || [];
+  const chapters = new Map();
+  for (const row of rows) {
+    if (
+      !topics ||
+      !row.chapterTitle.toLowerCase().includes(query.trim().toLowerCase())
+    )
+      continue;
+    if (!chapters.has(row.chapterId)) chapters.set(row.chapterId, []);
+    chapters.get(row.chapterId).push(row);
+  }
+  const card = (s) => (
+    <SetCard
+      key={s.id}
+      busy={busy}
+      set={s}
+      start={start}
+      open={(target, id) => send('open', { id }, target)}
+    />
+  );
   const locked = q?.correctOptionIndex !== undefined;
   return (
     <div className="placement">
       <div className="actions">
         <span>Placement preparation</span>
+        {owner && <Storage compact />}
         {(a || (message && !sets)) && (
           <button disabled={busy} onClick={list}>
             {a ? 'Back to sets' : 'Retry'}
@@ -282,7 +406,9 @@ function Section({ category }) {
             <span role="tooltip" id="mode-tip">
               Practice gives immediate feedback. Mock tests reveal answers after
               submission. Finish one mode before starting another. Accuracy
-              counts attempted questions only.
+              counts graded questions only. Chapter accuracy counts each
+              question once if ever correct. Average time uses finished
+              attempts.
             </span>
           </div>
         )}
@@ -290,23 +416,61 @@ function Section({ category }) {
       <div role="status">{message}</div>
       {!a ? (
         <>
-          {!sets && !message
-            ? 'Loading sets…'
-            : sets?.map((s) => (
-                <SetCard
-                  key={s.id}
-                  busy={busy}
-                  set={s}
-                  start={start}
-                  open={(target, id) => send('open', { id }, target)}
-                />
-              ))}
+          {!sets && !message && 'Loading sets...'}
+          {sets && (
+            <>
+              <div className="bank-tabs">
+                <button aria-pressed={topics} onClick={() => showTopics(true)}>
+                  Topic-wise Practice
+                </button>
+                <button
+                  aria-pressed={!topics}
+                  onClick={() => showTopics(false)}
+                >
+                  Mixed Revision
+                </button>
+              </div>
+              <Progress rows={rows} />
+              {topics ? (
+                <>
+                  <input
+                    className="chapter-search"
+                    type="search"
+                    aria-label="Search chapters"
+                    placeholder="Search chapters"
+                    value={query}
+                    onChange={(e) => search(e.target.value)}
+                  />
+                  {!chapters.size && <p>No matching chapters.</p>}
+                  {[...chapters].map(([id, group]) => (
+                    <section key={id} className="chapter">
+                      <button
+                        className="chapter-toggle"
+                        aria-expanded={expanded === id}
+                        onClick={() => expand(expanded === id ? null : id)}
+                      >
+                        <strong>{group[0].chapterTitle}</strong>
+                        <span aria-hidden="true">
+                          {expanded === id ? '−' : '+'}
+                        </span>
+                      </button>
+                      <Progress rows={group} detail />
+                      {expanded === id && group.map(card)}
+                    </section>
+                  ))}
+                </>
+              ) : (
+                rows.map(card)
+              )}
+            </>
+          )}
         </>
       ) : (
         <>
           <div className="set-info">
             <h2>
-              {a.title} ? {mock ? 'Mock test' : 'Practice'}
+              {a.chapterTitle && a.chapterTitle + ' · '}
+              {a.title} · {mock ? 'Mock test' : 'Practice'}
             </h2>
             {a.active && (
               <span
@@ -328,11 +492,13 @@ function Section({ category }) {
           {!a.active && (
             <article className="set-result">
               <h2 ref={resultHeading} tabIndex={-1}>
-                Result · {a.correct}/20 · {a.accuracy}% accuracy
+                Result · {a.correct}/{a.questions.length} · {a.accuracy}%
+                accuracy
               </h2>
               <p>
                 {a.correct} correct · {a.incorrect} incorrect ·{' '}
-                {20 - a.attempted} unattempted · {time(a.seconds)} elapsed
+                {a.questions.length - a.attempted} unattempted ·{' '}
+                {time(a.seconds)} elapsed
               </p>
               <button
                 disabled={busy}
@@ -359,7 +525,7 @@ function Section({ category }) {
             <article>
               <div className="actions question-tools">
                 <strong ref={heading} tabIndex={-1}>
-                  Question {index + 1} of 20
+                  Question {index + 1} of {a.questions.length}
                 </strong>
                 <button
                   disabled={busy}
@@ -431,16 +597,18 @@ function Section({ category }) {
                           : 'Incorrect'}
                     </h3>
                     <p>{q.explanation}</p>
-                    <p>
-                      <b>Shortcut</b> ·{' '}
-                      {
-                        tips[
-                          q.topic.startsWith('data-sufficiency')
-                            ? 'sufficiency'
-                            : q.topic.split('-')[0]
-                        ]
-                      }
-                    </p>
+                    {!a.chapterId && (
+                      <p>
+                        <b>Shortcut</b> ·{' '}
+                        {
+                          tips[
+                            q.topic.startsWith('data-sufficiency')
+                              ? 'sufficiency'
+                              : q.topic.split('-')[0]
+                          ]
+                        }
+                      </p>
+                    )}
                   </>
                 )}
               </div>
@@ -458,7 +626,7 @@ function Section({ category }) {
                   </button>
                 )}
                 <button
-                  disabled={busy || index === 19}
+                  disabled={busy || index >= a.questions.length - 1}
                   onClick={() => go(index + 1)}
                 >
                   {mock && a.active && q.answer < 0 ? 'Skip' : 'Next'}
@@ -466,11 +634,16 @@ function Section({ category }) {
               </div>
               <footer>
                 <p>
-                  Original practice question · Preparation relevance only ·{' '}
-                  {q.companyTags.join(', ')}
+                  Original practice question · Preparation relevance only
+                  {q.companyTags && ' - ' + q.companyTags.join(', ')}
                 </p>
                 <button
-                  disabled={busy}
+                  disabled={busy || offline || !navigator.onLine}
+                  title={
+                    offline || !navigator.onLine
+                      ? 'Connect to report a question'
+                      : undefined
+                  }
                   onClick={() => {
                     const reason = window.prompt(
                       'Describe the issue (up to 500 characters)',
@@ -559,7 +732,7 @@ function Section({ category }) {
                     if (
                       window.confirm(
                         'Finish with ' +
-                          (20 - a.attempted) +
+                          (a.questions.length - a.attempted) +
                           ' unanswered? Only saved answers count.',
                       )
                     )

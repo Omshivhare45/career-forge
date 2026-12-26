@@ -1,0 +1,722 @@
+[
+  {
+    "chapterId": "CF-TOP-QUANT-NUMBER-SYSTEM",
+    "category": "aptitude",
+    "chapter": "Number System",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-HCF-LCM",
+    "category": "aptitude",
+    "chapter": "HCF and LCM",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-SIMPLIFICATION",
+    "category": "aptitude",
+    "chapter": "Simplification and Approximation",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-SURDS-INDICES",
+    "category": "aptitude",
+    "chapter": "Surds and Indices",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-PERCENTAGE",
+    "category": "aptitude",
+    "chapter": "Percentage",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-PROFIT-LOSS-DISCOUNT",
+    "category": "aptitude",
+    "chapter": "Profit, Loss and Discount",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-RATIO-PROPORTION",
+    "category": "aptitude",
+    "chapter": "Ratio and Proportion",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-AVERAGES",
+    "category": "aptitude",
+    "chapter": "Averages",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-AGES",
+    "category": "aptitude",
+    "chapter": "Problems on Ages",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-SIMPLE-INTEREST",
+    "category": "aptitude",
+    "chapter": "Simple Interest",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-COMPOUND-INTEREST",
+    "category": "aptitude",
+    "chapter": "Compound Interest",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-TIME-WORK",
+    "category": "aptitude",
+    "chapter": "Time and Work",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-PIPES-CISTERNS",
+    "category": "aptitude",
+    "chapter": "Pipes and Cisterns",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-TIME-SPEED-DISTANCE",
+    "category": "aptitude",
+    "chapter": "Time, Speed and Distance",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-TRAINS",
+    "category": "aptitude",
+    "chapter": "Problems on Trains",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-BOATS-STREAMS",
+    "category": "aptitude",
+    "chapter": "Boats and Streams",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-MIXTURES-ALLIGATION",
+    "category": "aptitude",
+    "chapter": "Mixtures and Alligation",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-PARTNERSHIP",
+    "category": "aptitude",
+    "chapter": "Partnership",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-PERMUTATION-COMBINATION",
+    "category": "aptitude",
+    "chapter": "Permutation and Combination",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-PROBABILITY",
+    "category": "aptitude",
+    "chapter": "Probability",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-MENSURATION",
+    "category": "aptitude",
+    "chapter": "Mensuration",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-ALGEBRA",
+    "category": "aptitude",
+    "chapter": "Algebra",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-LOGARITHMS",
+    "category": "aptitude",
+    "chapter": "Logarithms",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-DATA-INTERPRETATION",
+    "category": "aptitude",
+    "chapter": "Data Interpretation",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-GEOMETRY",
+    "category": "aptitude",
+    "chapter": "Geometry",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-TRIGONOMETRY",
+    "category": "aptitude",
+    "chapter": "Trigonometry and Heights and Distances",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-STATISTICS",
+    "category": "aptitude",
+    "chapter": "Elementary Statistics",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-QUANT-PROGRESSIONS",
+    "category": "aptitude",
+    "chapter": "Arithmetic and Geometric Progressions",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-NUMBER-SERIES",
+    "category": "reasoning",
+    "chapter": "Number Series",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-ALPHABET-SERIES",
+    "category": "reasoning",
+    "chapter": "Alphabet Series",
+    "questions": 45,
+    "contentChanged": 0,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-ALPHANUMERIC-SERIES",
+    "category": "reasoning",
+    "chapter": "Alphanumeric Series",
+    "questions": 45,
+    "contentChanged": 0,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-CODING-DECODING",
+    "category": "reasoning",
+    "chapter": "Coding and Decoding",
+    "questions": 45,
+    "contentChanged": 1,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-BLOOD-RELATIONS",
+    "category": "reasoning",
+    "chapter": "Blood Relations",
+    "questions": 45,
+    "contentChanged": 0,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-DIRECTION-SENSE",
+    "category": "reasoning",
+    "chapter": "Direction Sense",
+    "questions": 45,
+    "contentChanged": 27,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-ORDER-RANKING",
+    "category": "reasoning",
+    "chapter": "Order and Ranking",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-LINEAR-ARRANGEMENT",
+    "category": "reasoning",
+    "chapter": "Linear Seating Arrangement",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-CIRCULAR-ARRANGEMENT",
+    "category": "reasoning",
+    "chapter": "Circular Seating Arrangement",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-LOGICAL-PUZZLES",
+    "category": "reasoning",
+    "chapter": "Logical Puzzles",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-SYLLOGISM",
+    "category": "reasoning",
+    "chapter": "Syllogism",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-ANALOGY",
+    "category": "reasoning",
+    "chapter": "Analogy",
+    "questions": 45,
+    "contentChanged": 36,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-CLASSIFICATION",
+    "category": "reasoning",
+    "chapter": "Classification and Odd One Out",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-STATEMENT-CONCLUSION",
+    "category": "reasoning",
+    "chapter": "Statement and Conclusion",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 0,
+    "qualitativePatternReview": 45,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-STATEMENT-ASSUMPTION",
+    "category": "reasoning",
+    "chapter": "Statement and Assumption",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 0,
+    "qualitativePatternReview": 45,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-STATEMENT-ARGUMENT",
+    "category": "reasoning",
+    "chapter": "Statement and Argument",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 0,
+    "qualitativePatternReview": 45,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-CAUSE-EFFECT",
+    "category": "reasoning",
+    "chapter": "Cause and Effect",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 0,
+    "qualitativePatternReview": 45,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-COURSE-ACTION",
+    "category": "reasoning",
+    "chapter": "Course of Action",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 0,
+    "qualitativePatternReview": 45,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-DATA-SUFFICIENCY",
+    "category": "reasoning",
+    "chapter": "Data Sufficiency",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-CLOCKS",
+    "category": "reasoning",
+    "chapter": "Clocks",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-CALENDARS",
+    "category": "reasoning",
+    "chapter": "Calendars",
+    "questions": 45,
+    "contentChanged": 36,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-CUBES-DICE",
+    "category": "reasoning",
+    "chapter": "Cubes and Dice",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-VENN-DIAGRAMS",
+    "category": "reasoning",
+    "chapter": "Venn Diagrams",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-LOGIC-NON-VERBAL",
+    "category": "reasoning",
+    "chapter": "Non-Verbal Reasoning",
+    "questions": 45,
+    "contentChanged": 0,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-SYNONYMS",
+    "category": "verbal",
+    "chapter": "Synonyms",
+    "questions": 45,
+    "contentChanged": 3,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-ANTONYMS",
+    "category": "verbal",
+    "chapter": "Antonyms",
+    "questions": 45,
+    "contentChanged": 2,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-READING-COMPREHENSION",
+    "category": "verbal",
+    "chapter": "Reading Comprehension",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-ERROR-SPOTTING",
+    "category": "verbal",
+    "chapter": "Error Spotting",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-SENTENCE-CORRECTION",
+    "category": "verbal",
+    "chapter": "Sentence Correction",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-SENTENCE-COMPLETION",
+    "category": "verbal",
+    "chapter": "Sentence Completion",
+    "questions": 45,
+    "contentChanged": 18,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-PARA-JUMBLES",
+    "category": "verbal",
+    "chapter": "Para Jumbles",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-FILL-BLANKS",
+    "category": "verbal",
+    "chapter": "Fill in the Blanks",
+    "questions": 45,
+    "contentChanged": 0,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-ARTICLES",
+    "category": "verbal",
+    "chapter": "Articles",
+    "questions": 45,
+    "contentChanged": 9,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-PREPOSITIONS",
+    "category": "verbal",
+    "chapter": "Prepositions",
+    "questions": 45,
+    "contentChanged": 9,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-TENSES",
+    "category": "verbal",
+    "chapter": "Tenses",
+    "questions": 45,
+    "contentChanged": 18,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-SUBJECT-VERB",
+    "category": "verbal",
+    "chapter": "Subject-Verb Agreement",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-VOICE",
+    "category": "verbal",
+    "chapter": "Active and Passive Voice",
+    "questions": 45,
+    "contentChanged": 0,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-SPEECH",
+    "category": "verbal",
+    "chapter": "Direct and Indirect Speech",
+    "questions": 45,
+    "contentChanged": 0,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-IDIOMS",
+    "category": "verbal",
+    "chapter": "Idioms and Phrases",
+    "questions": 45,
+    "contentChanged": 0,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-ONE-WORD",
+    "category": "verbal",
+    "chapter": "One Word Substitution",
+    "questions": 45,
+    "contentChanged": 3,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-VOCABULARY-CONTEXT",
+    "category": "verbal",
+    "chapter": "Vocabulary in Context",
+    "questions": 45,
+    "contentChanged": 1,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-CLOZE",
+    "category": "verbal",
+    "chapter": "Cloze Test",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-SPELLING",
+    "category": "verbal",
+    "chapter": "Spelling Correction",
+    "questions": 45,
+    "contentChanged": 2,
+    "referenceKeyChecks": 45,
+    "qualitativePatternReview": 0,
+    "humanReview": "pending"
+  },
+  {
+    "chapterId": "CF-TOP-VERBAL-CRITICAL-REASONING",
+    "category": "verbal",
+    "chapter": "Critical Reasoning",
+    "questions": 45,
+    "contentChanged": 45,
+    "referenceKeyChecks": 0,
+    "qualitativePatternReview": 45,
+    "humanReview": "pending"
+  }
+]

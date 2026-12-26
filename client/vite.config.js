@@ -27,10 +27,11 @@ export default defineConfig(({ mode }) => ({
     react(), 
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
       includeAssets: ['favicon.png', 'favicon.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
       workbox: {
-        navigateFallbackDenylist: [/^\/dsa\//],
+        navigateFallbackDenylist: [/^\/dsa\//, /^\/api\//],
+        clientsClaim:true, skipWaiting:false, cleanupOutdatedCaches:true, importScripts:['/practice-sync.js'],
         globIgnores: ['**/browser-compiler-*.js'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024
       },

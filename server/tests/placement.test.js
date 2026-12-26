@@ -17,12 +17,37 @@ test('Placement import, isolation, persistence, grading and expiry', async (t) =
     await db.stop();
   });
   await mongoose.connect(db.getUri());
-  await seed();
-  await seed();
-  assert.equal(await Question.countDocuments(), 300);
-  assert.equal((await Question.distinct('setId')).length, 15);
+  const revision = ['aptitude', 'reasoning', 'verbal'].flatMap((category) =>
+    require('../data/placement/' + category + '.json').sets.flatMap((set) =>
+      set.questions.map((data, position) => ({
+        _id: data.id,
+        setId: set.id,
+        position,
+        data,
+      })),
+    ),
+  );
+  await Question.insertMany(revision);
+  const original = await Question.find().sort({ _id: 1 }).lean();
+  assert.equal(original.length, 300);
+  assert.equal((await seed()).upsertedCount, 3240);
+  assert.equal((await seed()).upsertedCount, 0);
+  assert.deepEqual(
+    await Question.find({ 'data.chapterId': { $exists: false } })
+      .sort({ _id: 1 })
+      .lean(),
+    original,
+  );
+  assert.equal((await Question.distinct('data.chapterId')).length, 72);
+  assert.equal(await Question.countDocuments(), 3540);
+  assert.equal((await Question.distinct('setId')).length, 231);
   for (const category of ['aptitude', 'reasoning', 'verbal']) {
-    for (const set of require('../data/placement/' + category + '.json').sets) {
+    for (const set of [
+      ...require('../data/placement/' + category + '.json').sets,
+      ...require(
+        '../data/placement/topics/' + category + '.json',
+      ).chapters.flatMap((c) => c.sets),
+    ]) {
       const stored = await Question.find({ setId: set.id })
         .sort({ position: 1 })
         .lean();
@@ -73,19 +98,144 @@ test('Placement import, isolation, persistence, grading and expiry', async (t) =
     if (status === 200) return r.json();
   }
   await call(undefined, 401, '');
+  const { version, user, bytes } = await call(
+    undefined,
+    200,
+    first,
+    'offline/manifest',
+  );
+  const bank = await call(undefined, 200, first, 'offline/bank/' + version);
+  assert.equal(bank.length, 231);
+  assert.equal(bank.flatMap((s) => s.questions).length, 3540);
+  assert.equal(
+    require('node:crypto')
+      .createHash('sha256')
+      .update(JSON.stringify(bank))
+      .digest('hex'),
+    version,
+  );
+  console.log('Validated offline bank bytes', bytes);
+  const set = bank[0],
+    now = Date.now();
+  const item = {
+    kind: 'attempt',
+    uuid: crypto.randomUUID(),
+    mode: 'practice',
+    revision: 1,
+    version,
+    user,
+    setId: set.id,
+    started: now - 1000,
+    finished: now,
+    deadline: 0,
+    cursor: 0,
+    review: [],
+    questionIds: set.questions.map((q) => q.id),
+    answers: set.questions.map((q, i) => (i ? -1 : q.correctOptionIndex)),
+    answeredAt: set.questions.map((q, i) => (i ? 0 : now)),
+    correct: 123,
+  };
+  const mark = {
+    kind: 'bookmark',
+    uuid: crypto.randomUUID(),
+    version,
+    user,
+    question: set.questions[0].id,
+    enabled: true,
+  };
+  const send = (items) => call({ items }, 200, first, 'offline/sync');
+  assert.deepEqual(
+    (
+      await send([
+        item,
+        mark,
+        { ...item, user: 'spoof' },
+        { ...item, version: 'wrong' },
+        { ...item, answers: [8] },
+      ])
+    ).results,
+    ['ok', 'ok', 'invalid', 'version', 'invalid'],
+  );
+  assert.deepEqual((await send([item, mark])).results, ['ok', 'ok']);
+  const Personal = require('../models/PersonalPractice');
+  assert.equal(await Personal.countDocuments(), 1);
+  assert.equal((await Personal.findOne()).correct, 1);
+  assert.equal(
+    (await call(undefined, 200, second, 'offline/state')).attempts.length,
+    0,
+  );
+  await call({ items: Array(21).fill(item) }, 400, first, 'offline/sync');
+  await call({ items: [item] }, 401, '', 'offline/sync');
   for (const category of ['aptitude', 'reasoning', 'verbal']) {
+    const all = () => call(undefined, 200, second, category + '?bank=all');
+    const topics = (await all()).filter((s) => s.chapterId);
+    assert.equal(
+      topics.length,
+      { aptitude: 84, reasoning: 72, verbal: 60 }[category],
+    );
+    const target = topics[0].id;
+    const post = (body) => call(body, 200, second, target);
+    const key = require('../data/placement/topics/' + category + '.json')
+      .chapters[0].sets[0].questions[0].correctOptionIndex;
+    for (const mode of ['mock', 'practice']) {
+      const { id, questions } = await post({
+        action: 'start',
+        mode,
+        minutes: 10,
+      });
+      assert.equal(questions.length, 15);
+      await call({ action: 'navigate', id, index: 15 }, 400, second, target);
+      assert.equal(
+        (await post({ action: 'navigate', id, index: 14 })).cursor,
+        14,
+      );
+      const answer = await post({
+        action: 'answer',
+        id,
+        index: 0,
+        option: key,
+      });
+      if (mode === 'mock') {
+        assert(
+          !/correctOptionIndex|explanation|accuracy|"correct"/.test(
+            JSON.stringify(answer),
+          ),
+        );
+        assert.equal(
+          (await all()).find((s) => s.id === target).progress.correct,
+          0,
+        );
+      } else assert.equal(answer.questions[0].correctOptionIndex, key);
+      assert.equal((await post({ action: 'finish', id })).correct, 1);
+    }
+    const progress = (await all()).find((s) => s.id === target).progress;
+    assert.deepEqual([progress.attempted, progress.correct], [1, 1]);
+    const full = await post({ action: 'start', mode: 'practice' });
+    for (let i = 0; i < 15; i++)
+      await post({ action: 'answer', id: full.id, index: i, option: 0 });
+    await post({ action: 'finish', id: full.id });
+    const completed = (await all()).find((s) => s.id === target).progress;
+    assert.equal(completed.attempted, 15);
+    assert.equal(completed.completed, true);
     const rows = await call(undefined, 200, second, category);
     assert.equal(rows.length, 5);
     for (const row of rows) {
       const mock = await call(
-        { action: 'start', mode: 'mock', minutes: 12 }, 200, second, row.id,
+        { action: 'start', mode: 'mock', minutes: 12 },
+        200,
+        second,
+        row.id,
       );
       assert.equal(mock.questions.length, 20);
       assert.equal(mock.minutes, 12);
-      assert(mock.questions.every(q => !("correctOptionIndex" in q) && !("explanation" in q)));
+      assert(
+        mock.questions.every(
+          (q) => !('correctOptionIndex' in q) && !('explanation' in q),
+        ),
+      );
     }
   }
-  assert.equal(await Question.countDocuments(), 300);
+  assert.equal(await Question.countDocuments(), 3540);
   let { id, questions } = await call({ action: 'start', mode: 'practice' });
   assert(
     !/correctOptionIndex|explanation|editorialReview/.test(
@@ -130,6 +280,17 @@ test('Placement import, isolation, persistence, grading and expiry', async (t) =
     1,
   );
   assert(ended.questions.every((q) => q.explanation));
+  const before = await Attempt.find().lean();
+  const marks = await mongoose.connection
+    .collection('placementbookmarks')
+    .find()
+    .toArray();
+  assert.equal((await seed()).upsertedCount, 0);
+  assert.deepEqual(await Attempt.find().lean(), before);
+  assert.deepEqual(
+    await mongoose.connection.collection('placementbookmarks').find().toArray(),
+    marks,
+  );
   // Simulate an interrupted import, then a fresh development database.
   await Question.deleteOne({ _id: 'QUANT-S01-Q01' });
   const partial = await call({ action: 'open', id });
@@ -140,9 +301,15 @@ test('Placement import, isolation, persistence, grading and expiry', async (t) =
   assert.equal(catalog[0].history[0].incorrect, 1);
   const fresh = await call({ action: 'start', mode: 'practice' });
   assert.equal(fresh.questions.length, 20);
-  assert(!/correctOptionIndex|explanation/.test(JSON.stringify([catalog, fresh])));
-  const graded = await call({ action: 'answer', id: fresh.id, index: 0, option: 1 });
+  assert(
+    !/correctOptionIndex|explanation/.test(JSON.stringify([catalog, fresh])),
+  );
+  const graded = await call({
+    action: 'answer',
+    id: fresh.id,
+    index: 0,
+    option: 1,
+  });
   assert.equal(graded.correct, 1);
   assert.equal(await Question.countDocuments(), 0);
 });
-

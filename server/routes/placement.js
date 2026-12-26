@@ -2,6 +2,7 @@
 const { protect, authorize } = require('../middleware/auth');
 const {
   sets,
+  Question,
   expire,
   score,
   loadQuestions,
@@ -19,6 +20,7 @@ router.use((req, res, next) => {
     .then(() => next())
     .catch(next);
 });
+router.use('/offline', require('./offlinePractice'));
 const handle = (fn) => (req, res, next) =>
   fn(req, res, String(req.user._id)).catch((e) => {
     if (e.code === 11000 || e.name === 'VersionError')
@@ -31,21 +33,86 @@ router.get(
   '/:category',
   handle(async (req, res, user) => {
     const list = [...sets.values()].filter(
-      (s) => s.category === req.params.category,
+      (s) =>
+        s.category === req.params.category &&
+        (req.query.bank === 'all' || !s.chapterId),
     );
     const attempts = await Attempt.find({
       user,
       setId: { $in: list.map((s) => s.id) },
     }).sort({ started: -1 });
+    const bySet = new Map();
+    for (const a of attempts) {
+      if (!bySet.has(a.setId)) bySet.set(a.setId, []);
+      bySet.get(a.setId).push(a);
+    }
+    // Only fetch grading fields for sets with history, in one indexed query.
+    const keys = new Map();
+    if (bySet.size) {
+      const rows = await Question.find(
+        { setId: { $in: [...bySet.keys()] } },
+        'setId position data.topic data.correctOptionIndex',
+      )
+        .sort({ setId: 1, position: 1 })
+        .lean();
+      for (const row of rows) {
+        if (!keys.has(row.setId)) keys.set(row.setId, []);
+        const group = keys.get(row.setId);
+        if (row.position === group.length) group.push(row.data);
+      }
+    }
     res.json(
       await Promise.all(
         list.map(async (set) => {
-          const questions = await loadQuestions(set.id);
+          const records = bySet.get(set.id) || [];
+          const group = keys.get(set.id);
+          const questions = !records.length
+            ? []
+            : group?.length === set.questionCount
+              ? group
+              : await loadQuestions(set.id);
+          const attempted = new Set(),
+            graded = new Set(),
+            submitted = new Set(),
+            correct = new Set();
+          let seconds = 0,
+            responses = 0;
+          const history = records.map((a) => {
+            const result = score(a, questions);
+            if (!a.active && result.attempted) {
+              seconds += result.seconds;
+              responses += result.attempted;
+            }
+            a.answers.forEach((option, i) => {
+              if (option < 0) return;
+              attempted.add(i);
+              if (!a.active) submitted.add(i);
+              if (!a.active || a.mode === 'practice') graded.add(i);
+              if (
+                (!a.active || a.mode === 'practice') &&
+                option === questions[i].correctOptionIndex
+              )
+                correct.add(i);
+            });
+            return result;
+          });
           return {
             ...set,
-            history: attempts
-              .filter((a) => a.setId === set.id)
-              .map((a) => score(a, questions)),
+            history,
+            progress: {
+              positions: {
+                attempted: [...attempted],
+                graded: [...graded],
+                correct: [...correct],
+                submitted: [...submitted],
+              },
+              attempted: attempted.size,
+              graded: graded.size,
+              correct: correct.size,
+              seconds,
+              responses,
+              completed: submitted.size === set.questionCount,
+            },
           };
         }),
       ),
@@ -79,7 +146,7 @@ router.post(
           started,
           mode,
           active: true,
-          answers: Array(20).fill(-1),
+          answers: Array(questions.length).fill(-1),
           deadline: mode === 'mock' ? started + minutes * 60000 : 0,
         });
       }
@@ -95,7 +162,7 @@ router.post(
     } else if (
       ['bookmark', 'report', 'answer', 'review', 'navigate'].includes(action)
     ) {
-      if (!Number.isInteger(index) || index < 0 || index >= 20)
+      if (!Number.isInteger(index) || index < 0 || index >= questions.length)
         return invalid();
       const question = questions[index].id;
       const key = { _id: user + '-' + question };
@@ -103,10 +170,11 @@ router.post(
         if (req.body.enabled === true)
           await Bookmark.updateOne(
             key,
-            { $set: { user, question } },
+            { $set: { user, question, removed: false } },
             { upsert: true },
           );
-        else if (req.body.enabled === false) await Bookmark.deleteOne(key);
+        else if (req.body.enabled === false)
+          await Bookmark.updateOne(key, { $set: { removed: true } });
         else return invalid();
       } else if (action === 'report') {
         if (typeof reason !== 'string' || !reason.trim() || reason.length > 500)
@@ -136,7 +204,10 @@ router.post(
       a.active = false;
     } else if (!['finish', 'open', 'start'].includes(action)) return invalid();
     if (a.isModified()) await a.save();
-    const bookmarks = await Bookmark.distinct('question', { user });
+    const bookmarks = await Bookmark.distinct('question', {
+      user,
+      removed: { $ne: true },
+    });
     res.json({
       ...score(a, questions),
       ...set,

@@ -74,6 +74,11 @@ exports.getAssignedStudents = async (req, res) => {
         { $group: { _id: '$_id.user', count: { $sum: 1 } } }
       ])
     ]);
+    const personal=await require('../models/PersonalPractice').aggregate([
+      {$match:{user:{$in:students.map(s=>String(s._id))}}},
+      {$group:{_id:'$user',lastSync:{$max:'$syncedAt'},completed:{$sum:{$cond:['$active',0,1]}},answered:{$sum:{$cond:['$active',0,'$attempted']}},correct:{$sum:{$cond:['$active',0,'$correct']}}}}
+    ]);
+    const sync=new Map(personal.map(row=>[row._id,row]));
     const practiceCounts = new Map(practice.map(row => [String(row.user),
       new Set((row.solvedProblems || []).filter(Boolean).map(String)).size]));
     const sheetCounts = new Map(sheet.map(row => [String(row._id), row.count]));
@@ -81,6 +86,7 @@ exports.getAssignedStudents = async (req, res) => {
       _id: student._id,
       fullName: student.fullName,
       domain: student.activeDomain?.name || null,
+      ...(sync.has(String(student._id)) && {personalPractice:sync.get(String(student._id))}),
       totalSolved: (practiceCounts.get(String(student._id)) || 0) + (sheetCounts.get(String(student._id)) || 0)
     }));
     res.json({ success: true, data });

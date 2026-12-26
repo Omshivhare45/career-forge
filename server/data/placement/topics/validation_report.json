@@ -1,0 +1,2437 @@
+{
+  "schemaVersion": 2,
+  "asOf": "2026-12-26",
+  "status": "ai_second_pass_editorial_pattern_review_complete; human_faculty_signoff_pending",
+  "chapterCount": 72,
+  "setCount": 216,
+  "questionCount": 3240,
+  "revisionCount": 300,
+  "totalIncludingRevision": 3540,
+  "categoryTotals": {
+    "aptitude": 1260,
+    "reasoning": 1080,
+    "verbal": 900
+  },
+  "checks": {
+    "exact_3_sets_per_chapter": true,
+    "exact_15_questions_per_set": true,
+    "unique_ids_including_revision": true,
+    "unique_normalized_topicwise_stems": true,
+    "no_exact_stem_overlap_with_revision": true,
+    "four_distinct_nonempty_options_per_question": true,
+    "zero_based_correct_index_resolves_generated_answer": "historical baseline check; revised keys checked by separate editorial reference methods",
+    "answer_positions_balanced_per_set": true,
+    "explanations_nonempty": true,
+    "source_refs_resolve": true,
+    "probability_options_within_0_and_1": true,
+    "original_label_all_questions": true,
+    "revision_archive_byte_identical": true,
+    "independent_reference_quantitative_keys_1260_of_1260": true,
+    "all_original_ids_and_indices_preserved": true,
+    "reasoning_reference_key_checks_855_of_855": true,
+    "verbal_lexical_and_rule_reference_checks_855_of_855": true
+  },
+  "verificationMethods": {
+    "computed_exact": 1611,
+    "logical_construction": 270,
+    "exhaustive_permutations": 135,
+    "exhaustive_truth_models": 45,
+    "authored_rule": 1125,
+    "algebraic_rule": 45,
+    "computed_calendar": 9
+  },
+  "revisionSHA256": "860a8c55b2b13dcc82f1f6b32243ab39767b655792717bdee190c53e524dcbd7",
+  "limits": [
+    "All 1,260 quantitative keys pass separate parameter-based reference calculations. This does not independently parse every quantitative stem or prove distractor quality.",
+    "855 reasoning keys checked against separate stem/rule calculations, including enumerated arrangements and syllogism truth models. Some checks use curated semantic rules.",
+    "855 verbal keys checked using reviewer-transcribed lexical keys, explicit passage/paragraph markers and grammar rules. This is not a general language-understanding validator.",
+    "270 qualitative judgement questions reviewed by pattern: 225 reasoning and 45 critical reasoning. No independent human sign-off.",
+    "Pattern families repeat across variants; exact stem deduplication does not prove semantic uniqueness or real-world exam difficulty.",
+    "Difficulty/time recalibrated editorially; not measured against student results.",
+    "Non-verbal reasoning is symbol-based; image-based psychometric tests are out of scope.",
+    "No live deployment; original 300 revision MCQs retained byte-identical and not re-reviewed in this pass."
+  ],
+  "chapters": [
+    {
+      "chapterId": "CF-TOP-QUANT-NUMBER-SYSTEM",
+      "title": "Number System",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "division-remainder": 9,
+        "divisor-count": 9,
+        "unit-digit": 9,
+        "multiples": 9,
+        "inclusion-exclusion": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-HCF-LCM",
+      "title": "HCF and LCM",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "hcf": 9,
+        "lcm": 9,
+        "three-number-lcm": 9,
+        "periodic-events": 9,
+        "product-identity": 9
+      },
+      "difficulty": {
+        "easy": 9,
+        "medium": 27,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-SIMPLIFICATION",
+      "title": "Simplification and Approximation",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "order-of-operations": 9,
+        "square-identity": 9,
+        "fraction-add": 9,
+        "rounding": 9,
+        "factor-and-simplify": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-SURDS-INDICES",
+      "title": "Surds and Indices",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "perfect-square": 9,
+        "exponent-quotient": 9,
+        "power-of-power": 9,
+        "extract-square-factor": 9,
+        "radical-negative-index": 9
+      },
+      "difficulty": {
+        "easy": 9,
+        "medium": 27,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-PERCENTAGE",
+      "title": "Percentage",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "percentage-of": 9,
+        "complement": 9,
+        "successive-change": 9,
+        "reverse-percentage": 9,
+        "nested-percentage": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-PROFIT-LOSS-DISCOUNT",
+      "title": "Profit, Loss and Discount",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "profit-amount": 9,
+        "profit-percent": 9,
+        "discount": 9,
+        "mark-up-discount": 9,
+        "reverse-loss": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-RATIO-PROPORTION",
+      "title": "Ratio and Proportion",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "two-way-sharing": 9,
+        "unitary-method": 9,
+        "proportion": 9,
+        "inverse-proportion": 9,
+        "chained-ratio": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-AVERAGES",
+      "title": "Averages",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "mean": 9,
+        "total-from-mean": 9,
+        "addition": 9,
+        "weighted-average": 9,
+        "replacement": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-AGES",
+      "title": "Problems on Ages",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "future-age": 9,
+        "past-ages": 9,
+        "age-difference": 9,
+        "age-ratio": 9,
+        "equation-ages": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-SIMPLE-INTEREST",
+      "title": "Simple Interest",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "simple-interest": 9,
+        "amount": 9,
+        "rate": 9,
+        "time": 9,
+        "doubling": 9
+      },
+      "difficulty": {
+        "easy": 9,
+        "medium": 27,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-COMPOUND-INTEREST",
+      "title": "Compound Interest",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "one-year-amount": 9,
+        "compound-interest": 9,
+        "compound-vs-simple": 9,
+        "present-value": 9,
+        "half-yearly-compounding": 9
+      },
+      "difficulty": {
+        "easy": 9,
+        "medium": 27,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-TIME-WORK",
+      "title": "Time and Work",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "single-rate": 9,
+        "combined-rate": 9,
+        "worker-days": 9,
+        "sequential-work": 9,
+        "missing-worker-rate": 9
+      },
+      "difficulty": {
+        "easy": 9,
+        "medium": 27,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-PIPES-CISTERNS",
+      "title": "Pipes and Cisterns",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "fill-fraction": 9,
+        "two-inlets": 9,
+        "inlet-outlet": 9,
+        "partial-tank": 9,
+        "three-pipe-rate": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-TIME-SPEED-DISTANCE",
+      "title": "Time, Speed and Distance",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "speed": 9,
+        "unit-conversion": 9,
+        "equal-distance-average": 9,
+        "meeting": 9,
+        "unequal-distance-average": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-TRAINS",
+      "title": "Problems on Trains",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "pole-crossing": 9,
+        "platform-crossing": 9,
+        "opposite-trains": 9,
+        "same-direction": 9,
+        "difference-crossing-times": 9
+      },
+      "difficulty": {
+        "easy": 9,
+        "medium": 27,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-BOATS-STREAMS",
+      "title": "Boats and Streams",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "downstream": 9,
+        "upstream": 9,
+        "current-speed": 9,
+        "upstream-time": 9,
+        "round-trip": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-MIXTURES-ALLIGATION",
+      "title": "Mixtures and Alligation",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "solute-amount": 9,
+        "dilution": 9,
+        "weighted-price": 9,
+        "equal-mixture": 9,
+        "replacement": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-PARTNERSHIP",
+      "title": "Partnership",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "equal-duration": 9,
+        "unequal-duration": 9,
+        "capital-month": 9,
+        "reverse-share": 9,
+        "equal-profit": 9
+      },
+      "difficulty": {
+        "medium": 18,
+        "easy": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-PERMUTATION-COMBINATION",
+      "title": "Permutation and Combination",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "full-permutation": 9,
+        "combination": 9,
+        "partial-permutation": 9,
+        "repetition": 9,
+        "restricted-combination": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-PROBABILITY",
+      "title": "Probability",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "single-draw": 9,
+        "without-replacement": 9,
+        "independent-events": 9,
+        "complement": 9,
+        "exactly-one": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-MENSURATION",
+      "title": "Mensuration",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "rectangle-area": 9,
+        "square-perimeter": 9,
+        "circle-area": 9,
+        "cylinder-volume": 9,
+        "boundary-path": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-ALGEBRA",
+      "title": "Algebra",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "linear-equation": 9,
+        "isolating-variable": 9,
+        "simultaneous-equations": 9,
+        "quadratic": 9,
+        "arithmetic-progression": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-LOGARITHMS",
+      "title": "Logarithms",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "log-definition": 9,
+        "log-product": 9,
+        "log-quotient": 9,
+        "inverse-log": 9,
+        "log-equation": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-DATA-INTERPRETATION",
+      "title": "Data Interpretation",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "table-total": 9,
+        "table-mean": 9,
+        "table-share": 9,
+        "table-growth": 9,
+        "target-average": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-GEOMETRY",
+      "title": "Geometry",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "triangle-angle": 9,
+        "polygon-exterior": 9,
+        "pythagoras": 9,
+        "similarity": 9,
+        "polygon-inverse": 9
+      },
+      "difficulty": {
+        "easy": 9,
+        "medium": 27,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-TRIGONOMETRY",
+      "title": "Trigonometry and Heights and Distances",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "sine": 9,
+        "cosine": 9,
+        "tangent": 9,
+        "height-45": 9,
+        "height-30": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 27
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-STATISTICS",
+      "title": "Elementary Statistics",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "median": 9,
+        "mode": 9,
+        "range": 9,
+        "population-variance": 9,
+        "frequency-mean": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 18,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-QUANT-PROGRESSIONS",
+      "title": "Arithmetic and Geometric Progressions",
+      "category": "aptitude",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "ap-term": 9,
+        "ap-sum": 9,
+        "gp-term": 9,
+        "gp-sum": 9,
+        "infinite-gp": 9
+      },
+      "difficulty": {
+        "easy": 9,
+        "medium": 27,
+        "hard": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "referenceKeyCheck": {
+        "passed": 45,
+        "failed": 0
+      },
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-NUMBER-SERIES",
+      "title": "Number Series",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "arithmetic": 9,
+        "geometric": 9,
+        "quadratic": 9,
+        "recurrence": 9,
+        "alternating": 9
+      },
+      "difficulty": {
+        "easy": 18,
+        "medium": 27
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-ALPHABET-SERIES",
+      "title": "Alphabet Series",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "fixed-two": 9,
+        "fixed-three": 9,
+        "increasing": 9,
+        "reverse": 9,
+        "alternating": 9
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "logical_construction": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 0,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-ALPHANUMERIC-SERIES",
+      "title": "Alphanumeric Series",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "combined-shift-1": 9,
+        "combined-shift-2": 9,
+        "combined-shift-3": 9,
+        "combined-shift-4": 9,
+        "combined-shift-5": 9
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "logical_construction": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 0,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-CODING-DECODING",
+      "title": "Coding and Decoding",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "shift": 9,
+        "reverse": 9,
+        "mirror": 9,
+        "rotate": 9,
+        "positions": 9
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "logical_construction": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 1,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-BLOOD-RELATIONS",
+      "title": "Blood Relations",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "maternal": 9,
+        "paternal": 9,
+        "generation": 9,
+        "siblings": 9,
+        "maternal-aunt": 9
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "logical_construction": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 0,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-DIRECTION-SENSE",
+      "title": "Direction Sense",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "distance": 9,
+        "turns": 9,
+        "quadrant": 9,
+        "net-displacement": 9,
+        "reverse": 9
+      },
+      "difficulty": {
+        "medium": 18,
+        "easy": 27
+      },
+      "verificationMethods": {
+        "computed_exact": 18,
+        "logical_construction": 27
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 27,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-ORDER-RANKING",
+      "title": "Order and Ranking",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "total": 9,
+        "opposite": 9,
+        "between": 9,
+        "improvement": 9,
+        "after": 9
+      },
+      "difficulty": {
+        "medium": 27,
+        "easy": 18
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-LINEAR-ARRANGEMENT",
+      "title": "Linear Seating Arrangement",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "ordering-first": 9,
+        "ordering-second": 9,
+        "ordering-third": 9,
+        "ordering-fourth": 9,
+        "ordering-fifth": 9
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "exhaustive_permutations": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-CIRCULAR-ARRANGEMENT",
+      "title": "Circular Seating Arrangement",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "ordering-first": 9,
+        "ordering-second": 9,
+        "ordering-third": 9,
+        "ordering-fourth": 9,
+        "ordering-fifth": 9
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "exhaustive_permutations": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-LOGICAL-PUZZLES",
+      "title": "Logical Puzzles",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "ordering-first": 9,
+        "ordering-second": 9,
+        "ordering-third": 9,
+        "ordering-fourth": 9,
+        "ordering-fifth": 9
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "exhaustive_permutations": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-SYLLOGISM",
+      "title": "Syllogism",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "transitive": 9,
+        "disjoint": 9,
+        "existential": 9,
+        "subset-disjoint": 9,
+        "negative-particular": 9
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "exhaustive_truth_models": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-ANALOGY",
+      "title": "Analogy",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "square": 9,
+        "cube": 9,
+        "affine": 9,
+        "letter-shift": 9,
+        "successor": 9
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "computed_exact": 36,
+        "logical_construction": 9
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 36,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-CLASSIFICATION",
+      "title": "Classification and Odd One Out",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "perfect squares": 9,
+        "multiples of 5": 1,
+        "odd integers": 9,
+        "perfect cubes": 9,
+        "numbers ending in 5": 9,
+        "multiples of 6": 1,
+        "multiples of 7": 1,
+        "multiples of 8": 1,
+        "multiples of 9": 1,
+        "multiples of 10": 1,
+        "multiples of 11": 1,
+        "multiples of 12": 1,
+        "multiples of 13": 1
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-STATEMENT-CONCLUSION",
+      "title": "Statement and Conclusion",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "statement-conclusion-1": 9,
+        "statement-conclusion-2": 9,
+        "statement-conclusion-3": 9,
+        "statement-conclusion-4": 9,
+        "statement-conclusion-5": 9
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 0,
+        "qualitativePatternReview": 45
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-STATEMENT-ASSUMPTION",
+      "title": "Statement and Assumption",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "statement-assumption-1": 9,
+        "statement-assumption-2": 9,
+        "statement-assumption-3": 9,
+        "statement-assumption-4": 9,
+        "statement-assumption-5": 9
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 0,
+        "qualitativePatternReview": 45
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-STATEMENT-ARGUMENT",
+      "title": "Statement and Argument",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "statement-argument-1": 9,
+        "statement-argument-2": 9,
+        "statement-argument-3": 9,
+        "statement-argument-4": 9,
+        "statement-argument-5": 9
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 0,
+        "qualitativePatternReview": 45
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-CAUSE-EFFECT",
+      "title": "Cause and Effect",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "cause-effect-1": 9,
+        "cause-effect-2": 9,
+        "cause-effect-3": 9,
+        "cause-effect-4": 9,
+        "cause-effect-5": 9
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 0,
+        "qualitativePatternReview": 45
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-COURSE-ACTION",
+      "title": "Course of Action",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "course-action-1": 9,
+        "course-action-2": 9,
+        "course-action-3": 9,
+        "course-action-4": 9,
+        "course-action-5": 9
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 0,
+        "qualitativePatternReview": 45
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-DATA-SUFFICIENCY",
+      "title": "Data Sufficiency",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "sufficiency-1": 9,
+        "sufficiency-2": 9,
+        "sufficiency-3": 9,
+        "sufficiency-4": 9,
+        "sufficiency-5": 9
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "algebraic_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-CLOCKS",
+      "title": "Clocks",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "angle-at-00": 9,
+        "angle-at-15": 9,
+        "angle-at-20": 9,
+        "angle-at-30": 9,
+        "angle-at-45": 9
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-CALENDARS",
+      "title": "Calendars",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "weekday-offset": 9,
+        "leap-year": 9,
+        "backward": 9,
+        "odd-days": 9,
+        "month-span": 9
+      },
+      "difficulty": {
+        "medium": 27,
+        "easy": 18
+      },
+      "verificationMethods": {
+        "computed_calendar": 9,
+        "computed_exact": 27,
+        "logical_construction": 9
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 36,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-CUBES-DICE",
+      "title": "Cubes and Dice",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "corners": 9,
+        "edges": 9,
+        "faces": 9,
+        "interior": 9,
+        "opposite-die": 9
+      },
+      "difficulty": {
+        "medium": 36,
+        "easy": 9
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-VENN-DIAGRAMS",
+      "title": "Venn Diagrams",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "union": 9,
+        "left-only": 9,
+        "right-only": 9,
+        "neither": 9,
+        "exclusive": 9
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "computed_exact": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-LOGIC-NON-VERBAL",
+      "title": "Non-Verbal Reasoning",
+      "category": "reasoning",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "rotation-right": 9,
+        "rotation-left": 9,
+        "alternating-shapes": 9,
+        "shape-count": 9,
+        "shape-insertion": 9
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "logical_construction": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 0,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-SYNONYMS",
+      "title": "Synonyms",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "word-meaning": 45
+      },
+      "difficulty": {
+        "easy": 15,
+        "medium": 30
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 3,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-ANTONYMS",
+      "title": "Antonyms",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "word-opposite": 45
+      },
+      "difficulty": {
+        "easy": 15,
+        "medium": 30
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 2,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-READING-COMPREHENSION",
+      "title": "Reading Comprehension",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "purpose": 15,
+        "detail": 15,
+        "scope": 15
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-ERROR-SPOTTING",
+      "title": "Error Spotting",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "agreement": 9,
+        "tense": 9,
+        "gerund": 9,
+        "preposition": 9,
+        "article": 9
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-SENTENCE-CORRECTION",
+      "title": "Sentence Correction",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "agreement": 9,
+        "tense": 9,
+        "gerund": 9,
+        "preposition": 9,
+        "article": 9
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-SENTENCE-COMPLETION",
+      "title": "Sentence Completion",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "sentence-completion-1": 9,
+        "sentence-completion-2": 9,
+        "sentence-completion-3": 9,
+        "sentence-completion-4": 9,
+        "sentence-completion-5": 9
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 18,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-PARA-JUMBLES",
+      "title": "Para Jumbles",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "chronological-cohesion": 45
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-FILL-BLANKS",
+      "title": "Fill in the Blanks",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "fill-blanks-1": 9,
+        "fill-blanks-2": 9,
+        "fill-blanks-3": 9,
+        "fill-blanks-4": 9,
+        "fill-blanks-5": 9
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 0,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-ARTICLES",
+      "title": "Articles",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "sound": 9,
+        "specific": 9,
+        "generic": 9,
+        "unique": 9,
+        "indefinite": 9
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 9,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-PREPOSITIONS",
+      "title": "Prepositions",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "collocation": 9,
+        "place": 9,
+        "interest": 9,
+        "time": 9,
+        "distribution": 9
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 9,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-TENSES",
+      "title": "Tenses",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "present": 9,
+        "past": 9,
+        "continuous": 9,
+        "past-perfect": 9,
+        "future-perfect": 9
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 18,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-SUBJECT-VERB",
+      "title": "Subject-Verb Agreement",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "agreement-1": 9,
+        "agreement-2": 9,
+        "agreement-3": 9,
+        "agreement-4": 9,
+        "agreement-5": 9
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-VOICE",
+      "title": "Active and Passive Voice",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "voice-1": 9,
+        "voice-2": 9,
+        "voice-3": 9,
+        "voice-4": 9,
+        "voice-5": 9
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 0,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-SPEECH",
+      "title": "Direct and Indirect Speech",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "reported-speech-1": 9,
+        "reported-speech-2": 9,
+        "reported-speech-3": 9,
+        "reported-speech-4": 9,
+        "reported-speech-5": 9
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 0,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-IDIOMS",
+      "title": "Idioms and Phrases",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "figurative-meaning": 45
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 0,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-ONE-WORD",
+      "title": "One Word Substitution",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "definition-to-word": 45
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 3,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-VOCABULARY-CONTEXT",
+      "title": "Vocabulary in Context",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "contextual-paraphrase": 45
+      },
+      "difficulty": {
+        "medium": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 1,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-CLOZE",
+      "title": "Cloze Test",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "infinitive": 15,
+        "time-link": 15,
+        "contrast": 15
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-SPELLING",
+      "title": "Spelling Correction",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "orthography": 45
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 2,
+      "reviewKeyChecks": {
+        "passed": 45,
+        "qualitativePatternReview": 0
+      }
+    },
+    {
+      "chapterId": "CF-TOP-VERBAL-CRITICAL-REASONING",
+      "title": "Critical Reasoning",
+      "category": "verbal",
+      "setSizes": [
+        15,
+        15,
+        15
+      ],
+      "uniqueQuestions": 45,
+      "patterns": {
+        "inference": 15,
+        "strengthen-design": 15,
+        "limitation": 15
+      },
+      "difficulty": {
+        "easy": 45
+      },
+      "verificationMethods": {
+        "authored_rule": 45
+      },
+      "status": "ai_pattern_editorial_review_complete_human_signoff_pending",
+      "editorialContentChanges": 45,
+      "reviewKeyChecks": {
+        "passed": 0,
+        "qualitativePatternReview": 45
+      }
+    }
+  ],
+  "quantitativeReferenceCheck": {
+    "passed": 1260,
+    "failed": 0,
+    "script": "verify_quant.py",
+    "scope": "Separate reference implementation compares all 1,260 quantitative keys by exact numeric equality; both implementations use the documented parameter schedule. This validates keys, not complete semantic quality."
+  },
+  "editorialReview": {
+    "type": "AI second-pass editorial review; not independent human/faculty sign-off",
+    "sourceArchiveSHA256": "94c26a5da081961338b1209bc8688b78b8eaa754356b0184d42bc0251ec0088b",
+    "questionsCoveredByChapterAndPatternReview": 3240,
+    "referenceChecked": 2970,
+    "qualitativePatternReviewed": 270,
+    "contentChanged": 2460,
+    "byCategory": {
+      "aptitude": 1260,
+      "reasoning": 820,
+      "verbal": 380
+    },
+    "fieldsChanged": {
+      "explanation": 1863,
+      "question": 384,
+      "options": 289,
+      "difficulty": 630,
+      "estimatedTimeSeconds": 630
+    },
+    "reasons": {
+      "explicit_final_answer": 1620,
+      "fractional_people_replaced_with_divisible_quantity": 9,
+      "grammar": 78,
+      "initial_condition": 9,
+      "initial_condition_and_unit": 9,
+      "crossing_interval": 18,
+      "physical_realism": 9,
+      "concentration_basis": 9,
+      "duration_explicit": 9,
+      "sampling_assumption": 18,
+      "independence_assumption": 9,
+      "geometric_scope": 9,
+      "ambiguous_or_weak_distractor": 21,
+      "observation_height": 9,
+      "coordinate_sign_clarity": 9,
+      "ordinal_grammar": 2,
+      "difficulty_time_recalibration": 630,
+      "existential_import_explicit": 45,
+      "deductive_explanation": 45,
+      "missing_scope_condition": 9,
+      "assumption_rationale": 45,
+      "argument_rationale": 45,
+      "plausible_distractors": 90,
+      "causal_rationale": 45,
+      "action_rationale": 45,
+      "mutually_exclusive_sufficiency_options": 45,
+      "polysemy": 4,
+      "error_location_variety": 45,
+      "segment_position_variety": 45,
+      "parallel_grammar_distractors": 45,
+      "explicit_semantic_relation": 18,
+      "article_context": 9,
+      "time_context": 18,
+      "formal_register": 45,
+      "parallel_agreement_distractors": 45,
+      "avoid_absolute_definition": 1,
+      "precise_lexical_definition": 2,
+      "valid_alternative_word_disambiguation": 1
+    },
+    "keyedOptionTextChanged": 39,
+    "humanReview": "pending",
+    "noLiveDeployment": true
+  }
+}

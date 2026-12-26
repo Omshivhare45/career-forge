@@ -1,6 +1,4 @@
 import { useAuth } from '../context/AuthContext';
-import Storage from '../offline/Storage';
-import * as local from '../offline/practice';
 import { useState, useEffect, useEffectEvent, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import api from '../api/axios';
@@ -191,16 +189,8 @@ function SetCard({ set, start, open, busy }) {
 }
 export default function Placement() {
   const { category } = useParams();
-  const { user, offlineId } = useAuth();
-  const owner = offlineId || (user?.role === 'student' ? user._id : null);
-  return (
-    <Section
-      key={category + owner}
-      category={category}
-      owner={owner}
-      offline={!!offlineId}
-    />
-  );
+  const { user } = useAuth();
+  return <Section key={category + user._id} category={category} />;
 }
 function Progress({ rows, detail = false }) {
   const sum = (field) =>
@@ -234,7 +224,7 @@ function Progress({ rows, detail = false }) {
     </div>
   );
 }
-function Section({ category, owner, offline }) {
+function Section({ category }) {
   const [topics, showTopics] = useState(true);
   const [query, search] = useState('');
   const [expanded, expand] = useState(null);
@@ -265,36 +255,21 @@ function Section({ category, owner, offline }) {
   useEffect(() => {
     if (attempt) return;
     let cancelled = false;
-    async function load() {
-      let remote;
-      if (!offline && navigator.onLine) {
-        try {
-          remote = (
-            await api.get(base + category + '?bank=all', { timeout: 5000 })
-          ).data;
-        } catch (e) {
-          if (e.response?.status === 401) {
-            window.dispatchEvent(new Event('practice-expired'));
-            return;
-          }
+    api
+      .get(base + category + '?bank=all')
+      .then(({ data }) => {
+        if (!cancelled) {
+          setSets(data);
+          say('');
         }
-      }
-      const rows = owner
-        ? await local.list(owner, category, remote).catch(() => remote)
-        : remote;
-      if (cancelled) return;
-      if (rows) {
-        setSets(rows);
-        say('');
-      } else say('Could not load sets. Connect to prepare offline practice.');
-    }
-    load();
-    window.addEventListener('practice-pulled', load);
+      })
+      .catch(() => {
+        if (!cancelled) say('Could not load sets. Please retry.');
+      });
     return () => {
       cancelled = true;
-      window.removeEventListener('practice-pulled', load);
     };
-  }, [category, attempt, owner, offline, retry]);
+  }, [category, attempt, retry]);
   const setId = attempt?.setId;
   async function send(action, extra = {}, target = setId) {
     if (busy) return;
@@ -302,22 +277,7 @@ function Section({ category, owner, offline }) {
     say('');
     try {
       const input = { id: attempt?.id, index, action, ...extra };
-      const personal =
-        owner &&
-        (input.id?.length === 36 ||
-          (action === 'start' &&
-            (await local.status(owner).catch(() => null))?.count));
-      if (personal && action === 'report') {
-        await api.post(base + 'offline/report', {
-          question: attempt.questions[index].id,
-          reason: input.reason,
-        });
-        say('Report saved.');
-        return;
-      }
-      const data = personal
-        ? await local.action(owner, target, input)
-        : (await api.post(base + target, input)).data;
+      const { data } = await api.post(base + target, input);
       const entering = ['start', 'open'].includes(action);
       if (entering || action === 'navigate' || !data.active) choose(null);
       if (entering || action === 'navigate') setIndex(data.cursor);
@@ -331,7 +291,6 @@ function Section({ category, owner, offline }) {
     } catch (e) {
       say(
         e.response?.data?.message ||
-          (e.message?.startsWith('Reporting') && e.message) ||
           'Could not save. Check your connection and retry.',
       );
     } finally {
@@ -386,7 +345,6 @@ function Section({ category, owner, offline }) {
     <div className="placement">
       <div className="actions">
         <span>Placement preparation</span>
-        {owner && <Storage compact />}
         {(a || (message && !sets)) && (
           <button disabled={busy} onClick={list}>
             {a ? 'Back to sets' : 'Retry'}
@@ -638,12 +596,7 @@ function Section({ category, owner, offline }) {
                   {q.companyTags && ' - ' + q.companyTags.join(', ')}
                 </p>
                 <button
-                  disabled={busy || offline || !navigator.onLine}
-                  title={
-                    offline || !navigator.onLine
-                      ? 'Connect to report a question'
-                      : undefined
-                  }
+                  disabled={busy}
                   onClick={() => {
                     const reason = window.prompt(
                       'Describe the issue (up to 500 characters)',

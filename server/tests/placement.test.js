@@ -58,12 +58,12 @@ test('Placement import, isolation, persistence, grading and expiry', async (t) =
     }
   }
   process.env.JWT_SECRET = 'isolated-test';
-  const token = async () =>
+  const token = async (role = 'user') =>
     jwt.sign(
       {
         id: (
           await User.collection.insertOne({
-            role: 'student',
+            role,
             email:
               mongoose.Types.ObjectId.createFromTime(
                 Math.floor(Math.random() * 1000000),
@@ -98,74 +98,60 @@ test('Placement import, isolation, persistence, grading and expiry', async (t) =
     if (status === 200) return r.json();
   }
   await call(undefined, 401, '');
-  const { version, user, bytes } = await call(
-    undefined,
+  const user = jwt.verify(first, process.env.JWT_SECRET).id;
+  const storedUser = await User.findById(user);
+  await storedUser.validate(['role']);
+  assert.equal(storedUser.role, 'user');
+  await call(undefined, 200, await token('student'), 'aptitude');
+  await call(undefined, 200, await token('admin'), 'verbal');
+  await call(undefined, 403, await token('mentor'), 'reasoning');
+  for (const path of ['manifest', 'bank/old', 'state'])
+    await call(undefined, 404, first, 'offline/' + path);
+  await call({ items: [] }, 404, first, 'offline/sync');
+  await call({}, 404, first, 'offline/report');
+  // A prior server-saved session must still open without copying it into new history.
+  const previous = mongoose.connection.collection('personalpractices');
+  const bankSet = require('../data/placement/topics/verbal.json').chapters[0]
+    .sets[0];
+  const savedSession = {
+    user,
+    setId: bankSet.id,
+    started: Date.now() - 1000,
+    mode: 'practice',
+    active: true,
+    revision: 1,
+    answers: Array(15).fill(-1),
+    review: [2],
+    cursor: 2,
+    finished: 0,
+    deadline: 0,
+  };
+  savedSession.answers[0] = bankSet.questions[0].correctOptionIndex;
+  const savedId = String((await previous.insertOne(savedSession)).insertedId);
+  const prior = async () =>
+    (await call(undefined, 200, first, 'verbal?bank=all')).find(
+      (s) => s.id === bankSet.id,
+    );
+  assert.equal((await prior()).progress.correct, 1);
+  await call({ id: savedId, action: 'open' }, 404, second, bankSet.id);
+  const resume = await call(
+    { id: savedId, action: 'open' },
     200,
     first,
-    'offline/manifest',
+    bankSet.id,
   );
-  const bank = await call(undefined, 200, first, 'offline/bank/' + version);
-  assert.equal(bank.length, 231);
-  assert.equal(bank.flatMap((s) => s.questions).length, 3540);
+  assert.equal(resume.cursor, 2);
+  assert.deepEqual(resume.review, [2]);
   assert.equal(
-    require('node:crypto')
-      .createHash('sha256')
-      .update(JSON.stringify(bank))
-      .digest('hex'),
-    version,
+    (await call({ id: savedId, action: 'finish' }, 200, first, bankSet.id))
+      .correct,
+    1,
   );
-  console.log('Validated offline bank bytes', bytes);
-  const set = bank[0],
-    now = Date.now();
-  const item = {
-    kind: 'attempt',
-    uuid: crypto.randomUUID(),
-    mode: 'practice',
-    revision: 1,
-    version,
-    user,
-    setId: set.id,
-    started: now - 1000,
-    finished: now,
-    deadline: 0,
-    cursor: 0,
-    review: [],
-    questionIds: set.questions.map((q) => q.id),
-    answers: set.questions.map((q, i) => (i ? -1 : q.correctOptionIndex)),
-    answeredAt: set.questions.map((q, i) => (i ? 0 : now)),
-    correct: 123,
-  };
-  const mark = {
-    kind: 'bookmark',
-    uuid: crypto.randomUUID(),
-    version,
-    user,
-    question: set.questions[0].id,
-    enabled: true,
-  };
-  const send = (items) => call({ items }, 200, first, 'offline/sync');
-  assert.deepEqual(
-    (
-      await send([
-        item,
-        mark,
-        { ...item, user: 'spoof' },
-        { ...item, version: 'wrong' },
-        { ...item, answers: [8] },
-      ])
-    ).results,
-    ['ok', 'ok', 'invalid', 'version', 'invalid'],
-  );
-  assert.deepEqual((await send([item, mark])).results, ['ok', 'ok']);
-  const Personal = require('../models/PersonalPractice');
-  assert.equal(await Personal.countDocuments(), 1);
-  assert.equal((await Personal.findOne()).correct, 1);
+  assert.equal((await prior()).history.length, 1);
   assert.equal(
-    (await call(undefined, 200, second, 'offline/state')).attempts.length,
-    0,
+    (await previous.findOne({ _id: savedSession._id })).active,
+    false,
   );
-  await call({ items: Array(21).fill(item) }, 400, first, 'offline/sync');
-  await call({ items: [item] }, 401, '', 'offline/sync');
   for (const category of ['aptitude', 'reasoning', 'verbal']) {
     const all = () => call(undefined, 200, second, category + '?bank=all');
     const topics = (await all()).filter((s) => s.chapterId);

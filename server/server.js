@@ -29,7 +29,6 @@ app.use(executionPaths, (err, req, res, next) => {
   return res.status(err.status === 413 ? 413 : 400).json({ success: false, message: 'Invalid execution body.' });
 });
 
-app.use('/api/placement/offline/sync', express.json({limit:'90kb'}));
 // Body parser
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));

@@ -37,7 +37,6 @@ const Bookmark = mongoose.model('PlacementBookmark', {
   user: String,
   question: String,
   removed: Boolean,
-  events: [String],
 });
 const Report = mongoose.model('PlacementReport', {
   _id: String,
@@ -302,7 +301,71 @@ function score(a, questions) {
     }),
   };
 }
+// Read prior personal attempts in place. No migration or new records in this collection.
+const previous = () => Attempt.db.collection('personalpractices');
+async function historyFor(user, setIds) {
+  const filter = { user, setId: { $in: setIds } };
+  const [current, prior] = await Promise.all([
+    Attempt.find(filter),
+    previous().find(filter).toArray(),
+  ]);
+  for (const row of prior) {
+    const a = Attempt.hydrate(row);
+    if (a.active && a.deadline && a.deadline <= Date.now()) {
+      a.active = false;
+      a.finished = a.deadline;
+    }
+    current.push(a);
+  }
+  return current.sort(
+    (a, b) => Number(b.active) - Number(a.active) || b.started - a.started,
+  );
+}
+async function findAttempt(user, setId, id) {
+  const filter = {
+    user,
+    setId,
+    ...(id ? { _id: new mongoose.Types.ObjectId(id) } : { active: true }),
+  };
+  const current = await Attempt.findOne(filter);
+  if (current) return current;
+  if (!id) filter.$or = [{ deadline: 0 }, { deadline: { $gt: Date.now() } }];
+  const row = await previous().findOne(filter, { sort: { started: -1 } });
+  if (!row) return null;
+  const attempt = Attempt.hydrate(row);
+  attempt.$locals.priorRevision = row.revision;
+  return attempt;
+}
+async function saveAttempt(a, questions) {
+  if (!a.isModified()) return;
+  if (!Object.hasOwn(a.$locals, 'priorRevision')) return a.save();
+  const { answers, review, cursor, active, finished } = a;
+  const result = score(a, questions);
+  const update = {
+    answers,
+    review,
+    cursor,
+    active,
+    finished,
+    attempted: result.attempted,
+  };
+  if (result.correct !== undefined) update.correct = result.correct;
+  const write = await previous().updateOne(
+    {
+      _id: a._id,
+      user: a.user,
+      setId: a.setId,
+      revision: a.$locals.priorRevision,
+    },
+    { $set: update, $inc: { revision: 1 } },
+  );
+  if (!write.matchedCount)
+    throw Object.assign(new Error('Attempt changed'), { name: 'VersionError' });
+}
 module.exports = {
+  historyFor,
+  findAttempt,
+  saveAttempt,
   loadQuestions,
   sets,
   migration,

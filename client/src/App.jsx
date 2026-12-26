@@ -1,4 +1,4 @@
-import Availability from './offline/Availability';
+import { onlinePlacementRoles } from './utils/practiceRoles.js';
 import GuestVisit from './components/GuestVisit';
 import RunSignInProvider from './components/RunSignInProvider';
 import { lazy, Suspense, useEffect, useState } from 'react';
@@ -131,7 +131,7 @@ function App() {
         <GuestVisit />
         <InstallPrompt />
 
-        <Availability><ResumeOnLaunch>
+        <ResumeOnLaunch>
         <Suspense fallback={<ContentSkeleton />}>
           <Routes>
             {/* Public Routes */}
@@ -171,13 +171,15 @@ function App() {
               <Route path="/ide" element={<Ide />} />
 
               {/* Protected Student Routes */}
+              <Route element={<ProtectedRoute allowedRoles={onlinePlacementRoles} />}>
+                <Route path="/placement/:category" element={<Placement />} />
+                <Route path="/setup-profile" element={<Onboarding />} />
+              </Route>
               <Route
                 element={<ProtectedRoute allowedRoles={['student', 'admin']} />}
               >
-                <Route path="/placement/:category" element={<Placement />} />
                 <Route path="/daily-challenge" element={<Navigate to="/striver-a2z" replace />} />
                 <Route path="/problems/:slug" element={<CodingProblem />} />
-                <Route path="/setup-profile" element={<Onboarding />} />
                 <Route path="/assessments" element={<Assessments />} />
                 <Route path="/code-guru" element={<AiChat />} />
                 <Route path="/resources" element={<Resources />} />
@@ -212,7 +214,7 @@ function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
-        </ResumeOnLaunch></Availability>
+        </ResumeOnLaunch>
         </RunSignInProvider>
       </Router>
     </AuthProvider>

@@ -1,3 +1,4 @@
+import { learnerRoles, isLearner } from '../../utils/practiceRoles.js';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
@@ -345,7 +346,7 @@ export default function AdminDashboard() {
                 </label>
                 <select value={roleFilter} onChange={(event) => { setRoleFilter(event.target.value); setPage(1); }}
                   className="h-10 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3 text-sm text-[var(--land-text)]">
-                  {['all', 'student', 'admin', 'mentor'].map((role) => <option key={role} value={role}>{role === 'all' ? 'All roles' : role}</option>)}
+                  {['all', ...learnerRoles, 'admin', 'mentor'].map((role) => <option key={role} value={role}>{role === 'all' ? 'All roles' : role}</option>)}
                 </select>
               </div>
               <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]">
@@ -360,7 +361,7 @@ export default function AdminDashboard() {
                       <td className="px-4 py-3">
                         <select value={user.role} onChange={(event) => changeRole(user._id, event.target.value)}
                           className="rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2 py-1 text-xs">
-                          {['student', 'mentor', 'admin'].map((role) => <option key={role}>{role}</option>)}
+                          {[...learnerRoles, 'mentor', 'admin'].map((role) => <option key={role}>{role}</option>)}
                         </select>
                       </td>
                       <td className="px-4 py-3 text-sm">{user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '—'}</td>
@@ -542,7 +543,7 @@ export default function AdminDashboard() {
               <button type="button" onClick={() => setSelectedUser(null)} aria-label="Close" className="p-2"><FiX /></button>
             </div>
             <div className="mt-5 space-y-4">
-              {selectedUser.role === 'student' && <div className="border-b border-[var(--border)] pb-4">
+              {isLearner(selectedUser.role) && <div className="border-b border-[var(--border)] pb-4">
                 <label className="block text-sm font-bold">Assigned mentor
                   <select className="mt-2 block h-11 w-full rounded-sm border border-[var(--border)] bg-[var(--bg-card)] px-2 font-normal"
                     disabled={assigning} value={mentorChoice} onChange={event => setMentorChoice(event.target.value)}>

@@ -9,19 +9,19 @@ const jwt = require('jsonwebtoken');
 
 test('mentor roster is private, assignment-scoped and counts distinct solves', async t => {
   const secret = 'local-roster-test';
-  const [admin, mentor, other, student, beginner] = ['admin','mentor','mentor','student','student']
+  const [admin, mentor, other, student, beginner] = ['admin','mentor','mentor','user','student']
     .map((role, i) => ({ _id: String(i+1).repeat(24), role, fullName: 'Name ' + i, email: 'private' }));
   student.activeDomain = { name: 'DSA' };
   beginner.assignedMentor = mentor._id;
   const users = [admin, mentor, other, student, beginner];
-  const find = filter => users.filter(u => Object.entries(filter).every(([key,value]) => u[key] === value));
+  const find = filter => users.filter(u => Object.entries(filter).every(([key,value]) => value?.$in ? value.$in.includes(u[key]) : u[key] === value));
   const query = value => ({
     select() { return this; }, populate() { return this; }, sort() { return this; },
     lean() { return value; }, then(resolve) { resolve(value); }
   });
   const models = {
-    PersonalPractice:{aggregate:()=>[]},
     User: {
+      db: { collection: () => ({aggregate:()=>({toArray:async()=>[]})}) },
       findById: id => query(find({ _id:id })[0]), find: filter => query(find(filter)),
       exists: filter => find(filter).length > 0,
       findOneAndUpdate(filter, update) {
@@ -39,7 +39,7 @@ test('mentor roster is private, assignment-scoped and counts distinct solves', a
       return pipeline[0].$match.user.$in.includes(student._id) ? [{ _id:student._id, count:3 }] : [];
     } }
   };
-  const modules = { express, jsonwebtoken: jwt };
+  const modules = { express, jsonwebtoken: jwt, '../shared/practiceRoles.json':require('../shared/practiceRoles.json') };
   function load(file) {
     const module = { exports:{} };
     runInNewContext(readFileSync(join(__dirname, '..', file + '.js'), 'utf8'), {

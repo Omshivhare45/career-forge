@@ -1,3 +1,4 @@
+const accountRoles = [...require('../shared/practiceRoles.json'), 'admin', 'mentor'];
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -61,7 +62,7 @@ const userSchema = new mongoose.Schema({
   username: { type: String, lowercase: true, trim: true, match: /^[a-z0-9_]{3,24}$/, unique: true, sparse: true },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   password: { type: String, required: function() { return this.provider !== 'google'; }, minlength: 6 },
-  role: { type: String, enum: ['student', 'admin', 'mentor'], default: 'student' },
+  role: { type: String, enum: accountRoles, default: 'student' },
   googleId: { type: String, default: '' },
   provider: { type: String, enum: ['local', 'google'], default: 'local' },
   avatar: { type: String, default: '' },
@@ -158,7 +159,7 @@ userSchema.pre('validate', function(next) {
   if (!this.fullName) {
     this.fullName = 'Google User';
   }
-  if (!this.role || !['student', 'admin', 'mentor'].includes(this.role)) {
+  if (!this.role || !accountRoles.includes(this.role)) {
     this.role = 'student';
   }
   next();

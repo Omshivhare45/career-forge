@@ -14,7 +14,7 @@ const informationTypes = [
   },
   {
     title: 'Browser storage and basic usage records',
-    detail: 'The site stores a sign-in token and preferences in browser storage, and may use session storage for temporary interface settings. For offline practice, this browser stores questions and account-specific attempts, bookmarks and pending changes in IndexedDB. These remain after sign-out and synchronize when you reconnect with the same account. Use Offline Storage in Settings to clear local practice before sharing a device. A random browser identifier and a basic guest/viewer category may be recorded to count platform visits. Our hosting and infrastructure providers may also produce technical logs needed to operate and protect the service.',
+    detail: 'The site stores a sign-in token and preferences in browser storage, and may use session storage for temporary interface settings. Practice data saved by older versions may remain in this browser after sign-out. Clearing site data may permanently erase unsent work. A random browser identifier and a basic guest/viewer category may be recorded to count platform visits. Our hosting and infrastructure providers may also produce technical logs needed to operate and protect the service.',
   },
 ];
 

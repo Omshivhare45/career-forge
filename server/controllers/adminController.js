@@ -1,3 +1,4 @@
+const practiceRoles = require('../shared/practiceRoles.json');
 const AudienceBrowser = require('../models/AudienceBrowser');
 const User = require('../models/User');
 const UserProgress = require('../models/UserProgress');
@@ -48,7 +49,7 @@ exports.assignMentor = async (req, res) => {
       return res.status(400).json({ message: 'Choose a current mentor.' });
     }
     const student = await User.findOneAndUpdate(
-      { _id: req.params.id, role: 'student' },
+      { _id: req.params.id, role: { $in: practiceRoles } },
       mentorId ? { $set: { assignedMentor: mentorId } } : { $unset: { assignedMentor: 1 } },
       { new: true }
     ).select('_id assignedMentor');
@@ -62,7 +63,7 @@ exports.assignMentor = async (req, res) => {
 exports.getAssignedStudents = async (req, res) => {
   res.set('Cache-Control', 'private, no-store');
   try {
-    const students = await User.find({ role: 'student', assignedMentor: req.user._id })
+    const students = await User.find({ role: { $in: practiceRoles }, assignedMentor: req.user._id })
       .select('_id fullName activeDomain').populate('activeDomain', 'name').sort({ fullName: 1, _id: 1 }).lean();
     if (!students.length) return res.json({ success: true, data: [] });
     const users = { $in: students.map(student => student._id) };
@@ -74,11 +75,11 @@ exports.getAssignedStudents = async (req, res) => {
         { $group: { _id: '$_id.user', count: { $sum: 1 } } }
       ])
     ]);
-    const personal=await require('../models/PersonalPractice').aggregate([
+    const personal=await User.db.collection('personalpractices').aggregate([
       {$match:{user:{$in:students.map(s=>String(s._id))}}},
-      {$group:{_id:'$user',lastSync:{$max:'$syncedAt'},completed:{$sum:{$cond:['$active',0,1]}},answered:{$sum:{$cond:['$active',0,'$attempted']}},correct:{$sum:{$cond:['$active',0,'$correct']}}}}
-    ]);
-    const sync=new Map(personal.map(row=>[row._id,row]));
+      {$group:{_id:'$user',completed:{$sum:{$cond:['$active',0,1]}},answered:{$sum:{$cond:['$active',0,'$attempted']}},correct:{$sum:{$cond:['$active',0,'$correct']}}}}
+    ]).toArray();
+    const practiceByUser=new Map(personal.map(row=>[row._id,row]));
     const practiceCounts = new Map(practice.map(row => [String(row.user),
       new Set((row.solvedProblems || []).filter(Boolean).map(String)).size]));
     const sheetCounts = new Map(sheet.map(row => [String(row._id), row.count]));
@@ -86,7 +87,7 @@ exports.getAssignedStudents = async (req, res) => {
       _id: student._id,
       fullName: student.fullName,
       domain: student.activeDomain?.name || null,
-      ...(sync.has(String(student._id)) && {personalPractice:sync.get(String(student._id))}),
+      ...(practiceByUser.has(String(student._id)) && {personalPractice:practiceByUser.get(String(student._id))}),
       totalSolved: (practiceCounts.get(String(student._id)) || 0) + (sheetCounts.get(String(student._id)) || 0)
     }));
     res.json({ success: true, data });

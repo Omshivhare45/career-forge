@@ -12,7 +12,7 @@ const subjectId = '100000000000000000000001';
 const chapterId = '200000000000000000000002';
 
 function bootFixture() {
-  const users = Object.fromEntries(['student', 'admin'].map((role) => [role, {
+  const users = Object.fromEntries(['user', 'admin'].map((role) => [role, {
     _id: role,
     role,
     fullName: 'Fixture ' + role,
@@ -76,7 +76,7 @@ function bootFixture() {
         async verifyIdToken({ idToken, audience }) {
           assert.equal(audience, 'fixture-google-client');
           if (idToken !== 'google-student') throw new Error('Invalid fixture credential');
-          return { getPayload: () => ({ sub: 'student', email: users.student.email }) };
+          return { getPayload: () => ({ sub: 'user', email: users.user.email }) };
         }
       } };
       if (id.startsWith('../controllers/') && !/\/(?:auth|guestExplore)Controller$/.test(id)) return handlers;
@@ -143,8 +143,8 @@ test('guest, Google-authenticated student, logout and admin boundaries over HTTP
   const login = await request('/auth/google', 'POST', undefined, { token: 'google-student' });
   assert.equal(login.status, 200);
   const token = login.body.token;
-  assert.equal(login.body.user.role, 'student');
-  assert.equal((await request('/auth/me', 'GET', token)).body.user._id, 'student');
+  assert.equal(login.body.user.role, 'user');
+  assert.equal((await request('/auth/me', 'GET', token)).body.user._id, 'user');
   assert.equal((await request('/topics/' + chapterId, 'GET', token)).status, 200);
   assert.equal((await request('/admin/users', 'GET', token)).status, 403);
   assert.equal((await request('/code/execute', 'POST', token)).status, 200);

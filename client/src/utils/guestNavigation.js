@@ -1,3 +1,4 @@
+import { onlinePlacementRoles } from './practiceRoles.js';
 const browsePaths = [
   /^\/dsa\/[a-z0-9-]+\/[a-z0-9-]+\/?$/,
   /^\/contest(?:\/[\w-]+)?\/?$/,
@@ -12,6 +13,7 @@ export function validatedReturnPath(path, role) {
   if (Array.from(path).some(char => char === '\\' || char <= ' ' || char.charCodeAt(0) === 127)) return null;
   const pathname = path.split(/[?#]/, 1)[0];
   if (browsePaths.some((pattern) => pattern.test(pathname))) return path;
+  if (onlinePlacementRoles.includes(role) && /^\/(?:placement\/(?:aptitude|reasoning|verbal)|setup-profile)\/?$/.test(pathname)) return path;
   if (['student', 'admin'].includes(role) && accountPaths.test(pathname)) return path;
   if (role === 'mentor' && /^\/mentor\/?$/.test(pathname)) return path;
   if (role === 'admin' && adminPaths.test(pathname)) return path;

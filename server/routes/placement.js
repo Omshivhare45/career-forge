@@ -1,4 +1,5 @@
-﻿const router = require('express').Router();
+const practiceRoles = require('../shared/practiceRoles.json');
+const router = require('express').Router();
 const { protect, authorize } = require('../middleware/auth');
 const {
   sets,
@@ -7,20 +8,22 @@ const {
   score,
   loadQuestions,
   Attempt,
+  historyFor,
+  findAttempt,
+  saveAttempt,
   Bookmark,
   Report,
 } = require('../models/Placement');
 setInterval(() => {
   if (Attempt.db.readyState === 1) expire().catch(console.error);
 }, 15000).unref();
-router.use(protect, authorize('student', 'admin'));
+router.use(protect, authorize(...practiceRoles, 'admin'));
 router.use((req, res, next) => {
   res.set('Cache-Control', 'private, no-store');
   expire()
     .then(() => next())
     .catch(next);
 });
-router.use('/offline', require('./offlinePractice'));
 const handle = (fn) => (req, res, next) =>
   fn(req, res, String(req.user._id)).catch((e) => {
     if (e.code === 11000 || e.name === 'VersionError')
@@ -37,10 +40,10 @@ router.get(
         s.category === req.params.category &&
         (req.query.bank === 'all' || !s.chapterId),
     );
-    const attempts = await Attempt.find({
+    const attempts = await historyFor(
       user,
-      setId: { $in: list.map((s) => s.id) },
-    }).sort({ started: -1 });
+      list.map((s) => s.id),
+    );
     const bySet = new Map();
     for (const a of attempts) {
       if (!bySet.has(a.setId)) bySet.set(a.setId, []);
@@ -100,12 +103,6 @@ router.get(
             ...set,
             history,
             progress: {
-              positions: {
-                attempted: [...attempted],
-                graded: [...graded],
-                correct: [...correct],
-                submitted: [...submitted],
-              },
               attempted: attempted.size,
               graded: graded.size,
               correct: correct.size,
@@ -137,7 +134,7 @@ router.post(
           (!Number.isInteger(minutes) || minutes < 1 || minutes > 180))
       )
         return invalid();
-      a = await Attempt.findOne({ user, setId, active: true });
+      a = await findAttempt(user, setId);
       if (!a) {
         const started = Date.now();
         a = await Attempt.create({
@@ -153,7 +150,7 @@ router.post(
     } else {
       if (typeof id !== 'string' || !/^[a-f0-9]{24}$/.test(id))
         return invalid();
-      a = await Attempt.findOne({ _id: id, user, setId });
+      a = await findAttempt(user, setId, id);
       if (!a) return res.sendStatus(404);
     }
     if (a.active && a.deadline && Date.now() >= a.deadline) {
@@ -203,7 +200,7 @@ router.post(
       a.finished = Date.now();
       a.active = false;
     } else if (!['finish', 'open', 'start'].includes(action)) return invalid();
-    if (a.isModified()) await a.save();
+    await saveAttempt(a, questions);
     const bookmarks = await Bookmark.distinct('question', {
       user,
       removed: { $ne: true },

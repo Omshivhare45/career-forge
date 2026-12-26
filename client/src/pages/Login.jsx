@@ -22,7 +22,6 @@ const Login = () => {
       <div className="absolute bottom-0 left-0 w-48 h-48 bg-yellow-100 rounded-tr-full -z-10 opacity-70" />
 
       <div className="max-w-[440px] w-full relative z-10">
-        {params.get('reason')==='expired' && <p role="status">Session expired. Sign in again with the same account to sync your saved practice.</p>}
         <div className="text-center mb-10">
           <Link
             to="/"

@@ -56,7 +56,7 @@ function Roster() {
                 <th key={label} scope="col" className="break-words p-2 last:text-right sm:p-4">{label}</th>)}</tr>
             </thead>
             <tbody>{matches.map(student => <tr key={student._id} className="border-t border-[var(--border)]">
-              <th scope="row" className="break-words p-2 font-semibold sm:p-4">{student.fullName}{student.personalPractice && <small className="block font-normal">Personal practice · {student.personalPractice.completed} finished attempts · {student.personalPractice.correct}/{student.personalPractice.answered} answers correct · Synced {new Date(student.personalPractice.lastSync).toLocaleString()}</small>}</th>
+              <th scope="row" className="break-words p-2 font-semibold sm:p-4">{student.fullName}{student.personalPractice && <small className="block font-normal">Personal practice · {student.personalPractice.completed} finished attempts · {student.personalPractice.correct}/{student.personalPractice.answered} answers correct</small>}</th>
               <td className="break-words p-2 sm:p-4">{student.domain || 'Not selected'}</td>
               <td className="p-2 text-right font-bold tabular-nums sm:p-4">{student.totalSolved}</td>
             </tr>)}</tbody>

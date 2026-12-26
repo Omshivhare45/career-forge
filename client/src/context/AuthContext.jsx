@@ -2,6 +2,7 @@ import {
   createContext,
   useContext,
   useState,
+  useRef,
   useEffect,
   useCallback,
 } from 'react';
@@ -25,173 +26,102 @@ function verify(token) {
 }
 
 export function AuthProvider({ children }) {
-  const [offlineId, setOfflineId] = useState(null);
+  const generation = useRef(0);
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(() =>
+  const [hasSavedSession] = useState(() =>
     Boolean(localStorage.getItem('cf_token')),
   );
+  const [loading, setLoading] = useState(hasSavedSession);
+
+  const logout = useCallback(() => {
+    generation.current++;
+    localStorage.removeItem('cf_token');
+    localStorage.removeItem('cf_user');
+    setApiSessionToken(null);
+    setUser(null);
+    setLoading(false);
+  }, []);
+
+  const accept = useCallback((token, account) => {
+    generation.current++;
+    setApiSessionToken(token);
+    setUser(account);
+    setLoading(false);
+  }, []);
 
   useEffect(() => {
-    let cancelled = false;
-
-    const restoreSession = async () => {
-      const token = localStorage.getItem('cf_token');
-      localStorage.removeItem('cf_user');
-
-      if (!token) {
-        setLoading(false);
-        return;
-      }
-
-      try {
-        const { data } = await verify(token);
-
-        if (!cancelled && localStorage.getItem('cf_token') === token) {
-          setApiSessionToken(token);
-          setUser(data.user);
-        }
-      } catch (error) {
-        if (!error.response || error.response.status >= 500) {
-          const id = await import('../offline/practice')
-            .then((m) => m.offlineUser(token))
-            .catch(() => null);
-          if (!cancelled && token === localStorage.getItem('cf_token'))
-            setOfflineId(id);
-        }
-        // Do not erase saved credentials on network/server errors.
-        // A definitive 401 means the token is not accepted.
-        if (
-          !cancelled &&
-          localStorage.getItem('cf_token') === token &&
-          error.response?.status === 401
-        ) {
-          setApiSessionToken(null);
-          localStorage.removeItem('cf_token');
-          setUser(null);
-        }
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
-
-    restoreSession();
-
+    localStorage.removeItem('cf_user');
+    if (!hasSavedSession) return;
+    const token = localStorage.getItem('cf_token');
+    const requestUser = token ? verify(token) : Promise.resolve({ data: null });
+    let disposed = false;
+    const request = generation.current;
+    const current = () =>
+      !disposed &&
+      request === generation.current &&
+      token === localStorage.getItem('cf_token');
+    requestUser
+      .then(({ data }) => {
+        if (current() && data?.user?._id && data.user.role)
+          accept(token, data.user);
+      })
+      .catch((error) => {
+        if (current() && [401, 403].includes(error.response?.status)) logout();
+      })
+      .finally(() => {
+        if (current()) setLoading(false);
+      });
     return () => {
-      cancelled = true;
+      disposed = true;
     };
-  }, []);
+  }, [accept, logout, hasSavedSession]);
 
   const googleLogin = async (googleToken) => {
     const { data } = await api.post('/auth/google', {
       token: googleToken,
     });
 
-    setApiSessionToken(data.token);
     localStorage.setItem('cf_token', data.token);
-    setUser(data.user);
+    accept(data.token, data.user);
 
     return data;
   };
-
-  const logout = useCallback(() => {
-    setOfflineId(null);
-    setApiSessionToken(null);
-    localStorage.removeItem('cf_token');
-    localStorage.removeItem('cf_user');
-    setUser(null);
-  }, []);
 
   useEffect(() => {
     const switchAccount = (e) => {
       if (e.key === 'cf_token' || e.key === null) window.location.reload();
     };
-    const expired = () => {
-      logout();
-      window.location.assign('/login?reason=expired');
-    };
     window.addEventListener('storage', switchAccount);
-    window.addEventListener('practice-expired', expired);
-    return () => {
-      window.removeEventListener('storage', switchAccount);
-      window.removeEventListener('practice-expired', expired);
-    };
-  }, [logout]);
-  useEffect(() => {
-    if (!offlineId) return;
-    const token = localStorage.getItem('cf_token');
-    let closed = false;
-    const reconnect = async () => {
-      try {
-        const { data } = await verify(token);
-        if (closed || token !== localStorage.getItem('cf_token')) return;
-        if (data.user._id !== offlineId) {
-          logout();
-          return;
-        }
-        setApiSessionToken(token);
-        setUser(data.user);
-        setOfflineId(null);
-      } catch (e) {
-        if (closed) return;
-        if (e.response?.status === 401)
-          window.dispatchEvent(new Event('practice-expired'));
-        else if (
-          !(await import('../offline/practice')
-            .then((m) => m.offlineUser(token))
-            .catch(() => null))
-        )
-          setOfflineId(null);
-      }
-    };
-    window.addEventListener('online', reconnect);
-    window.addEventListener('focus', reconnect);
-    const interval = setInterval(reconnect, 60000);
-    return () => {
-      closed = true;
-      clearInterval(interval);
-      window.removeEventListener('online', reconnect);
-      window.removeEventListener('focus', reconnect);
-    };
-  }, [offlineId, logout]);
-  useEffect(() => {
-    if (
-      user?.role !== 'student' ||
-      !user.activeDomain ||
-      !user.profile?.isProfileComplete
-    )
-      return;
-    let closed = false,
-      stop;
-    const token = localStorage.getItem('cf_token');
-    import('../offline/practice')
-      .then(async (m) => {
-        if (closed) return;
-        await m.grant(user, token);
-        if (!closed) stop = m.connect(user._id);
-      })
-      .catch(() => {});
-    return () => {
-      closed = true;
-      stop?.();
-    };
-  }, [user]);
+    return () => window.removeEventListener('storage', switchAccount);
+  }, []);
   const refreshUser = useCallback(async () => {
     const token = localStorage.getItem('cf_token');
     if (!token) return null;
-    const { data } = await verify(token);
-    if (localStorage.getItem('cf_token') !== token) return null;
+    const request = generation.current;
+    const { data } = await verify(token).catch((error) => {
+      if (
+        [401, 403].includes(error.response?.status) &&
+        localStorage.getItem('cf_token') === token
+      )
+        logout();
+      throw error;
+    });
+    if (
+      request !== generation.current ||
+      localStorage.getItem('cf_token') !== token ||
+      !data?.user?._id
+    )
+      return null;
 
-    setApiSessionToken(token);
-    setUser(data.user);
+    accept(token, data.user);
 
     return data.user;
-  }, []);
+  }, [accept, logout]);
 
   return (
     <AuthContext.Provider
       value={{
         user,
-        offlineId,
         isAuthenticated: Boolean(user),
         loading,
         googleLogin,

@@ -7,7 +7,8 @@ export default function GuestVisit() {
   const { user, loading } = useAuth();
   const { pathname } = useLocation();
   useEffect(() => {
-    if (!loading && !user) recordAudience('guest');
+    if (!loading && !user && navigator.onLine)
+      recordAudience('guest');
   }, [loading, user, pathname]);
   return null;
 }

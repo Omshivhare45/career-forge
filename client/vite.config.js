@@ -27,11 +27,11 @@ export default defineConfig(({ mode }) => ({
     react(), 
     tailwindcss(),
     VitePWA({
-      registerType: 'prompt',
+      registerType: 'autoUpdate',
       includeAssets: ['favicon.png', 'favicon.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
       workbox: {
         navigateFallbackDenylist: [/^\/dsa\//, /^\/api\//],
-        clientsClaim:true, skipWaiting:false, cleanupOutdatedCaches:true, importScripts:['/practice-sync.js'],
+        cleanupOutdatedCaches: true,
         globIgnores: ['**/browser-compiler-*.js'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024
       },
@@ -65,7 +65,7 @@ export default defineConfig(({ mode }) => ({
     })
   ],
   server: {
-    fs: { allow: ['.', '../server/shared/striver'] },
+    fs: { allow: ['.', '../server/shared/striver', '../server/shared/practiceRoles.json'] },
     proxy: {
       '/api': {
         target: new URL(loadEnv(mode, process.cwd(), 'VITE_').VITE_API_URL || 'http://localhost:5000').origin,

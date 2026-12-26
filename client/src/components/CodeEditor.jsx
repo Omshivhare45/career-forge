@@ -97,6 +97,7 @@ const CodeEditor = memo(({
   theme = 'vs-dark',
   onChange,
   beforeMount,
+  onCursor,
   modelPath,
   mobileInput = false,
   options = {},
@@ -160,12 +161,12 @@ const CodeEditor = memo(({
   if (isMobile) {
     if (mobileInput) return <textarea aria-label="Solution code" value={value}
       onChange={event => onChange(event.target.value)} spellCheck={false} autoCapitalize="off"
-      className="h-full w-full resize-none bg-[#0f0f12] p-3 font-mono text-base text-white" />;
+      className="h-full w-full resize-none bg-[var(--bg-card)] p-3 font-mono text-base text-[var(--text-main)]" />;
     return <MobileEditorNotice className={className} />;
   }
 
   return (
-    <div ref={containerRef} className={`relative w-full h-full min-h-[200px] ${className}`}>
+    <div ref={containerRef} className={`relative w-full h-full ${onCursor ? 'min-h-0' : 'min-h-[200px]'} ${className}`}>
       <Suspense fallback={<EditorLoader />}>
         <MonacoEditor
           width="100%"
@@ -180,6 +181,10 @@ const CodeEditor = memo(({
           onMount={editor => {
             editorRef.current = editor;
             if (modelPath) release.current = retainEditorModels(editor);
+            if (onCursor) {
+              onCursor(editor.getPosition());
+              editor.onDidChangeCursorPosition(e => onCursor(e.position));
+            }
             editor.layout();
           }}
           onChange={(val) => onChange?.(val ?? '')}

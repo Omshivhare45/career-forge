@@ -27,9 +27,11 @@ for (const row of sheet.problems) {
 
 function ModuleSidebar({ step, topic, select, collapsed, toggle }) {
   const [expanded, setExpanded] = useState(new Set(step ? [Number(step)] : []));
-  useEffect(() => {
-    if (step) setExpanded(current => new Set(current).add(Number(step)));
-  }, [step]);
+  const [previousStep, setPreviousStep] = useState(step);
+  if (previousStep !== step) {
+    setPreviousStep(step);
+    if (step && !expanded.has(Number(step))) setExpanded(new Set(expanded).add(Number(step)));
+  }
   function toggleTopics(id) {
     setExpanded(current => {
       const next = new Set(current);
@@ -110,7 +112,7 @@ function Catalog({ user }) {
     else next.delete(key);
     setParams(next, { replace: true });
   }
-  const practiceState = { sheetSearch: params.toString() };
+  const practiceState = { sheetSearch: params.toString(), owner:userId, statuses:progress };
   const daily = today?.problem;
   const match = matchingSheetProblem(daily);
   const search = query.trim().toLowerCase();

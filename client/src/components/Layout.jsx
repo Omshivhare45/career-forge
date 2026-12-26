@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { FiMenu, FiMessageSquare, FiSidebar, FiX } from 'react-icons/fi';
+import { FiMenu, FiMessageSquare, FiX } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
 import ApplicationSidebar from './ApplicationSidebar';
 import ContentSkeleton from './ContentSkeleton';
@@ -55,13 +55,8 @@ export default function Layout() {
     <div data-app-theme={theme} className="careerforge-app flex h-[100dvh] min-w-0 bg-[var(--land-bg-alt)] text-[var(--land-text)]">
       <a className="app-skip-link" href="#main-content">Skip to content</a>
       {!admin && <aside className={'hidden shrink-0 flex-col border-r border-[var(--border)] bg-[var(--land-bg)] lg:flex ' +
-        (collapsed ? 'w-16' : 'w-56 xl:w-60')}>
-        <button type="button" onClick={() => setSidebar((value) => ({ ...value, [mode]: !collapsed }))}
-          className={'mx-2 mt-2 flex min-h-11 items-center rounded-lg text-xs font-bold hover:bg-[var(--bg-sub)] ' + (collapsed ? 'justify-center' : 'gap-3 px-3')}
-          aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'} aria-expanded={!collapsed}>
-          <FiSidebar size={17} className="shrink-0" />{!collapsed && 'Collapse navigation'}
-        </button>
-        <ApplicationSidebar collapse={collapsed} theme={theme} onThemeChange={switchTheme} />
+        (collapsed ? 'w-16' : 'w-60 xl:w-64')}>
+        <ApplicationSidebar onToggle={() => setSidebar(value => ({ ...value, [mode]: !collapsed }))} collapse={collapsed} theme={theme} onThemeChange={switchTheme} />
       </aside>}
 
       <div className="flex min-w-0 flex-1 flex-col">

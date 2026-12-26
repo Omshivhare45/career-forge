@@ -8,7 +8,6 @@ import { Toaster } from 'react-hot-toast';
 
 import ProtectedRoute from './components/ProtectedRoute';
 import InstallPrompt from './components/InstallPrompt';
-import SnowfallBackground from './components/SnowfallBackground';
 import ContentSkeleton from './components/ContentSkeleton';
 
 // Layout
@@ -19,6 +18,8 @@ const Landing = lazy(() => import('./pages/Landing'));
 const Login = lazy(() => import('./pages/Login'));
 const Signup = lazy(() => import('./pages/Signup'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
+const BabbarSheet = lazy(() => import('./pages/BabbarSheet'));
+const Placement = lazy(() => import('./pages/Placement'));
 const Onboarding = lazy(() => import('./pages/Onboarding'));
 const Roadmap = lazy(() => import('./pages/Roadmap'));
 const TopicDetail = lazy(() => import('./pages/TopicDetail'));
@@ -112,7 +113,6 @@ function App() {
     <AuthProvider>
       <Router>
         <RunSignInProvider>
-        <SnowfallBackground />
         <Toaster
           position="top-right"
           toastOptions={{
@@ -164,6 +164,7 @@ function App() {
                 <Route path="/dsa/:category/:lesson" element={<TopicDetail />} />
               <Route path="/contest" element={<Contest />} />
               <Route path="/contest/:problemId" element={<Contest><StriverPractice contestMode /></Contest>} />
+              <Route path="/love-babbar" element={<BabbarSheet />} />
               <Route path="/striver-a2z" element={<StriverSheet />} />
               <Route path="/striver-a2z/:problemId" element={<StriverPractice />} />
               <Route path="/ide" element={<Ide />} />
@@ -172,6 +173,7 @@ function App() {
               <Route
                 element={<ProtectedRoute allowedRoles={['student', 'admin']} />}
               >
+                <Route path="/placement/:category" element={<Placement />} />
                 <Route path="/daily-challenge" element={<Navigate to="/striver-a2z" replace />} />
                 <Route path="/problems/:slug" element={<CodingProblem />} />
                 <Route path="/setup-profile" element={<Onboarding />} />

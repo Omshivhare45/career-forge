@@ -1,0 +1,131 @@
+{
+  "asOf": "2026-12-25",
+  "note": "Sources support curriculum or preparation relevance, not a claim that any original question was previously asked by a company. Candidate reports are self-reported and patterns can change. Topic-family tags do not guarantee each subtopic was assessed. Section-level tags are broad matches only.",
+  "sources": {
+    "TUF-Q": {
+      "title": "TakeUForward quantitative curriculum",
+      "url": "https://takeuforward.org/practice/quantitative",
+      "evidenceType": "curriculum"
+    },
+    "TUF-R": {
+      "title": "TakeUForward logical curriculum",
+      "url": "https://takeuforward.org/practice/logical",
+      "evidenceType": "curriculum"
+    },
+    "TUF-V": {
+      "title": "TakeUForward verbal curriculum",
+      "url": "https://takeuforward.org/practice/verbal",
+      "evidenceType": "curriculum"
+    },
+    "TCS-O": {
+      "title": "TCS NQT hiring 2024–26 official pattern",
+      "url": "https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring",
+      "evidenceType": "official-sections"
+    },
+    "TCS-T": {
+      "title": "GITA-hosted TCS NQT preparation syllabus 2026",
+      "url": "https://iipc.gita.edu.in/Admin/uploads/1773644271_TCS%20NQT%20Detailed%20Syllabus%202026.pdf",
+      "evidenceType": "college-hosted-topic-guide"
+    },
+    "INF-O": {
+      "title": "Infosys historical recruitment document hosted by PTU",
+      "url": "https://ptu.ac.in/wp-content/uploads/2021/02/Infosys-Campus-Recruitment-Program.pdf",
+      "evidenceType": "historical-company-document"
+    },
+    "INF-T": {
+      "title": "Infosys college-hosted placement preparation guide",
+      "url": "https://gnindia.dronacharya.info/Study-Materials/Download/Study-Material-Infosys-Placement-Interview-Preparation-07122023.pdf",
+      "evidenceType": "college-preparation-guide"
+    },
+    "WIP-T": {
+      "title": "Wipro Elite candidate experience",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/wipro-elite-interview-experience/",
+      "evidenceType": "candidate-report"
+    },
+    "ACC-O": {
+      "title": "Accenture recruitment guidance",
+      "url": "https://www.accenture.com/in-en/careers/explore-careers/area-of-interest/journey-to-accenture",
+      "evidenceType": "official-general"
+    },
+    "ACC-T": {
+      "title": "Accenture candidate experience October 2025",
+      "url": "https://www.naukri.com/code360/interview-experiences/accenture/accenture-interview-experience-on-campus-oct-2025",
+      "evidenceType": "candidate-report"
+    },
+    "COG-O": {
+      "title": "Cognizant GenC official recruitment",
+      "url": "https://careers.cognizant.com/india-en/pathways-to-cognizant/genc-program",
+      "evidenceType": "official-sections"
+    },
+    "COG-T": {
+      "title": "Cognizant 2025–26 GenC Next experience",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-next-hiring-experience-2025-26-batch-on-campus/",
+      "evidenceType": "candidate-report"
+    },
+    "CAP-O": {
+      "title": "Capgemini 2022–23 recruitment material hosted by BCREC",
+      "url": "https://srv15-bcrec.in/vc/AQAR_2022-23/CRITERIA_3/3_5/3_5_2/ADDITIONAL_INFORMATION/Activity%20Details/05_Capgemini.pdf",
+      "evidenceType": "historical-company-document"
+    },
+    "CAP-T": {
+      "title": "VESIT 2024–25 placement chronicle",
+      "url": "https://vesit.design.nwdco.net/site/assets/files/70878/placement_chronicles_2024-25.pdf",
+      "evidenceType": "college-report"
+    },
+    "HCL-O": {
+      "title": "HCLTech AMP official campus hiring",
+      "url": "https://www.hcltech.com/careers/campus-hiring",
+      "evidenceType": "official-sections"
+    },
+    "HCL-T": {
+      "title": "HCLTech GET candidate experience August 2026",
+      "url": "https://www.jointaro.com/interviews/companies/hcl/experiences/graduate-engineering-trainee-get-bengaluru-karnataka-india-august-1-2026-no-offer-positive-69ace90b/",
+      "evidenceType": "candidate-report"
+    },
+    "TECH-T": {
+      "title": "Tech Mahindra January 2026 candidate experience",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/tech-mahindra-on-campus-recruitment-process-detailed-experience-rounds-explained/",
+      "evidenceType": "candidate-report"
+    },
+    "IBM-O": {
+      "title": "IBM official application process",
+      "url": "https://www.ibm.com/in-en/careers/application-process",
+      "evidenceType": "official-English"
+    },
+    "IBM-T": {
+      "title": "IBM ASE candidate experience",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/ibm-interview-experience-for-associate-system-engineer-on-campus/",
+      "evidenceType": "candidate-report"
+    },
+    "DEL-O": {
+      "title": "Deloitte US-India campus careers",
+      "url": "https://www.deloitte.com/ui/en/careers/join-deloitte/students.html",
+      "evidenceType": "official-general"
+    },
+    "DEL-T": {
+      "title": "Deloitte historical candidate report",
+      "url": "https://www.geeksforgeeks.org/interview-experiences/interview-experience-with-deloitte-ttl-us-india-fas-hyderabad-set-1-on-campus/",
+      "evidenceType": "candidate-report"
+    },
+    "LTI-O": {
+      "title": "LTIMindtree university placement notice 2025",
+      "url": "https://gnindia.dronacharya.info/Downloads/Placements/On-Campus-Notice-LTI-Mindtree-2025-24022025.pdf",
+      "evidenceType": "college-notice"
+    },
+    "LTI-T": {
+      "title": "LTIMindtree 2024 GET candidate report",
+      "url": "https://www.jointaro.com/interviews/companies/ltimindtree/experiences/graduate-engineer-trainee-india-august-1-2024-accepted-offer-positive-a7a63477/",
+      "evidenceType": "candidate-report"
+    },
+    "ZOHO-O": {
+      "title": "IIITDM placement cell student experiences",
+      "url": "https://www.placements.iiitdm.ac.in/interview-experiences/zoho",
+      "evidenceType": "college-hosted-candidate-report"
+    },
+    "ZOHO-T": {
+      "title": "Zoho September 2025 candidate experience",
+      "url": "https://www.jointaro.com/interviews/companies/zoho/experiences/software-developer-chennai-tamil-nadu-september-30-2025-no-offer-positive-0240ea40/",
+      "evidenceType": "candidate-report"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+﻿title CareerForge
+direction right
+colorMode outline
+styleMode plain
+
+People [color: gray] {
+  Visitors [icon: users, label: "Guests and learners"]
+  Admin [icon: shield, label: "Administrators"]
+}
+Browser [color: blue] {
+  App [icon: react, label: "React + Vite"]
+  Editor [icon: code, label: "Monaco editor"]
+  Local [icon: hard-drive, label: "Local drafts and session"]
+  Client [icon: globe, label: "Axios"]
+}
+Google [icon: google, label: "Google Identity"]
+Backend [icon: nodejs, color: green, label: "Node.js process"] {
+  API [icon: server, label: "Express API"]
+  Auth [icon: lock, label: "JWT and roles"]
+  Courses [icon: book-open, label: "Curriculum and progress"]
+  Stats [icon: bar-chart, label: "Admin and analytics"]
+  Judge [color: orange] {
+    Planner [icon: list, label: "Test planner"]
+    Worker [icon: cpu, label: "Queue worker"]
+    Verdict [icon: check-circle, label: "Verdict and recording"]
+  }
+  Rewards [icon: award, label: "Daily rewards"]
+}
+Fixtures [icon: file, label: "Sheet JSON and private generators"]
+Mongo [icon: mongodb, color: purple, label: "MongoDB"] {
+  Accounts [icon: database, label: "Users and learning data"]
+  Audience [icon: database, label: "Audience metrics"]
+  Problems [icon: database, label: "Problems and daily records"]
+  Queue [icon: database, label: "executionJobs and executionUsage"]
+  History [icon: database, label: "SheetAttempt and Submission"]
+}
+Provider [icon: cloud, label: "OnlineCompiler.io"]
+
+Visitors > App
+Admin > App
+Google > App: credential
+App <> Local
+App > Editor
+Editor > Client
+App > Client
+Client <> API: REST and result polling
+API > Auth: protected routes
+Auth > Accounts
+API > Courses
+Courses <> Accounts
+API > Stats
+Stats <> Audience
+API > Planner: Run or Submit
+Fixtures > Planner
+Problems > Planner
+Planner > Queue: enqueue
+Queue <> Worker: claim and save
+Worker <> Provider: execute
+Worker > Verdict: compare
+Verdict > Queue: progress and result
+API < Queue: owner-only status
+Verdict > History: official attempt
+Verdict > Courses: accepted database problem
+Verdict > Rewards: eligible acceptance
+Rewards <> Problems

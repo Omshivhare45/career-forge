@@ -112,7 +112,7 @@
 .app-nav-drawer .app-wordmark { padding-inline-end: 3.5rem; }
 @media (max-height: 32rem) {
   .app-sidebar-body { overflow-y: auto; overscroll-behavior: contain; }
-  .app-sidebar-body .app-navigation { flex: none; overflow: visible; }
+  .app-sidebar-body .app-navigation { flex: 1 1 auto; min-height: 90px; overflow-y: auto; }
 }
 .careerforge-app .app-navigation { border-top: 1px solid var(--border); }
 .careerforge-app .app-navigation a { transition: background-color .16s, color .16s; }
@@ -193,3 +193,109 @@
 .dsa-player [data-watch-only] .aspect-video iframe { display: block; }
 .dsa-player [data-watch-only] .aspect-video + div,
 .dsa-player [data-watch-only] div:has(+ .custom-scrollbar) { display: none; }
+
+/* Sidebar hierarchy and compact account controls */
+.app-sidebar-body .sidebar-caption {
+  padding: 0 12px 6px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.careerforge-app .app-sidebar-body .app-navigation {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  padding-block: 14px;
+}
+.careerforge-app .app-navigation :is(a,button),
+.careerforge-app .sidebar-tools :is(a,button) {
+  color: var(--land-nav);
+  font-weight: 500;
+  border-radius: 9px;
+  min-height: 39px;
+}
+.careerforge-app .app-navigation :is(a,button):hover,
+.careerforge-app .sidebar-tools :is(a,button):hover {
+  background: color-mix(in srgb, var(--land-text) 6%, transparent);
+  color: var(--land-text);
+}
+.careerforge-app .app-sidebar-body .app-navigation a:is([aria-current=page],.active) {
+  background: color-mix(in srgb, var(--land-text) 9%, transparent);
+  color: var(--land-text);
+  font-weight: 600;
+  box-shadow: none;
+}
+.app-navigation .sheet-submenu {
+  background: rgb(0 0 0 / 4%);
+  border-radius: 8px;
+}
+
+.careerforge-app .app-navigation .sheet-link {
+  display:flex; align-items:center; padding: 6px 8px 6px 32px; font-size:13px; min-height:35px;
+}
+.careerforge-app .sidebar-tools a.active {
+  background:color-mix(in srgb, var(--land-text) 9%, transparent);
+  color:var(--land-text);
+}
+.app-sidebar-body :focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+@media (max-height: 720px) {
+  .app-sidebar-body { overflow-y: auto; }
+  .app-sidebar-body .app-navigation { flex: 1 1 auto; min-height: 90px; overflow-y: auto; }
+}
+.sidebar-account {
+  position: fixed;
+  inset: auto auto 72px 10px;
+  margin: 0;
+  width: min(218px, 90vw);
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--land-bg);
+  color: var(--land-text);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 16%);
+}
+.sidebar-account :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding-inline: 12px;
+  font-size: 14px;
+}
+.sidebar-account svg { font-size: 17px; }
+
+/* Dark navigation tokens stay local to the desktop rail and mobile drawer. */
+.careerforge-app[data-app-theme="dark"] > :is(aside, .app-nav-drawer) {
+  --land-bg: #0D0D0D;
+  --bg-sub: #1C1C1C;
+  --border: #252525;
+  --brand-green-light: #252525;
+  --brand-green: #E5E5E5;
+  --land-text: #E5E5E5;
+  --land-nav: var(--land-text);
+  --text-main: var(--land-text);
+  --text-muted: #A3A3A3;
+  background: var(--land-bg);
+  border-color: var(--border);
+  color: var(--land-text);
+}
+.careerforge-app[data-app-theme="dark"] .app-sidebar-body .sheet-submenu {
+  background: var(--land-bg);
+}
+.careerforge-app[data-app-theme="dark"] > :is(aside, .app-nav-drawer) svg {
+  color: var(--text-muted);
+}
+.careerforge-app[data-app-theme="dark"] > :is(aside, .app-nav-drawer) :is(nav a, button, .sidebar-account a):hover {
+  background: var(--bg-sub);
+}
+.careerforge-app[data-app-theme="dark"] .app-sidebar-body :is(.app-navigation, .sidebar-tools) a:is([aria-current="page"], .active) {
+  background: #252525;
+  color: var(--land-text);
+  box-shadow: none;
+}
+.careerforge-app[data-app-theme="dark"] .app-sidebar-body .sidebar-account {
+  box-shadow: none;
+}

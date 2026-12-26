@@ -1,0 +1,495 @@
+﻿.careerforge-app .app-browse:has(.placement) {
+  background: var(--bg-main);
+}
+.placement {
+  --soft: color-mix(in srgb, var(--text-main) 7%, var(--bg-card));
+  --line: color-mix(in srgb, var(--text-main) 40%, var(--bg-card));
+  max-width: 1100px;
+  margin: auto;
+  padding: clamp(12px, 2.5vw, 28px);
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+.placement h1 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin: 8px 0 14px;
+}
+.placement h2,
+.placement h3,
+.placement legend {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.placement p,
+.placement details {
+  margin: 10px 0;
+}
+.placement article {
+  min-width: 0;
+  margin-top: 16px;
+  padding: clamp(12px, 1.6vw, 20px);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.placement .actions,
+.placement .set-info,
+.placement footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+}
+.placement .set-info,
+.placement footer,
+.placement .status-key,
+.placement > .actions {
+  color: var(--text-muted);
+}
+.placement .set-info h2,
+.placement [role='timer'] {
+  color: var(--text-main);
+}
+.placement .set-info span:last-child,
+.placement > .actions button {
+  margin-left: auto;
+}
+.placement [role='timer'] {
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid var(--border);
+  padding-left: 10px;
+}
+.placement progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-top: 10px;
+  appearance: none;
+  border: none;
+  background: var(--border);
+  accent-color: var(--text-main);
+}
+.placement progress::-webkit-progress-bar {
+  background: var(--border);
+}
+.placement progress::-webkit-progress-value {
+  background: var(--text-main);
+}
+.placement progress::-moz-progress-bar {
+  background: var(--text-main);
+}
+.placement button,
+.placement .option,
+.placement input[type='number'] {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  min-height: 40px;
+  color: inherit;
+  cursor: pointer;
+}
+.placement button {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.placement input[type='number'] {
+  width: 5rem;
+}
+.placement button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.placement summary {
+  cursor: pointer;
+}
+.placement button:enabled:hover,
+.placement fieldset:enabled .option:hover {
+  background: var(--soft);
+}
+.placement button.primary {
+  background: var(--text-main);
+  color: var(--bg-card);
+}
+.placement button.primary:enabled:hover {
+  background: var(--land-nav);
+}
+.placement :focus-visible,
+.placement .option:has(:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.placement .workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18.5rem;
+  gap: 16px;
+  align-items: start;
+}
+.placement .question-tools {
+  gap: 4px;
+}
+.placement .question-tools strong {
+  margin-right: auto;
+  font-weight: 600;
+}
+.placement .question-tools button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 36px;
+  min-height: 36px;
+  font-size: 17px;
+  border-color: transparent;
+}
+.placement button[aria-pressed='true'] {
+  background: var(--soft);
+}
+.placement button[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.placement fieldset {
+  min-width: 0;
+  margin-bottom: 14px;
+}
+.placement legend {
+  width: 100%;
+  white-space: pre-wrap;
+  padding: 12px 0;
+  line-height: 1.55;
+  font-size: 1.065rem;
+}
+.placement .option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  min-height: 46px;
+}
+.placement fieldset:disabled .option {
+  cursor: default;
+}
+.placement .letter {
+  flex: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  width: 1.3rem;
+}
+.placement .option:has(:checked),
+.placement .answered {
+  border-color: var(--line);
+  background: var(--soft);
+}
+.placement :is(.option.right, .correct, .option.wrong, .incorrect) {
+  background: color-mix(in srgb, var(--feedback) 14%, var(--bg-card));
+  border-color: var(--feedback);
+}
+.placement :is(.right, .correct) {
+  --feedback: #579473;
+}
+.placement :is(.wrong, .incorrect) {
+  --feedback: #bc7373;
+}
+.placement .navigation {
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+}
+.placement .navigation button:first-child {
+  justify-self: start;
+}
+.placement .navigation button:last-child {
+  grid-column: 3;
+  justify-self: end;
+}
+.placement footer {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 10px;
+  font-size: 0.78rem;
+  gap: 4px;
+}
+.placement footer p {
+  flex: 1 1 220px;
+  margin: 0;
+}
+.placement footer button {
+  font-size: inherit;
+  border: none;
+  padding: 4px;
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.placement .palette {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.placement .palette button {
+  position: relative;
+  padding: 0;
+  min-height: 42px;
+  font-variant-numeric: tabular-nums;
+}
+.placement .palette button[aria-current],
+.placement .current {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+.placement .palette button:focus-visible {
+  outline-style: dashed;
+}
+.placement .palette svg {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: 2px;
+  left: 2px;
+  stroke-width: 2.5;
+}
+.placement .palette svg:last-child {
+  left: auto;
+  right: 2px;
+}
+.placement .status-key {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 6px;
+  font-size: 0.76rem;
+}
+.placement .status-key li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.placement .status-key i,
+.placement .status-key svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+.placement .status-key i {
+  border: 1px solid var(--feedback, var(--line));
+  border-radius: 3px;
+}
+.placement .question-panel .primary {
+  width: 100%;
+  margin-top: 18px;
+}
+@media (max-width: 960px) {
+  .placement .workspace {
+    display: block;
+  }
+}
+@media (max-width: 550px) {
+  .placement .set-info h2 {
+    width: 100%;
+  }
+  .placement [role='timer'] {
+    padding: 0;
+    border: none;
+  }
+  .placement .navigation {
+    grid-template-columns: auto 1fr auto;
+    gap: 5px;
+  }
+  .placement .navigation button {
+    font-size: 0.8rem;
+    padding: 7px;
+  }
+  .placement .option {
+    gap: 6px;
+    padding: 9px;
+  }
+  .placement .question-tools button {
+    width: 40px;
+    min-height: 40px;
+  }
+}
+.placement {
+  container-type: inline-size;
+}
+.placement .set-title,
+.placement .set-actions,
+.placement .set-summary > div,
+.placement .set-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.placement .set-title {
+  position: relative;
+}
+.placement .mode-help button {
+  border: 0;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  min-height: 32px;
+  font-size: 17px;
+  color: var(--text-muted);
+}
+.placement .mode-help span {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: min(360px, 100%);
+  z-index: 2;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 12px;
+  font-size: 0.875rem;
+  border-radius: 6px;
+  visibility: hidden;
+}
+.placement .mode-help:is(:hover, :focus-within) span {
+  visibility: visible;
+}
+.placement .set-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+  padding: 11px 16px;
+  min-height: 84px;
+}
+.placement .set-summary {
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.placement .set-summary > div {
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 0;
+}
+.placement .set-summary h2 {
+  color: var(--text-main);
+  font-size: 15px;
+}
+.placement .set-summary progress {
+  width: clamp(65px, 12cqw, 150px);
+  margin: 0;
+}
+.placement .set-summary small {
+  font-size: 12px;
+}
+.placement .set-actions button {
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 13px;
+  justify-content: center;
+}
+.placement .set-actions button[aria-expanded] {
+  border-color: transparent;
+  color: var(--text-muted);
+  gap: 5px;
+}
+.placement .set-actions button[aria-expanded='true'] {
+  background: var(--soft);
+}
+.placement .set-actions button:not([aria-expanded]) {
+  min-width: 96px;
+}
+.placement .set-history {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--border);
+  max-height: 200px;
+  overflow: auto;
+}
+.placement .set-history button {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+  font-size: 13px;
+  border: 0;
+}
+.placement dialog {
+  margin: auto;
+  width: min(360px, 92vw);
+  padding: 18px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+}
+.placement dialog::backdrop {
+  background: rgb(0 0 0 / 42%);
+}
+.placement dialog label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0;
+}
+.placement dialog p {
+  color: var(--text-muted);
+}
+.placement dialog .actions {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.placement .set-result {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 10px;
+  padding-block: 12px;
+}
+.placement .set-result p,
+.placement .set-result details {
+  font-size: 14px;
+  margin: 4px 0;
+}
+.placement .set-result button {
+  grid-area: 1/2/3/3;
+}
+.placement .set-result details {
+  grid-column: 1/-1;
+}
+@container (max-width: 710px) {
+  .placement .set-row,
+  .placement .set-result {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  .placement .set-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .placement .set-actions button {
+    flex: 1;
+    padding: 6px;
+    min-height: 40px;
+  }
+  .placement .set-actions button[aria-expanded] {
+    order: 3;
+    flex: 0 0 auto;
+  }
+  .placement .set-result button {
+    grid-area: auto;
+    justify-self: start;
+    margin-block: 6px;
+  }
+  .placement .workspace {
+    display: block;
+  }
+}
+@container (max-width: 365px) {
+  .placement .set-actions button[aria-expanded] {
+    width: 100%;
+  }
+  .placement .set-summary progress {
+    flex: 1;
+  }
+}

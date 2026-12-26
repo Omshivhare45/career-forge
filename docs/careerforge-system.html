@@ -1,0 +1,107 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareerForge | System design</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172745;font:15px/1.5 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:36px 24px 54px}header,nav,.row{display:flex;align-items:center;gap:12px}header{justify-content:space-between}small,code,.tag{font:600 12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}small,.tag{letter-spacing:1px;text-transform:uppercase;color:#126458}h1{letter-spacing:-1.6px;font-size:clamp(28px,4vw,42px);margin:4px 0}h2{font-size:22px;margin:0 0 8px}h3,p{margin:0}p{color:#50617a}nav{flex-wrap:wrap;margin:24px 0 18px;gap:6px}a,button{color:inherit;text-decoration:none;font:600 14px system-ui;padding:10px 14px;border-radius:9px;border:1px solid #d4ddec;background:white;cursor:pointer}nav a[aria-current],a:hover,button:hover{background:#193453;color:white}.board,article{background:white;border-radius:18px;border:1px solid #dae2ed;padding:24px}.row>*{flex:1;min-width:0}.box{border-radius:10px;padding:14px;background:#edf3fc;border:1px solid #dbe5f6;text-align:center}.box b{display:block;margin-bottom:3px;font-size:16px}.box p{font-size:14px}.external{background:#fff6e5;border-color:#f9dfaf}.store{background:#e8f7f1;border-color:#c3e7dc}.arrow{text-align:center;color:#566981;font-size:13px;padding:8px}.arrow:before{content:'↓';margin-right:8px;font-size:17px}.process{border:1px dashed #8294ad;border-radius:14px;padding:16px}.process .tag{display:block;margin-bottom:12px}.process .row{margin-top:10px}.note{margin-top:18px;font-size:14px}.flow{list-style:none;padding:0;margin:22px 0 0;counter-reset:step}.flow li{position:relative;display:grid;grid-template-columns:180px 1fr;gap:18px;margin-left:16px;border-left:2px solid #d6e1ec;padding:0 0 26px 33px}.flow li:last-child{border-color:transparent;padding-bottom:0}.flow li:before{counter-increment:step;content:counter(step);position:absolute;left:-17px;background:#166658;color:white;border-radius:50%;width:32px;text-align:center;line-height:32px;font-weight:bold}.flow h3{font-size:16px}.flow code{display:block;margin-top:6px;color:#234c86}footer{margin-top:20px;color:#50617a;font-size:13px}article{display:none}article.active{display:block}.board{display:none}.board.active{display:block}
+@media(max-width:700px){main{padding:20px 12px}.row{align-items:stretch;flex-direction:column;gap:6px}.board,article,.process{padding:12px}.flow li{grid-template-columns:1fr;gap:4px}nav a{font-size:13px;padding:8px}button{display:none}}
+@media print{nav,button,footer{display:none}main{padding:0}body{background:white;font-size:12px}article,.board{display:block!important;break-inside:avoid}article{break-before:page}.box{padding:9px}.flow li{padding-bottom:16px}}
+
+.board{padding:0;overflow:hidden;border-color:#344055;background:#10141d}
+.canvas{overflow:hidden;cursor:grab;touch-action:none;outline-offset:-3px}
+.canvas:active{cursor:grabbing}
+.canvas img{display:block;width:100%;transform-origin:center;user-select:none}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:12px;background:#1a2130;color:white;border-top:1px solid #344055}
+.tools button,.tools a{display:block;background:#222d40;border-color:#465269;padding:7px 11px;color:#e4ecfa}
+.tools :is(button,a):hover{background:#374760}.tools output{font:13px monospace;min-width:46px;text-align:center}
+@media print{.tools{display:none}.canvas img{transform:none!important}}
+</style>
+<main>
+<header><div><small>CareerForge &nbsp; / &nbsp; Engineering</small><h1>How CareerForge works</h1></div><button onclick="print()">Print all flows</button></header>
+<p>Current repository architecture · Select a flow to follow a request from the browser to its result.</p>
+<nav aria-label="Request flows">
+<a href="#overview">System map</a><a href="#auth">Sign-in</a><a href="#learn">Learning</a><a href="#judge">Code judge</a><a href="#daily">Daily challenge</a><a href="#admin">Analytics</a>
+</nav>
+<section class="board active" id="overview">
+<div class="canvas" tabindex="0" aria-label="CareerForge architecture. Drag to pan or use arrow keys.">
+<img alt="CareerForge system architecture, from browser to Express, MongoDB and OnlineCompiler" src="careerforge.svg" draggable="false">
+</div>
+<div class="tools"><button id="less" aria-label="Zoom out">?</button><output>100%</output><button id="more" aria-label="Zoom in">+</button><button id="fit">Fit</button><a href="careerforge.svg" download>Save SVG</a><a href="careerforge.eraser" download>Eraser source</a></div>
+</section>
+<article id="auth"><h2>Sign-in and session recovery</h2><p>Guests can browse public material. Running code requires an authenticated account.</p>
+<ol class="flow">
+<li><h3>Browser → Google</h3><p>The browser obtains a Google credential and sends it to CareerForge.<code>POST /api/auth/google</code></p></li>
+<li><h3>API → User</h3><p>The backend verifies the Google identity, looks up or creates the user and returns a CareerForge JWT and profile.<code>server/controllers/authController.js</code></p></li>
+<li><h3>Browser session</h3><p>AuthContext stores the token under cf_token and configures Axios. Reloading the app verifies the saved token before restoring the profile.<code>GET /api/auth/me</code></p></li>
+<li><h3>Protected request</h3><p>The server verifies the JWT, loads the account and checks roles where required. An invalid session receives HTTP 401. Admin routes also require authorization.<code>server/middleware/auth.js</code></p></li>
+<li><h3>Execution recovery</h3><p>If the API client loses its token, the editor verifies the saved session and checks the account ID before sending code.<code>client/src/api/axios.js</code></p></li>
+</ol></article>
+<article id="learn"><h2>From roadmap to progress</h2><p>Course content comes from both MongoDB and bundled learning datasets.</p>
+<ol class="flow">
+<li><h3>Select a track</h3><p>The learner chooses a domain and opens its roadmap. Guests use separate public exploration routes.<code>POST /api/progress/select-domain · GET /api/guest-explore/…</code></p></li>
+<li><h3>Read curriculum</h3><p>The browser requests domains, phases and topics. Selected reads use browser caches and a 30-second in-process curriculum cache. Curriculum writes invalidate cached content.<code>Domain → Phase → Topic · server/services/curriculumCache.js</code></p></li>
+<li><h3>Open a lesson</h3><p>React renders videos, explanations, assignments or practice. Striver statements and samples also come from local datasets. Editor drafts are kept in browser storage.<code>client/src/features/dsa · server/shared/striver</code></p></li>
+<li><h3>Record activity</h3><p>Protected progress handlers record activity such as watch position, study time, assessment results and topic completion.<code>POST /api/progress/video-progress · /study-time · /submit-assessment · /complete-topic</code></p></li>
+<li><h3>Refresh dashboard</h3><p>The dashboard and activity heatmap read progress from the backend. Sheet status uses its own endpoint.<code>GET /api/progress/dashboard · /heatmap · /sheet-status</code></p></li>
+</ol><p class="note">The terminal controller maintains simulated filesystem sessions in process memory. The AI controller uses application logic and stored learning data to generate responses.</p></article>
+<article id="judge"><h2>Run Tests and Submit</h2><p>The editor posts code once. The queue and result endpoint handle the rest.</p>
+<ol class="flow">
+<li><h3>Choose the route</h3><p>Run uses public examples or custom input. Official sheet and database submissions include their configured private cases. Coverage varies by problem.<code>Sheet: /api/code/sheet-preview → preview &nbsp; | &nbsp; /api/progress/sheet-attempt → official<br>Database: /api/code/run → preview &nbsp; | &nbsp; /api/code/submit → official</code></p></li>
+<li><h3>Prepare a job</h3><p>The backend validates the request, loads the problem, prepares language-specific drivers and selects the tests. It checks duplicates and queue capacity, then saves a job owned by the user.<code>codeRunnerService.prepare → executionJobs → HTTP 202 + executionId</code></p></li>
+<li><h3>Execute</h3><p>The worker claims a job, obtains budget credits and sends code and inputs to OnlineCompiler. Compatible native tests can run in batches. Budget waits happen before provider execution.<code>execution/queue.js → execution/budget.js → execution/onlineCompiler.js</code></p></li>
+<li><h3>Evaluate</h3><p>The provider adapter maps execution statuses. The runner checks outputs using the appropriate comparison. Official submissions can stop on a failure. Remaining work reenters the queue.<code>queued → claimed → sending → queued again or recording → done · Infrastructure failure → failed</code></p></li>
+<li><h3>Show progress</h3><p>While the worker runs, Axios long-polls the owner-only endpoint. The panel animates confirmed pass counts. Hidden input, expected output and diagnostics stay out of the progress response.<code>GET /api/code/executions/:id</code></p></li>
+<li><h3>Save and return</h3><p>Sheet submissions write SheetAttempt. Database submissions write Submission and accepted solutions trigger progress updates and eligible daily rewards. Run skips these official records. The panel receives the final verdict and available visible metrics.<code>server/services/codeRunnerService.js → record()</code></p></li>
+</ol></article>
+<article id="daily"><h2>Problem of the Day</h2><p>Daily assignments use the calendar date in India.</p>
+<ol class="flow">
+<li><h3>Open the challenge</h3><p>The protected daily API reads the assignment for the IST date or selects an eligible problem and upserts the assignment.<code>/api/potd · server/services/potd.service.js → assign()</code></p></li>
+<li><h3>Submit a solution</h3><p>The database-backed problem follows the official execution queue. The server records the request receipt time and checks daily eligibility during preparation.<code>POST /api/code/submit</code></p></li>
+<li><h3>Accepted result</h3><p>An eligible accepted submission is saved with a pending reward flag. The runner updates normal problem progress and requests daily settlement.<code>Submission → updateAfterSubmission() + settle()</code></p></li>
+<li><h3>Credit once</h3><p>The service checks the assigned problem and records a daily completion using an upsert. Completion dates drive streak calculations. Recovery can revisit pending rewards.<code>Dailyproblem → Dailycompletion → XP and streak</code></p></li>
+</ol></article>
+<article id="admin"><h2>Guest visits and admin counts</h2><p>Guest counts measure browsers. Registered accounts and video viewers have separate counts.</p>
+<ol class="flow">
+<li><h3>Browser event</h3><p>The client sends a browser ID and an event kind. A signed-in guest event is ignored.<code>POST /api/device/audience</code></p></li>
+<li><h3>Update one record</h3><p>The server upserts AudienceBrowser by browser ID, updates guest or viewer flags, records the last visit and increments the request count. Repeat visits reuse the record.<code>server/routes/audience.js</code></p></li>
+<li><h3>Count eligible guests</h3><p>The admin stats controller counts guest browsers after bot filtering, then reads the stored display baseline. It also queries registered users, new registrations and viewers.<code>AudienceBrowser + audienceBaselines + User</code></p></li>
+<li><h3>Render the metric</h3><p>The configured reset preserved 11,234 historical eligible browsers and started the displayed count at 2,900. Growth is the net change in eligible browsers above that snapshot. Without a baseline the raw count is used.<code>2,900 + max(0, eligible browsers − 11,234)</code></p></li>
+</ol></article>
+<footer>Source snapshot · December 25, 2026 · Describes the working tree. Live deployment configuration and traffic were not measured.</footer>
+</main>
+<script>
+function selectFlow(){
+ const links=[...document.querySelectorAll('nav a')];
+ const selected=links.find(a=>a.hash===location.hash)||links[0];
+ for(const a of links){
+  document.querySelector(a.hash).classList.toggle('active',a===selected);
+  if(a===selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+}
+window.addEventListener('hashchange',selectFlow);
+selectFlow();
+
+const frame=document.querySelector('.canvas'),img=frame.querySelector('img');
+let zoom=1,x=0,y=0,drag;
+function draw(){
+ const clamp=(v,size)=>Math.min(size,Math.max(-size,v));
+ x=clamp(x,frame.clientWidth*(zoom-1)/2);
+ y=clamp(y,frame.clientHeight*(zoom-1)/2);
+ img.style.transform='translate('+x+'px,'+y+'px) scale('+zoom+')';
+ document.querySelector('output').value=Math.round(zoom*100)+'%';
+}
+function scale(factor){const old=zoom;zoom=Math.min(6,Math.max(1,zoom*factor));x*=zoom/old;y*=zoom/old;draw()}
+document.querySelector('#more').onclick=()=>scale(1.35);
+document.querySelector('#less').onclick=()=>scale(1/1.35);
+document.querySelector('#fit').onclick=()=>scale(0);
+frame.onpointerdown=e=>{frame.setPointerCapture(e.pointerId);drag=[e.clientX-x,e.clientY-y]};
+frame.onpointermove=e=>{if(drag){x=e.clientX-drag[0];y=e.clientY-drag[1];draw()}};
+frame.onlostpointercapture=()=>{drag=null};
+frame.onkeydown=e=>{
+ const delta={ArrowUp:[0,50],ArrowDown:[0,-50],ArrowLeft:[50,0],ArrowRight:[-50]}[e.key];
+ if(delta){e.preventDefault();x+=delta[0];y+=delta[1];draw()}
+};
+frame.onwheel=e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();scale(e.deltaY<0?1.15:1/1.15)};
+</script>
+</html>

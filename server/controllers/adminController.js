@@ -122,7 +122,7 @@ exports.getAdminStats = async (req, res) => {
   try {
     const startOfDay = new Date();
     startOfDay.setUTCHours(0, 0, 0, 0);
-    const [totalUsers, guestVisitors, videoViewers, registrationsToday] = await Promise.all([
+    const [totalUsers, rawGuests, videoViewers, registrationsToday, baseline] = await Promise.all([
       User.countDocuments(),
       AudienceBrowser.countDocuments({
         guest: true,
@@ -135,7 +135,12 @@ exports.getAdminStats = async (req, res) => {
         userAgent: { $not: /bot|crawler|spider|slurp|headless|lighthouse|preview/i }
       }),
       User.countDocuments({ createdAt: { $gte: startOfDay, $lt: new Date(startOfDay.getTime() + 86400000) } }),
+      AudienceBrowser.db.collection('audienceBaselines').findOne({ _id: 'guestVisitors' }),
     ]);
+    // Preserve historical analytics and count net growth since the display reset.
+    const guestVisitors = baseline
+      ? baseline.displayCount + Math.max(0, rawGuests - baseline.rawCount)
+      : rawGuests;
     res.json({ success: true, data: { totalUsers, guestVisitors, videoViewers, registrationsToday } });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });

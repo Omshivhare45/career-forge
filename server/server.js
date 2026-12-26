@@ -70,6 +70,7 @@ app.use('/api/', limiter);
 app.use('/api/potd', require('./routes/potd.routes'));
 app.use(["/api/domains", "/api/phases", "/api/topics"], invalidateCurriculumOnWrite);
 app.use('/api/auth', require('./routes/auth'));
+app.use('/api/placement', require('./routes/placement'));
 app.use('/api/domains', require('./routes/domains'));
 app.use('/api/phases', require('./routes/phases'));
 app.use('/api/topics', require('./routes/topics'));
